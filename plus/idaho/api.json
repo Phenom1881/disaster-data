@@ -291,6 +291,18 @@
     {
       "action_number": "",
       "action_type": "declaration",
+      "date_signed": "2020-12-31",
+      "declaration_id": "ID-SOE-2020-12-31",
+      "declaration_kind": "emergency",
+      "governor": "Brad Little",
+      "origin": "hand",
+      "source_url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/interim/251001_covid_05_Covid%20Emerg%20Orders%20Extensions.pdf",
+      "state": "ID",
+      "title": "Extension of the COVID-19 emergency declaration on December 31, 2020, in force during the January 13, 2021 straight-line windstorm in Benewah, Bonner, Kootenai and Shoshone counties; none has been found for the windstorm itself, so it matches DR-4589 only by date"
+    },
+    {
+      "action_number": "",
+      "action_type": "declaration",
       "date_signed": "2020-09-29",
       "declaration_id": "ID-PROC-4CA0D16B1A4D9A13",
       "declaration_kind": "emergency",
@@ -2593,7 +2605,7 @@
       "title": "Order Declaring Drought Emergency - Butte and Custer Counties"
     }
   ],
-  "coverage": "2000-present OARC EO metadata plus IDWR drought orders; non-drought proclamations have incomplete coverage; no state declaration has been found for the December 2005 to January 2006 Owyhee County storms (DR-1630), the May to June 2008 floods in Kootenai and Shoshone counties (DR-1781), the January 13, 2021 north Idaho windstorm (DR-4589), the April 2024 storms and flooding (DR-4789) or the December 16 to 18, 2025 windstorm (DR-4905)",
+  "coverage": "2000-present OARC EO metadata plus IDWR drought orders; non-drought proclamations have incomplete coverage; no state declaration has been found for the December 2005 to January 2006 Owyhee County storms (DR-1630), the May to June 2008 floods in Kootenai and Shoshone counties (DR-1781), the April 2024 storms and flooding (DR-4789) or the December 16 to 18, 2025 windstorm (DR-4905), and the January 13, 2021 north Idaho windstorm (DR-4589) counts as matched only because the Governor's COVID-19 emergency declaration, extended on December 31, 2020, was in force",
   "crosswalk": [
     {
       "date_signed": "2026-07-28",
@@ -2897,6 +2909,25 @@
       "noaa_match_count": 0,
       "noaa_status": "none",
       "title": "Order Declaring Drought Emergency - Butte and Custer Counties"
+    },
+    {
+      "date_signed": "2020-12-31",
+      "declaration_id": "ID-SOE-2020-12-31",
+      "federal_declaration": {
+        "begin": "2021-01-13",
+        "date": "2021-03-04",
+        "end": "2021-01-13",
+        "id": "DR-4589",
+        "incidentType": "Severe Storm",
+        "number": 4589,
+        "title": "STRAIGHT-LINE WINDS",
+        "type": "DR"
+      },
+      "federal_status": "matched",
+      "noaa_areas": [],
+      "noaa_match_count": 0,
+      "noaa_status": "none",
+      "title": "Extension of the COVID-19 emergency declaration on December 31, 2020, in force during the January 13, 2021 straight-line windstorm in Benewah, Bonner, Kootenai and Shoshone counties; none has been found for the windstorm itself, so it matches DR-4589 only by date"
     },
     {
       "date_signed": "2020-09-29",
@@ -5425,16 +5456,6 @@
         "type": "DR"
       },
       {
-        "begin": "2021-01-13",
-        "date": "2021-03-04",
-        "end": "2021-01-13",
-        "id": "DR-4589",
-        "incidentType": "Severe Storm",
-        "number": 4589,
-        "title": "STRAIGHT-LINE WINDS",
-        "type": "DR"
-      },
-      {
         "begin": "2008-05-15",
         "date": "2008-07-31",
         "end": "2008-06-09",
@@ -5458,10 +5479,10 @@
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 216,
+    "action_count": 217,
     "federal_declaration_count": 61,
     "severity_rows": 146,
     "storm_match_rows": 154
@@ -5473,11 +5494,11 @@
   "slug": "idaho",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 8,
-    "federal_matched": 53,
+    "added_by_hand": 9,
+    "federal_matched": 54,
     "fmcsa_archive": 0,
     "noaa_matched": 20,
-    "noaa_none": 196,
+    "noaa_none": 197,
     "noaa_pending": 0,
     "reviewed_not_weather": 0,
     "state_archive": 208

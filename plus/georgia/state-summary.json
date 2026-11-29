@@ -4,26 +4,24 @@
   "adapter_status": "implemented",
   "collection_error": "",
   "collection_failed": false,
-  "coverage": "2000-present: structured Governor archives from 2011, plus 2000-2009 states of emergency added by hand from Governor Perdue's archived executive order list and, for 2000, dated FEMA and news reports of Governor Barnes's declarations; no state declaration has been found for Hurricane Zeta in October 2020 (DR-4579)",
-  "coverage_base": "2000-present: structured Governor archives from 2011, plus 2000-2009 states of emergency added by hand from Governor Perdue's archived executive order list and, for 2000, dated FEMA and news reports of Governor Barnes's declarations; no state declaration has been found for Hurricane Zeta in October 2020 (DR-4579)",
+  "coverage": "2000-present: structured Governor archives from 2011, plus 2000-2009 states of emergency added by hand from Governor Perdue's archived executive order list and, for 2000, dated FEMA and news reports of Governor Barnes's declarations; no state declaration has been found for Zeta itself in October 2020 (DR-4579), which counts as matched only because Governor Kemp renewed the COVID-19 Public Health State of Emergency the next day, October 30, 2020 (Executive Order 10.30.20.01)",
+  "coverage_base": "2000-present: structured Governor archives from 2011, plus 2000-2009 states of emergency added by hand from Governor Perdue's archived executive order list and, for 2000, dated FEMA and news reports of Governor Barnes's declarations; no state declaration has been found for Zeta itself in October 2020 (DR-4579), which counts as matched only because Governor Kemp renewed the COVID-19 Public Health State of Emergency the next day, October 30, 2020 (Executive Order 10.30.20.01)",
   "federal_without_state": {
     "compared": 33,
-    "count": 1,
+    "count": 0,
     "covered_by_extension": [],
-    "ids": [
-      "DR-4579"
-    ],
+    "ids": [],
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "kept_saved_records": 0,
   "kept_saved_values": 0,
   "metrics": {
-    "action_count": 55,
+    "action_count": 56,
     "federal_declaration_count": 82,
-    "severity_rows": 2757,
-    "storm_match_rows": 4259
+    "severity_rows": 2845,
+    "storm_match_rows": 4347
   },
   "name": "Georgia",
   "retried": false,
@@ -32,10 +30,10 @@
   "source_records_saved_before": 46,
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 9,
-    "federal_matched": 36,
+    "added_by_hand": 10,
+    "federal_matched": 37,
     "fmcsa_archive": 0,
-    "noaa_matched": 52,
+    "noaa_matched": 53,
     "noaa_none": 1,
     "noaa_pending": 2,
     "reviewed_not_weather": 0,
@@ -44,7 +42,7 @@
   "storm_pipeline_failed": false,
   "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
   "timing": {
-    "collect_seconds": 5.8,
-    "storm_join_seconds": 0.7
+    "collect_seconds": 35.8,
+    "storm_join_seconds": 0.5
   }
 }

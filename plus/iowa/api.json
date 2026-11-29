@@ -1407,6 +1407,18 @@
     {
       "action_number": "",
       "action_type": "declaration",
+      "date_signed": "2009-07-17",
+      "declaration_id": "IA-GOV-2009-07-17-adair-black-hawk",
+      "declaration_kind": "emergency",
+      "governor": "Chet Culver",
+      "origin": "hand",
+      "source_url": "https://publications.iowa.gov/8891/1/Secure%26Prepared081309i.pdf",
+      "state": "IA",
+      "title": "Disaster proclamation for Adair and Black Hawk counties, activating the Iowa Individual Assistance program; Black Hawk County's federal declaration that month, FEMA-1854-DR, is for the July 10, 2009 severe storm"
+    },
+    {
+      "action_number": "",
+      "action_type": "declaration",
       "date_signed": "2008-05-26",
       "declaration_id": "IA-GOV-2008-05-26-black-hawk-butler",
       "declaration_kind": "emergency",
@@ -1501,7 +1513,7 @@
       "title": "Disaster proclamation for 10 Mississippi River counties ahead of record or near-record flooding"
     }
   ],
-  "coverage": "2000-present: HSEMD proclamation tables from 2024, plus the Governor's weather disaster proclamations added by hand: 39 from 2020-2023 from the Governor's press releases (governor.iowa.gov), plus 27 from 2000-2019 from dated news coverage, mostly Radio Iowa, since no list of the earlier proclamations has been found. No state proclamation was found for DR-1854 (July 2009 storm) or DR-1928 (May 2010 storms and flooding). DR-4018 (July 27-29, 2011 storms and flooding) counts as matched only because the proclamations for the July 9-14 storms fall within three weeks of it, and DR-4114 (April 2013 winter storm) only because the April 19 flooding proclamation does",
+  "coverage": "2000-present: HSEMD proclamation tables from 2024, plus the Governor's weather disaster proclamations added by hand: 39 from 2020-2023 from the Governor's press releases (governor.iowa.gov), plus 28 from 2000-2019 from dated news coverage, mostly Radio Iowa, since no list of the earlier proclamations has been found. DR-1854 (the July 10, 2009 Black Hawk County storm) is matched by the July 17, 2009 proclamation for Adair and Black Hawk counties, which HSEMD's newsletter reports without naming the event. No state proclamation was found for DR-1928 (May 2010 storms and flooding). DR-4018 (July 27-29, 2011 storms and flooding) counts as matched only because the proclamations for the July 9-14 storms fall within three weeks of it, and DR-4114 (April 2013 winter storm) only because the April 19 flooding proclamation does",
   "crosswalk": [
     {
       "date_signed": "2026-11-09",
@@ -7203,6 +7215,59 @@
       "title": "State of emergency for Shelby, Crawford, Harrison and Pottawattamie counties after the Christmas snow storm"
     },
     {
+      "date_signed": "2009-07-17",
+      "declaration_id": "IA-GOV-2009-07-17-adair-black-hawk",
+      "federal_declaration": {
+        "begin": "2009-07-10",
+        "date": "2009-08-13",
+        "end": "2009-07-10",
+        "id": "DR-1854",
+        "incidentType": "Severe Storm",
+        "number": 1854,
+        "title": "SEVERE STORM",
+        "type": "DR"
+      },
+      "federal_status": "matched",
+      "noaa_areas": [
+        "BENTON",
+        "BLACK HAWK",
+        "BREMER",
+        "BUCHANAN",
+        "BUTLER",
+        "CEDAR",
+        "CLAY",
+        "CRAWFORD",
+        "DICKINSON",
+        "EMMET",
+        "FAYETTE",
+        "HAMILTON",
+        "HARRISON",
+        "JEFFERSON",
+        "JOHNSON",
+        "KOSSUTH",
+        "LYON",
+        "MILLS",
+        "MUSCATINE",
+        "O'BRIEN",
+        "OSCEOLA",
+        "PLYMOUTH",
+        "POLK",
+        "POWESHIEK",
+        "SCOTT",
+        "SHELBY",
+        "SIOUX",
+        "STORY",
+        "TAMA",
+        "WAPELLO",
+        "WEBSTER",
+        "WOODBURY",
+        "WORTH"
+      ],
+      "noaa_match_count": 107,
+      "noaa_status": "matched",
+      "title": "Disaster proclamation for Adair and Black Hawk counties, activating the Iowa Individual Assistance program; Black Hawk County's federal declaration that month, FEMA-1854-DR, is for the July 10, 2009 severe storm"
+    },
+    {
       "date_signed": "2008-05-26",
       "declaration_id": "IA-GOV-2008-05-26-black-hawk-butler",
       "federal_declaration": {
@@ -7747,28 +7812,18 @@
         "number": 1928,
         "title": "SEVERE STORMS AND FLOODING",
         "type": "DR"
-      },
-      {
-        "begin": "2009-07-10",
-        "date": "2009-08-13",
-        "end": "2009-07-10",
-        "id": "DR-1854",
-        "incidentType": "Severe Storm",
-        "number": 1854,
-        "title": "SEVERE STORM",
-        "type": "DR"
       }
     ],
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 125,
-    "federal_declaration_count": 79,
-    "severity_rows": 4414,
-    "storm_match_rows": 12923
+    "action_count": 126,
+    "federal_declaration_count": 80,
+    "severity_rows": 4447,
+    "storm_match_rows": 13030
   },
   "name": "Iowa",
   "noaa_data_through": "2026-08-21",
@@ -7777,10 +7832,10 @@
   "slug": "iowa",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 66,
-    "federal_matched": 80,
+    "added_by_hand": 67,
+    "federal_matched": 81,
     "fmcsa_archive": 0,
-    "noaa_matched": 115,
+    "noaa_matched": 116,
     "noaa_none": 5,
     "noaa_pending": 5,
     "reviewed_not_weather": 0,

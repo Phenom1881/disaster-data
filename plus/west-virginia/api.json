@@ -959,9 +959,21 @@
       "source_url": "https://apps.sos.wv.gov/adlaw/executivejournal/readpdf.aspx?DocID=24121",
       "state": "WV",
       "title": "State of Emergency declared as of July 8, 2001 in eight counties ravaged by sustained rains, flash flooding and strong winds (recorded in Executive Order 14-01)"
+    },
+    {
+      "action_number": "",
+      "action_type": "declaration",
+      "date_signed": "2000-02-19",
+      "declaration_id": "WV-SOE-2000-02-19",
+      "declaration_kind": "emergency",
+      "governor": "Cecil H. Underwood",
+      "origin": "hand",
+      "source_url": "https://www.weather.gov/media/pub/pdf/sdata/022000.pdf",
+      "state": "WV",
+      "title": "State of emergency declared in response to the river and flash flooding of February 18 and 19, 2000, covering 24 counties in all, among them Marion, Monongalia, Tucker and Wetzel (NOAA Storm Data, February 2000; the signing day is not given, so the date of the flooding it answered is used)."
     }
   ],
-  "coverage": "2000-present: the Governor's news archive from 2025, plus 2001-2024 weather declarations added by hand from the Governor's state of emergency proclamations in the Secretary of State's Executive Journal (and Executive Order 14-01 for the July 2001 flooding); the Journal holds no proclamations from Governor Underwood, so DR-1319 (February 2000) has no state declaration",
+  "coverage": "2000-present: the Governor's news archive from 2025, plus 2001-2024 weather declarations added by hand from the Governor's state of emergency proclamations in the Secretary of State's Executive Journal (and Executive Order 14-01 for the July 2001 flooding); the Journal holds no proclamations from Governor Underwood, so his state of emergency for the February 2000 floods (DR-1319) is taken from NOAA's monthly Storm Data, which gives no signing day, and is dated by the flooding it answered",
   "crosswalk": [
     {
       "date_signed": "2026-09-23",
@@ -4342,14 +4354,11 @@
       "noaa_match_count": 31,
       "noaa_status": "matched",
       "title": "State of Emergency declared as of July 8, 2001 in eight counties ravaged by sustained rains, flash flooding and strong winds (recorded in Executive Order 14-01)"
-    }
-  ],
-  "federal_match_window_days": 21,
-  "federal_without_state": {
-    "compared": 48,
-    "covered_by_extension": [],
-    "declarations": [
-      {
+    },
+    {
+      "date_signed": "2000-02-19",
+      "declaration_id": "WV-SOE-2000-02-19",
+      "federal_declaration": {
         "begin": "2000-02-18",
         "date": "2000-02-28",
         "end": "2000-02-22",
@@ -4358,18 +4367,61 @@
         "number": 1319,
         "title": "FLOODING, SEVERE STORMS, AND LANDSLIDES",
         "type": "DR"
-      }
-    ],
+      },
+      "federal_status": "matched",
+      "noaa_areas": [
+        "BARBOUR",
+        "BRAXTON",
+        "CABELL",
+        "CALHOUN",
+        "DODDRIDGE",
+        "GILMER",
+        "HAMPSHIRE",
+        "HARDY",
+        "HARRISON",
+        "JACKSON",
+        "KANAWHA",
+        "LEWIS",
+        "MARION",
+        "MARSHALL",
+        "MASON",
+        "MINERAL",
+        "MONONGALIA",
+        "PLEASANTS",
+        "PRESTON",
+        "PUTNAM",
+        "RITCHIE",
+        "ROANE",
+        "TAYLOR",
+        "TUCKER",
+        "TYLER",
+        "UPSHUR",
+        "WAYNE",
+        "WEBSTER",
+        "WETZEL",
+        "WIRT",
+        "WOOD"
+      ],
+      "noaa_match_count": 42,
+      "noaa_status": "matched",
+      "title": "State of emergency declared in response to the river and flash flooding of February 18 and 19, 2000, covering 24 counties in all, among them Marion, Monongalia, Tucker and Wetzel (NOAA Storm Data, February 2000; the signing day is not given, so the date of the flooding it answered is used)."
+    }
+  ],
+  "federal_match_window_days": 21,
+  "federal_without_state": {
+    "compared": 48,
+    "covered_by_extension": [],
+    "declarations": [],
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 80,
+    "action_count": 81,
     "federal_declaration_count": 86,
-    "severity_rows": 2114,
-    "storm_match_rows": 4418
+    "severity_rows": 2156,
+    "storm_match_rows": 4460
   },
   "name": "West Virginia",
   "noaa_data_through": "2026-08-21",
@@ -4378,10 +4430,10 @@
   "slug": "west-virginia",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 62,
-    "federal_matched": 50,
+    "added_by_hand": 63,
+    "federal_matched": 51,
     "fmcsa_archive": 0,
-    "noaa_matched": 78,
+    "noaa_matched": 79,
     "noaa_none": 0,
     "noaa_pending": 2,
     "reviewed_not_weather": 0,

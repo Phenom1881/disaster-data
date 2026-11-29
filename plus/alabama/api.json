@@ -123,6 +123,18 @@
     {
       "action_number": "",
       "action_type": "declaration",
+      "date_signed": "2021-10-08",
+      "declaration_id": "AL-SOE-2021-10-08",
+      "declaration_kind": "emergency",
+      "governor": "Kay Ivey",
+      "origin": "hand",
+      "source_url": "https://alreporter.com/2021/10/11/ivey-extends-covid-19-state-of-emergency-to-end-of-october",
+      "state": "AL",
+      "title": "Proclamation of October 8, 2021 running the COVID-19 state of emergency of August 13, 2021, due to expire October 12, on to October 31, 2021; in force during the October 6 to 7, 2021 severe storms and flash flooding in Jefferson and Shelby counties, for which no proclamation has been found, so it matches DR-4632 only by date"
+    },
+    {
+      "action_number": "",
+      "action_type": "declaration",
       "date_signed": "2021-08-28",
       "declaration_id": "AL-SOE-2021-08-28-state-of-emergency-hurricane-ida",
       "declaration_kind": "emergency",
@@ -817,7 +829,7 @@
       "title": "State of Emergency for Jefferson County for drought conditions"
     }
   ],
-  "coverage": "2000-present: the Governor's newsroom from 2017, plus November 2009 to April 2017 states of emergency from the Secretary of State's Record of Proclamations and 2000-2009 ones from dated news coverage and a Jefferson County order (among them the December 2000 Tuscaloosa tornado, Isidore, the November 2002 Abbeville tornado, the May 2003 storms, Ivan, Dennis, Katrina, the Enterprise tornado, Fay, Gustav and the March 2009 floods and the January 2012 tornadoes); no state declaration has been found for the January 2000 winter storms (DR-1317), the March 2000 storms (DR-1322), the February 2001 floods (DR-1362), the November 2001 tornadoes (DR-1399), the May 2009 floods (DR-1842), the October 2021 storms (DR-4632) or Hurricane Helene in 2024 (EM-3618)",
+  "coverage": "2000-present: the Governor's newsroom from 2017, plus November 2009 to April 2017 states of emergency from the Secretary of State's Record of Proclamations and 2000-2009 ones from dated news coverage and a Jefferson County order (among them the December 2000 Tuscaloosa tornado, Isidore, the November 2002 Abbeville tornado, the May 2003 storms, Ivan, Dennis, Katrina, the Enterprise tornado, Fay, Gustav and the March 2009 floods and the January 2012 tornadoes); no state declaration has been found for the January 2000 winter storms (DR-1317), the March 2000 storms (DR-1322), the February 2001 floods (DR-1362), the November 2001 tornadoes (DR-1399), the May 2009 floods (DR-1842) or Hurricane Helene in 2024 (EM-3618), and the October 2021 storms (DR-4632) count as matched only because Governor Ivey's COVID-19 state of emergency of August 13, 2021 was in force, run on to October 31 by her October 8, 2021 proclamation",
   "crosswalk": [
     {
       "date_signed": "2026-10-07",
@@ -1194,6 +1206,37 @@
       "noaa_match_count": 82,
       "noaa_status": "matched",
       "title": "State of Emergency: Severe Weather"
+    },
+    {
+      "date_signed": "2021-10-08",
+      "declaration_id": "AL-SOE-2021-10-08",
+      "federal_declaration": {
+        "begin": "2021-10-06",
+        "date": "2021-12-21",
+        "end": "2021-10-07",
+        "id": "DR-4632",
+        "incidentType": "Severe Storm",
+        "number": 4632,
+        "title": "SEVERE STORMS AND FLOODING",
+        "type": "DR"
+      },
+      "federal_status": "matched",
+      "noaa_areas": [
+        "BLOUNT",
+        "CHAMBERS",
+        "COLBERT",
+        "ESCAMBIA",
+        "JACKSON",
+        "JEFFERSON",
+        "LAUDERDALE",
+        "MADISON",
+        "MARSHALL",
+        "MORGAN",
+        "SHELBY"
+      ],
+      "noaa_match_count": 30,
+      "noaa_status": "matched",
+      "title": "Proclamation of October 8, 2021 running the COVID-19 state of emergency of August 13, 2021, due to expire October 12, on to October 31, 2021; in force during the October 6 to 7, 2021 severe storms and flash flooding in Jefferson and Shelby counties, for which no proclamation has been found, so it matches DR-4632 only by date"
     },
     {
       "date_signed": "2021-08-28",
@@ -3642,16 +3685,6 @@
         "type": "EM"
       },
       {
-        "begin": "2021-10-06",
-        "date": "2021-12-21",
-        "end": "2021-10-07",
-        "id": "DR-4632",
-        "incidentType": "Severe Storm",
-        "number": 4632,
-        "title": "SEVERE STORMS AND FLOODING",
-        "type": "DR"
-      },
-      {
         "begin": "2009-05-06",
         "date": "2009-06-03",
         "end": "2009-05-08",
@@ -3705,13 +3738,13 @@
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 68,
+    "action_count": 69,
     "federal_declaration_count": 103,
-    "severity_rows": 1835,
-    "storm_match_rows": 3794
+    "severity_rows": 1846,
+    "storm_match_rows": 3824
   },
   "name": "Alabama",
   "noaa_data_through": "2026-08-21",
@@ -3720,10 +3753,10 @@
   "slug": "alabama",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 37,
-    "federal_matched": 37,
+    "added_by_hand": 38,
+    "federal_matched": 38,
     "fmcsa_archive": 0,
-    "noaa_matched": 65,
+    "noaa_matched": 66,
     "noaa_none": 2,
     "noaa_pending": 1,
     "reviewed_not_weather": 0,

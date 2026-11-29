@@ -4,21 +4,17 @@
   "adapter_status": "implemented",
   "collection_error": "",
   "collection_failed": false,
-  "coverage": "2000-present: KDEM disaster-declarations page from 2011, plus 30 declarations added by hand: seven 2011-2016 proclamations from scanned PDFs on that page, seven 2001-2007 declarations cited by executive orders and legislation printed in the Kansas Register, and 2002-2022 declarations dated from Adjutant General releases (archived on the Wayback Machine), the Governor's releases and news coverage. No state declaration was found for DR-1327 (April 2000), DR-1535 and DR-1562 (2004), DR-1600, DR-1615 and DR-1626 (2005), DR-1638 (March 2006), DR-1808 (September 2008), DR-1849 (April-May 2009), DR-1932 (June 2010) or DR-4747 (summer 2023).; declarations page not read this run, new declarations read from the KDEM News Flash; the live page could not be read this run, so the Internet Archive copy from 2025-10-21 was read; 12 saved records kept that this refresh's check of the state source did not return",
-  "coverage_base": "2000-present: KDEM disaster-declarations page from 2011, plus 30 declarations added by hand (manual_declarations.csv): seven 2011-2016 proclamations from scanned PDFs on that page, seven 2001-2007 declarations cited by executive orders and legislation printed in the Kansas Register, and 2002-2022 declarations dated from Adjutant General releases (archived on the Wayback Machine), the Governor's releases and news coverage. No state declaration was found for DR-1327 (April 2000), DR-1535 and DR-1562 (2004), DR-1600, DR-1615 and DR-1626 (2005), DR-1638 (March 2006), DR-1808 (September 2008), DR-1849 (April-May 2009), DR-1932 (June 2010) or DR-4747 (summer 2023).; declarations page not read this run, new declarations read from the KDEM News Flash; the live page could not be read this run, so the Internet Archive copy from 2025-10-21 was read",
+  "coverage": "2000-present: KDEM disaster-declarations page from 2011, plus 34 declarations added by hand: seven 2011-2016 proclamations from scanned PDFs on that page, seven 2001-2007 declarations cited by executive orders and legislation printed in the Kansas Register, two 2005 declarations named in the Adjutant General's Department's 2005 annual report, which gives no signing days, so each carries the date of the storm it answered, and 2002-2022 declarations dated from Adjutant General releases (archived on the Wayback Machine), the Governor's releases and news coverage. No state declaration was found for DR-1327 (April 2000), DR-1535 and DR-1562 (2004), DR-1626 (November 2005), DR-1849 (April-May 2009), DR-1932 (June 2010) or DR-4747 (summer 2023).; declarations page not read this run, new declarations read from the KDEM News Flash; the live page could not be read this run, so the Internet Archive copy from 2025-10-21 was read; 12 saved records kept that this refresh's check of the state source did not return",
+  "coverage_base": "2000-present: KDEM disaster-declarations page from 2011, plus 34 declarations added by hand (manual_declarations.csv): seven 2011-2016 proclamations from scanned PDFs on that page, seven 2001-2007 declarations cited by executive orders and legislation printed in the Kansas Register, two 2005 declarations named in the Adjutant General's Department's 2005 annual report, which gives no signing days, so each carries the date of the storm it answered, and 2002-2022 declarations dated from Adjutant General releases (archived on the Wayback Machine), the Governor's releases and news coverage. No state declaration was found for DR-1327 (April 2000), DR-1535 and DR-1562 (2004), DR-1626 (November 2005), DR-1849 (April-May 2009), DR-1932 (June 2010) or DR-4747 (summer 2023).; declarations page not read this run, new declarations read from the KDEM News Flash; the live page could not be read this run, so the Internet Archive copy from 2025-10-21 was read",
   "federal_without_state": {
     "compared": 53,
-    "count": 11,
+    "count": 7,
     "covered_by_extension": [],
     "ids": [
       "DR-4747",
       "DR-1932",
       "DR-1849",
-      "DR-1808",
-      "DR-1638",
       "DR-1626",
-      "DR-1615",
-      "DR-1600",
       "DR-1562",
       "DR-1535",
       "DR-1327"
@@ -26,32 +22,26 @@
     "no_state_declaration": [],
     "since": 2000
   },
-  "first_attempt": {
-    "error": "Collection failed: Kansas adapter: scrape failed (RuntimeError: Kansas: could not read https://www.kansastag.gov/388/Kansas-Disaster-Declarations: HTTPError 403; no usable Internet Archive copy)",
-    "seconds": 25.5,
-    "status": "failed"
-  },
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "kept_saved_records": 12,
   "kept_saved_values": 0,
   "metrics": {
-    "action_count": 81,
+    "action_count": 85,
     "federal_declaration_count": 96,
-    "severity_rows": 2937,
-    "storm_match_rows": 6967
+    "severity_rows": 3108,
+    "storm_match_rows": 7640
   },
   "name": "Kansas",
-  "retried": true,
-  "retry_status": "partial",
+  "retried": false,
   "slug": "kansas",
   "source_records_returned": 41,
   "source_records_saved_before": 53,
   "source_status": "partial",
   "sources": {
-    "added_by_hand": 30,
-    "federal_matched": 54,
+    "added_by_hand": 34,
+    "federal_matched": 58,
     "fmcsa_archive": 0,
-    "noaa_matched": 76,
+    "noaa_matched": 80,
     "noaa_none": 4,
     "noaa_pending": 1,
     "reviewed_not_weather": 2,
@@ -60,7 +50,7 @@
   "storm_pipeline_failed": false,
   "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
   "timing": {
-    "collect_seconds": 24.1,
-    "storm_join_seconds": 0.9
+    "collect_seconds": 21.5,
+    "storm_join_seconds": 0.7
   }
 }

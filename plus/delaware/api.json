@@ -39,6 +39,18 @@
     {
       "action_number": "",
       "action_type": "declaration",
+      "date_signed": "2021-09-08",
+      "declaration_id": "DE-SOE-2021-09-08",
+      "declaration_kind": "emergency",
+      "governor": "John Carney",
+      "origin": "hand",
+      "source_url": "https://news.delaware.gov/2021/09/08/governor-carney-formally-extends-public-health-emergency/",
+      "state": "DE",
+      "title": "Extension of the COVID-19 Public Health Emergency order on September 8, 2021, in force during the remnants of Hurricane Ida (September 1 to 7, 2021) in New Castle County. It is a public health emergency, not a state of emergency (the COVID-19 state of emergency ended July 13, 2021), and none has been found for Ida itself, so it is a lesser declaration that matches DR-4627 only by date."
+    },
+    {
+      "action_number": "",
+      "action_type": "declaration",
       "date_signed": "2020-08-04",
       "declaration_id": "DE-SOE-2020-08-04",
       "declaration_kind": "emergency",
@@ -193,6 +205,18 @@
       "title": "State of Emergency for Hurricane Isabel, reported in place by September 18, 2003 alongside mandatory evacuations of low-lying areas."
     },
     {
+      "action_number": "",
+      "action_type": "declaration",
+      "date_signed": "2003-02-16",
+      "declaration_id": "DE-SOE-2003-02-16",
+      "declaration_kind": "emergency",
+      "governor": "Ruth Ann Minner",
+      "origin": "hand",
+      "source_url": "https://www.weather.gov/media/pub/pdf/sdata/022003.pdf",
+      "state": "DE",
+      "title": "State of Emergency declared the morning of February 16, 2003 for the Presidents' Day winter storm with heavy snow, lifted at 6 a.m. on February 18 except in Wilmington (NOAA Storm Data, February 2003)."
+    },
+    {
       "action_number": "32",
       "action_type": "declaration",
       "date_signed": "2002-08-02",
@@ -205,7 +229,7 @@
       "title": "Executive Order 32: mandatory water conservation measures during the 2002 statewide drought, the drought emergency later ended by Executive Order 34."
     }
   ],
-  "coverage": "2000-present: the Governor's state of emergency archive from October 2025, plus earlier storm states of emergency added by hand from the Governor's news releases (news.delaware.gov) and dated news coverage, and Minner's 2002 drought order from the Delaware Public Archives; no state declaration has been found for the February 2003 snowstorm (EM-3183), the 2004 and 2006 floods (DR-1572, DR-1654) or Ida in 2021 (DR-4627), and the date of the Hurricane Isabel declaration is taken from news coverage",
+  "coverage": "2000-present: the Governor's state of emergency archive from October 2025, plus earlier storm states of emergency added by hand from the Governor's news releases (news.delaware.gov), dated news coverage and NOAA's monthly Storm Data, and Minner's 2002 drought order from the Delaware Public Archives; the February 2003 snowstorm declaration (EM-3183) is dated from Storm Data, no state declaration has been found for the 2004 and 2006 floods (DR-1572, DR-1654), Ida in 2021 (DR-4627) counts as matched only because Governor Carney's COVID-19 Public Health Emergency order, a lesser declaration, was extended on September 8, 2021, and the date of the Hurricane Isabel declaration is taken from news coverage",
   "crosswalk": [
     {
       "date_signed": "2026-02-22",
@@ -260,6 +284,25 @@
       "noaa_match_count": 4,
       "noaa_status": "matched",
       "title": "State of Emergency in Kent and Sussex counties for a severe winter storm (blizzard)."
+    },
+    {
+      "date_signed": "2021-09-08",
+      "declaration_id": "DE-SOE-2021-09-08",
+      "federal_declaration": {
+        "begin": "2021-09-01",
+        "date": "2021-10-24",
+        "end": "2021-09-07",
+        "id": "DR-4627",
+        "incidentType": "Hurricane",
+        "number": 4627,
+        "title": "REMNANTS OF HURRICANE IDA",
+        "type": "DR"
+      },
+      "federal_status": "matched",
+      "noaa_areas": [],
+      "noaa_match_count": 0,
+      "noaa_status": "none",
+      "title": "Extension of the COVID-19 Public Health Emergency order on September 8, 2021, in force during the remnants of Hurricane Ida (September 1 to 7, 2021) in New Castle County. It is a public health emergency, not a state of emergency (the COVID-19 state of emergency ended July 13, 2021), and none has been found for Ida itself, so it is a lesser declaration that matches DR-4627 only by date."
     },
     {
       "date_signed": "2020-08-04",
@@ -514,6 +557,31 @@
       "title": "State of Emergency for Hurricane Isabel, reported in place by September 18, 2003 alongside mandatory evacuations of low-lying areas."
     },
     {
+      "date_signed": "2003-02-16",
+      "declaration_id": "DE-SOE-2003-02-16",
+      "federal_declaration": {
+        "begin": "2003-02-14",
+        "date": "2003-03-20",
+        "end": "2003-02-19",
+        "id": "EM-3183",
+        "incidentType": "Snowstorm",
+        "number": 3183,
+        "title": "SNOW",
+        "type": "EM"
+      },
+      "federal_status": "matched",
+      "noaa_areas": [
+        "DELAWARE BEACHES",
+        "DELAWARE BEACHES / X E SUSSEX",
+        "INLAND SUSSEX",
+        "KENT",
+        "NEW CASTLE"
+      ],
+      "noaa_match_count": 10,
+      "noaa_status": "matched",
+      "title": "State of Emergency declared the morning of February 16, 2003 for the Presidents' Day winter storm with heavy snow, lifted at 6 a.m. on February 18 except in Wilmington (NOAA Storm Data, February 2003)."
+    },
+    {
       "date_signed": "2002-08-02",
       "declaration_id": "DE-EO-32",
       "federal_declaration": null,
@@ -535,16 +603,6 @@
     "covered_by_extension": [],
     "declarations": [
       {
-        "begin": "2021-09-01",
-        "date": "2021-10-24",
-        "end": "2021-09-07",
-        "id": "DR-4627",
-        "incidentType": "Hurricane",
-        "number": 4627,
-        "title": "REMNANTS OF HURRICANE IDA",
-        "type": "DR"
-      },
-      {
         "begin": "2006-06-23",
         "date": "2006-07-05",
         "end": "2006-07-14",
@@ -563,28 +621,18 @@
         "number": 1572,
         "title": "SEVERE STORMS, TORNADOES, AND FLOODING FROM THE REMNANTS OF",
         "type": "DR"
-      },
-      {
-        "begin": "2003-02-14",
-        "date": "2003-03-20",
-        "end": "2003-02-19",
-        "id": "EM-3183",
-        "incidentType": "Snowstorm",
-        "number": 3183,
-        "title": "SNOW",
-        "type": "EM"
       }
     ],
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 17,
+    "action_count": 19,
     "federal_declaration_count": 26,
-    "severity_rows": 79,
-    "storm_match_rows": 162
+    "severity_rows": 84,
+    "storm_match_rows": 172
   },
   "name": "Delaware",
   "noaa_data_through": "2026-08-21",
@@ -593,11 +641,11 @@
   "slug": "delaware",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 15,
-    "federal_matched": 7,
+    "added_by_hand": 17,
+    "federal_matched": 9,
     "fmcsa_archive": 0,
-    "noaa_matched": 17,
-    "noaa_none": 0,
+    "noaa_matched": 18,
+    "noaa_none": 1,
     "noaa_pending": 0,
     "reviewed_not_weather": 0,
     "state_archive": 2

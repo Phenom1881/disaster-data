@@ -157,6 +157,18 @@
       "title": "State of emergency for Baltimore City and 16 counties for severe weather and tidal and coastal flooding"
     },
     {
+      "action_number": "",
+      "action_type": "declaration",
+      "date_signed": "2020-07-30",
+      "declaration_id": "MD-SOE-2020-07-30",
+      "declaration_kind": "emergency",
+      "governor": "Lawrence J. Hogan Jr.",
+      "origin": "hand",
+      "source_url": "https://conduitstreet.mdcounties.org/2020/09/08/hogan-renews-state-of-emergency/",
+      "state": "MD",
+      "title": "Renewal of the COVID-19 state of emergency and catastrophic health emergency on July 30, 2020, in force when Tropical Storm Isaias crossed Maryland on August 3 to 4, 2020; none has been found for the storm itself, so it matches DR-4583 only by date"
+    },
+    {
       "action_number": "01.01.2018.22",
       "action_type": "declaration",
       "date_signed": "2018-09-10",
@@ -565,7 +577,7 @@
       "title": "State of emergency for Tropical Storm Agnes flood damage in Baltimore City and 11 counties"
     }
   ],
-  "coverage": "2000-present: the Governor's executive order archive from 2023, plus 2000-2022 weather declarations added by hand: 2000-2018 executive orders from the Department of Legislative Services' yearly compilations, and others from official announcements, order text and dated news coverage; no state declaration was found for the June 2006 flooding (DR-1652) or Tropical Storm Isaias in 2020 (DR-4583)",
+  "coverage": "2000-present: the Governor's executive order archive from 2023, plus 2000-2022 weather declarations added by hand: 2000-2018 executive orders from the Department of Legislative Services' yearly compilations, and others from official announcements, order text and dated news coverage; no state declaration was found for the June 2006 flooding (DR-1652), and Tropical Storm Isaias in 2020 (DR-4583) counts as matched only because Governor Hogan's COVID-19 state of emergency, renewed on July 30, 2020, was in force when it struck",
   "crosswalk": [
     {
       "date_signed": "2026-03-15",
@@ -1006,6 +1018,39 @@
       "noaa_match_count": 16,
       "noaa_status": "matched",
       "title": "State of emergency for Baltimore City and 16 counties for severe weather and tidal and coastal flooding"
+    },
+    {
+      "date_signed": "2020-07-30",
+      "declaration_id": "MD-SOE-2020-07-30",
+      "federal_declaration": {
+        "begin": "2020-08-03",
+        "date": "2021-02-04",
+        "end": "2020-08-04",
+        "id": "DR-4583",
+        "incidentType": "Hurricane",
+        "number": 4583,
+        "title": "TROPICAL STORM ISAIAS",
+        "type": "DR"
+      },
+      "federal_status": "matched",
+      "noaa_areas": [
+        "ANNE ARUNDEL",
+        "BALTIMORE CITY (C)",
+        "CALVERT",
+        "CECIL",
+        "CHARLES",
+        "HARFORD",
+        "KENT",
+        "MONTGOMERY",
+        "PRINCE GEORGE'S",
+        "SOMERSET",
+        "ST. MARY'S",
+        "WASHINGTON",
+        "WORCESTER"
+      ],
+      "noaa_match_count": 23,
+      "noaa_status": "matched",
+      "title": "Renewal of the COVID-19 state of emergency and catastrophic health emergency on July 30, 2020, in force when Tropical Storm Isaias crossed Maryland on August 3 to 4, 2020; none has been found for the storm itself, so it matches DR-4583 only by date"
     },
     {
       "date_signed": "2018-09-10",
@@ -2019,16 +2064,6 @@
     "covered_by_extension": [],
     "declarations": [
       {
-        "begin": "2020-08-03",
-        "date": "2021-02-04",
-        "end": "2020-08-04",
-        "id": "DR-4583",
-        "incidentType": "Hurricane",
-        "number": 4583,
-        "title": "TROPICAL STORM ISAIAS",
-        "type": "DR"
-      },
-      {
         "begin": "2006-06-22",
         "date": "2006-07-02",
         "end": "2006-07-12",
@@ -2042,13 +2077,13 @@
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 47,
+    "action_count": 48,
     "federal_declaration_count": 38,
-    "severity_rows": 814,
-    "storm_match_rows": 1512
+    "severity_rows": 827,
+    "storm_match_rows": 1535
   },
   "name": "Maryland",
   "noaa_data_through": "2026-08-21",
@@ -2057,10 +2092,10 @@
   "slug": "maryland",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 36,
-    "federal_matched": 18,
+    "added_by_hand": 37,
+    "federal_matched": 19,
     "fmcsa_archive": 0,
-    "noaa_matched": 43,
+    "noaa_matched": 44,
     "noaa_none": 4,
     "noaa_pending": 0,
     "reviewed_not_weather": 0,

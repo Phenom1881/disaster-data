@@ -4,29 +4,26 @@
   "adapter_status": "implemented",
   "collection_error": "",
   "collection_failed": false,
-  "coverage": "2000-present numbered EO archive; disaster proclamations from 2023 on from the Governor's listing, plus proclamations added by hand: 2004-2011 (Blagojevich, Quinn) from the Governor's releases, Illinois delegation releases, the State Water Survey's 2008 flood report and dated news coverage, 2013-2022 (Quinn, Rauner, Pritzker) from IEMA news releases and news coverage, and the August 2024 proclamation from IEMA-OHS; other pre-2023 proclamations are not listed. Proclamations signed weeks after the storm they declare are compared on the storm's first day. Federal declarations since 2000 with no state record yet: EM-3161, DR-1368, DR-1416, DR-1469. DR-1747 (January 2008 flooding in Iroquois and Livingston counties) matches only by date, to the February 2008 snow and March 2008 southern Illinois flood declarations",
-  "coverage_base": "2000-present numbered EO archive; disaster proclamations from 2023 on from the Governor's listing, plus proclamations added by hand: 2004-2011 (Blagojevich, Quinn) from the Governor's releases, Illinois delegation releases, the State Water Survey's 2008 flood report and dated news coverage, 2013-2022 (Quinn, Rauner, Pritzker) from IEMA news releases and news coverage, and the August 2024 proclamation from IEMA-OHS; other pre-2023 proclamations are not listed. Proclamations signed weeks after the storm they declare are compared on the storm's first day. Federal declarations since 2000 with no state record yet: EM-3161, DR-1368, DR-1416, DR-1469. DR-1747 (January 2008 flooding in Iroquois and Livingston counties) matches only by date, to the February 2008 snow and March 2008 southern Illinois flood declarations.",
+  "coverage": "2000-present numbered EO archive; disaster proclamations from 2023 on from the Governor's listing, plus proclamations added by hand: 2001-2011 (Ryan, Blagojevich, Quinn) from the Governor's releases, Illinois delegation releases, the State Water Survey's 2008 flood report and dated news coverage, 2013-2022 (Quinn, Rauner, Pritzker) from IEMA news releases and news coverage, and the August 2024 proclamation from IEMA-OHS; other pre-2023 proclamations are not listed. Proclamations signed weeks after the storm they declare are compared on the storm's first day. Federal declarations since 2000 with no state record yet: EM-3161. DR-1747 (January 2008 flooding in Iroquois and Livingston counties) matches only by date, to the February 2008 snow and March 2008 southern Illinois flood declarations",
+  "coverage_base": "2000-present numbered EO archive; disaster proclamations from 2023 on from the Governor's listing, plus proclamations added by hand: 2001-2011 (Ryan, Blagojevich, Quinn) from the Governor's releases, Illinois delegation releases, the State Water Survey's 2008 flood report and dated news coverage, 2013-2022 (Quinn, Rauner, Pritzker) from IEMA news releases and news coverage, and the August 2024 proclamation from IEMA-OHS; other pre-2023 proclamations are not listed. Proclamations signed weeks after the storm they declare are compared on the storm's first day. Federal declarations since 2000 with no state record yet: EM-3161. DR-1747 (January 2008 flooding in Iroquois and Livingston counties) matches only by date, to the February 2008 snow and March 2008 southern Illinois flood declarations.",
   "federal_without_state": {
     "compared": 28,
-    "count": 4,
+    "count": 1,
     "covered_by_extension": [],
     "ids": [
-      "DR-1469",
-      "DR-1416",
-      "DR-1368",
       "EM-3161"
     ],
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "kept_saved_records": 0,
   "kept_saved_values": 0,
   "metrics": {
-    "action_count": 32,
+    "action_count": 35,
     "federal_declaration_count": 68,
-    "severity_rows": 899,
-    "storm_match_rows": 2221
+    "severity_rows": 1033,
+    "storm_match_rows": 2555
   },
   "name": "Illinois",
   "retried": false,
@@ -35,11 +32,11 @@
   "source_records_saved_before": 8,
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 24,
-    "federal_matched": 23,
+    "added_by_hand": 27,
+    "federal_matched": 26,
     "fmcsa_archive": 0,
-    "noaa_matched": 31,
-    "noaa_none": 0,
+    "noaa_matched": 33,
+    "noaa_none": 1,
     "noaa_pending": 1,
     "reviewed_not_weather": 0,
     "state_archive": 8
@@ -47,7 +44,7 @@
   "storm_pipeline_failed": false,
   "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
   "timing": {
-    "collect_seconds": 5.4,
-    "storm_join_seconds": 0.6
+    "collect_seconds": 5.1,
+    "storm_join_seconds": 0.5
   }
 }

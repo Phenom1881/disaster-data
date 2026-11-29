@@ -4,29 +4,34 @@
   "adapter_status": "implemented",
   "collection_error": "",
   "collection_failed": false,
-  "coverage": "2000-present: structured Governor archive from 2019, plus 5 weather declarations added by hand by Governors Granholm and Snyder (2008-2018), from the former Governors' archive on michigan.gov (orders and press releases) and dated news coverage. No state declaration was found for DR-1346 (September 2000 flooding), EM-3160 (December 2000 snowstorm), DR-1413 (April 2002 flooding) or DR-1527 (May 2004 storms): the archive keeps no Engler records and no Granholm declaration for May 2004",
-  "coverage_base": "2000-present: structured Governor archive from 2019, plus 5 weather declarations added by hand (manual_declarations.csv) by Governors Granholm and Snyder (2008-2018), from the former Governors' archive on michigan.gov (orders and press releases) and dated news coverage. No state declaration was found for DR-1346 (September 2000 flooding), EM-3160 (December 2000 snowstorm), DR-1413 (April 2002 flooding) or DR-1527 (May 2004 storms): the archive keeps no Engler records and no Granholm declaration for May 2004.",
+  "coverage": "2000-present: structured Governor archive from 2019, plus 7 weather declarations added by hand by Governors Engler, Granholm and Snyder (2000-2018), from the former Governors' archive on michigan.gov (orders and press releases), the City of Detroit's hazard mitigation plan, a NOAA news release and dated news coverage. The archive keeps no Engler records, so his September 20, 2000 disaster declaration for Wayne County (DR-1346) is dated by the Detroit plan and his April 17, 2002 Gogebic County emergency (DR-1413) by NOAA's release of April 18, 2002. For EM-3160 (December 2000 snowstorm) the House Fiscal Agency's March 2002 report lists no state declaration (no_state_declaration.csv). No state declaration was found for DR-1527 (May 2004 storms): the archive keeps no Granholm declaration for May 2004, and the National Weather Service's Storm Data says nine counties were declared a state of disaster but not by whom or when",
+  "coverage_base": "2000-present: structured Governor archive from 2019, plus 7 weather declarations added by hand (manual_declarations.csv) by Governors Engler, Granholm and Snyder (2000-2018), from the former Governors' archive on michigan.gov (orders and press releases), the City of Detroit's hazard mitigation plan, a NOAA news release and dated news coverage. The archive keeps no Engler records, so his September 20, 2000 disaster declaration for Wayne County (DR-1346) is dated by the Detroit plan and his April 17, 2002 Gogebic County emergency (DR-1413) by NOAA's release of April 18, 2002. For EM-3160 (December 2000 snowstorm) the House Fiscal Agency's March 2002 report lists no state declaration (no_state_declaration.csv). No state declaration was found for DR-1527 (May 2004 storms): the archive keeps no Granholm declaration for May 2004, and the National Weather Service's Storm Data says nine counties were declared a state of disaster but not by whom or when.",
   "federal_without_state": {
     "compared": 13,
-    "count": 4,
+    "count": 1,
     "covered_by_extension": [],
     "ids": [
-      "DR-1527",
-      "DR-1413",
-      "EM-3160",
-      "DR-1346"
+      "DR-1527"
     ],
-    "no_state_declaration": [],
+    "no_state_declaration": [
+      {
+        "fema_url": "https://www.fema.gov/disaster/3160",
+        "id": "EM-3160",
+        "source_title": "House Fiscal Agency, Emergency Management Funding (Fiscal Focus, March 2002), whose appendix lists the December 2000 severe winter storm in 39 counties with no state declaration and a federal emergency declaration",
+        "source_url": "https://www.house.mi.gov/HFA/Archives/PDF/Alpha/emergen.pdf",
+        "statement": "two federal declarations were issued without a corresponding state declaration"
+      }
+    ],
     "since": 2000
   },
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "kept_saved_records": 0,
   "kept_saved_values": 0,
   "metrics": {
-    "action_count": 28,
+    "action_count": 30,
     "federal_declaration_count": 46,
-    "severity_rows": 574,
-    "storm_match_rows": 1158
+    "severity_rows": 588,
+    "storm_match_rows": 1175
   },
   "name": "Michigan",
   "retried": false,
@@ -35,10 +40,10 @@
   "source_records_saved_before": 23,
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 5,
-    "federal_matched": 11,
+    "added_by_hand": 7,
+    "federal_matched": 13,
     "fmcsa_archive": 0,
-    "noaa_matched": 28,
+    "noaa_matched": 30,
     "noaa_none": 0,
     "noaa_pending": 0,
     "reviewed_not_weather": 0,
@@ -47,7 +52,7 @@
   "storm_pipeline_failed": false,
   "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
   "timing": {
-    "collect_seconds": 73.9,
-    "storm_join_seconds": 0.5
+    "collect_seconds": 80.7,
+    "storm_join_seconds": 0.4
   }
 }

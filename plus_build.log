@@ -1,9 +1,9 @@
 Repository root: /home/runner/work/disaster-data/disaster-data
 Selected states: AL, AK, AZ, AR, CA, CO, CT, DE, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY
-FMCSA state declarations: 0 entries read from 0 page(s), 0 declaration page(s) read, 570 saved in all; pages not read: 2017 (HTTPError 403), 2018 (HTTPError 403), 2019 (HTTPError 403), 2020 (HTTPError 403), 2021 (HTTPError 403), 2022 (HTTPError 403), 2023 (HTTPError 403), 2024 (HTTPError 403), 2025 (HTTPError 403), 2026 (HTTPError 403), 2026 (HTTPError 403)
+FMCSA state declarations: 0 entries read from 0 page(s), 0 declaration page(s) read, 571 saved in all; pages not read: 2017 (HTTPError 403), 2018 (HTTPError 403), 2019 (HTTPError 403), 2020 (HTTPError 403), 2021 (HTTPError 403), 2022 (HTTPError 403), 2023 (HTTPError 403), 2024 (HTTPError 403), 2025 (HTTPError 403), 2026 (HTTPError 403), 2026 (HTTPError 403)
 Alabama: read 105 state of emergency posts and 48 executive orders posts
 
-Applied 38 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/alabama/hazard_overrides.csv
+Applied 39 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/alabama/hazard_overrides.csv
 AL-SOE-2026-10-07-state-of-emergency-tropical-storm-isaias: no matching storm events found in the date window.
 AL-SOE-2020-10-06-state-of-emergency-hurricane-delta: no matching storm events found in the date window.
 AL-SOS-13-1146: searching around the reviewed event date 2009-12-12 (signed 2009-12-16)
@@ -26,8 +26,8 @@ AL-SOS-14-1702: searching around the reviewed event date 2017-01-06 (signed 2017
 AL-SOE-2007-03-02: searching around the reviewed event date 2007-03-01 (signed 2007-03-02)
 AL-SOE-2002-11-06: searching around the reviewed event date 2002-11-05 (signed 2002-11-06)
 AL-SOE-2003-05-08: searching around the reviewed event date 2003-05-07 (signed 2003-05-08)
-Wrote 3794 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/alabama/eo_storm_matches.csv.tmp
-Wrote severity summary (1835 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/alabama/eo_storm_severity_summary.csv.tmp
+Wrote 3824 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/alabama/eo_storm_matches.csv.tmp
+Wrote severity summary (1846 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/alabama/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   AL-SOS-13-1110 TUSCALOOSA [county/county-equivalent]: deaths=44, injuries=800, damage=$1,514,433,000 (Thunderstorm Wind, Tornado)
@@ -55,12 +55,12 @@ Areas with reported deaths, injuries, or damage:
   AL-SOS-14-1700 JACKSON [county/county-equivalent]: deaths=3, injuries=0, damage=$0 (Hail, Tornado)
   AL-SOE-2012-01-23 JEFFERSON [county/county-equivalent]: deaths=2, injuries=76, damage=$0 (Heavy Rain, Tornado)
   AL-SOS-14-1368 LIMESTONE [county/county-equivalent]: deaths=2, injuries=30, damage=$0 (Hail, Thunderstorm Wind, Tornado)
-  Showing the 25 highest-consequence areas; all 719 are retained in /home/runner/work/disaster-data/disaster-data/plus/alabama/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 724 are retained in /home/runner/work/disaster-data/disaster-data/plus/alabama/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/alabama/eo_storm_severity_summary.csv.tmp.
 
-AL: 68 actions, 103 federal declarations; 2000-present: the Governor's newsroom from 2017, plus November 2009 to April 2017 states of emergency from the Secretary of State's Record of Proclamations and 2000-2009 ones from dated news coverage and a Jefferson County order (among them the December 2000 Tuscaloosa tornado, Isidore, the November 2002 Abbeville tornado, the May 2003 storms, Ivan, Dennis, Katrina, the Enterprise tornado, Fay, Gustav and the March 2009 floods and the January 2012 tornadoes); no state declaration has been found for the January 2000 winter storms (DR-1317), the March 2000 storms (DR-1322), the February 2001 floods (DR-1362), the November 2001 tornadoes (DR-1399), the May 2009 floods (DR-1842), the October 2021 storms (DR-4632) or Hurricane Helene in 2024 (EM-3618)
-reused 503 document reading(s) from the previous refresh; read 61
+AL: 69 actions, 103 federal declarations; 2000-present: the Governor's newsroom from 2017, plus November 2009 to April 2017 states of emergency from the Secretary of State's Record of Proclamations and 2000-2009 ones from dated news coverage and a Jefferson County order (among them the December 2000 Tuscaloosa tornado, Isidore, the November 2002 Abbeville tornado, the May 2003 storms, Ivan, Dennis, Katrina, the Enterprise tornado, Fay, Gustav and the March 2009 floods and the January 2012 tornadoes); no state declaration has been found for the January 2000 winter storms (DR-1317), the March 2000 storms (DR-1322), the February 2001 floods (DR-1362), the November 2001 tornadoes (DR-1399), the May 2009 floods (DR-1842) or Hurricane Helene in 2024 (EM-3618), and the October 2021 storms (DR-4632) count as matched only because Governor Ivey's COVID-19 state of emergency of August 13, 2021 was in force, run on to October 31 by her October 8, 2021 proclamation
+reused 501 document reading(s) from the previous refresh; read 63
 {"actions": 564, "declarations": 6, "relationships": 6, "overrides": 3, "review": 147}
 
 Applied 29 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/alaska/hazard_overrides.csv
@@ -182,18 +182,19 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/arizona/eo_storm_severity_summary.csv.tmp.
 
 AZ: 62 actions, 120 federal declarations; 2000-present: 2002-2022 weather emergencies from the Department of Emergency and Military Affairs annual and State Emergency Council reports, with 2014 and 2021-2022 dates from news coverage of each declaration; January 2023-present from the Governor's news releases (dated by release) and executive orders. Governor Hull's October 24, 2000 storm and flood emergency (Wenden, Hurricane Olivia) is dated from a FEMA release; her other 2000-2001 weather emergencies (Mohave County windstorm, August 2000; southwest Arizona monsoon, August 2001) are known only by month from the Auditor General's 2004 report and are not listed, and some 2014-2017 and 2021-2023 declarations named in Governor's Emergency Fund reports have no published date and are not listed
-Applied 12 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/arkansas/hazard_overrides.csv
+Applied 14 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/arkansas/hazard_overrides.csv
 AR-POST-5133: searching around the reviewed event date 2026-05-28 (signed 2026-09-18)
 AR-DR-06-22: searching around the reviewed event date 2006-04-02 (signed 2006-08-06)
 AR-SOE-2008-05-14: searching around the reviewed event date 2008-05-02 (signed 2008-05-14)
 AR-DR-09-35: searching around the reviewed event date 2009-10-08 (signed 2009-10-20)
 AR-SOE-2009-11-07: no matching storm events found in the date window.
+AR-SOE-2010-01-06: searching around the reviewed event date 2009-12-22 (signed 2010-01-06)
 AR-SOE-2020-04-24: searching around the reviewed event date 2020-04-12 (signed 2020-04-24)
 AR-DR-24-08: no matching storm events found in the date window.
 AR-DR-25-08: no matching storm events found in the date window.
 AR-DR-26-01: no matching storm events found in the date window.
-Wrote 3776 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/arkansas/eo_storm_matches.csv.tmp
-Wrote severity summary (1902 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/arkansas/eo_storm_severity_summary.csv.tmp
+Wrote 3933 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/arkansas/eo_storm_matches.csv.tmp
+Wrote severity summary (2001 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/arkansas/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   AR-SOE-2014-04-28 FAULKNER [county/county-equivalent]: deaths=12, injuries=167, damage=$210,000,000 (Tornado)
@@ -221,11 +222,11 @@ Areas with reported deaths, injuries, or damage:
   AR-DR-21-17 CRAIGHEAD [county/county-equivalent]: deaths=1, injuries=5, damage=$2,750,000 (Tornado)
   AR-SOE-2014-04-28 WHITE [county/county-equivalent]: deaths=1, injuries=2, damage=$2,270,000 (Hail, Thunderstorm Wind, Tornado)
   AR-SOE-2008-05-14 BENTON [county/county-equivalent]: deaths=1, injuries=1, damage=$200,000 (Thunderstorm Wind)
-  Showing the 25 highest-consequence areas; all 712 are retained in /home/runner/work/disaster-data/disaster-data/plus/arkansas/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 752 are retained in /home/runner/work/disaster-data/disaster-data/plus/arkansas/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/arkansas/eo_storm_severity_summary.csv.tmp.
 
-AR: 58 actions, 89 federal declarations; 2000-present: the current Governor's executive order archive from January 2023, plus earlier weather declarations added by hand from the Governor's disaster proclamations catalogued by the Arkansas State Library (2006-2011 and 2021) and dated news coverage; no declarations from 2000-2005 have been found yet, and FEMA's 2000-2004 declarations and those for December 2009, May 2011 and June 2019 still have no dated state declaration
+AR: 60 actions, 89 federal declarations; 2000-present: the current Governor's executive order archive from January 2023, plus earlier weather declarations added by hand from the Governor's disaster proclamations catalogued by the Arkansas State Library (2006-2011 and 2021) and dated news coverage; the only 2000-2005 declaration found so far is Governor Huckabee's state of emergency for the December 2000 ice storms (DR-1354, EM-3159), dated by an Associated Press report of December 28, 2000 that gives no signing day, and FEMA's 2001-2004 declarations and those for May 2011 and June 2019 still have no dated state declaration; the December 2009 declaration (DR-1872) is dated by a January 6, 2010 report that gives no signing day
 Applied 160 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/california/hazard_overrides.csv
 CA-PROC-108024: no matching storm events found in the date window.
 CA-PROC-104545: no matching storm events found in the date window.
@@ -338,7 +339,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/california/eo_storm_severity_summary.csv.tmp.
 
 CA: 177 actions, 398 federal declarations; 2000-present: the current Governor archive from January 2019, plus weather states of emergency added by hand: the Brown administration's 2011-2018 ones from its archived proclamations (archive.gov.ca.gov/archive/gov39), Governor Schwarzenegger's 2004-2010 ones from Governor Brown's May 18, 2011 proclamation ending those still in force, and Governor Davis's October 2003 fire declaration from his own account on CNN; that 2011 list leaves out states of emergency already ended by May 2011, and no other Davis proclamation from 2000-2003 has been added
-reused 387 document reading(s) from the previous refresh; read 159
+reused 374 document reading(s) from the previous refresh; read 172
 {"actions": 1028, "declarations": 121, "relationships": 665, "overrides": 77, "review": 61}
 
 CO: co_order_relationships.csv: kept 1 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
@@ -445,9 +446,10 @@ Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data
 CT: 23 actions, 43 federal declarations; 1971-present Governor executive-order archive plus 2005-2020 DEMHS civil-preparedness declaration table. Plus 11 declarations added by hand from official announcements, order text and dated news coverage, among them Governor Grasso's February 1978 blizzard emergency and Governor O'Neill's June 1982 flood and July 1989 tornado emergencies. The Governor's archive keeps only 22 orders from before 2011, and no state declaration has been found for EM-3176 and EM-3192 (the February and December 2003 snowstorms), EM-3200 (January 2005 blizzard), DR-1619 (October 2005 floods), EM-3266 (February 2006 snowstorm), DR-1700 (April 2007 nor'easter) or DR-4410 (September 2018 floods), nor for DR-608 (1979 Windsor Locks tornado), DR-711 (1984 floods), DR-747 (Hurricane Gloria, 1985), DR-916 (Hurricane Bob, 1991), DR-972 (December 1992 nor'easter), EM-3098 (March 1993 blizzard), DR-1092 (January 1996 blizzard) or DR-1302 (Tropical Storm Floyd, 1999). The congressional delegation's letters backing Governor Rell's 2006 and 2007 requests say she activated the State Emergency Operations Center and, in 2007, executed the State Emergency Plan, and mention no declaration; Governor Malloy's 2018 request release mentions none; plus 2 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
 Delaware: 6 actions, 3 relationships, 2 weather declarations
 
-Applied 2 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/delaware/hazard_overrides.csv
-Wrote 162 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/delaware/eo_storm_matches.csv.tmp
-Wrote severity summary (79 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/delaware/eo_storm_severity_summary.csv.tmp
+Applied 4 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/delaware/hazard_overrides.csv
+DE-SOE-2021-09-08: no matching storm events found in the date window.
+Wrote 172 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/delaware/eo_storm_matches.csv.tmp
+Wrote severity summary (84 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/delaware/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   DE-SOE-2011-08-25 NEW CASTLE [county/county-equivalent]: deaths=2, injuries=0, damage=$0 (Flash Flood, Flood)
@@ -460,10 +462,14 @@ Areas with reported deaths, injuries, or damage:
   DE-SOE-2012-10-27 NEW CASTLE [NWS forecast zone]: deaths=0, injuries=0, damage=$2,800,000 (Coastal Flood, High Wind)
   DE-SOE-2010-02-10 KENT [NWS forecast zone]: deaths=0, injuries=0, damage=$1,800,000 (Blizzard, Winter Storm)
   DE-SOE-2010-02-10 DELAWARE BEACHES [NWS forecast zone]: deaths=0, injuries=0, damage=$1,500,000 (Blizzard, Winter Storm)
+  DE-SOE-2003-02-16 INLAND SUSSEX [NWS forecast zone]: deaths=0, injuries=0, damage=$1,350,000 (Strong Wind, Winter Storm, Winter Weather)
+  DE-SOE-2003-02-16 NEW CASTLE [NWS forecast zone]: deaths=0, injuries=0, damage=$1,300,000 (Winter Storm, Winter Weather)
+  DE-SOE-2003-02-16 KENT [NWS forecast zone]: deaths=0, injuries=0, damage=$1,300,000 (Winter Storm, Winter Weather)
   DE-SOE-2003-09-18 DELAWARE BEACHES [NWS forecast zone]: deaths=0, injuries=0, damage=$1,250,000 (Storm Surge/Tide, Tropical Storm)
   DE-SOE-2012-10-27 DELAWARE BEACHES [NWS forecast zone]: deaths=0, injuries=0, damage=$1,200,000 (Coastal Flood, High Wind)
   DE-SOE-2012-10-27 KENT [NWS forecast zone]: deaths=0, injuries=0, damage=$832,000 (Coastal Flood, High Wind)
   DE-SOE-2012-10-27 INLAND SUSSEX [NWS forecast zone]: deaths=0, injuries=0, damage=$700,000 (Coastal Flood, High Wind)
+  DE-SOE-2003-02-16 DELAWARE BEACHES [NWS forecast zone]: deaths=0, injuries=0, damage=$550,000 (Strong Wind, Winter Storm)
   DE-SOE-2014-02-13 NEW CASTLE [NWS forecast zone]: deaths=0, injuries=0, damage=$25,500 (Strong Wind, Winter Storm, Winter Weather)
   DE-SOE-2010-12-26 NEW CASTLE [NWS forecast zone]: deaths=0, injuries=0, damage=$25,000 (High Wind, Winter Weather)
   DE-SOE-2015-10-02 DELAWARE BEACHES [NWS forecast zone]: deaths=0, injuries=0, damage=$20,000 (Coastal Flood, High Wind)
@@ -471,15 +477,11 @@ Areas with reported deaths, injuries, or damage:
   DE-SOE-2014-02-13 DELAWARE BEACHES [NWS forecast zone]: deaths=0, injuries=0, damage=$10,000 (High Wind, Winter Weather)
   DE-SOE-2010-12-26 KENT [NWS forecast zone]: deaths=0, injuries=0, damage=$6,250 (Heavy Snow, Strong Wind)
   DE-SOE-2010-12-26 DELAWARE BEACHES [NWS forecast zone]: deaths=0, injuries=0, damage=$6,250 (Heavy Snow, Strong Wind)
-  DE-SOE-2014-02-13 INLAND SUSSEX [NWS forecast zone]: deaths=0, injuries=0, damage=$2,500 (Strong Wind, Winter Weather)
-  DE-SOE-2014-02-13 KENT [NWS forecast zone]: deaths=0, injuries=0, damage=$2,000 (Strong Wind, Winter Storm)
-  DE-SOE-2015-10-02 KENT [NWS forecast zone]: deaths=0, injuries=0, damage=$2,000 (Coastal Flood, Strong Wind)
-  DE-SOE-2015-10-02 INLAND SUSSEX [NWS forecast zone]: deaths=0, injuries=0, damage=$2,000 (Coastal Flood, Strong Wind)
-  Showing the 25 highest-consequence areas; all 28 are retained in /home/runner/work/disaster-data/disaster-data/plus/delaware/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 32 are retained in /home/runner/work/disaster-data/disaster-data/plus/delaware/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/delaware/eo_storm_severity_summary.csv.tmp.
 
-DE: 17 actions, 26 federal declarations; 2000-present: the Governor's state of emergency archive from October 2025, plus earlier storm states of emergency added by hand from the Governor's news releases (news.delaware.gov) and dated news coverage, and Minner's 2002 drought order from the Delaware Public Archives; no state declaration has been found for the February 2003 snowstorm (EM-3183), the 2004 and 2006 floods (DR-1572, DR-1654) or Ida in 2021 (DR-4627), and the date of the Hurricane Isabel declaration is taken from news coverage
+DE: 19 actions, 26 federal declarations; 2000-present: the Governor's state of emergency archive from October 2025, plus earlier storm states of emergency added by hand from the Governor's news releases (news.delaware.gov), dated news coverage and NOAA's monthly Storm Data, and Minner's 2002 drought order from the Delaware Public Archives; the February 2003 snowstorm declaration (EM-3183) is dated from Storm Data, no state declaration has been found for the 2004 and 2006 floods (DR-1572, DR-1654), Ida in 2021 (DR-4627) counts as matched only because Governor Carney's COVID-19 Public Health Emergency order, a lesser declaration, was extended on September 8, 2021, and the date of the Hurricane Isabel declaration is taken from news coverage
 Applied 39 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/florida/hazard_overrides.csv
 FL-EO-2026-227: no matching storm events found in the date window.
 FL-EO-2026-202: no matching storm events found in the date window.
@@ -530,8 +532,8 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/florida/eo_storm_severity_summary.csv.tmp.
 
-FL: 63 actions, 190 federal declarations; 2000-present: structured Governor archive from 2020, plus 36 weather emergency orders added by hand: 7 Bush orders from 2000-2003 read one at a time from the State Library order archive (edocs.dos.fl.gov), which disallows crawlers and is not crawled; Bush and Crist orders from 2004-2010 catalogued with their dates by the FSU College of Law collection on Florida Government Documents; and 2005-2019 declarations dated from the order copies kept by FMCSA, the Division of Emergency Management and DEP, archived Governor pages, the Florida State Agricultural Response Team's Hurricane Dennis newsletter, and news coverage. No state declaration was found for DR-1381 (Tropical Storm Allison, 2001) or DR-4138 (July 2013 flooding). EM-3259 (Rita, 2005) counts as matched only because its incident period runs into the Wilma declaration, and DR-1481 (June to August 2003 flooding) only because the August 2003 Palm Beach County tornado order falls inside its incident period
-Applied 18 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/georgia/hazard_overrides.csv
+FL: 63 actions, 192 federal declarations; 2000-present: structured Governor archive from 2020, plus 36 weather emergency orders added by hand: 7 Bush orders from 2000-2003 read one at a time from the State Library order archive (edocs.dos.fl.gov), which disallows crawlers and is not crawled; Bush and Crist orders from 2004-2010 catalogued with their dates by the FSU College of Law collection on Florida Government Documents; and 2005-2019 declarations dated from the order copies kept by FMCSA, the Division of Emergency Management and DEP, archived Governor pages, the Florida State Agricultural Response Team's Hurricane Dennis newsletter, and news coverage. No state declaration was found for DR-1381 (Tropical Storm Allison, 2001) or DR-4138 (July 2013 flooding). EM-3259 (Rita, 2005) counts as matched only because its incident period runs into the Wilma declaration, and DR-1481 (June to August 2003 flooding) only because the August 2003 Palm Beach County tornado order falls inside its incident period
+Applied 19 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/georgia/hazard_overrides.csv
 GA-EO-11-05-26-01: no matching storm events found in the date window.
 GA-EO-10-08-26-01: no matching storm events found in the date window.
 GA-EO-09-12-18-01: no matching storm events found in the date window.
@@ -539,8 +541,8 @@ GA-SOE-2000-01-24: searching around the reviewed event date 2000-01-22 (signed 2
 GA-SOE-2000-02-15: searching around the reviewed event date 2000-02-14 (signed 2000-02-15)
 GA-EO-03-02-07-01: searching around the reviewed event date 2007-03-01 (signed 2007-03-02)
 GA-EO-03-15-08-01: searching around the reviewed event date 2008-03-14 (signed 2008-03-15)
-Wrote 4259 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/georgia/eo_storm_matches.csv.tmp
-Wrote severity summary (2757 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/georgia/eo_storm_severity_summary.csv.tmp
+Wrote 4347 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/georgia/eo_storm_matches.csv.tmp
+Wrote severity summary (2845 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/georgia/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   GA-SOE-2000-02-15 MITCHELL [county/county-equivalent]: deaths=12, injuries=176, damage=$23,000,000 (Tornado)
@@ -561,20 +563,20 @@ Areas with reported deaths, injuries, or damage:
   GA-EO-04-28-11-01 SPALDING [county/county-equivalent]: deaths=2, injuries=0, damage=$25,000,000 (Tornado)
   GA-EO-01-22-17-01 BROOKS [county/county-equivalent]: deaths=2, injuries=0, damage=$570,000 (Thunderstorm Wind, Tornado)
   GA-EO-01-22-17-01 BERRIEN [county/county-equivalent]: deaths=2, injuries=0, damage=$500,000 (Tornado)
+  GA-SOE-2020-10-30 GWINNETT [NWS forecast zone]: deaths=2, injuries=0, damage=$0 (Tropical Storm)
   GA-EO-09-24-24-01 WHEELER [county/county-equivalent]: deaths=2, injuries=0, damage=$0 (Tornado)
   GA-EO-09-24-24-01 WASHINGTON [NWS forecast zone]: deaths=2, injuries=0, damage=$0 (Hurricane (Typhoon))
   GA-EO-09-24-24-01 LAURENS [NWS forecast zone]: deaths=2, injuries=0, damage=$0 (Hurricane (Typhoon), Tropical Storm)
   GA-EO-09-24-24-01 JEFF DAVIS [NWS forecast zone]: deaths=2, injuries=0, damage=$0 (Hurricane (Typhoon))
   GA-EO-03-15-08-01 FULTON [county/county-equivalent]: deaths=1, injuries=30, damage=$31,500,000 (Hail, Tornado)
   GA-EO-01-12-23-02 SPALDING [county/county-equivalent]: deaths=1, injuries=28, damage=$0 (Tornado)
-  GA-EO-04-06-22-01 BRYAN [county/county-equivalent]: deaths=1, injuries=12, damage=$0 (Hail, Tornado)
-  Showing the 25 highest-consequence areas; all 1034 are retained in /home/runner/work/disaster-data/disaster-data/plus/georgia/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 1038 are retained in /home/runner/work/disaster-data/disaster-data/plus/georgia/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/georgia/eo_storm_severity_summary.csv.tmp.
 
-GA: 55 actions, 82 federal declarations; 2000-present: structured Governor archives from 2011, plus 2000-2009 states of emergency added by hand from Governor Perdue's archived executive order list and, for 2000, dated FEMA and news reports of Governor Barnes's declarations; no state declaration has been found for Hurricane Zeta in October 2020 (DR-4579)
-reused 112 document reading(s) from the previous refresh; read 35
-{"actions": 240, "declarations": 8, "relationships": 110, "overrides": 4, "review": 15}
+GA: 56 actions, 82 federal declarations; 2000-present: structured Governor archives from 2011, plus 2000-2009 states of emergency added by hand from Governor Perdue's archived executive order list and, for 2000, dated FEMA and news reports of Governor Barnes's declarations; no state declaration has been found for Zeta itself in October 2020 (DR-4579), which counts as matched only because Governor Kemp renewed the COVID-19 Public Health State of Emergency the next day, October 30, 2020 (Executive Order 10.30.20.01)
+reused 111 document reading(s) from the previous refresh; read 37
+{"actions": 242, "declarations": 8, "relationships": 111, "overrides": 4, "review": 15}
 
 Applied 7 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/hawaii/hazard_overrides.csv
 HI-PROC-B6022CFEC43CFC7D: no matching storm events found in the date window.
@@ -618,10 +620,10 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/hawaii/eo_storm_severity_summary.csv.tmp.
 
 HI: 39 actions, 77 federal declarations; Current Governor emergency proclamations plus partial 2014-2022 State Procurement mirror; verified joining coverage is narrower. Plus 28 declarations added by hand from official announcements, order text and dated news coverage; compared from 2000; plus 3 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
-reused 316 document reading(s) from the previous refresh; read 101
+reused 305 document reading(s) from the previous refresh; read 112
 {"actions": 413, "declarations": 208, "relationships": 22, "overrides": 1, "review": 6}
 
-Applied 1 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/idaho/hazard_overrides.csv
+Applied 2 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/idaho/hazard_overrides.csv
 ID-PROC-052986E2B7ABDFC0: no matching storm events found in the date window.
 ID-PROC-7859BB5B2699D461: no matching storm events found in the date window.
 ID-PROC-919E9E167E6A2647: no matching storm events found in the date window.
@@ -818,6 +820,7 @@ ID-PROC-2A8AB0BA81A066E8: no matching storm events found in the date window.
 ID-PROC-7D424679AB1F18C1: no matching storm events found in the date window.
 ID-SOE-2026-04-03: no matching storm events found in the date window.
 ID-SOE-2011-04-13: no matching storm events found in the date window.
+ID-SOE-2020-12-31: no matching storm events found in the date window.
 Wrote 154 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/idaho/eo_storm_matches.csv.tmp
 Wrote severity summary (146 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/idaho/eo_storm_severity_summary.csv.tmp
 
@@ -838,17 +841,18 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/idaho/eo_storm_severity_summary.csv.tmp.
 
-ID: 216 actions, 61 federal declarations; 2000-present OARC EO metadata plus IDWR drought orders; non-drought proclamations have incomplete coverage; no state declaration has been found for the December 2005 to January 2006 Owyhee County storms (DR-1630), the May to June 2008 floods in Kootenai and Shoshone counties (DR-1781), the January 13, 2021 north Idaho windstorm (DR-4589), the April 2024 storms and flooding (DR-4789) or the December 16 to 18, 2025 windstorm (DR-4905)
-reused 496 document reading(s) from the previous refresh; read 102
+ID: 217 actions, 61 federal declarations; 2000-present OARC EO metadata plus IDWR drought orders; non-drought proclamations have incomplete coverage; no state declaration has been found for the December 2005 to January 2006 Owyhee County storms (DR-1630), the May to June 2008 floods in Kootenai and Shoshone counties (DR-1781), the April 2024 storms and flooding (DR-4789) or the December 16 to 18, 2025 windstorm (DR-4905), and the January 13, 2021 north Idaho windstorm (DR-4589) counts as matched only because the Governor's COVID-19 emergency declaration, extended on December 31, 2020, was in force
+reused 476 document reading(s) from the previous refresh; read 122
 {"actions": 382, "declarations": 8, "relationships": 16, "overrides": 1, "review": 9}
 
 Applied 3 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/illinois/hazard_overrides.csv
 IL-PROC-4883F2AF4F255E59: searching around the reviewed event date 2023-09-17 (signed 2023-10-26)
 IL-PROC-F9069B311AFFC8BB: no matching storm events found in the date window.
+IL-PROC-2001-04-25: no matching storm events found in the date window.
 IL-PROC-2008-02-26: searching around the reviewed event date 2008-02-05 (signed 2008-02-26)
 IL-PROC-2024-08-30: searching around the reviewed event date 2024-07-13 (signed 2024-08-30)
-Wrote 2221 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/illinois/eo_storm_matches.csv.tmp
-Wrote severity summary (899 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/illinois/eo_storm_severity_summary.csv.tmp
+Wrote 2555 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/illinois/eo_storm_matches.csv.tmp
+Wrote severity summary (1033 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/illinois/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   IL-PROC-2004-04-21 LA SALLE [county/county-equivalent]: deaths=8, injuries=7, damage=$0 (Hail, Tornado)
@@ -865,6 +869,7 @@ Areas with reported deaths, injuries, or damage:
   IL-PROC-2011-01-31 COOK [NWS forecast zone]: deaths=2, injuries=0, damage=$200,000 (Blizzard, Cold/Wind Chill)
   IL-PROC-2008-03-20 JEFFERSON [county/county-equivalent]: deaths=2, injuries=0, damage=$58,000 (Flood)
   IL-PROC-4F457EA2DD4BDB96 BOONE [county/county-equivalent]: deaths=1, injuries=40, damage=$0 (Thunderstorm Wind, Tornado)
+  IL-PROC-2002-04-29 UNION [county/county-equivalent]: deaths=1, injuries=8, damage=$5,000,000 (Tornado)
   IL-PROC-2009-05-09 JACKSON [county/county-equivalent]: deaths=1, injuries=6, damage=$100,215,000 (Hail, Thunderstorm Wind, Tornado)
   IL-PROC-2024-08-30 WINNEBAGO [county/county-equivalent]: deaths=1, injuries=1, damage=$2,500,000 (Flash Flood, Flood)
   IL-PROC-2013-04-18 LA SALLE [county/county-equivalent]: deaths=1, injuries=0, damage=$75,000,000 (Flash Flood)
@@ -875,27 +880,27 @@ Areas with reported deaths, injuries, or damage:
   IL-PROC-2015-12-29 LIVINGSTON [county/county-equivalent]: deaths=1, injuries=0, damage=$0 (Flood)
   IL-PROC-FC5A67E0B30F609E CHAMPAIGN [county/county-equivalent]: deaths=1, injuries=0, damage=$0 (Flash Flood, Flood)
   IL-PROC-FC5A67E0B30F609E VERMILION [county/county-equivalent]: deaths=1, injuries=0, damage=$0 (Flash Flood, Flood)
-  IL-PROC-2006-03-13 SANGAMON [county/county-equivalent]: deaths=0, injuries=23, damage=$0 (Hail, Thunderstorm Wind, Tornado)
-  Showing the 25 highest-consequence areas; all 358 are retained in /home/runner/work/disaster-data/disaster-data/plus/illinois/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 390 are retained in /home/runner/work/disaster-data/disaster-data/plus/illinois/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/illinois/eo_storm_severity_summary.csv.tmp.
 
-IL: 32 actions, 68 federal declarations; 2000-present numbered EO archive; disaster proclamations from 2023 on from the Governor's listing, plus proclamations added by hand: 2004-2011 (Blagojevich, Quinn) from the Governor's releases, Illinois delegation releases, the State Water Survey's 2008 flood report and dated news coverage, 2013-2022 (Quinn, Rauner, Pritzker) from IEMA news releases and news coverage, and the August 2024 proclamation from IEMA-OHS; other pre-2023 proclamations are not listed. Proclamations signed weeks after the storm they declare are compared on the storm's first day. Federal declarations since 2000 with no state record yet: EM-3161, DR-1368, DR-1416, DR-1469. DR-1747 (January 2008 flooding in Iroquois and Livingston counties) matches only by date, to the February 2008 snow and March 2008 southern Illinois flood declarations
-Indiana: 130 orders read from the current governor's page (https://www.in.gov/gov/newsroom/executive-orders/).
-Indiana: 453 actions scraped, 35 routed to join CSV, 34 with a resolved date_signed (1 via OCR).
+IL: 35 actions, 68 federal declarations; 2000-present numbered EO archive; disaster proclamations from 2023 on from the Governor's listing, plus proclamations added by hand: 2001-2011 (Ryan, Blagojevich, Quinn) from the Governor's releases, Illinois delegation releases, the State Water Survey's 2008 flood report and dated news coverage, 2013-2022 (Quinn, Rauner, Pritzker) from IEMA news releases and news coverage, and the August 2024 proclamation from IEMA-OHS; other pre-2023 proclamations are not listed. Proclamations signed weeks after the storm they declare are compared on the storm's first day. Federal declarations since 2000 with no state record yet: EM-3161. DR-1747 (January 2008 flooding in Iroquois and Livingston counties) matches only by date, to the February 2008 snow and March 2008 southern Illinois flood declarations
+Indiana: 132 orders read from the current governor's page (https://www.in.gov/gov/newsroom/executive-orders/).
+Indiana: 455 actions scraped, 35 routed to join CSV, 34 with a resolved date_signed (1 via OCR).
 Indiana signing dates: 32 kept from earlier runs; 2 from the confirmed-date list; 1 read, but no signing date found (OCR)
 
-Applied 8 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/indiana/hazard_overrides.csv
+Applied 10 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/indiana/hazard_overrides.csv
 IN-EO-18-06: no matching storm events found in the date window.
 IN-EO-18-07: no matching storm events found in the date window.
 IN-EO-22-15: no matching storm events found in the date window.
 IN-EO-23-6: no matching storm events found in the date window.
 IN-EO-24-4: no matching storm events found in the date window.
 IN-EO-24-8: no matching storm events found in the date window.
+IN-SOE-2002-10-07: searching around the reviewed event date 2002-09-20 (signed 2002-10-07)
 IN-EO-08-16: searching around the reviewed event date 2008-09-13 (signed 2008-09-16)
 IN-SOE-2025-04-11: searching around the reviewed event date 2025-03-30 (signed 2025-04-11)
-Wrote 3196 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/indiana/eo_storm_matches.csv.tmp
-Wrote severity summary (1361 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/indiana/eo_storm_severity_summary.csv.tmp
+Wrote 3345 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/indiana/eo_storm_matches.csv.tmp
+Wrote severity summary (1457 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/indiana/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   IN-EO-05-31 VANDERBURGH [county/county-equivalent]: deaths=20, injuries=200, damage=$15,150,000 (Tornado)
@@ -917,21 +922,21 @@ Areas with reported deaths, injuries, or damage:
   IN-EO-26-21 DELAWARE [county/county-equivalent]: deaths=1, injuries=0, damage=$40,542,000 (Flash Flood, Flood, Hail, Thunderstorm Wind)
   IN-SOE-2003-07-08 WELLS [NWS forecast zone]: deaths=1, injuries=0, damage=$4,500,000 (Flood)
   IN-EO-26-21 HENRY [county/county-equivalent]: deaths=1, injuries=0, damage=$4,228,000 (Flash Flood, Flood, Thunderstorm Wind)
+  IN-SOE-2003-09-04 MARION [NWS forecast zone]: deaths=1, injuries=0, damage=$4,000,000 (Flood)
   IN-EO-08-03 JASPER [county/county-equivalent]: deaths=1, injuries=0, damage=$1,000,000 (Flash Flood, Flood)
   IN-EO-12-01 SCOTT [county/county-equivalent]: deaths=1, injuries=0, damage=$500,000 (Hail, Tornado)
   IN-EO-26-21 JENNINGS [county/county-equivalent]: deaths=1, injuries=0, damage=$360,000 (Flash Flood, Thunderstorm Wind)
   IN-EO-08-10 HENRY [county/county-equivalent]: deaths=1, injuries=0, damage=$82,000 (Flash Flood)
   IN-EO-08-11 HENRY [county/county-equivalent]: deaths=1, injuries=0, damage=$82,000 (Flash Flood)
-  IN-EO-08-10 HENDRICKS [county/county-equivalent]: deaths=1, injuries=0, damage=$25,000 (Flash Flood)
-  Showing the 25 highest-consequence areas; all 652 are retained in /home/runner/work/disaster-data/disaster-data/plus/indiana/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 682 are retained in /home/runner/work/disaster-data/disaster-data/plus/indiana/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/indiana/eo_storm_severity_summary.csv.tmp.
 
-IN: 42 actions, 56 federal declarations; 2000-present via current + historical governor archives (Braun, Holcomb 2017-2025); Pence-era (2013-2017) pages not yet independently re-verified; 2000-2004 checked against the Indiana Register's undated list of executive orders; plus 7 declarations added by hand: O'Bannon's July 2003 flood emergency, Kernan's May 2004 storm and December 2004 snow emergencies and Pence's January 2014 winter storm order from dated news, Daniels's Executive Orders 06-15 and 08-16 read from the scanned orders (the archive lists only their year), and Braun's April 11, 2025 declaration from the Governor's release. The Register's list also shows state disaster emergencies for the five federal declarations still unmatched (Executive Orders 01-01 for EM-3162, 02-14 for DR-1418, 02-19 for DR-1433, 03-21 for DR-1487 and 04-19, probably for DR-1542) and Executive Order 04-33 for DR-1573, which matches only by date to the December 23, 2004 snow emergency; the Register's texts from before July 2006, which carry the signing dates, are in print only, so those orders are not listed
-reused 87 document reading(s) from the previous refresh; read 24
-{"actions": 111, "declarations": 59, "relationships": 29, "overrides": 0, "review": 1}
+IN: 44 actions, 56 federal declarations; 2000-present via current + historical governor archives (Braun, Holcomb 2017-2025); Pence-era (2013-2017) pages not yet independently re-verified; 2000-2004 checked against the Indiana Register's undated list of executive orders; plus 9 declarations added by hand: O'Bannon's September 2002 tornado emergency, his July 2003 and Labor Day 2003 flood emergencies, Kernan's May 2004 storm and December 2004 snow emergencies and Pence's January 2014 winter storm order from dated reports and news (the September 2002 and Labor Day 2003 emergencies, Executive Orders 02-19 and 03-21 on the Register's list, are dated by HUD's report of October 7, 2002 and the Indiana Daily Student report of September 4, 2003, neither of which gives a signing day), Daniels's Executive Orders 06-15 and 08-16 read from the scanned orders (the archive lists only their year), and Braun's April 11, 2025 declaration from the Governor's release. The Register's list also shows state disaster emergencies for the three federal declarations still unmatched (Executive Orders 01-01 for EM-3162, 02-14 for DR-1418 and 04-19, probably for DR-1542) and Executive Order 04-33 for DR-1573, which matches only by date to the December 23, 2004 snow emergency; the Register's texts from before July 2006, which carry the signing dates, are in print only, so those orders are not listed
+reused 94 document reading(s) from the previous refresh; read 18
+{"actions": 112, "declarations": 59, "relationships": 29, "overrides": 0, "review": 1}
 
-Applied 66 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/iowa/hazard_overrides.csv
+Applied 67 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/iowa/hazard_overrides.csv
 IA-PROC-2024-42: no matching storm events found in the date window.
 IA-PROC-2024-44: no matching storm events found in the date window.
 IA-PROC-2024-45: no matching storm events found in the date window.
@@ -949,6 +954,7 @@ IA-GOV-2007-05-06-harrison-pottawattamie-montgomery: searching around the review
 IA-GOV-2007-08-22-five-counties: searching around the reviewed event date 2007-08-17 (signed 2007-08-22)
 IA-GOV-2007-12-14-22-counties: searching around the reviewed event date 2007-12-10 (signed 2007-12-14)
 IA-GOV-2008-05-26-black-hawk-butler: searching around the reviewed event date 2008-05-25 (signed 2008-05-26)
+IA-GOV-2009-07-17-adair-black-hawk: searching around the reviewed event date 2009-07-10 (signed 2009-07-17)
 IA-GOV-2009-12-29-four-western-counties: searching around the reviewed event date 2009-12-24 (signed 2009-12-29)
 IA-GOV-2010-01-22-carroll-cass-crawford-sac: searching around the reviewed event date 2010-01-20 (signed 2010-01-22)
 IA-GOV-2011-04-10-monona: searching around the reviewed event date 2011-04-09 (signed 2011-04-10)
@@ -996,8 +1002,8 @@ IA-GOV-2023-07-05-four-counties: searching around the reviewed event date 2023-0
 IA-GOV-2023-07-06-union: searching around the reviewed event date 2023-06-29 (signed 2023-07-06)
 IA-GOV-2023-08-06-lee-sioux: searching around the reviewed event date 2023-08-04 (signed 2023-08-06)
 IA-GOV-2023-08-10-des-moines: searching around the reviewed event date 2023-08-04 (signed 2023-08-10)
-Wrote 12923 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/iowa/eo_storm_matches.csv.tmp
-Wrote severity summary (4414 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/iowa/eo_storm_severity_summary.csv.tmp
+Wrote 13030 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/iowa/eo_storm_matches.csv.tmp
+Wrote severity summary (4447 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/iowa/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   IA-GOV-2008-05-26-black-hawk-butler BUTLER [county/county-equivalent]: deaths=9, injuries=50, damage=$75,095,000 (Hail, Thunderstorm Wind, Tornado)
@@ -1025,28 +1031,22 @@ Areas with reported deaths, injuries, or damage:
   IA-PROC-2024-23 SIOUX [county/county-equivalent]: deaths=1, injuries=0, damage=$6,500,000 (Flash Flood, Flood)
   IA-PROC-2024-24 SIOUX [county/county-equivalent]: deaths=1, injuries=0, damage=$6,500,000 (Flash Flood, Flood)
   IA-PROC-2024-25 SIOUX [county/county-equivalent]: deaths=1, injuries=0, damage=$6,500,000 (Flash Flood, Flood)
-  Showing the 25 highest-consequence areas; all 1517 are retained in /home/runner/work/disaster-data/disaster-data/plus/iowa/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 1535 are retained in /home/runner/work/disaster-data/disaster-data/plus/iowa/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/iowa/eo_storm_severity_summary.csv.tmp.
 
-IA: 125 actions, 79 federal declarations; 2000-present: HSEMD proclamation tables from 2024, plus the Governor's weather disaster proclamations added by hand: 39 from 2020-2023 from the Governor's press releases (governor.iowa.gov), plus 27 from 2000-2019 from dated news coverage, mostly Radio Iowa, since no list of the earlier proclamations has been found. No state proclamation was found for DR-1854 (July 2009 storm) or DR-1928 (May 2010 storms and flooding). DR-4018 (July 27-29, 2011 storms and flooding) counts as matched only because the proclamations for the July 9-14 storms fall within three weeks of it, and DR-4114 (April 2013 winter storm) only because the April 19 flooding proclamation does
-Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a5e8810fda35eba4-IAD; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
-Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a5e8818d0cc0eba4-IAD; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
-Traceback (most recent call last):
-  File "/home/runner/work/disaster-data/disaster-data/plus/kansas/ks_eo_scraper.py", line 672, in <module>
-    main()
-  File "/home/runner/work/disaster-data/disaster-data/plus/kansas/ks_eo_scraper.py", line 665, in main
-    n = collect(args.actions_out, args.relationships_out, args.join_out)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/disaster-data/disaster-data/plus/kansas/ks_eo_scraper.py", line 538, in collect
-    html = fetch_page(session)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/disaster-data/disaster-data/plus/kansas/ks_eo_scraper.py", line 180, in fetch_page
-    raise RuntimeError(f"Kansas: could not read {SOURCE_URL}: {', '.join(dict.fromkeys(problems))}; "
-RuntimeError: Kansas: could not read https://www.kansastag.gov/388/Kansas-Disaster-Declarations: HTTPError 403; no usable Internet Archive copy
+IA: 126 actions, 80 federal declarations; 2000-present: HSEMD proclamation tables from 2024, plus the Governor's weather disaster proclamations added by hand: 39 from 2020-2023 from the Governor's press releases (governor.iowa.gov), plus 28 from 2000-2019 from dated news coverage, mostly Radio Iowa, since no list of the earlier proclamations has been found. DR-1854 (the July 10, 2009 Black Hawk County storm) is matched by the July 17, 2009 proclamation for Adair and Black Hawk counties, which HSEMD's newsletter reports without naming the event. No state proclamation was found for DR-1928 (May 2010 storms and flooding). DR-4018 (July 27-29, 2011 storms and flooding) counts as matched only because the proclamations for the July 9-14 storms fall within three weeks of it, and DR-4114 (April 2013 winter storm) only because the April 19 flooding proclamation does
+Kansas: declarations page read from the Internet Archive copy from 2025-10-21 (the live page could not be read: HTTPError 403)
+Kansas: 0 declaration(s) newer than the 2025-10-21 copy read from the KDEM News Flash
+Kansas: wrote 41 declaration(s) to /home/runner/work/disaster-data/disaster-data/plus/kansas/declarations_for_join.csv
 
-WARNING KS: Collection failed: Kansas adapter: scrape failed (RuntimeError: Kansas: could not read https://www.kansastag.gov/388/Kansas-Disaster-Declarations: HTTPError 403; no usable Internet Archive copy)
-Applied 46 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/kansas/hazard_overrides.csv
+Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a62287d21e3fad7f-LAX; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
+Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a622884f3ed0ad7f-LAX; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
+
+KS: declarations_for_join.csv: kept 12 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
+KS: ks_emergency_actions_all.csv: kept 13 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
+KS: ks_order_relationships.csv: kept 13 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
+Applied 50 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/kansas/hazard_overrides.csv
 KS-PROC-3653: no matching storm events found in the date window.
 KS-PROC-3722: no matching storm events found in the date window.
 KS-PROC-3733: no matching storm events found in the date window.
@@ -1055,6 +1055,8 @@ KS-PROC-4366: no matching storm events found in the date window.
 KS-SOE-2001-04-22: searching around the reviewed event date 2001-04-21 (signed 2001-04-22)
 KS-SOE-2002-02-03: searching around the reviewed event date 2002-01-29 (signed 2002-02-03)
 KS-SOE-2003-05-16: searching around the reviewed event date 2003-05-15 (signed 2003-05-16)
+KS-SOE-2005-07-01: searching around the reviewed event date 2005-06-30 (signed 2005-07-01)
+KS-SOE-2005-10-02: searching around the reviewed event date 2005-10-01 (signed 2005-10-02)
 KS-SOE-2007-05-04: searching around the reviewed event date 2007-05-04 (signed 2007-05-04)
 KS-SOE-2007-06-30: searching around the reviewed event date 2007-06-29 (signed 2007-06-30)
 KS-SOE-2009-03-27: searching around the reviewed event date 2009-03-26 (signed 2009-03-27)
@@ -1072,10 +1074,12 @@ KS-PROC-1198: searching around the reviewed event date 2015-11-17 (signed 2015-1
 KS-PROC-1193: searching around the reviewed event date 2016-09-02 (signed 2016-09-23)
 KS-SOE-2018-09-04: searching around the reviewed event date 2018-09-01 (signed 2018-09-04)
 KS-SOE-2019-05-09: searching around the reviewed event date 2019-05-08 (signed 2019-05-09)
+KS-SOE-2006-03-29: searching around the reviewed event date 2006-03-12 (signed 2006-03-29)
+KS-SOE-2008-10-03: searching around the reviewed event date 2008-09-11 (signed 2008-10-03)
 
 2 declaration(s) were excluded entirely via a reviewed override (non-weather, dropped before matching): KS-PROC-3741, KS-PROC-1189
-Wrote 6967 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_matches.csv.tmp
-Wrote severity summary (2937 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_severity_summary.csv.tmp
+Wrote 7640 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_matches.csv.tmp
+Wrote severity summary (3108 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   KS-SOE-2007-05-04 KIOWA [county/county-equivalent]: deaths=11, injuries=63, damage=$250,000,000 (Hail, Tornado)
@@ -1087,27 +1091,27 @@ Areas with reported deaths, injuries, or damage:
   KS-SOE-2011-05-22 STAFFORD [county/county-equivalent]: deaths=2, injuries=1, damage=$0 (Hail, Tornado)
   KS-SOE-2001-04-22 BARTON [county/county-equivalent]: deaths=1, injuries=28, damage=$43,000,000 (Flash Flood, Hail, Thunderstorm Wind, Tornado)
   KS-PROC-1205 WABAUNSEE [county/county-equivalent]: deaths=1, injuries=12, damage=$0 (Hail, Tornado)
+  KS-SOE-2005-07-01 RENO [county/county-equivalent]: deaths=1, injuries=6, damage=$14,661,000 (Hail, Thunderstorm Wind, Tornado)
   KS-SOE-2011-05-22 LYON [county/county-equivalent]: deaths=1, injuries=5, damage=$2,280,000 (Hail, Tornado)
   KS-SOE-2007-05-04 OTTAWA [county/county-equivalent]: deaths=1, injuries=5, damage=$50,000 (Flash Flood, Hail, Thunderstorm Wind, Tornado)
   KS-SOE-2008-05-22 OSAGE [county/county-equivalent]: deaths=1, injuries=3, damage=$0 (Hail, Lightning)
+  KS-SOE-2008-10-03 SEDGWICK [county/county-equivalent]: deaths=1, injuries=1, damage=$3,910,300 (Flash Flood, Heavy Rain)
   KS-SOE-2007-05-04 PRATT [county/county-equivalent]: deaths=1, injuries=1, damage=$0 (Hail, Tornado)
   KS-SOE-2007-05-04 STAFFORD [county/county-equivalent]: deaths=1, injuries=1, damage=$0 (Hail, Thunderstorm Wind, Tornado)
   KS-PROC-4270 SEDGWICK [county/county-equivalent]: deaths=1, injuries=1, damage=$0 (Hail, Thunderstorm Wind, Tornado)
   KS-SOE-2007-06-30 MONTGOMERY [county/county-equivalent]: deaths=1, injuries=0, damage=$81,150,000 (Flash Flood, Flood)
   KS-SOE-2009-12-31 THOMAS [NWS forecast zone]: deaths=1, injuries=0, damage=$195,000 (Winter Weather)
+  KS-SOE-2008-10-03 SUMNER [county/county-equivalent]: deaths=1, injuries=0, damage=$78,600 (Flash Flood, Flood)
   KS-SOE-2005-01-03 GOVE [NWS forecast zone]: deaths=1, injuries=0, damage=$0 (Winter Storm, Winter Weather)
   KS-SOE-2011-02-01 MONTGOMERY [NWS forecast zone]: deaths=1, injuries=0, damage=$0 (Blizzard, Cold/Wind Chill)
   KS-PROC-1193 NORTON [county/county-equivalent]: deaths=1, injuries=0, damage=$0 (Flash Flood, Flood)
   KS-PROC-1179 MITCHELL [NWS forecast zone]: deaths=1, injuries=0, damage=$0 (Blizzard)
   KS-SOE-2012-04-15 SEDGWICK [county/county-equivalent]: deaths=0, injuries=38, damage=$500,000,000 (Hail, Thunderstorm Wind, Tornado)
-  KS-PROC-1202 CHEROKEE [county/county-equivalent]: deaths=0, injuries=25, damage=$10,000,000 (Tornado)
-  KS-SOE-2009-07-09 SEDGWICK [county/county-equivalent]: deaths=0, injuries=20, damage=$10,000,000 (Hail)
-  KS-SOE-2007-05-04 OSBORNE [county/county-equivalent]: deaths=0, injuries=11, damage=$355,000 (Hail, Tornado)
-  Showing the 25 highest-consequence areas; all 457 are retained in /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 509 are retained in /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_severity_summary.csv.tmp.
 
-KS: 81 actions, 96 federal declarations; 2000-present: KDEM disaster-declarations page from 2011, plus 30 declarations added by hand: seven 2011-2016 proclamations from scanned PDFs on that page, seven 2001-2007 declarations cited by executive orders and legislation printed in the Kansas Register, and 2002-2022 declarations dated from Adjutant General releases (archived on the Wayback Machine), the Governor's releases and news coverage. No state declaration was found for DR-1327 (April 2000), DR-1535 and DR-1562 (2004), DR-1600, DR-1615 and DR-1626 (2005), DR-1638 (March 2006), DR-1808 (September 2008), DR-1849 (April-May 2009), DR-1932 (June 2010) or DR-4747 (summer 2023); Collection failed: Kansas adapter: scrape failed (RuntimeError: Kansas: could not read https://www.kansastag.gov/388/Kansas-Disaster-Declarations: HTTPError 403; no usable Internet Archive copy)
+KS: 85 actions, 96 federal declarations; 2000-present: KDEM disaster-declarations page from 2011, plus 34 declarations added by hand: seven 2011-2016 proclamations from scanned PDFs on that page, seven 2001-2007 declarations cited by executive orders and legislation printed in the Kansas Register, two 2005 declarations named in the Adjutant General's Department's 2005 annual report, which gives no signing days, so each carries the date of the storm it answered, and 2002-2022 declarations dated from Adjutant General releases (archived on the Wayback Machine), the Governor's releases and news coverage. No state declaration was found for DR-1327 (April 2000), DR-1535 and DR-1562 (2004), DR-1626 (November 2005), DR-1849 (April-May 2009), DR-1932 (June 2010) or DR-4747 (summer 2023).; declarations page not read this run, new declarations read from the KDEM News Flash; the live page could not be read this run, so the Internet Archive copy from 2025-10-21 was read; 12 saved records kept that this refresh's check of the state source did not return
 Kentucky: 1001 newsroom releases read, 0 orders found by PDF link (0 routed to join CSV), 11 weather state-of-emergency releases.
 
 KY: ky_emergency_actions_all.csv: kept 10 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
@@ -1166,7 +1170,7 @@ Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data
 KY: 69 actions, 99 federal declarations; 2000-present: the Governor's newsroom releases and executive orders, plus states of emergency added by hand: 2000-2007 ones (Governors Patton and Fletcher) from Appendix A of Beshear v. Acree (Ky. 2020), which lists every declaration of emergency filed in the Executive Journal by filing date and order number, and 2008-2024 ones from executive orders, official releases and dated news coverage; the Secretary of State's Executive Journal (authoritative) blocks automated requests, so four 2008-2011 declarations of emergency (April 2008, May and August 2009, June 2011) were read from it by hand and are dated by their filing dates; a search of its Declarations of Emergency finds none filed in 2014 or between August 8 and October 1, 2024, so no state declaration is listed for the August 2014 storms or Helene in 2024 (DR-4196, DR-4848)
 Louisiana documents: 45 read, but no signing date found; 24 scanned PDF, read with OCR
 
-Applied 22 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/louisiana/hazard_overrides.csv
+Applied 24 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/louisiana/hazard_overrides.csv
 LA-EO-JML-26-68: no matching storm events found in the date window.
 LA-EO-JML-24-89: searching around the reviewed event date 2024-06-01 (signed 2024-06-25)
 LA-EO-JML-24-72: searching around the reviewed event date 2024-05-15 (signed 2024-05-20)
@@ -1182,8 +1186,8 @@ LA-SOE-2009-10-30: searching around the reviewed event date 2009-10-28 (signed 2
 LA-SOE-2019-01-09: no matching storm events found in the date window.
 LA-SOE-2019-02-26: no matching storm events found in the date window.
 LA-FMCSA-AC979A776175: no matching storm events found in the date window.
-Wrote 2828 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/louisiana/eo_storm_matches.csv.tmp
-Wrote severity summary (1452 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/louisiana/eo_storm_severity_summary.csv.tmp
+Wrote 2875 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/louisiana/eo_storm_matches.csv.tmp
+Wrote severity summary (1479 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/louisiana/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   LA-PROC-48-KBB-2005 ORLEANS [NWS forecast zone]: deaths=638, injuries=0, damage=$21,460,000,000 (Hurricane (Typhoon), Storm Surge/Tide)
@@ -1211,19 +1215,20 @@ Areas with reported deaths, injuries, or damage:
   LA-FMCSA-6FAC5A95DB51 ORLEANS [NWS forecast zone]: deaths=1, injuries=1, damage=$50,000,000 (Hurricane (Typhoon), Storm Surge/Tide)
   LA-PROC-111-JBE-2016 RAPIDES [county/county-equivalent]: deaths=1, injuries=1, damage=$500,000 (Flash Flood)
   LA-SOE-2016-03-09 BIENVILLE [county/county-equivalent]: deaths=1, injuries=1, damage=$0 (Flash Flood)
-  Showing the 25 highest-consequence areas; all 759 are retained in /home/runner/work/disaster-data/disaster-data/plus/louisiana/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 782 are retained in /home/runner/work/disaster-data/disaster-data/plus/louisiana/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/louisiana/eo_storm_severity_summary.csv.tmp.
 
-LA: 61 actions, 111 federal declarations; 2000-present: official State Register web indexes from January 2016, plus 36 weather declarations added by hand: 4 by Governor Foster (2000-2003), from his executive order printed in the Louisiana Register and dated news coverage, 13 by Governors Blanco and Jindal (2004-2015), from proclamations cited in the Louisiana Register and dated news coverage, and 19 by Governor Edwards (2016-2023). No state declaration was found for DR-1357 (December 2000 ice storm), DR-1521 (May 2004), DR-1601 (Cindy, 2005), DR-1668 (October 2006) or DR-4228 (Red River flooding, 2015); plus 14 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
+LA: 63 actions, 111 federal declarations; 2000-present: official State Register web indexes from January 2016, plus 38 weather declarations added by hand: 4 by Governor Foster (2000-2003), from his executive order printed in the Louisiana Register and dated news coverage, 15 by Governors Blanco and Jindal (2004-2015), from proclamations cited in the Louisiana Register, dated news coverage and, for the 2015 Red River flooding (DR-4228), the minutes of GOHSEP's June 2, 2015 regional directors meeting, which give no signing day, and 19 by Governor Edwards (2016-2023). No state declaration was found for DR-1357 (December 2000 ice storm), DR-1521 (May 2004) or DR-1668 (October 2006). DR-1601 (Tropical Storm Cindy, July 5 to 6, 2005) matches only by date, to the statewide state of emergency declared on July 8, 2005 for Hurricane Dennis; none was found for Cindy itself; plus 14 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
 Maine: 193 actions, 87 relationships, 2 weather declarations
 
-Applied 14 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/maine/hazard_overrides.csv
+Applied 15 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/maine/hazard_overrides.csv
 ME-SOE-2005-02-11: searching around the reviewed event date 2005-02-10 (signed 2005-02-11)
+ME-SOE-2007-07-19: searching around the reviewed event date 2007-07-11 (signed 2007-07-19)
 ME-SOE-2010-07-22: searching around the reviewed event date 2010-07-21 (signed 2010-07-22)
 ME-SOE-2026-01-05: no matching storm events found in the date window.
-Wrote 1181 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/maine/eo_storm_matches.csv.tmp
-Wrote severity summary (840 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/maine/eo_storm_severity_summary.csv.tmp
+Wrote 1187 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/maine/eo_storm_matches.csv.tmp
+Wrote severity summary (844 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/maine/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   ME-SOE-2007-04-15 YORK [county/county-equivalent]: deaths=2, injuries=0, damage=$25,000,000 (Flood)
@@ -1250,23 +1255,23 @@ Areas with reported deaths, injuries, or damage:
   ME-SOE-2008-12-11 COASTAL CUMBERLAND [NWS forecast zone]: deaths=0, injuries=0, damage=$2,850,000 (Ice Storm)
   ME-SOE-2023-12-19 FRANKLIN [county/county-equivalent]: deaths=0, injuries=0, damage=$2,810,000 (Flash Flood, Flood)
   ME-SOE-2007-04-15 OXFORD [county/county-equivalent]: deaths=0, injuries=0, damage=$2,700,000 (Flood)
-  ME-SOE-2008-12-11 INTERIOR YORK [NWS forecast zone]: deaths=0, injuries=0, damage=$1,970,000 (Ice Storm)
-  Showing the 25 highest-consequence areas; all 85 are retained in /home/runner/work/disaster-data/disaster-data/plus/maine/eo_storm_severity_summary.csv.tmp.
+  ME-SOE-2007-07-19 OXFORD [county/county-equivalent]: deaths=0, injuries=0, damage=$2,411,500 (Flash Flood)
+  Showing the 25 highest-consequence areas; all 86 are retained in /home/runner/work/disaster-data/disaster-data/plus/maine/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/maine/eo_storm_severity_summary.csv.tmp.
 
-ME: 36 actions, 71 federal declarations; 2000-present: 2011-present Governor executive-order archives (LePage and Mills), plus storm emergency proclamations from 2013-2024 taken from the Governor's proclamations and news releases; the adapter does not yet read the Mills proclamations listing. Plus declarations added by hand from official announcements, order text and dated news coverage, including Governor Baldacci's 2004-2010 weather emergency proclamations from the Maine State Library's yearly archives of his press releases. No state declaration has been found for Governor King's years: DR-1326 (spring 2000 flooding and ice jams), EM-3164 and DR-1371 (March 2001 snow and flooding) and DR-1468 (2002-2003 winter cold and frost); the State Archives' 1975-2000 proclamation collection on Digital Maine did not return his items. Nor for EM-3174, EM-3190 and EM-3194 (2003 snowstorms), EM-3209, EM-3210 and DR-1591 (March 2005 snow), EM-3265 (December 2005), DR-1716 (Oxford County, July 2007: declared, but no date found), DR-1788 (July 2008), DR-1852 (June 2009), DR-4367 (March 2018), DR-4647 (October 2021), DR-4696 (December 2022) or DR-4719 (spring 2023); Governor Mills's request letters for the last two describe activating the State Emergency Operations Center and mention no declaration
+ME: 37 actions, 71 federal declarations; 2000-present: 2011-present Governor executive-order archives (LePage and Mills), plus storm emergency proclamations from 2013-2024 taken from the Governor's proclamations and news releases; the adapter does not yet read the Mills proclamations listing. Plus declarations added by hand from official announcements, order text and dated news coverage, including Governor Baldacci's 2004-2010 weather emergency proclamations from the Maine State Library's yearly archives of his press releases. No state declaration has been found for Governor King's years: DR-1326 (spring 2000 flooding and ice jams), EM-3164 and DR-1371 (March 2001 snow and flooding) and DR-1468 (2002-2003 winter cold and frost); the State Archives' 1975-2000 proclamation collection on Digital Maine did not return his items. Governor Baldacci's July 2007 Oxford County state of emergency (DR-1716) is dated by the Associated Press report of July 19, 2007, which gives no signing day. No state declaration has been found for EM-3174, EM-3190 and EM-3194 (2003 snowstorms), EM-3209, EM-3210 and DR-1591 (March 2005 snow), EM-3265 (December 2005), DR-1788 (July 2008), DR-1852 (June 2009), DR-4367 (March 2018), DR-4647 (October 2021), DR-4696 (December 2022) or DR-4719 (spring 2023); Governor Mills's request letters for the last two describe activating the State Emergency Operations Center and mention no declaration
 Maryland: 113 actions, 22 relationships, 11 weather declarations
 
-Applied 17 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/maryland/hazard_overrides.csv
+Applied 18 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/maryland/hazard_overrides.csv
 MD-SOE-1972-06-26: no matching storm events found in the date window.
 MD-SOE-1975-09-26: no matching storm events found in the date window.
 MD-SOE-1982-02-01: no matching storm events found in the date window.
 MD-EO-01-01-2001-15: searching around the reviewed event date 2001-09-24 (signed 2001-09-24)
 MD-EO-01-01-2002-06: searching around the reviewed event date 2002-04-28 (signed 2002-04-29)
 MD-EO-01-01-2010-17: no matching storm events found in the date window.
-Wrote 1512 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/maryland/eo_storm_matches.csv.tmp
-Wrote severity summary (814 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/maryland/eo_storm_severity_summary.csv.tmp
+Wrote 1535 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/maryland/eo_storm_matches.csv.tmp
+Wrote severity summary (827 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/maryland/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   MD-EO-01-01-2001-15 PRINCE GEORGE'S [county/county-equivalent]: deaths=2, injuries=55, damage=$100,000,000 (Tornado)
@@ -1294,28 +1299,29 @@ Areas with reported deaths, injuries, or damage:
   MD-SOE-2012-10-26 HARFORD [NWS forecast zone]: deaths=0, injuries=1, damage=$1,120,000 (High Wind)
   MD-SOE-2012-10-26 CARROLL [NWS forecast zone]: deaths=0, injuries=1, damage=$625,590 (High Wind)
   MD-SOE-2003-09-16 CARROLL [NWS forecast zone]: deaths=0, injuries=1, damage=$125,000 (High Wind)
-  Showing the 25 highest-consequence areas; all 225 are retained in /home/runner/work/disaster-data/disaster-data/plus/maryland/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 236 are retained in /home/runner/work/disaster-data/disaster-data/plus/maryland/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/maryland/eo_storm_severity_summary.csv.tmp.
 
-MD: 47 actions, 38 federal declarations; 2000-present: the Governor's executive order archive from 2023, plus 2000-2022 weather declarations added by hand: 2000-2018 executive orders from the Department of Legislative Services' yearly compilations, and others from official announcements, order text and dated news coverage; no state declaration was found for the June 2006 flooding (DR-1652) or Tropical Storm Isaias in 2020 (DR-4583)
+MD: 48 actions, 38 federal declarations; 2000-present: the Governor's executive order archive from 2023, plus 2000-2022 weather declarations added by hand: 2000-2018 executive orders from the Department of Legislative Services' yearly compilations, and others from official announcements, order text and dated news coverage; no state declaration was found for the June 2006 flooding (DR-1652), and Tropical Storm Isaias in 2020 (DR-4583) counts as matched only because Governor Hogan's COVID-19 state of emergency, renewed on July 30, 2020, was in force when it struck
 Massachusetts scraper: collecting State Library executive-order records...
 Massachusetts scraper: fetching official text for 465 candidate record(s)...
-Done. 762 action(s), 100 relationship(s), 6 original weather declaration(s).
+Done. 762 action(s), 83 relationship(s), 6 original weather declaration(s).
 
-MA: ma_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 6 blank and 0 garbled field set(s)
-MA: ma_order_relationships.csv: kept 72 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
+MA: ma_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 10 blank and 0 garbled field set(s)
+MA: ma_order_relationships.csv: kept 89 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 MA: ma_emergency_actions_all.csv: left off 169 declaration(s) signed before 1970
-Applied 3 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/massachusetts/hazard_overrides.csv
+Applied 5 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/massachusetts/hazard_overrides.csv
 MA-EO-366: no matching storm events found in the date window.
 MA-EO-239: no matching storm events found in the date window.
 MA-EO-142: searching around the reviewed event date 1978-02-07 (signed 1978-02-09)
 MA-EO-142: no matching storm events found in the date window.
+MA-PROC-1987-04-08: no matching storm events found in the date window.
 MA-PROC-1991-10-30: no matching storm events found in the date window.
 MA-PROC-1992-12-11: no matching storm events found in the date window.
 MA-PROC-2005-01-24: searching around the reviewed event date 2005-01-22 (signed 2005-01-24)
-Wrote 601 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/massachusetts/eo_storm_matches.csv.tmp
-Wrote severity summary (383 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/massachusetts/eo_storm_severity_summary.csv.tmp
+Wrote 617 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/massachusetts/eo_storm_matches.csv.tmp
+Wrote severity summary (395 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/massachusetts/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   MA-PROC-2011-06-01 HAMPDEN [county/county-equivalent]: deaths=3, injuries=200, damage=$227,650,000 (Hail, Thunderstorm Wind, Tornado)
@@ -1343,14 +1349,14 @@ Areas with reported deaths, injuries, or damage:
   MA-PROC-2011-08-26 WESTERN MIDDLESEX [NWS forecast zone]: deaths=0, injuries=0, damage=$3,200,000 (Tropical Storm)
   MA-PROC-2011-08-26 EASTERN FRANKLIN [NWS forecast zone]: deaths=0, injuries=0, damage=$3,050,000 (Tropical Storm)
   MA-PROC-2008-12-12 WESTERN FRANKLIN [NWS forecast zone]: deaths=0, injuries=0, damage=$3,000,000 (Ice Storm)
-  Showing the 25 highest-consequence areas; all 158 are retained in /home/runner/work/disaster-data/disaster-data/plus/massachusetts/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 159 are retained in /home/runner/work/disaster-data/disaster-data/plus/massachusetts/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/massachusetts/eo_storm_severity_summary.csv.tmp.
 
-MA: 29 actions, 59 federal declarations; 1970-present from the official State Library executive-order collection (orders before 1970 left off), plus 19 storm states of emergency added by hand from dated news coverage and FMCSA's copy of the 2015 declaration, among them Governor Dukakis's for Hurricane Gloria (1985), Acting Governor Cellucci's for Hurricane Bob (1991), Governor Weld's for the October 1991 and December 1992 coastal storms and the October 1996 floods, and Governor Cellucci's for the March 2001 snowstorm. No state declaration has been found for EM-3175 and EM-3191 (the February and December 2003 snowstorms), DR-1512 (April 2004 floods), DR-1701 (April 2007 nor'easter) or DR-4651 (January 2022 blizzard), nor for DR-325 (March 1972 storms), EM-3103 (March 1993 blizzard), DR-1090 (January 1996 blizzard) or DR-1224 (June 1998 floods). A 1987 report says the Governor declared an emergency for the April 1987 floods (DR-790) but not on which day, so it is not listed; other unnumbered declarations are not listed; plus 4 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
+MA: 31 actions, 59 federal declarations; 1970-present from the official State Library executive-order collection (orders before 1970 left off), plus 21 declarations added by hand: 20 storm states of emergency from dated news coverage and FMCSA's copy of the 2015 declaration, among them Governor Dukakis's for Hurricane Gloria (1985), Acting Governor Cellucci's for Hurricane Bob (1991), Governor Weld's for the October 1991 and December 1992 coastal storms and the October 1996 floods, and Governor Cellucci's for the March 2001 snowstorm, and Governor Baker's emergency notice of January 13, 2022 for fuel deliveries during the cold, in force through February 6 (FMCSA's copy), which DR-4651 (January 2022 blizzard) matches only by date. No state declaration has been found for EM-3175 and EM-3191 (the February and December 2003 snowstorms), DR-1512 (April 2004 floods) or DR-1701 (April 2007 nor'easter), nor for DR-325 (March 1972 storms), EM-3103 (March 1993 blizzard), DR-1090 (January 1996 blizzard) or DR-1224 (June 1998 floods). Governor Dukakis's emergency for the April 1987 floods (DR-790) is dated by the Christian Science Monitor report of April 8, 1987, which gives no day; other unnumbered declarations are not listed; plus 4 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
 Michigan: 275 executive orders processed
 
-Applied 15 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/michigan/hazard_overrides.csv
+Applied 17 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/michigan/hazard_overrides.csv
 MI-EO-2019-8: searching around the reviewed event date 2019-03-14 (signed 2019-03-19)
 MI-EO-2019-12: searching around the reviewed event date 2019-05-25 (signed 2019-06-04)
 MI-EO-2019-17: searching around the reviewed event date 2019-07-20 (signed 2019-07-30)
@@ -1361,13 +1367,15 @@ MI-EO-2021-12: searching around the reviewed event date 2021-08-11 (signed 2021-
 MI-EO-2022-6: searching around the reviewed event date 2022-05-12 (signed 2022-07-18)
 MI-EO-2025-7: searching around the reviewed event date 2025-05-15 (signed 2025-06-03)
 MI-EO-2025-8: searching around the reviewed event date 2025-07-23 (signed 2025-08-26)
+MI-SOE-2000-09-20: searching around the reviewed event date 2000-09-10 (signed 2000-09-20)
+MI-SOE-2002-04-17: searching around the reviewed event date 2002-04-10 (signed 2002-04-17)
 MI-EO-2008-6: searching around the reviewed event date 2008-06-06 (signed 2008-06-13)
 MI-SOE-2013-05-07: searching around the reviewed event date 2013-04-17 (signed 2013-05-07)
 MI-SOE-2014-08-13: searching around the reviewed event date 2014-08-11 (signed 2014-08-13)
 MI-SOE-2017-06-23: searching around the reviewed event date 2017-06-22 (signed 2017-06-23)
 MI-SOE-2018-06-18: searching around the reviewed event date 2018-06-17 (signed 2018-06-18)
-Wrote 1158 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/michigan/eo_storm_matches.csv.tmp
-Wrote severity summary (574 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/michigan/eo_storm_severity_summary.csv.tmp
+Wrote 1175 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/michigan/eo_storm_matches.csv.tmp
+Wrote severity summary (588 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/michigan/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   MI-EO-2026-1 BRANCH [county/county-equivalent]: deaths=3, injuries=12, damage=$0 (Tornado)
@@ -1387,19 +1395,19 @@ Areas with reported deaths, injuries, or damage:
   MI-EO-2021-12 ANTRIM [county/county-equivalent]: deaths=0, injuries=1, damage=$325,000 (Flash Flood)
   MI-EO-2024-3 ST. JOSEPH [county/county-equivalent]: deaths=0, injuries=1, damage=$97,000 (Hail, Tornado)
   MI-EO-2021-12 CHIPPEWA [county/county-equivalent]: deaths=0, injuries=1, damage=$44,000 (Thunderstorm Wind)
+  MI-SOE-2000-09-20 GENESEE [county/county-equivalent]: deaths=0, injuries=1, damage=$12,000 (Thunderstorm Wind)
+  MI-SOE-2000-09-20 MACOMB [county/county-equivalent]: deaths=0, injuries=1, damage=$0 (Lightning)
   MI-SOE-2014-08-13 WAYNE [county/county-equivalent]: deaths=0, injuries=0, damage=$1,100,000,000 (Flash Flood, Flood)
   MI-SOE-2014-08-13 OAKLAND [county/county-equivalent]: deaths=0, injuries=0, damage=$400,000,000 (Flash Flood, Flood)
   MI-SOE-2014-08-13 MACOMB [county/county-equivalent]: deaths=0, injuries=0, damage=$300,000,000 (Flash Flood, Flood)
   MI-EO-2020-94 MIDLAND [county/county-equivalent]: deaths=0, injuries=0, damage=$210,000,000 (Flash Flood, Flood)
   MI-EO-2021-7 WAYNE [county/county-equivalent]: deaths=0, injuries=0, damage=$139,000,000 (Flash Flood, Flood)
   MI-SOE-2017-06-23 MIDLAND [county/county-equivalent]: deaths=0, injuries=0, damage=$116,400,000 (Flash Flood, Flood)
-  MI-SOE-2017-06-23 ISABELLA [county/county-equivalent]: deaths=0, injuries=0, damage=$91,000,000 (Flood)
-  MI-EO-2019-11 WAYNE [county/county-equivalent]: deaths=0, injuries=0, damage=$64,000,000 (Flash Flood, Flood)
-  Showing the 25 highest-consequence areas; all 234 are retained in /home/runner/work/disaster-data/disaster-data/plus/michigan/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 244 are retained in /home/runner/work/disaster-data/disaster-data/plus/michigan/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/michigan/eo_storm_severity_summary.csv.tmp.
 
-MI: 28 actions, 46 federal declarations; 2000-present: structured Governor archive from 2019, plus 5 weather declarations added by hand by Governors Granholm and Snyder (2008-2018), from the former Governors' archive on michigan.gov (orders and press releases) and dated news coverage. No state declaration was found for DR-1346 (September 2000 flooding), EM-3160 (December 2000 snowstorm), DR-1413 (April 2002 flooding) or DR-1527 (May 2004 storms): the archive keeps no Engler records and no Granholm declaration for May 2004
+MI: 30 actions, 46 federal declarations; 2000-present: structured Governor archive from 2019, plus 7 weather declarations added by hand by Governors Engler, Granholm and Snyder (2000-2018), from the former Governors' archive on michigan.gov (orders and press releases), the City of Detroit's hazard mitigation plan, a NOAA news release and dated news coverage. The archive keeps no Engler records, so his September 20, 2000 disaster declaration for Wayne County (DR-1346) is dated by the Detroit plan and his April 17, 2002 Gogebic County emergency (DR-1413) by NOAA's release of April 18, 2002. For EM-3160 (December 2000 snowstorm) the House Fiscal Agency's March 2002 report lists no state declaration (no_state_declaration.csv). No state declaration was found for DR-1527 (May 2004 storms): the archive keeps no Granholm declaration for May 2004, and the National Weather Service's Storm Data says nine counties were declared a state of disaster but not by whom or when
 Minnesota: 559 executive orders read from the Legislative Reference Library (Jesse Ventura 36, Tim Pawlenty 130, Mark Dayton 134, Tim Walz 259), 49 weather declarations
 
 MN: mn_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 14 blank and 0 garbled field set(s)
@@ -1497,25 +1505,10 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/mississippi/eo_storm_severity_summary.csv.tmp.
 
 MS: 64 actions, 99 federal declarations; 2000-present: January 2020-present structured Governor archive; 2008-2019 weather emergency orders read from the Secretary of State's order PDFs; 2000-2010 orders from the Secretary of State's executive order compilations (Musgrove and Barbour), most of them National Guard call-outs for storms; plus 21 state of emergency proclamations (2002-2026) added by hand from MEMA's newsroom, the Mississippi congressional delegation's releases on the Governor's federal requests and dated news coverage, since Mississippi declares states of emergency by proclamation and no index of proclamations is published. No state declaration was found for DR-4727 (June 2023 storms), DR-4790 (April 2024 storms) or DR-4922 (May 2026 storms). DR-1470 (May 2003) counts as matched only because the April 2003 proclamation falls within three weeks of it, DR-4551 (April 22-23, 2020) only because the Easter 2020 proclamation does, and DR-1753 (March to May 2008 flooding) through the April 2008 tornado proclamation inside its incident period; plus 4 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
-Traceback (most recent call last):
-  File "/home/runner/work/disaster-data/disaster-data/plus/missouri/mo_eo_scraper.py", line 33, in <module>
-    if __name__=='__main__':run(collect,Path(__file__).parent)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/disaster-data/disaster-data/plus/missouri/_adapter_support.py", line 303, in run
-    a=p.parse_args();REUSE_READINGS=True;records,rels,overrides=finalize(collector(),base)
-                                                                         ^^^^^^^^^^^
-  File "/home/runner/work/disaster-data/disaster-data/plus/missouri/mo_eo_scraper.py", line 26, in collect
-    out=[];index=soup(html(ARCHIVE));years=[]
-                      ^^^^^^^^^^^^^
-  File "/home/runner/work/disaster-data/disaster-data/plus/missouri/_adapter_support.py", line 39, in html
-    def html(url):return fetch(url)[0].decode('utf-8',errors='replace')
-                         ^^^^^^^^^^
-  File "/home/runner/work/disaster-data/disaster-data/plus/missouri/_adapter_support.py", line 37, in fetch
-    raise RuntimeError(str(error))
-RuntimeError: 403 Client Error: Forbidden for url: https://www.sos.mo.gov/library/reference/orders/default
+reused 200 document reading(s) from the previous refresh; read 32
+{"actions": 624, "declarations": 84, "relationships": 216, "overrides": 16, "review": 50}
 
-WARNING MO: Collection failed: Missouri adapter: scrape failed (RuntimeError: 403 Client Error: Forbidden for url: https://www.sos.mo.gov/library/reference/orders/default)
-Applied 16 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/missouri/hazard_overrides.csv
+Applied 19 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/missouri/hazard_overrides.csv
 MO-EO-04-12: no matching storm events found in the date window.
 MO-EO-07-34: no matching storm events found in the date window.
 MO-EO-09-04: no matching storm events found in the date window.
@@ -1524,8 +1517,8 @@ MO-EO-14-12: searching around the reviewed event date 2014-09-09 (signed 2014-10
 MO-EO-17-06: no matching storm events found in the date window.
 
 15 declaration(s) were excluded entirely via a reviewed override (non-weather, dropped before matching): MO-EO-00-22, MO-EO-04-17, MO-EO-04-19, MO-EO-05-24, MO-EO-05-25, MO-EO-05-26, MO-EO-05-28, MO-EO-05-29, MO-EO-05-32, MO-EO-05-34, MO-EO-05-35, MO-EO-05-38, MO-EO-08-27, MO-EO-17-22, MO-EO-24-03
-Wrote 7119 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/missouri/eo_storm_matches.csv.tmp
-Wrote severity summary (2530 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/missouri/eo_storm_severity_summary.csv.tmp
+Wrote 7129 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/missouri/eo_storm_matches.csv.tmp
+Wrote severity summary (2538 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/missouri/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   MO-EO-15-10 PULASKI [county/county-equivalent]: deaths=7, injuries=0, damage=$2,000,000 (Flash Flood, Heavy Rain)
@@ -1557,7 +1550,7 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/missouri/eo_storm_severity_summary.csv.tmp.
 
-MO: 69 actions, 88 federal declarations; 2000-present Secretary of State year indexes and legal order text. Orders signed weeks after the storm they declare are compared on the storm's first day. No state declaration has been found for the May 2020 storms (DR-4552), the June and July 2021 storms and flooding (DR-4612) or the December 10, 2021 tornadoes (DR-4636): the year indexes list no weather order for them, and the only state of emergency then in force was the COVID-19 one (Executive Orders 20-02 and 21-09), which does not name them; Collection failed: Missouri adapter: scrape failed (RuntimeError: 403 Client Error: Forbidden for url: https://www.sos.mo.gov/library/reference/orders/default)
+MO: 72 actions, 88 federal declarations; 2000-present Secretary of State year indexes and legal order text, plus three hand-added rows for the COVID-19 state of emergency. Orders signed weeks after the storm they declare are compared on the storm's first day. No weather order has been found for the May 2020 storms (DR-4552), the June and July 2021 storms and flooding (DR-4612) or the December 10, 2021 tornadoes (DR-4636): the year indexes list none. They count as matched only because the COVID-19 state of emergency (Executive Orders 20-02 and 21-09) was in force for each, though it does not name them: the rows are dated by Executive Order 20-09 of April 24, 2020, which extended it to June 15, 2020, the Missouri Register of June 15, 2021, which lists its extension to August 31, 2021, and the Governor's release of December 30, 2021 that it would expire on December 31
 Montana: 193 orders scraped, 18 written as declarations.
 
 NOTE: 6 declarations need hazard_overrides.csv entries (boilerplate title, no hazard keyword): ['MT-EO-11-2025', 'MT-EO-9-2025', 'MT-EO-8-2024', 'MT-EO-2-2023', 'MT-EO-1-2023', 'MT-EO-4-2022']
@@ -1614,7 +1607,7 @@ Nebraska: wrote 33 declaration(s) to /home/runner/work/disaster-data/disaster-da
 
 NE: ne_emergency_actions_all.csv: kept 4 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 NE: ne_order_relationships.csv: kept 28 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-Applied 75 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/nebraska/hazard_overrides.csv
+Applied 77 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/nebraska/hazard_overrides.csv
 NE-EO-25-06: no matching storm events found in the date window.
 NE-EO-19-06: no matching storm events found in the date window.
 NE-EO-19-05: no matching storm events found in the date window.
@@ -1631,10 +1624,11 @@ NE-SOE-2021-07-23: searching around the reviewed event date 2021-07-09 (signed 2
 NE-SOE-2024-04-11: searching around the reviewed event date 2024-04-06 (signed 2024-04-11)
 NE-SOE-2024-04-29: searching around the reviewed event date 2024-04-25 (signed 2024-04-29)
 NE-SOE-2014-05-14: searching around the reviewed event date 2014-05-11 (signed 2014-05-14)
+NE-SOE-2010-02-05: searching around the reviewed event date 2010-03-06 (signed 2010-02-05)
 
 14 declaration(s) were excluded entirely via a reviewed override (non-weather, dropped before matching): NE-EO-26-20, NE-EO-26-08, NE-EO-25-12, NE-EO-25-10, NE-EO-25-09, NE-EO-24-02, NE-EO-23-08, NE-EO-23-07, NE-EO-17-09, NE-EO-17-08, NE-EO-17-06, NE-EO-17-05, NE-EO-17-02, NE-EO-17-01
-Wrote 2866 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/nebraska/eo_storm_matches.csv.tmp
-Wrote severity summary (1447 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/nebraska/eo_storm_severity_summary.csv.tmp
+Wrote 2923 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/nebraska/eo_storm_matches.csv.tmp
+Wrote severity summary (1504 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/nebraska/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   NE-SOE-2004-05-22 LANCASTER [county/county-equivalent]: deaths=1, injuries=30, damage=$100,000,000 (Flash Flood, Thunderstorm Wind, Tornado)
@@ -1662,11 +1656,11 @@ Areas with reported deaths, injuries, or damage:
   NE-SOE-2021-07-23 CLAY [county/county-equivalent]: deaths=0, injuries=0, damage=$21,100,000 (Thunderstorm Wind)
   NE-SOE-2018-06-28 PHELPS [county/county-equivalent]: deaths=0, injuries=0, damage=$21,000,000 (Hail, Thunderstorm Wind, Tornado)
   NE-SOE-2021-07-23 BUFFALO [county/county-equivalent]: deaths=0, injuries=0, damage=$20,030,000 (Thunderstorm Wind)
-  Showing the 25 highest-consequence areas; all 314 are retained in /home/runner/work/disaster-data/disaster-data/plus/nebraska/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 352 are retained in /home/runner/work/disaster-data/disaster-data/plus/nebraska/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/nebraska/eo_storm_severity_summary.csv.tmp.
 
-NE: 49 actions, 88 federal declarations; 2000-present from the Nebraska Library Commission mirror of the full 1965-present Governor's Executive Orders index, rows kept only when a hazard or emergency keyword matched, plus Governor declarations made outside that index, added by hand from NEMA announcements, the Governor's proclamations as kept by FMCSA and dated news coverage; no state declaration has been found yet for DR-1373, DR-1394, DR-1590, DR-1627, DR-1674, DR-1706, DR-1714, DR-1721, DR-1779, DR-1853, DR-1864, DR-1878, DR-1902, DR-1945, DR-4013, DR-4014, EM-3323, DR-4321 or DR-4662; some 2021-2026 fuel-supply orders left unclassified pending individual PDF review
+NE: 51 actions, 88 federal declarations; 2000-present from the Nebraska Library Commission mirror of the full 1965-present Governor's Executive Orders index, rows kept only when a hazard or emergency keyword matched, plus Governor declarations made outside that index, added by hand from NEMA announcements, the Governor's proclamations as kept by FMCSA, FEMA's daily situation reports and dated news coverage; Governor Heineman's February 5, 2010 state of emergency for possible ice jam flooding along the lower Platte River is compared on March 6, 2010, the first day of DR-1902 (severe storms, ice jams and flooding), which begins 29 days after it, outside the three-week window; no state declaration has been found yet for DR-1373, DR-1394, DR-1590, DR-1627, DR-1706, DR-1714, DR-1721, DR-1779, DR-1853, DR-1864, DR-1878, DR-1945, DR-4013, DR-4014, EM-3323, DR-4321 or DR-4662; some 2021-2026 fuel-supply orders left unclassified pending individual PDF review
 Applied 6 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/nevada/hazard_overrides.csv
 NV-PROCLAMATION-2023-05-29-DECLARATION-OF-EMERGENCY: no matching storm events found in the date window.
 NV-SOE-2008-01-05: searching around the reviewed event date 2008-01-05 (signed 2008-01-05)
@@ -1708,7 +1702,7 @@ Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data
 NV: 15 actions, 116 federal declarations; 2000-present: the current Governor's executive and emergency-order archives from January 2023, plus Guinn's January 3, 2006 flood disaster declaration and 2008-2021 storm, flood and wildfire declarations (Gibbons, Sandoval and Sisolak) from news coverage and FMCSA's copy of the Tamarack order; no archive of earlier declarations was found, so the July 2004 Waterfall Fire and the winter 2004-2005 storms (DR-1540, EM-3202, EM-3204, DR-1583) have no state declaration; plus 2 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
 New Hampshire: registry read from the Internet Archive copy from 2025-11-15 (the live registry refused this runner)
 New Hampshire: 0 order PDFs read, 73 dated on an earlier run and not read again
-New Hampshire: 339 actions, 49 relationships, 11 weather declarations
+New Hampshire: 339 actions, 49 relationships, 13 weather declarations
 
   WARNING: failed to fetch https://www.sos.nh.gov/executive-orders: 503 Server Error: Service Unavailable for url: https://sos.nh.gov/executive-orders
   WARNING: the registry could not be fetched; reading the Internet Archive copy
@@ -1716,50 +1710,50 @@ New Hampshire: 339 actions, 49 relationships, 11 weather declarations
 NH: declarations_for_join.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 6 blank and 0 garbled field set(s)
 NH: nh_emergency_actions_all.csv: kept 1 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 NH: nh_order_relationships.csv: kept 259 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-Applied 4 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/hazard_overrides.csv
+Applied 6 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/hazard_overrides.csv
 NH-2010-01: no matching storm events found in the date window.
 NH-FMCSA-0CD09DD8A747: no matching storm events found in the date window.
 NH-FMCSA-D74D3C13CBE5: no matching storm events found in the date window.
-Wrote 208 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/eo_storm_matches.csv.tmp
-Wrote severity summary (151 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/eo_storm_severity_summary.csv.tmp
+Wrote 282 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/eo_storm_matches.csv.tmp
+Wrote severity summary (190 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
+  NH-PROC-1991-08-19 ROCKINGHAM [county/county-equivalent]: deaths=3, injuries=11, damage=$0 (Thunderstorm Wind)
   NH-PROC-2005-10-09 CHESHIRE [county/county-equivalent]: deaths=2, injuries=0, damage=$10,000,000 (Flash Flood)
   NH-PROC-2005-10-09 SULLIVAN [NWS forecast zone]: deaths=2, injuries=0, damage=$3,250,000 (Flood)
   NH-PROC-2008-07-25 ROCKINGHAM [county/county-equivalent]: deaths=1, injuries=2, damage=$840,000 (Thunderstorm Wind, Tornado)
+  NH-PROC-2011-08-27 BELKNAP [NWS forecast zone]: deaths=1, injuries=1, damage=$0 (Tropical Storm)
   NH-PROC-2012-10-29 GRAFTON [county/county-equivalent]: deaths=1, injuries=0, damage=$9,000 (Debris Flow, Flood, Heavy Rain, Thunderstorm Wind)
   NH-2003-09 HILLSBOROUGH [county/county-equivalent]: deaths=0, injuries=9, damage=$0 (Lightning)
   NH-2003-09 BELKNAP [county/county-equivalent]: deaths=0, injuries=4, damage=$0 (Lightning)
   NH-2003-09 CHESHIRE [county/county-equivalent]: deaths=0, injuries=1, damage=$500,000 (Flash Flood)
   NH-PROC-2012-10-29 MERRIMACK [NWS forecast zone]: deaths=0, injuries=1, damage=$106,000 (High Wind)
+  NH-PROC-2011-08-27 MERRIMACK [NWS forecast zone]: deaths=0, injuries=1, damage=$0 (Tropical Storm)
   NH-2008-12 EASTERN HILLSBOROUGH [NWS forecast zone]: deaths=0, injuries=0, damage=$15,000,000 (Ice Storm)
   NH-2008-12 WESTERN AND CENTRAL HILLSBOROUGH [NWS forecast zone]: deaths=0, injuries=0, damage=$12,000,000 (Ice Storm)
+  NH-PROC-2011-08-27 GRAFTON [county/county-equivalent]: deaths=0, injuries=0, damage=$11,543,000 (Flash Flood, Flood)
   NH-2008-12 CHESHIRE [NWS forecast zone]: deaths=0, injuries=0, damage=$9,000,000 (Ice Storm)
   NH-2013-08 GRAFTON [county/county-equivalent]: deaths=0, injuries=0, damage=$7,500,000 (Flash Flood)
+  NH-PROC-2011-08-27 COOS [county/county-equivalent]: deaths=0, injuries=0, damage=$6,631,000 (Flash Flood, Flood)
   NH-PROC-2007-04-16 COASTAL ROCKINGHAM [NWS forecast zone]: deaths=0, injuries=0, damage=$5,191,000 (Coastal Flood)
+  NH-PROC-2011-08-27 CARROLL [county/county-equivalent]: deaths=0, injuries=0, damage=$4,420,000 (Flash Flood, Flood)
   NH-PROC-2006-05-15 ROCKINGHAM [county/county-equivalent]: deaths=0, injuries=0, damage=$4,000,000 (Flood)
   NH-2013-08 SULLIVAN [county/county-equivalent]: deaths=0, injuries=0, damage=$2,575,000 (Flash Flood, Thunderstorm Wind)
   NH-PROC-2006-05-15 HILLSBOROUGH [county/county-equivalent]: deaths=0, injuries=0, damage=$2,000,000 (Flood)
   NH-2008-12 INTERIOR ROCKINGHAM [NWS forecast zone]: deaths=0, injuries=0, damage=$1,620,000 (Ice Storm)
   NH-2008-12 MERRIMACK [NWS forecast zone]: deaths=0, injuries=0, damage=$1,580,000 (Ice Storm)
   NH-PROC-2007-04-16 HILLSBOROUGH [county/county-equivalent]: deaths=0, injuries=0, damage=$1,500,000 (Flood)
-  NH-PROC-2007-04-16 CARROLL [county/county-equivalent]: deaths=0, injuries=0, damage=$1,200,000 (Flood)
-  NH-PROC-2006-05-15 STRAFFORD [county/county-equivalent]: deaths=0, injuries=0, damage=$1,100,000 (Flood)
-  NH-PROC-2005-10-09 MERRIMACK [NWS forecast zone]: deaths=0, injuries=0, damage=$1,010,000 (Flood)
-  NH-PROC-2005-10-09 BELKNAP [NWS forecast zone]: deaths=0, injuries=0, damage=$1,000,000 (Flood)
-  NH-PROC-2007-04-16 MERRIMACK [county/county-equivalent]: deaths=0, injuries=0, damage=$1,000,000 (Flood)
-  NH-PROC-2007-04-16 ROCKINGHAM [county/county-equivalent]: deaths=0, injuries=0, damage=$1,000,000 (Flood)
-  Showing the 25 highest-consequence areas; all 77 are retained in /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 90 are retained in /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/eo_storm_severity_summary.csv.tmp.
 
-NH: 16 actions, 64 federal declarations; 1990-present official Secretary of State registry; older non-ADA PDFs may require OCR. Weather emergencies declared without an executive order are added by hand from news coverage (NH-PROC ids). Four federal declarations that Governor Sununu's own request letters say had no state declaration (DR-4624, DR-4693, DR-4740, DR-4771) are shown with that statement instead of as gaps (no_state_declaration.csv). No dated state declaration has been found for the 2001 to 2005 snowstorms (EM-3166, EM-3177, EM-3193, EM-3207, EM-3208, EM-3211), the September 2008 floods (DR-1799), the 2011 storms (DR-4006, Irene DR-4026 and EM-3333, the October snowstorm DR-4049 and EM-3344), the May 2012 Cheshire County floods (DR-4065) or the 2017 to 2026 storms (DR-4316, DR-4329, DR-4370, DR-4371, DR-4457, DR-4622, DR-4761, DR-4812, DR-4947); FERC's report on the October 2011 snowstorm lists New Hampshire among the states that declared, but its source for that is Governor Lynch's request to FEMA, not a state order, and the 1990 to 1999 gaps have not been searched.; this run read the Internet Archive copy from 2025-11-15 (the live registry refused this runner); plus 5 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
+NH: 19 actions, 64 federal declarations; 1990-present official Secretary of State registry; older non-ADA PDFs may require OCR. Weather emergencies declared without an executive order are added by hand from news coverage (NH-PROC ids). The Department of Safety's emergency notices for fuel deliveries and utility repairs, signed by the Commissioner of Safety as the Governor's designee, come from FMCSA's copies (fmcsa_declarations.csv); its notice of March 14, 2017 for the heavy snow storm matches DR-4316. Governor Lynch's state of emergency for Hurricane Irene (EM-3333, DR-4026) is dated by CNN's report of August 27, 2011, which gives no signing day. The August 19, 1991 state of emergency for Hurricane Bob (DR-917), called while State Senator Edward Dupont was acting for Governor Gregg, is dated by the Hampton Union of August 23, 1991, whose sentence does not say who called it. Four federal declarations that Governor Sununu's own request letters say had no state declaration (DR-4624, DR-4693, DR-4740, DR-4771) are shown with that statement instead of as gaps (no_state_declaration.csv). No dated state declaration has been found for the 2001 to 2005 snowstorms (EM-3166, EM-3177, EM-3193, EM-3207, EM-3208, EM-3211), the September 2008 floods (DR-1799), the 2011 storms (DR-4006, the October snowstorm DR-4049 and EM-3344), the May 2012 Cheshire County floods (DR-4065) or the 2017 to 2026 storms (DR-4329, DR-4370, DR-4371, DR-4457, DR-4622, DR-4761, DR-4812, DR-4947); FERC's report on the October 2011 snowstorm lists New Hampshire among the states that declared, but its source for that is Governor Lynch's request to FEMA, not a state order, and the 1990 to 1999 gaps have been searched only in part.; this run read the Internet Archive copy from 2025-11-15 (the live registry refused this runner); plus 6 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
 New Jersey adapter: collecting executive orders (1962-present, structured from 1990)...
   running: /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/disaster-data/disaster-data/plus/new-jersey/nj_eo_scraper.py --actions-out /home/runner/work/disaster-data/disaster-data/plus/new-jersey/nj_emergency_actions_all.csv --relationships-out /home/runner/work/disaster-data/disaster-data/plus/new-jersey/nj_order_relationships.csv --join-out /home/runner/work/disaster-data/disaster-data/plus/new-jersey/declarations_for_join.csv
 New Jersey scraper: discovering administration pages...
   found 14 administration page(s)
   parsing Sherrill [057sherrill] (https://www.nj.gov/infobank/eo/057sherrill/approved/eo_archive.shtml)
-    29 order(s) found
+    32 order(s) found
   parsing Murphy [056murphy] (https://www.nj.gov/infobank/eo/056murphy/approved/eo_archive.shtml)
     415 order(s) found
   parsing Christie [055christie] (https://www.nj.gov/infobank/eo/055christie/index.shtml)
@@ -1791,15 +1785,17 @@ New Jersey scraper: fetching document text for classification (this is the slow 
   2 order(s) linked to another order's document were given the one headed with their own number.
   Described 43 untitled weather order(s) with the weather clause from their own text.
 New Jersey scraper: extracting order relationships...
-  416 relationship(s) extracted (after global dedup)
+  417 relationship(s) extracted (after global dedup)
 
-Done. 1260 total order(s), 175 weather-related, 86 original declarations written to the join file (excludes extensions, amendments, terminations, administrative orders, and undated rows).
+Done. 1263 total order(s), 177 weather-related, 88 original declarations written to the join file (excludes extensions, amendments, terminations, administrative orders, and undated rows).
 
 New Jersey adapter: coverage = 1990-present provisional structured coverage; 1962-1989 selectively represented; plus Acting Governor Codey's Executive Order 28 (April 2005 flooding) added by hand (manual_declarations.csv), since the order index the scraper reads does not reach his 2004-2006 orders; no state declaration has been found for the December 19 to 20, 2009 snowstorm (DR-1873), the remnants of Tropical Storm Lee in September 2011 (DR-4039), the June 30, 2012 derecho (DR-4070) or the June 23, 2015 storm (DR-4231): the executive order index lists no weather order for any of them (Corzine's 160, Nor'Ida, then 161 on December 22, 2009; Christie's 73, Irene, then 80, the October 2011 snowstorm; none in June or July 2012 or 2015)
 NJ: nj_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 163 blank and 0 garbled field set(s)
 NJ: nj_order_relationships.csv: kept 1 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 NJ: nj_emergency_actions_all.csv: left off 5 declaration(s) signed before 1970
 Applied 115 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/new-jersey/hazard_overrides.csv
+NJ-SHERRILL-EO-32: no matching storm events found in the date window.
+NJ-SHERRILL-EO-31: no matching storm events found in the date window.
 NJ-SHERRILL-EO-25: no matching storm events found in the date window.
 NJ-SHERRILL-EO-18: searching around the reviewed event date 2026-04-19 (signed 2026-05-20)
 NJ-SHERRILL-EO-18: no matching storm events found in the date window.
@@ -1850,12 +1846,12 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/new-jersey/eo_storm_severity_summary.csv.tmp.
 
-NJ: 84 actions, 59 federal declarations; 1990-present provisional structured coverage; 1962-1989 selectively represented; plus Acting Governor Codey's Executive Order 28 (April 2005 flooding) added by hand, since the order index the scraper reads does not reach his 2004-2006 orders; no state declaration has been found for the December 19 to 20, 2009 snowstorm (DR-1873), the remnants of Tropical Storm Lee in September 2011 (DR-4039), the June 30, 2012 derecho (DR-4070) or the June 23, 2015 storm (DR-4231): the executive order index lists no weather order for any of them (Corzine's 160, Nor'Ida, then 161 on December 22, 2009; Christie's 73, Irene, then 80, the October 2011 snowstorm; none in June or July 2012 or 2015)
+NJ: 86 actions, 59 federal declarations; 1990-present provisional structured coverage; 1962-1989 selectively represented; plus Acting Governor Codey's Executive Order 28 (April 2005 flooding) added by hand, since the order index the scraper reads does not reach his 2004-2006 orders; no state declaration has been found for the December 19 to 20, 2009 snowstorm (DR-1873), the remnants of Tropical Storm Lee in September 2011 (DR-4039), the June 30, 2012 derecho (DR-4070) or the June 23, 2015 storm (DR-4231): the executive order index lists no weather order for any of them (Corzine's 160, Nor'Ida, then 161 on December 22, 2009; Christie's 73, Irene, then 80, the October 2011 snowstorm; none in June or July 2012 or 2015)
 New Mexico: 1298 actions scraped, 1256 read via OCR (1298 from earlier runs), 0 still image-only with no usable text.
 
 NM: nm_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 1 garbled field set(s)
 NM: nm_order_relationships.csv: kept 7 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-Applied 26 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/new-mexico/hazard_overrides.csv
+Applied 28 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/new-mexico/hazard_overrides.csv
 NM-2026-159: no matching storm events found in the date window.
 NM-2026-158: no matching storm events found in the date window.
 NM-2026-077: no matching storm events found in the date window.
@@ -1874,6 +1870,7 @@ NM-2020-033: searching around the reviewed event date 2019-10-01 (signed 2020-05
 NM-2020-032: no matching storm events found in the date window.
 NM-2019-009: searching around the reviewed event date 2019-03-13 (signed 2019-04-22)
 NM-2019-008: searching around the reviewed event date 2018-12-28 (signed 2019-04-22)
+NM-SOE-2004-05-04: searching around the reviewed event date 2004-04-02 (signed 2004-05-04)
 NM-SOE-2007-03-25: searching around the reviewed event date 2007-03-23 (signed 2007-03-25)
 NM-SOE-2008-08-11: searching around the reviewed event date 2008-07-27 (signed 2008-08-11)
 NM-SOE-2011-02-03: searching around the reviewed event date 2011-02-01 (signed 2011-02-03)
@@ -1882,8 +1879,8 @@ NM-EO-2013-031: searching around the reviewed event date 2013-09-09 (signed 2013
 NM-EO-2014-015: searching around the reviewed event date 2014-09-15 (signed 2014-09-24)
 
 3 declaration(s) were excluded entirely via a reviewed override (non-weather, dropped before matching): NM-2025-373, NM-2023-142, NM-2020-066
-Wrote 1113 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/new-mexico/eo_storm_matches.csv.tmp
-Wrote severity summary (676 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/new-mexico/eo_storm_severity_summary.csv.tmp
+Wrote 1118 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/new-mexico/eo_storm_matches.csv.tmp
+Wrote severity summary (680 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/new-mexico/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   NM-2025-249 LINCOLN [county/county-equivalent]: deaths=3, injuries=0, damage=$50,050,000 (Debris Flow, Flash Flood)
@@ -1909,29 +1906,29 @@ Areas with reported deaths, injuries, or damage:
   NM-2020-077 SIERRA [county/county-equivalent]: deaths=0, injuries=0, damage=$2,400,000 (Flash Flood)
   NM-2020-078 SIERRA [county/county-equivalent]: deaths=0, injuries=0, damage=$2,400,000 (Flash Flood)
   NM-2020-079 SIERRA [county/county-equivalent]: deaths=0, injuries=0, damage=$2,400,000 (Flash Flood)
-  NM-2024-108 BERNALILLO [county/county-equivalent]: deaths=0, injuries=0, damage=$2,000,000 (Flash Flood)
-  NM-2024-109 BERNALILLO [county/county-equivalent]: deaths=0, injuries=0, damage=$2,000,000 (Flash Flood)
-  Showing the 25 highest-consequence areas; all 109 are retained in /home/runner/work/disaster-data/disaster-data/plus/new-mexico/eo_storm_severity_summary.csv.tmp.
+  NM-SOE-2004-05-04 EDDY [county/county-equivalent]: deaths=0, injuries=0, damage=$2,100,000 (Flash Flood)
+  NM-SOE-2000-05-08 LINCOLN [county/county-equivalent]: deaths=0, injuries=0, damage=$2,000,000 (Wildfire)
+  Showing the 25 highest-consequence areas; all 111 are retained in /home/runner/work/disaster-data/disaster-data/plus/new-mexico/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/new-mexico/eo_storm_severity_summary.csv.tmp.
 
-NM: 58 actions, 128 federal declarations; 2000-present: current-Governor index from January 2019 (many migrated document links are unavailable and are disclosed record-by-record), plus 11 weather declarations added by hand by Governors Richardson (2006-2010) and Martinez (2011-2014), from executive orders reprinted in the press, the Martinez-era executive order list as captured by the End of Term web archive in 2016, and dated news coverage. Executive Order 2012-018, a statewide emergency for flood potential after wildfires signed four days before the June 2012 flooding, is counted for DR-4079 because it names the flood hazard and was in force when the flooding began. No state declaration was found for DR-1329 and EM-3154 (Cerro Grande Fire, May 2000) or DR-1514 (April 2004 storms and flooding); plus 1 weather declaration from FMCSA's archive of state emergency declarations (2017-present)
+NM: 60 actions, 128 federal declarations; 2000-present: current-Governor index from January 2019 (many migrated document links are unavailable and are disclosed record-by-record), plus 13 weather declarations added by hand by Governors Johnson (2000), Richardson (2004-2010) and Martinez (2011-2014), from executive orders reprinted in the press, the Martinez-era executive order list as captured by the End of Term web archive in 2016, and dated news coverage; Governor Johnson's state of emergency for the May 2000 wildfires, among them the Cerro Grande Fire (DR-1329, EM-3154), is dated by an Associated Press report of Tuesday, May 9, 2000 that says he declared it Monday; the April 2004 storms and flooding (DR-1514) are matched by Richardson's declaration making four counties eligible for state disaster assistance, dated by a May 4, 2004 report that gives no signing day. Executive Order 2012-018, a statewide emergency for flood potential after wildfires signed four days before the June 2012 flooding, is counted for DR-4079 because it names the flood hazard and was in force when the flooding began; plus 1 weather declaration from FMCSA's archive of state emergency declarations (2017-present)
 New York adapter: collecting executive orders...
   running: /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/disaster-data/disaster-data/plus/new-york/ny_eo_scraper.py --actions-out /home/runner/work/disaster-data/disaster-data/plus/new-york/ny_emergency_actions_all.csv --relationships-out /home/runner/work/disaster-data/disaster-data/plus/new-york/ny_order_relationships.csv --join-out /home/runner/work/disaster-data/disaster-data/plus/new-york/declarations_for_join.csv
 New York scraper: collecting current executive orders...
     current page 1: 100 row(s), 100 new
     current page 2: 100 row(s), 100 new
-    current page 3: 38 row(s), 38 new
+    current page 3: 39 row(s), 39 new
 New York scraper: collecting selected prior orders...
     selected prior: 97 row(s)
 New York scraper: fetching linked documents...
-    fetched 50/335
-    fetched 100/335
-    fetched 150/335
-    fetched 200/335
-    fetched 250/335
-    fetched 300/335
-Done. 335 total row(s): 238 complete current, 97 selected prior; 52 weather-related; 28 written to join file.
+    fetched 50/336
+    fetched 100/336
+    fetched 150/336
+    fetched 200/336
+    fetched 250/336
+    fetched 300/336
+Done. 336 total row(s): 239 complete current, 97 selected prior; 53 weather-related; 29 written to join file.
 
 New York adapter: coverage = 2000-present: comprehensive Governor archive from August 24, 2021, and selected earlier orders still in force from the Past Executive Orders page; plus 49 weather disaster orders added by hand: 9 Pataki orders (2000-2006), 1 Spitzer order (2007) and 5 Paterson orders (2008-2010) from 9 NYCRR Parts 5, 6 and 7, and 34 Cuomo orders, 29 of them (2011-2019) from 9 NYCRR Part 8 and 5 (2017-2020) from the New York State Register (manual_declarations.csv). Every federal declaration from 2011 on has a matching state order. No state order is kept for 13 federal declarations from 2000-2010: DR-1335, EM-3173, DR-1486, EM-3195, DR-1534, DR-1564, DR-1565 and DR-1670 (Pataki, 2000-2006); DR-1692, DR-1710 and DR-1724 (Spitzer, 2007); DR-1869 and DR-1957 (Paterson, 2009-2010). 9 NYCRR Parts 5, 6 and 7 print these governors' executive orders and were read in full; none declares a disaster for any of the 13, so the state appears to have relied on the federal declaration alone. Four more match only by date, to orders for other storms: DR-1899 (the March 2010 nor'easter) to 9 NYCRR 7.37 (February 24-26, 2010), DR-1943 (the September 16, 2010 storms) to 7.40 (September 29 to October 1, 2010), and DR-4031 and EM-3341 (Tropical Storm Lee, September 2011) to 8.17 (Hurricane Irene).
 Applied 63 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/new-york/hazard_overrides.csv
@@ -1948,6 +1945,9 @@ NY-ANDREWMCUOMO-EO-41: no matching storm events found in the date window.
 NY-ANDREWMCUOMO-EO-137: no matching storm events found in the date window.
 
 1 declaration(s) were excluded entirely via a reviewed override (non-weather, dropped before matching): NY-KATHYHOCHUL-EO-62
+
+1 declaration(s) had no recognized hazard keyword in their description and were skipped (no NCEI search attempted): NY-KATHYHOCHUL-EO-66
+Re-run with --unmatched-hazard-policy all if these should instead be matched against every event type - but check their real titles first; that setting is what previously let unrelated NCEI events flood the severity summary for generically-titled declarations.
 Wrote 5239 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/new-york/eo_storm_matches.csv.tmp
 Wrote severity summary (2753 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/new-york/eo_storm_severity_summary.csv.tmp
 
@@ -1981,7 +1981,7 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/new-york/eo_storm_severity_summary.csv.tmp.
 
-NY: 76 actions, 118 federal declarations; 2000-present: comprehensive Governor archive from August 24, 2021, and selected earlier orders still in force from the Past Executive Orders page; plus 49 weather disaster orders added by hand: 9 Pataki orders (2000-2006), 1 Spitzer order (2007) and 5 Paterson orders (2008-2010) from 9 NYCRR Parts 5, 6 and 7, and 34 Cuomo orders, 29 of them (2011-2019) from 9 NYCRR Part 8 and 5 (2017-2020) from the New York State Register. Every federal declaration from 2011 on has a matching state order. No state order is kept for 13 federal declarations from 2000-2010: DR-1335, EM-3173, DR-1486, EM-3195, DR-1534, DR-1564, DR-1565 and DR-1670 (Pataki, 2000-2006); DR-1692, DR-1710 and DR-1724 (Spitzer, 2007); DR-1869 and DR-1957 (Paterson, 2009-2010). 9 NYCRR Parts 5, 6 and 7 print these governors' executive orders and were read in full; none declares a disaster for any of the 13, so the state appears to have relied on the federal declaration alone. Four more match only by date, to orders for other storms: DR-1899 (the March 2010 nor'easter) to 9 NYCRR 7.37 (February 24-26, 2010), DR-1943 (the September 16, 2010 storms) to 7.40 (September 29 to October 1, 2010), and DR-4031 and EM-3341 (Tropical Storm Lee, September 2011) to 8.17 (Hurricane Irene)
+NY: 77 actions, 118 federal declarations; 2000-present: comprehensive Governor archive from August 24, 2021, and selected earlier orders still in force from the Past Executive Orders page; plus 49 weather disaster orders added by hand: 9 Pataki orders (2000-2006), 1 Spitzer order (2007) and 5 Paterson orders (2008-2010) from 9 NYCRR Parts 5, 6 and 7, and 34 Cuomo orders, 29 of them (2011-2019) from 9 NYCRR Part 8 and 5 (2017-2020) from the New York State Register. Every federal declaration from 2011 on has a matching state order. No state order is kept for 13 federal declarations from 2000-2010: DR-1335, EM-3173, DR-1486, EM-3195, DR-1534, DR-1564, DR-1565 and DR-1670 (Pataki, 2000-2006); DR-1692, DR-1710 and DR-1724 (Spitzer, 2007); DR-1869 and DR-1957 (Paterson, 2009-2010). 9 NYCRR Parts 5, 6 and 7 print these governors' executive orders and were read in full; none declares a disaster for any of the 13, so the state appears to have relied on the federal declaration alone. Four more match only by date, to orders for other storms: DR-1899 (the March 2010 nor'easter) to 9 NYCRR 7.37 (February 24-26, 2010), DR-1943 (the September 16, 2010 storms) to 7.40 (September 29 to October 1, 2010), and DR-4031 and EM-3341 (Tropical Storm Lee, September 2011) to 8.17 (Hurricane Irene)
 North Carolina adapter: collecting official Executive Orders...
   running: /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/disaster-data/disaster-data/plus/north-carolina/nc_eo_scraper.py --actions-out /home/runner/work/disaster-data/disaster-data/plus/north-carolina/nc_emergency_actions_all.csv --relationships-out /home/runner/work/disaster-data/disaster-data/plus/north-carolina/nc_order_relationships.csv --join-out /home/runner/work/disaster-data/disaster-data/plus/north-carolina/declarations_for_join.csv
 North Carolina scraper: walking official Executive Orders archive...
@@ -2018,10 +2018,10 @@ North Carolina scraper: enriching official detail records...
     enriched 350/358
 Done. 358 canonical order(s); 438 relationship(s); 56 original weather declaration(s) written to join file.
 
-North Carolina adapter: coverage = 2000-present: the Governor's executive order archive from January 2017, plus 2000-2016 weather declarations (Hunt, Easley, Perdue and McCrory) added by hand from the State Archives of North Carolina's executive orders and Governor's press releases and dated news coverage; declarations for the February 2003 ice storm and the late July 2013 mountain floods have not been found, and some 2000-2016 orders that do not name their hazard are not listed
+North Carolina adapter: coverage = 2000-present: the Governor's executive order archive from January 2017, plus 2000-2016 weather declarations (Hunt, Easley, Perdue and McCrory) added by hand from the State Archives of North Carolina's executive orders and Governor's press releases and dated news coverage; Governor Easley's state of emergency for the February 16, 2003 storm is dated by the Daily Tar Heel's report of February 17, which gives no day, and DR-1457 (the February 27 to 28, 2003 ice storm) matches it only by date; declarations for that ice storm itself and the late July 2013 mountain floods have not been found, and some 2000-2016 orders that do not name their hazard are not listed
 NC: nc_emergency_actions_all.csv: kept 2 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 NC: nc_order_relationships.csv: kept 1 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-Applied 58 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/north-carolina/hazard_overrides.csv
+Applied 60 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/north-carolina/hazard_overrides.csv
 NC-ROYCOOPER-EO-9: searching around the reviewed event date 2017-05-30 (signed 2017-06-16)
 NC-ROYCOOPER-EO-15: searching around the reviewed event date 2016-09-21 (signed 2017-08-16)
 NC-ROYCOOPER-EO-28: searching around the reviewed event date 2017-05-05 (signed 2017-11-15)
@@ -2039,15 +2039,15 @@ NC-ROYCOOPER-EO-308: searching around the reviewed event date 2024-05-08 (signed
 NC-ROYCOOPER-EO-309: no matching storm events found in the date window.
 NC-ROYCOOPER-EO-310: searching around the reviewed event date 2024-05-18 (signed 2024-07-01)
 NC-ROYCOOPER-EO-321: searching around the reviewed event date 2024-09-16 (signed 2024-10-16)
+NC-JOSHSTEIN-EO-41: searching around the reviewed event date 2026-09-24 (signed 2026-10-22)
+NC-JOSHSTEIN-EO-41: no matching storm events found in the date window.
+NC-SOE-2003-02-17: searching around the reviewed event date 2003-02-16 (signed 2003-02-17)
 NC-SOE-2004-06-04: searching around the reviewed event date 2004-01-26 (signed 2004-06-04)
 NC-PATMCCRORY-EO-16: searching around the reviewed event date 2013-06-13 (signed 2013-07-11)
 NC-PATMCCRORY-EO-17: searching around the reviewed event date 2013-06-30 (signed 2013-07-16)
 NC-PATMCCRORY-EO-51: searching around the reviewed event date 2014-02-12 (signed 2014-04-29)
-
-1 declaration(s) had no recognized hazard keyword in their description and were skipped (no NCEI search attempted): NC-JOSHSTEIN-EO-41
-Re-run with --unmatched-hazard-policy all if these should instead be matched against every event type - but check their real titles first; that setting is what previously let unrelated NCEI events flood the severity summary for generically-titled declarations.
-Wrote 5679 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/north-carolina/eo_storm_matches.csv.tmp
-Wrote severity summary (3481 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/north-carolina/eo_storm_severity_summary.csv.tmp
+Wrote 5745 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/north-carolina/eo_storm_matches.csv.tmp
+Wrote severity summary (3542 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/north-carolina/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   NC-ROYCOOPER-EO-315 BUNCOMBE [county/county-equivalent]: deaths=37, injuries=0, damage=$601,101,000 (Debris Flow, Flash Flood, Flood)
@@ -2079,7 +2079,7 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/north-carolina/eo_storm_severity_summary.csv.tmp.
 
-NC: 83 actions, 85 federal declarations; 2000-present: the Governor's executive order archive from January 2017, plus 2000-2016 weather declarations (Hunt, Easley, Perdue and McCrory) added by hand from the State Archives of North Carolina's executive orders and Governor's press releases and dated news coverage; declarations for the February 2003 ice storm and the late July 2013 mountain floods have not been found, and some 2000-2016 orders that do not name their hazard are not listed
+NC: 84 actions, 85 federal declarations; 2000-present: the Governor's executive order archive from January 2017, plus 2000-2016 weather declarations (Hunt, Easley, Perdue and McCrory) added by hand from the State Archives of North Carolina's executive orders and Governor's press releases and dated news coverage; Governor Easley's state of emergency for the February 16, 2003 storm is dated by the Daily Tar Heel's report of February 17, which gives no day, and DR-1457 (the February 27 to 28, 2003 ice storm) matches it only by date; declarations for that ice storm itself and the late July 2013 mountain floods have not been found, and some 2000-2016 orders that do not name their hazard are not listed
 North Dakota: 311 orders scraped, 58 written as declarations (24 unnumbered 2000-2016 archive entries).
 
 Applied 11 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/north-dakota/hazard_overrides.csv
@@ -2111,8 +2111,8 @@ ND-ARCHIVE-2011-01-21: no matching storm events found in the date window.
 ND-ARCHIVE-2011-01-11: no matching storm events found in the date window.
 ND-EO-2025-06: searching around the reviewed event date 2025-08-07 (signed 2025-09-02)
 ND-SOE-2009-03-16: no matching storm events found in the date window.
-Wrote 1747 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/north-dakota/eo_storm_matches.csv.tmp
-Wrote severity summary (881 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/north-dakota/eo_storm_severity_summary.csv.tmp
+Wrote 1787 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/north-dakota/eo_storm_matches.csv.tmp
+Wrote severity summary (908 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/north-dakota/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   ND-EO-2025-05 CASS [county/county-equivalent]: deaths=3, injuries=0, damage=$0 (Flash Flood, Hail, Thunderstorm Wind, Tornado)
@@ -2120,6 +2120,8 @@ Areas with reported deaths, injuries, or damage:
   ND-SOE-2007-08-27 GRAND FORKS [county/county-equivalent]: deaths=1, injuries=18, damage=$52,000,000 (Hail, Tornado)
   ND-EO-2022-09 LA MOURE [NWS forecast zone]: deaths=1, injuries=1, damage=$75,000 (Blizzard, High Wind)
   ND-ARCHIVE-2011-05-03 HETTINGER [NWS forecast zone]: deaths=1, injuries=1, damage=$35,000 (Blizzard)
+  ND-SOE-2006-03-30 CASS [county/county-equivalent]: deaths=1, injuries=0, damage=$1,340,000 (Flood)
+  ND-SOE-2006-03-30 GRAND FORKS [county/county-equivalent]: deaths=1, injuries=0, damage=$887,000 (Flood)
   ND-ARCHIVE-2011-03-11 SIOUX [NWS forecast zone]: deaths=0, injuries=7, damage=$15,000 (High Wind)
   ND-EO-2025-05 BURLEIGH [county/county-equivalent]: deaths=0, injuries=1, damage=$5,109,000 (Thunderstorm Wind)
   ND-ARCHIVE-2011-04-29 WARD [county/county-equivalent]: deaths=0, injuries=0, damage=$100,000,000 (Flood)
@@ -2138,13 +2140,11 @@ Areas with reported deaths, injuries, or damage:
   ND-EO-2022-04 BOTTINEAU [NWS forecast zone]: deaths=0, injuries=0, damage=$3,000,000 (Blizzard)
   ND-EO-2022-04 WARD [NWS forecast zone]: deaths=0, injuries=0, damage=$3,000,000 (Blizzard)
   ND-EO-2022-04 MCKENZIE [NWS forecast zone]: deaths=0, injuries=0, damage=$3,000,000 (Blizzard)
-  ND-EO-2022-04 MCLEAN [NWS forecast zone]: deaths=0, injuries=0, damage=$3,000,000 (Blizzard)
-  ND-SOE-2010-01-26 MCINTOSH [NWS forecast zone]: deaths=0, injuries=0, damage=$2,300,000 (Blizzard)
-  Showing the 25 highest-consequence areas; all 159 are retained in /home/runner/work/disaster-data/disaster-data/plus/north-dakota/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 174 are retained in /home/runner/work/disaster-data/disaster-data/plus/north-dakota/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/north-dakota/eo_storm_severity_summary.csv.tmp.
 
-ND: 63 actions, 76 federal declarations; 2000-present: the Governor's executive order archive, with Dalrymple's orders read by date and title from December 2010 and numbered orders from 2017, plus the current-EOs page (dates confirmed per order against news releases); Schafer's and Hoeven's 2000-2010 orders are not on the archive, so Hoeven's March 2004 and March 2009 flood emergencies, June 2005 storm emergency, August 2007 Northwood tornado emergency and January 2010 snow emergency order are added by hand from dated news reports and the Governor's release, and his other orders and undated 2024-2026 orders are still to be backfilled. Orders signed weeks after the storm they declare (2020-41, 2021-14, 2022-09, 2025-06) are compared on the storm's first day, as the Governor's release for each states. Federal declarations since 2000 with no state record yet: DR-1334, DR-1353, DR-1376, DR-1431, DR-1483, EM-3196, DR-1616, DR-1621, DR-1645, DR-1713, DR-1725, DR-1907, EM-3309, DR-1901
+ND: 65 actions, 76 federal declarations; 2000-present: the Governor's executive order archive, with Dalrymple's orders read by date and title from December 2010 and numbered orders from 2017, plus the current-EOs page (dates confirmed per order against news releases); Schafer's and Hoeven's 2000-2010 orders are not on the archive, so Hoeven's March 2004, March 2006 and March 2009 flood emergencies, June 2005 storm emergency, November 2005 snow emergency for the southeast, August 2007 Northwood tornado emergency and January 2010 snow emergency order are added by hand from dated news reports, FEMA's daily situation reports and the Governor's release, and his other orders and undated 2024-2026 orders are still to be backfilled. Orders signed weeks after the storm they declare (2020-41, 2021-14, 2022-09, 2025-06) are compared on the storm's first day, as the Governor's release for each states. Federal declarations since 2000 with no state record yet: DR-1334, DR-1353, DR-1376, DR-1431, DR-1483, EM-3196, DR-1616, DR-1713, DR-1725, DR-1907, EM-3309, DR-1901
 warning: Ohio bulletin feed answered 406; retrying with Accept: */*
 warning: Ohio bulletin feed answered 406; retrying with Accept: */*
 could not fetch Ohio GovDelivery bulletin feed: 406 Client Error: Not Acceptable for url: https://content.govdelivery.com/accounts/OHIOGOVERNOR/bulletins.rss
@@ -2241,10 +2241,10 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/oklahoma/eo_storm_severity_summary.csv.tmp.
 
 OK: 76 actions, 260 federal declarations; 2000-present: Oklahoma Emergency Management's emergencies-and-disasters archive from 2016 (a proxy for the robots-blocked SOS EO index), with governor declarations back to 2006 reviewed by hand from OEM event pages and the Governor's releases, and disaster emergency orders added by hand from Oklahoma Administrative Code Title 1 (Executive Orders): 2000-2008, plus 2015-55, 2022-8, 2024-7 and its amendment 2024-7C, which added the counties hit by the May 2024 storms; plus 4 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
-Oregon signing dates: 47 from confirmed_signing_dates.csv; 189 kept from earlier runs; 92 not found by OCR in the last four weeks, not retried yet; 61 of those undated, dated by when they were posted
+Oregon signing dates: 47 from confirmed_signing_dates.csv; 189 kept from earlier runs; 92 not found by OCR; 61 of those undated, dated by when they were posted
 
 OR: or_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 41 blank and 0 garbled field set(s)
-OR: or_order_relationships.csv: kept 109 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
+OR: or_order_relationships.csv: kept 14 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 Applied 152 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/oregon/hazard_overrides.csv
 OR-EO-26-25: no matching storm events found in the date window.
 OR-EO-26-22: no matching storm events found in the date window.
@@ -2582,20 +2582,16 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/south-carolina/eo_storm_severity_summary.csv.tmp.
 
 SC: 68 actions, 51 federal declarations; 1970-present from the official State Library collection (orders before 1970 left off), enriched from the 2017-present Governor archive; plus Executive Order 98-22 (Hurricane Bonnie, August 25, 1998), added by hand from the Statehouse's executive order archive because the library's copy is missing; no state declaration has been found for the August 1977 drought (EM-3047), the December 2005 ice storm (DR-1625) or the February 2020 storms (DR-4479)
-South Dakota: registry page load 1 listed no orders (67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly" content="True"> <meta name="MobileOpt'); trying again in 15s
-South Dakota: registry page load 2 listed no orders (67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly" content="True"> <meta name="MobileOpt'); trying again in 45s
+South Dakota: 434 orders scraped (330 from the 2000-2019 search), 90 written as declarations.
 
-WARNING: prior years not searched: South Dakota registry page has no form
-South Dakota: 0 orders parsed from the registry page: 67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly" content="True"> <meta name="MobileOpt'
-
-WARNING SD: Collection failed: South Dakota adapter: scrape failed (South Dakota: 0 orders parsed from the registry page: 67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly"...)
-Applied 79 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/south-dakota/hazard_overrides.csv
+Applied 80 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/south-dakota/hazard_overrides.csv
 SD-EO-2026-01: no matching storm events found in the date window.
+SD-EO-2026-12: no matching storm events found in the date window.
 SD-EO-2023-08: searching around the reviewed event date 2023-04-09 (signed 2023-06-02)
 SD-EO-2023-14: no matching storm events found in the date window.
 SD-EO-2020-27: no matching storm events found in the date window.
-SD-EO-2019-19: searching around the reviewed event date 2019-06-30 (signed 2019-08-13)
 SD-EO-2019-13: no matching storm events found in the date window.
+SD-EO-2019-19: searching around the reviewed event date 2019-06-30 (signed 2019-08-13)
 SD-EO-2019-28: searching around the reviewed event date 2019-09-10 (signed 2019-11-05)
 SD-EO-2018-06: searching around the reviewed event date 2018-05-17 (signed 2018-06-14)
 SD-EO-2017-03: searching around the reviewed event date 2016-12-24 (signed 2017-01-23)
@@ -2616,9 +2612,6 @@ SD-EO-2006-07: searching around the reviewed event date 2006-04-18 (signed 2006-
 SD-EO-2006-13: searching around the reviewed event date 2006-07-06 (signed 2006-12-05)
 
 4 declaration(s) were excluded entirely via a reviewed override (non-weather, dropped before matching): SD-EO-2026-10, SD-EO-2025-03, SD-EO-2022-11, SD-EO-2010-29
-
-1 declaration(s) had no recognized hazard keyword in their description and were skipped (no NCEI search attempted): SD-EO-2026-12
-Re-run with --unmatched-hazard-policy all if these should instead be matched against every event type - but check their real titles first; that setting is what previously let unrelated NCEI events flood the severity summary for generically-titled declarations.
 Wrote 4515 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/south-dakota/eo_storm_matches.csv.tmp
 Wrote severity summary (2101 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/south-dakota/eo_storm_severity_summary.csv.tmp
 
@@ -2652,7 +2645,7 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/south-dakota/eo_storm_severity_summary.csv.tmp.
 
-SD: 86 actions, 98 federal declarations; 2000-present SD Secretary of State executive order registry: 2020-present from its yearly tables and 2000-2019 through its prior-years search, with the hazard for each older order read from the signed copy; it lists no weather emergency declarations for 2000-2004, only waivers for hay and fuel hauling and fire-season orders, so no state declaration has been found for the April 2000 western winter storm (DR-1330), the spring 2001 floods and ice jams (DR-1375) or the May to June 2004 storms and floods (DR-1531); its 2005 orders before the November blizzard are not weather declarations either, and none has been found for the June 7 to 8, 2005 storms (DR-1596); Collection failed: South Dakota adapter: scrape failed (South Dakota: 0 orders parsed from the registry page: 67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly"...)
+SD: 86 actions, 98 federal declarations; 2000-present SD Secretary of State executive order registry: 2020-present from its yearly tables and 2000-2019 through its prior-years search, with the hazard for each older order read from the signed copy; it lists no weather emergency declarations for 2000-2004, only waivers for hay and fuel hauling and fire-season orders, so no state declaration has been found for the April 2000 western winter storm (DR-1330), the spring 2001 floods and ice jams (DR-1375) or the May to June 2004 storms and floods (DR-1531); its 2005 orders before the November blizzard are not weather declarations either, and none has been found for the June 7 to 8, 2005 storms (DR-1596)
 Tennessee proclamations: 22 index rows over 2 page(s)
 Tennessee proclamations: 22 state of emergency title(s), 12 naming a weather hazard
 
@@ -2672,22 +2665,28 @@ TN-PHILBREDESEN-EO-53: no matching storm events found in the date window.
 TN-PHILBREDESEN-EO-57: no matching storm events found in the date window.
 TN-PHILBREDESEN-EO-65: no matching storm events found in the date window.
 TN-BILLHASLAM-EO-36: no matching storm events found in the date window.
-Wrote 3083 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/tennessee/eo_storm_matches.csv.tmp
-Wrote severity summary (1489 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/tennessee/eo_storm_severity_summary.csv.tmp
+Wrote 3723 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/tennessee/eo_storm_matches.csv.tmp
+Wrote severity summary (1695 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/tennessee/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
+  TN-SOE-2006-04-04 DYER [county/county-equivalent]: deaths=16, injuries=70, damage=$20,001,000 (Hail, Tornado)
   TN-SOE-2011-04-26 BRADLEY [county/county-equivalent]: deaths=9, injuries=201, damage=$23,855,000 (Hail, Thunderstorm Wind, Tornado)
   TN-SOE-2011-04-26 HAMILTON [county/county-equivalent]: deaths=9, injuries=100, damage=$21,360,000 (Hail, Thunderstorm Wind, Tornado)
   TN-BILLLEE-EO-105 UNICOI [county/county-equivalent]: deaths=9, injuries=0, damage=$9,800,000 (Flash Flood)
+  TN-SOE-2006-04-04 GIBSON [county/county-equivalent]: deaths=8, injuries=48, damage=$40,055,000 (Hail, Thunderstorm Wind, Tornado)
+  TN-SOE-2006-04-04 SUMNER [county/county-equivalent]: deaths=7, injuries=121, damage=$69,000,000 (Hail, Thunderstorm Wind, Tornado)
   TN-SOE-2011-04-26 GREENE [county/county-equivalent]: deaths=7, injuries=103, damage=$13,355,000 (Hail, Thunderstorm Wind, Tornado)
   TN-SOE-2025-04-02 MCNAIRY [county/county-equivalent]: deaths=5, injuries=14, damage=$11,015,000 (Thunderstorm Wind, Tornado)
+  TN-SOE-2021-03-29 DAVIDSON [county/county-equivalent]: deaths=5, injuries=0, damage=$20,000,000 (Flash Flood, Hail)
   TN-SOE-2023-12-11 MONTGOMERY [county/county-equivalent]: deaths=4, injuries=62, damage=$20,050,000 (Tornado)
   TN-SOE-2011-04-26 BLEDSOE [county/county-equivalent]: deaths=4, injuries=10, damage=$15,078,000 (Thunderstorm Wind, Tornado)
   TN-SOE-2024-01-13 SHELBY [NWS forecast zone]: deaths=4, injuries=0, damage=$0 (Extreme Cold/Wind Chill, Winter Storm)
   TN-SOE-2023-12-11 DAVIDSON [county/county-equivalent]: deaths=3, injuries=21, damage=$10,250,000 (Hail, Tornado)
   TN-BILLLEE-EO-94 LAKE [county/county-equivalent]: deaths=3, injuries=0, damage=$4,500,000 (Tornado)
+  TN-SOE-2006-04-04 WARREN [county/county-equivalent]: deaths=3, injuries=0, damage=$600,000 (Hail, Thunderstorm Wind, Tornado)
   TN-BILLHASLAM-EO-43 SHELBY [NWS forecast zone]: deaths=3, injuries=0, damage=$0 (Cold/Wind Chill, Winter Storm)
   TN-BILLHASLAM-EO-44 SHELBY [NWS forecast zone]: deaths=3, injuries=0, damage=$0 (Cold/Wind Chill, Winter Storm)
+  TN-SOE-2009-04-11 RUTHERFORD [county/county-equivalent]: deaths=2, injuries=58, damage=$100,085,000 (Hail, Thunderstorm Wind, Tornado)
   TN-SOE-2012-02-29 CUMBERLAND [county/county-equivalent]: deaths=2, injuries=7, damage=$1,000,000 (Hail, Tornado)
   TN-SOE-2025-04-02 FAYETTE [county/county-equivalent]: deaths=2, injuries=3, damage=$103,000 (Hail, Thunderstorm Wind, Tornado)
   TN-BILLLEE-EO-105 WASHINGTON [county/county-equivalent]: deaths=2, injuries=0, damage=$39,000,000 (Flash Flood)
@@ -2695,21 +2694,15 @@ Areas with reported deaths, injuries, or damage:
   TN-BILLLEE-EO-105 COCKE [county/county-equivalent]: deaths=2, injuries=0, damage=$24,300 (Flash Flood, Flood)
   TN-BILLHASLAM-EO-43 HENRY [NWS forecast zone]: deaths=2, injuries=0, damage=$0 (Cold/Wind Chill, Winter Storm, Winter Weather)
   TN-BILLHASLAM-EO-44 HENRY [NWS forecast zone]: deaths=2, injuries=0, damage=$0 (Cold/Wind Chill, Winter Storm, Winter Weather)
-  TN-BILLHASLAM-EO-61 POLK [county/county-equivalent]: deaths=2, injuries=0, damage=$0 (Thunderstorm Wind, Tornado)
-  TN-BILLLEE-EO-76 SHELBY [NWS forecast zone]: deaths=2, injuries=0, damage=$0 (Cold/Wind Chill, Heavy Snow, Winter Storm)
-  TN-SOE-2024-01-13 KNOX [NWS forecast zone]: deaths=2, injuries=0, damage=$0 (Heavy Snow, High Wind)
-  TN-BILLLEE-EO-105 GREENE [county/county-equivalent]: deaths=1, injuries=0, damage=$22,700,000 (Flash Flood, Flood)
-  TN-BILLLEE-EO-105 JOHNSON [county/county-equivalent]: deaths=1, injuries=0, damage=$6,500,000 (Flash Flood)
-  TN-SOE-2011-04-26 WASHINGTON [county/county-equivalent]: deaths=1, injuries=0, damage=$3,520,000 (Hail, Thunderstorm Wind, Tornado)
-  Showing the 25 highest-consequence areas; all 439 are retained in /home/runner/work/disaster-data/disaster-data/plus/tennessee/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 566 are retained in /home/runner/work/disaster-data/disaster-data/plus/tennessee/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/tennessee/eo_storm_severity_summary.csv.tmp.
 
-TN: 54 actions, 97 federal declarations; 2000-present: the Governor's executive orders from the Secretary of State catalog (through the University of Memphis mirror), the Governor's state of emergency proclamations from 2012, and declarations added by hand from TEMA reports, official announcements, order text and dated news coverage; most emergencies TEMA declared by activating the state emergency plan, without an order or proclamation, have no dated record yet. Under the Tennessee Emergency Management Plan, a signed executive order of the Governor, a state of emergency occurs automatically when TEMA activates at Level 3 or above; such an emergency is listed when a dated TEMA release shows Level 3 or a state of emergency for that event. Federal declarations since 2000 with no dated state record yet: DR-1331, DR-1387, DR-1408, DR-1441, DR-1456, DR-1464, DR-1482, DR-1568, DR-1634, DR-1839, DR-1851, DR-1856, DR-1937, DR-1965, DR-1978, DR-4005, DR-4189, DR-4541, DR-4550, DR-4601, DR-4712, DR-4701, DR-4729, DR-4735, DR-4742. DR-4541 and DR-4601 fell inside the Level 3 emergency already running for COVID-19, which is not counted as a declaration for those storms
+TN: 58 actions, 97 federal declarations; 2000-present: the Governor's executive orders from the Secretary of State catalog (through the University of Memphis mirror), the Governor's state of emergency proclamations from 2012, and declarations added by hand from TEMA reports, FEMA's daily situation reports, official announcements, order text and dated news coverage; most emergencies TEMA declared by activating the state emergency plan, without an order or proclamation, have no dated record yet. Under the Tennessee Emergency Management Plan, a signed executive order of the Governor, a state of emergency occurs automatically when TEMA activates at Level 3 or above; such an emergency is listed when a dated TEMA release, or FEMA's daily situation report of TEMA's activation, shows Level 3 or a state of emergency for that event. Federal declarations since 2000 with no dated state record yet: DR-1331, DR-1387, DR-1408, DR-1441, DR-1456, DR-1464, DR-1482, DR-1568, DR-1851, DR-1856, DR-1937, DR-1965, DR-1978, DR-4005, DR-4189, DR-4712, DR-4701, DR-4729, DR-4735, DR-4742. DR-4541 (April 12 to 13, 2020 tornadoes) and DR-4601 (March 25 to April 3, 2021 storms and flooding) count as matched only because the Level 3 state of emergency already running for COVID-19 was still in force: TEMA's release of April 24, 2020 says Tennessee remained in a State of Emergency, with the State Emergency Operations Center operating for COVID-19 and the Easter Sunday tornadoes, and its Flash Report #2 of March 29, 2021 gives the activation as Level 3, State of Emergency (COVID-19); DR-4550 (May 3 to 4, 2020 storms) counts only because that April 24, 2020 release falls within three weeks of it. FEMA's daily operations briefings of March 4 and April 3, 2023 show Tennessee's EOC only at Monitoring for the March 2023 storms (DR-4712, DR-4701)
 Texas: read 143 of 143 monthly archive pages (0 not read), 639 proclamation posts, 449 parsed (0 not read), 58 weather declarations.
 
 TX: tx_emergency_actions_all.csv: kept 3 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-Applied 47 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/texas/hazard_overrides.csv
+Applied 49 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/texas/hazard_overrides.csv
 TX-SOE-2000-03-29: searching around the reviewed event date 2000-03-28 (signed 2000-03-29)
 TX-SOE-2001-06-09: searching around the reviewed event date 2001-06-05 (signed 2001-06-09)
 TX-PROC-2001-10-03: searching around the reviewed event date 2001-08-28 (signed 2001-10-03)
@@ -2736,8 +2729,8 @@ TX-SOE-2011-09-06: searching around the reviewed event date 2011-08-30 (signed 2
 TX-SOE-2007-07-06: searching around the reviewed event date 2007-06-16 (signed 2007-07-06)
 
 1 declaration(s) were excluded entirely via a reviewed override (non-weather, dropped before matching): TX-PROCLAMATION-2015-05-15-governor_abbott_again_declares_state_of_disaster_in_texas_counties
-Wrote 10018 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/texas/eo_storm_matches.csv.tmp
-Wrote severity summary (5819 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/texas/eo_storm_severity_summary.csv.tmp
+Wrote 10179 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/texas/eo_storm_matches.csv.tmp
+Wrote severity summary (5971 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/texas/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   TX-SOE-2025-07-04 KERR [county/county-equivalent]: deaths=116, injuries=0, damage=$200,000,000 (Flash Flood)
@@ -2765,12 +2758,12 @@ Areas with reported deaths, injuries, or damage:
   TX-PROCLAMATION-2019-09-19-governor-abbott-declares-state-of-disaster-as-severe-weather-hits-texas JEFFERSON [county/county-equivalent]: deaths=3, injuries=0, damage=$300,000,000 (Flash Flood)
   TX-PROCLAMATION-2025-03-29-governor-abbott-issues-severe-storm-and-flooding-disaster-declaration-in-march-2025 HIDALGO [county/county-equivalent]: deaths=3, injuries=0, damage=$52,500,000 (Flash Flood, Flood, Thunderstorm Wind, Tornado)
   TX-SOE-2007-07-06 COOKE [county/county-equivalent]: deaths=3, injuries=0, damage=$28,000,000 (Flash Flood)
-  Showing the 25 highest-consequence areas; all 1471 are retained in /home/runner/work/disaster-data/disaster-data/plus/texas/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 1499 are retained in /home/runner/work/disaster-data/disaster-data/plus/texas/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/texas/eo_storm_severity_summary.csv.tmp.
 
-TX: 99 actions, 392 federal declarations; 2000-present: current-Governor proclamation archive from January 2015, plus 41 weather declarations added by hand: 2001-2014 proclamations from archived copies of the Governor's proclamation pages (governor.state.tx.us, via the Wayback Machine) and 2000, 2001, 2002, 2007, 2011, 2015 and 2025 declarations from dated news, National Guard and TDEM coverage. The December 2010 statewide wildfire proclamation, renewed month by month, is counted for DR-1999 through its dated April 15, 2011 renewal and for DR-4029 through the September 6, 2011 release saying it had been reissued nine times and was in force; DR-1730 (Tropical Storm Erin, August 2007) counts as matched only because the Hurricane Dean proclamation of August 17 falls within three weeks of it. No state declaration was found for DR-1356 (December 2000 ice storm), DR-1479 (Claudette, 2003) or DR-1658 (El Paso flooding, 2006)
-reused 455 document reading(s) from the previous refresh; read 109
+TX: 101 actions, 392 federal declarations; 2000-present: current-Governor proclamation archive from January 2015, plus 43 weather declarations added by hand: 2001-2014 proclamations from archived copies of the Governor's proclamation pages (governor.state.tx.us, via the Wayback Machine), two more dated from the Legislative Reference Library's governors' documents database (the July 15, 2003 Hurricane Claudette proclamation, DR-1479, which those pages do not list, and the August 24, 2006 fire-danger proclamation for 181 counties), and 2000, 2001, 2002, 2007, 2011, 2015 and 2025 declarations from dated news, National Guard and TDEM coverage. The December 2010 statewide wildfire proclamation, renewed month by month, is counted for DR-1999 through its dated April 15, 2011 renewal and for DR-4029 through the September 6, 2011 release saying it had been reissued nine times and was in force; DR-1730 (Tropical Storm Erin, August 2007) counts as matched only because the Hurricane Dean proclamation of August 17 falls within three weeks of it, and DR-1658 (El Paso flooding, July to August 2006) only because the August 24, 2006 fire-danger proclamation falls inside its incident period. No state declaration was found for DR-1356 (December 2000 ice storm)
+reused 479 document reading(s) from the previous refresh; read 85
 {"actions": 562, "declarations": 34, "relationships": 19, "overrides": 8, "review": 16}
 
 Applied 9 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/utah/hazard_overrides.csv
@@ -2863,10 +2856,12 @@ Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data
 VT: 12 actions, 62 federal declarations; 2000-present: structured Governor archive from 2017, plus 2011-2015 emergency orders from the Vermont Statutes appendix (3 V.S.A. App. ch. 20); orders from 2000-2010 were rescinded in 2015 and dropped from the current appendix, but the four still in force in 2011 (July 2000 and June 2002 floods, the April 2007 nor'easter, the December 2008 ice storm) are kept from the 2011-2014 editions. Plus 5 declarations added by hand from official announcements, order text and dated news coverage. No state emergency order was found for DR-1358, EM-3167, DR-1488, DR-1559, DR-1715, DR-1778, DR-1784, DR-1790 or DR-1951 (2000-2010; orders rescinded before 2011 are not published), nor for DR-4066, DR-4120, DR-4140, DR-4163, DR-4207 and DR-4232 (2012-2015), which are not among the orders in the statutes appendix, or for DR-4330, DR-4356, DR-4380 and EM-3567 (2017-2021), which are not in the Governor's numbered order list. For DR-4178 (April 2014), DR-4445 (April 2019), DR-4474 (October 2019), DR-4621 (July 2021) and DR-4695 (December 2022) the Governor's request letter says no gubernatorial State of Emergency was declared (no_state_declaration.csv); plus 1 weather declaration from FMCSA's archive of state emergency declarations (2017-present)
 Virginia adapter: collecting current-administration declarations...
   running: /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/disaster-data/disaster-data/plus/virginia/va_eo_scraper.py --raw-out /home/runner/work/disaster-data/disaster-data/plus/virginia/va_all_orders_raw.csv --all-out /home/runner/work/disaster-data/disaster-data/plus/virginia/va_emergency_declarations_all.csv --join-out /home/runner/work/disaster-data/disaster-data/plus/virginia/declarations_for_join.csv
-https://www.governor.virginia.gov/executive-actions/: parsed 56 order links
-Wrote 28 unique orders to /home/runner/work/disaster-data/disaster-data/plus/virginia/va_all_orders_raw.csv
-Wrote 1 emergency declarations to /home/runner/work/disaster-data/disaster-data/plus/virginia/va_emergency_declarations_all.csv
-Wrote 1 weather declarations to /home/runner/work/disaster-data/disaster-data/plus/virginia/declarations_for_join.csv (ready for eo_storm_join.py)
+https://www.governor.virginia.gov/executive-actions/: parsed 58 order links
+Wrote 29 unique orders to /home/runner/work/disaster-data/disaster-data/plus/virginia/va_all_orders_raw.csv
+Wrote 3 emergency declarations to /home/runner/work/disaster-data/disaster-data/plus/virginia/va_emergency_declarations_all.csv
+Wrote 3 weather declarations to /home/runner/work/disaster-data/disaster-data/plus/virginia/declarations_for_join.csv (ready for eo_storm_join.py)
+  EO-23: 2026-11-27 — Declaration of a State of Emergency Due to Severe Coastal Storm
+  EO-21: 2026-09-16 — Declaration of Emergency Due to Severe Drought Impacts on Farms and the Necessity of Hay Transportation Waivers
   EO-11: 2026-01-22 — Declaring State of Emergency Due to Winter Weather
 
 Virginia adapter: collecting historical declarations (2002-2026)...
@@ -2881,11 +2876,11 @@ Glenn Youngkin (2022-2026): fetched 72 of 72 items
 Wrote 590 archived records to /home/runner/work/disaster-data/disaster-data/plus/virginia/va_eo_archive_all.csv
 Wrote 123 emergency actions to /home/runner/work/disaster-data/disaster-data/plus/virginia/va_emergency_actions_2002_2026.csv
 Wrote 92 weather emergency actions to /home/runner/work/disaster-data/disaster-data/plus/virginia/va_weather_emergency_actions_2002_2026.csv
-Wrote 82 initial declarations to /home/runner/work/disaster-data/disaster-data/plus/virginia/declarations_for_join_2002_present.csv
+Wrote 84 initial declarations to /home/runner/work/disaster-data/disaster-data/plus/virginia/declarations_for_join_2002_present.csv
 
 Initial weather declarations by governor:
 governor
-Abigail D. Spanberger     1
+Abigail D. Spanberger     3
 Glenn Youngkin           11
 Mark R. Warner           17
 Ralph S. Northam         17
@@ -2908,6 +2903,8 @@ VA-KAINE-EO-64-2008: no matching storm events found in the date window.
 VA-MCAULIFFE-EO-53-2016: no matching storm events found in the date window.
 VA-NORTHAM-EO-5-2018: no matching storm events found in the date window.
 VA-NORTHAM-EO-46-2019: no matching storm events found in the date window.
+VA-SPANBERGER-EO-21-2026: no matching storm events found in the date window.
+VA-SPANBERGER-EO-23-2026: no matching storm events found in the date window.
 VA-GILMORE-EO-63-2000: searching around the reviewed event date 2000-01-25 (signed 2000-01-25)
 VA-GILMORE-EO-77-2001: searching around the reviewed event date 2001-07-08 (signed 2001-07-09)
 Wrote 5336 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/virginia/eo_storm_matches.csv.tmp
@@ -2967,8 +2964,8 @@ Resolution status:
   PRINCE WILLIAM
   PRINCE WILLIAM / MANASSAS
 
-VA: 85 actions, 77 federal declarations; Virginia structured archive coverage begins in 2002, plus Gilmore's 2000-2001 weather emergency orders added by hand from the Virginia Register of Regulations; the current administration is collected separately
-WA: wa_order_relationships.csv: kept 8 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
+VA: 87 actions, 77 federal declarations; Virginia structured archive coverage begins in 2002, plus Gilmore's 2000-2001 weather emergency orders added by hand from the Virginia Register of Regulations; the current administration is collected separately
+WA: wa_order_relationships.csv: kept 6 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 Applied 16 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/washington/hazard_overrides.csv
 WA-PROC-26-06: no matching storm events found in the date window.
 WA-PROC-26-04: no matching storm events found in the date window.
@@ -3037,7 +3034,7 @@ Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data
 WA: 81 actions, 223 federal declarations; 2000-present: structured Governor proclamation archive from 2013, with 2000-2012 weather proclamations (Locke and Gregoire) added by hand from the Washington State Digital Archives and the termination proclamations that list them; Gregoire proclamations 09-06, 09-07 and 10-08 could not be read, and 07-01 is dated from the termination that lists it
 West Virginia: 23 actions, 0 relationships, 18 weather declarations
 
-Applied 62 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/west-virginia/hazard_overrides.csv
+Applied 63 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/west-virginia/hazard_overrides.csv
 WV-PROC-2026-09-23-declares-state-of-emergency-for-boone-and-lincoln-counties-f: no matching storm events found in the date window.
 WV-PROC-2026-09-17-declares-state-of-emergency-for-mason-county-following-sever: no matching storm events found in the date window.
 WV-SOE-2001-07-08: searching around the reviewed event date 2001-07-08 (signed 2001-07-08)
@@ -3071,8 +3068,9 @@ WV-PROC-88743: searching around the reviewed event date 2019-06-29 (signed 2019-
 WV-PROC-89196: searching around the reviewed event date 2019-06-29 (signed 2019-12-04)
 WV-PROC-92521: searching around the reviewed event date 2022-05-06 (signed 2022-05-06)
 WV-PROC-92747: searching around the reviewed event date 2022-06-17 (signed 2022-06-20)
-Wrote 4418 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/west-virginia/eo_storm_matches.csv.tmp
-Wrote severity summary (2114 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/west-virginia/eo_storm_severity_summary.csv.tmp
+WV-SOE-2000-02-19: searching around the reviewed event date 2000-02-18 (signed 2000-02-19)
+Wrote 4460 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/west-virginia/eo_storm_matches.csv.tmp
+Wrote severity summary (2156 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/west-virginia/eo_storm_severity_summary.csv.tmp
 
 Areas with reported deaths, injuries, or damage:
   WV-PROC-56955 GREENBRIER [county/county-equivalent]: deaths=16, injuries=0, damage=$40,052,000 (Flash Flood, Thunderstorm Wind, Tornado)
@@ -3080,6 +3078,7 @@ Areas with reported deaths, injuries, or damage:
   WV-PROC-2025-06-15-declares-state-of-emergency-in-ohio-county OHIO [county/county-equivalent]: deaths=9, injuries=0, damage=$2,505,000 (Flash Flood, Heavy Rain)
   WV-PROC-56955 KANAWHA [county/county-equivalent]: deaths=6, injuries=0, damage=$62,038,000 (Flood, Hail, Thunderstorm Wind)
   WV-PROC-2025-02-15-declares-state-of-emergency-in-10-counties-urges-caution-acr MCDOWELL [county/county-equivalent]: deaths=3, injuries=0, damage=$10,000,000 (Flash Flood, Flood)
+  WV-SOE-2000-02-19 KANAWHA [county/county-equivalent]: deaths=3, injuries=0, damage=$500,000 (Flash Flood)
   WV-PROC-16524 MCDOWELL [county/county-equivalent]: deaths=2, injuries=0, damage=$85,000,000 (Flash Flood, Hail)
   WV-PROC-18453 RALEIGH [county/county-equivalent]: deaths=2, injuries=0, damage=$4,000,000 (Flood)
   WV-PROC-2026-07-20-declares-state-of-emergency-for-barbour-county-following-sev UPSHUR [county/county-equivalent]: deaths=2, injuries=0, damage=$230,000 (Flash Flood, Flood)
@@ -3099,12 +3098,11 @@ Areas with reported deaths, injuries, or damage:
   WV-PROC-96703 WOOD [county/county-equivalent]: deaths=1, injuries=0, damage=$7,000 (Flood, Thunderstorm Wind)
   WV-PROC-92729 WETZEL [county/county-equivalent]: deaths=1, injuries=0, damage=$5,000 (Flash Flood)
   WV-PROC-92747 WETZEL [county/county-equivalent]: deaths=1, injuries=0, damage=$5,000 (Flash Flood)
-  WV-PROC-94857 FAYETTE [county/county-equivalent]: deaths=1, injuries=0, damage=$2,500 (Flood)
-  Showing the 25 highest-consequence areas; all 1166 are retained in /home/runner/work/disaster-data/disaster-data/plus/west-virginia/eo_storm_severity_summary.csv.tmp.
+  Showing the 25 highest-consequence areas; all 1198 are retained in /home/runner/work/disaster-data/disaster-data/plus/west-virginia/eo_storm_severity_summary.csv.tmp.
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/west-virginia/eo_storm_severity_summary.csv.tmp.
 
-WV: 80 actions, 86 federal declarations; 2000-present: the Governor's news archive from 2025, plus 2001-2024 weather declarations added by hand from the Governor's state of emergency proclamations in the Secretary of State's Executive Journal (and Executive Order 14-01 for the July 2001 flooding); the Journal holds no proclamations from Governor Underwood, so DR-1319 (February 2000) has no state declaration
+WV: 81 actions, 86 federal declarations; 2000-present: the Governor's news archive from 2025, plus 2001-2024 weather declarations added by hand from the Governor's state of emergency proclamations in the Secretary of State's Executive Journal (and Executive Order 14-01 for the July 2001 flooding); the Journal holds no proclamations from Governor Underwood, so his state of emergency for the February 2000 floods (DR-1319) is taken from NOAA's monthly Storm Data, which gives no signing day, and is dated by the flooding it answered
 Wisconsin: 304 executive orders processed
 
 Applied 56 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/wisconsin/hazard_overrides.csv
@@ -3186,7 +3184,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/wisconsin/eo_storm_severity_summary.csv.tmp.
 
 WI: 74 actions, 57 federal declarations; 2000-present: the current Governor archive from January 2019, plus the 2000-2018 weather states of emergency (Governors Thompson, McCallum, Doyle and Walker) read from the Legislature's executive order archive (docs.legis.wisconsin.gov), as listed under States of Emergency in the Legislative Reference Bureau's Index to Executive Orders, added by hand; early PDFs may require OCR
-reused 47 document reading(s) from the previous refresh; read 20
+reused 40 document reading(s) from the previous refresh; read 27
 {"actions": 66, "declarations": 4, "relationships": 22, "overrides": 4, "review": 5}
 
 WY: wy_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 3 blank and 0 garbled field set(s)
@@ -3217,120 +3215,14 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/wyoming/eo_storm_severity_summary.csv.tmp.
 
 WY: 14 actions, 45 federal declarations; 2000-present: the Governor CMS executive-order archive from 2019, plus declarations added by hand from official announcements, order text and dated news coverage: Governor Freudenthal's June 2010 Fremont County flood disaster declaration and Governor Mead's flood declarations (2011, 2015, February 2017). No archive of earlier Wyoming governors' orders exists, and no state declaration has been found for the November 2000 winter storm (DR-1351), the August 2005 Wright tornado (DR-1599), the June 2017 floods (DR-4327) or the June 2023 Casper flood (DR-4739)
-
-Retrying 3 state(s) whose source failed or returned nothing, after 60s: KS, MO, SD
-Kansas: declarations page read from the Internet Archive copy from 2025-10-21 (the live page could not be read: HTTPError 403)
-Kansas: 0 declaration(s) newer than the 2025-10-21 copy read from the KDEM News Flash
-Kansas: wrote 41 declaration(s) to /home/runner/work/disaster-data/disaster-data/plus/kansas/declarations_for_join.csv
-
-Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a5e8acc229028be2-IAD; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
-Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a5e8ad3f59398be2-IAD; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
-
-KS: declarations_for_join.csv: kept 12 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-KS: ks_emergency_actions_all.csv: kept 13 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-KS: ks_order_relationships.csv: kept 13 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-RETRY KS: recovered (partial, 41 records returned); rebuilding
-Applied 46 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/kansas/hazard_overrides.csv
-KS-PROC-3653: no matching storm events found in the date window.
-KS-PROC-3722: no matching storm events found in the date window.
-KS-PROC-3733: no matching storm events found in the date window.
-KS-PROC-3844: no matching storm events found in the date window.
-KS-PROC-4366: no matching storm events found in the date window.
-KS-SOE-2001-04-22: searching around the reviewed event date 2001-04-21 (signed 2001-04-22)
-KS-SOE-2002-02-03: searching around the reviewed event date 2002-01-29 (signed 2002-02-03)
-KS-SOE-2003-05-16: searching around the reviewed event date 2003-05-15 (signed 2003-05-16)
-KS-SOE-2007-05-04: searching around the reviewed event date 2007-05-04 (signed 2007-05-04)
-KS-SOE-2007-06-30: searching around the reviewed event date 2007-06-29 (signed 2007-06-30)
-KS-SOE-2009-03-27: searching around the reviewed event date 2009-03-26 (signed 2009-03-27)
-KS-SOE-2009-07-09: searching around the reviewed event date 2009-07-08 (signed 2009-07-09)
-KS-SOE-2009-11-20: searching around the reviewed event date 2009-11-14 (signed 2009-11-20)
-KS-SOE-2009-12-31: searching around the reviewed event date 2009-12-22 (signed 2009-12-31)
-KS-PROC-1207: searching around the reviewed event date 2011-04-03 (signed 2011-04-07)
-KS-SOE-2011-05-22: searching around the reviewed event date 2011-05-21 (signed 2011-05-22)
-KS-PROC-1205: searching around the reviewed event date 2012-02-28 (signed 2012-03-01)
-KS-SOE-2012-04-15: searching around the reviewed event date 2012-04-14 (signed 2012-04-15)
-KS-PROC-1203: searching around the reviewed event date 2013-07-22 (signed 2013-08-16)
-KS-PROC-1202: searching around the reviewed event date 2014-04-27 (signed 2014-04-28)
-KS-PROC-1197: searching around the reviewed event date 2015-05-04 (signed 2015-05-28)
-KS-PROC-1198: searching around the reviewed event date 2015-11-17 (signed 2015-11-18)
-KS-PROC-1193: searching around the reviewed event date 2016-09-02 (signed 2016-09-23)
-KS-SOE-2018-09-04: searching around the reviewed event date 2018-09-01 (signed 2018-09-04)
-KS-SOE-2019-05-09: searching around the reviewed event date 2019-05-08 (signed 2019-05-09)
-
-2 declaration(s) were excluded entirely via a reviewed override (non-weather, dropped before matching): KS-PROC-3741, KS-PROC-1189
-Wrote 6967 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_matches.csv.tmp
-Wrote severity summary (2937 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_severity_summary.csv.tmp
-
-Areas with reported deaths, injuries, or damage:
-  KS-SOE-2007-05-04 KIOWA [county/county-equivalent]: deaths=11, injuries=63, damage=$250,000,000 (Hail, Tornado)
-  KS-SOE-2003-05-04 CRAWFORD [county/county-equivalent]: deaths=3, injuries=20, damage=$8,200,000 (Hail, Tornado)
-  KS-SOE-2003-05-04 CHEROKEE [county/county-equivalent]: deaths=3, injuries=19, damage=$3,700,000 (Hail, Tornado)
-  KS-SOE-2005-01-03 SEDGWICK [NWS forecast zone]: deaths=3, injuries=0, damage=$0 (Winter Storm)
-  KS-SOE-2003-05-04 WYANDOTTE [county/county-equivalent]: deaths=2, injuries=30, damage=$15,500,000 (Hail, Tornado)
-  KS-SOE-2008-05-22 PRATT [county/county-equivalent]: deaths=2, injuries=2, damage=$0 (Hail, Thunderstorm Wind, Tornado)
-  KS-SOE-2011-05-22 STAFFORD [county/county-equivalent]: deaths=2, injuries=1, damage=$0 (Hail, Tornado)
-  KS-SOE-2001-04-22 BARTON [county/county-equivalent]: deaths=1, injuries=28, damage=$43,000,000 (Flash Flood, Hail, Thunderstorm Wind, Tornado)
-  KS-PROC-1205 WABAUNSEE [county/county-equivalent]: deaths=1, injuries=12, damage=$0 (Hail, Tornado)
-  KS-SOE-2011-05-22 LYON [county/county-equivalent]: deaths=1, injuries=5, damage=$2,280,000 (Hail, Tornado)
-  KS-SOE-2007-05-04 OTTAWA [county/county-equivalent]: deaths=1, injuries=5, damage=$50,000 (Flash Flood, Hail, Thunderstorm Wind, Tornado)
-  KS-SOE-2008-05-22 OSAGE [county/county-equivalent]: deaths=1, injuries=3, damage=$0 (Hail, Lightning)
-  KS-SOE-2007-05-04 PRATT [county/county-equivalent]: deaths=1, injuries=1, damage=$0 (Hail, Tornado)
-  KS-SOE-2007-05-04 STAFFORD [county/county-equivalent]: deaths=1, injuries=1, damage=$0 (Hail, Thunderstorm Wind, Tornado)
-  KS-PROC-4270 SEDGWICK [county/county-equivalent]: deaths=1, injuries=1, damage=$0 (Hail, Thunderstorm Wind, Tornado)
-  KS-SOE-2007-06-30 MONTGOMERY [county/county-equivalent]: deaths=1, injuries=0, damage=$81,150,000 (Flash Flood, Flood)
-  KS-SOE-2009-12-31 THOMAS [NWS forecast zone]: deaths=1, injuries=0, damage=$195,000 (Winter Weather)
-  KS-SOE-2005-01-03 GOVE [NWS forecast zone]: deaths=1, injuries=0, damage=$0 (Winter Storm, Winter Weather)
-  KS-SOE-2011-02-01 MONTGOMERY [NWS forecast zone]: deaths=1, injuries=0, damage=$0 (Blizzard, Cold/Wind Chill)
-  KS-PROC-1193 NORTON [county/county-equivalent]: deaths=1, injuries=0, damage=$0 (Flash Flood, Flood)
-  KS-PROC-1179 MITCHELL [NWS forecast zone]: deaths=1, injuries=0, damage=$0 (Blizzard)
-  KS-SOE-2012-04-15 SEDGWICK [county/county-equivalent]: deaths=0, injuries=38, damage=$500,000,000 (Hail, Thunderstorm Wind, Tornado)
-  KS-PROC-1202 CHEROKEE [county/county-equivalent]: deaths=0, injuries=25, damage=$10,000,000 (Tornado)
-  KS-SOE-2009-07-09 SEDGWICK [county/county-equivalent]: deaths=0, injuries=20, damage=$10,000,000 (Hail)
-  KS-SOE-2007-05-04 OSBORNE [county/county-equivalent]: deaths=0, injuries=11, damage=$355,000 (Hail, Tornado)
-  Showing the 25 highest-consequence areas; all 457 are retained in /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_severity_summary.csv.tmp.
-
-Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/kansas/eo_storm_severity_summary.csv.tmp.
-
-KS: 81 actions, 96 federal declarations; 2000-present: KDEM disaster-declarations page from 2011, plus 30 declarations added by hand: seven 2011-2016 proclamations from scanned PDFs on that page, seven 2001-2007 declarations cited by executive orders and legislation printed in the Kansas Register, and 2002-2022 declarations dated from Adjutant General releases (archived on the Wayback Machine), the Governor's releases and news coverage. No state declaration was found for DR-1327 (April 2000), DR-1535 and DR-1562 (2004), DR-1600, DR-1615 and DR-1626 (2005), DR-1638 (March 2006), DR-1808 (September 2008), DR-1849 (April-May 2009), DR-1932 (June 2010) or DR-4747 (summer 2023).; declarations page not read this run, new declarations read from the KDEM News Flash; the live page could not be read this run, so the Internet Archive copy from 2025-10-21 was read; 12 saved records kept that this refresh's check of the state source did not return
-Traceback (most recent call last):
-  File "/home/runner/work/disaster-data/disaster-data/plus/missouri/mo_eo_scraper.py", line 33, in <module>
-    if __name__=='__main__':run(collect,Path(__file__).parent)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/disaster-data/disaster-data/plus/missouri/_adapter_support.py", line 303, in run
-    a=p.parse_args();REUSE_READINGS=True;records,rels,overrides=finalize(collector(),base)
-                                                                         ^^^^^^^^^^^
-  File "/home/runner/work/disaster-data/disaster-data/plus/missouri/mo_eo_scraper.py", line 26, in collect
-    out=[];index=soup(html(ARCHIVE));years=[]
-                      ^^^^^^^^^^^^^
-  File "/home/runner/work/disaster-data/disaster-data/plus/missouri/_adapter_support.py", line 39, in html
-    def html(url):return fetch(url)[0].decode('utf-8',errors='replace')
-                         ^^^^^^^^^^
-  File "/home/runner/work/disaster-data/disaster-data/plus/missouri/_adapter_support.py", line 37, in fetch
-    raise RuntimeError(str(error))
-RuntimeError: 403 Client Error: Forbidden for url: https://www.sos.mo.gov/library/reference/orders/default
-
-WARNING MO: Collection failed: Missouri adapter: scrape failed (RuntimeError: 403 Client Error: Forbidden for url: https://www.sos.mo.gov/library/reference/orders/default)
-RETRY MO: still failed (Collection failed: Missouri adapter: scrape failed (RuntimeError: 403 Client Error: Forbidden for url: https://www.sos.mo.gov/library/reference/orders/default))
-MO: 69 actions, 88 federal declarations; 2000-present Secretary of State year indexes and legal order text. Orders signed weeks after the storm they declare are compared on the storm's first day. No state declaration has been found for the May 2020 storms (DR-4552), the June and July 2021 storms and flooding (DR-4612) or the December 10, 2021 tornadoes (DR-4636): the year indexes list no weather order for them, and the only state of emergency then in force was the COVID-19 one (Executive Orders 20-02 and 21-09), which does not name them; Collection failed: Missouri adapter: scrape failed (RuntimeError: 403 Client Error: Forbidden for url: https://www.sos.mo.gov/library/reference/orders/default)
-South Dakota: registry page load 1 listed no orders (67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly" content="True"> <meta name="MobileOpt'); trying again in 15s
-South Dakota: registry page load 2 listed no orders (67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly" content="True"> <meta name="MobileOpt'); trying again in 45s
-
-WARNING: prior years not searched: South Dakota registry page has no form
-South Dakota: 0 orders parsed from the registry page: 67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly" content="True"> <meta name="MobileOpt'
-
-WARNING SD: Collection failed: South Dakota adapter: scrape failed (South Dakota: 0 orders parsed from the registry page: 67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly"...)
-RETRY SD: still failed (Collection failed: South Dakota adapter: scrape failed (South Dakota: 0 orders parsed from the registry page: 67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly"...))
-SD: 86 actions, 98 federal declarations; 2000-present SD Secretary of State executive order registry: 2020-present from its yearly tables and 2000-2019 through its prior-years search, with the hazard for each older order read from the signed copy; it lists no weather emergency declarations for 2000-2004, only waivers for hay and fuel hauling and fire-season orders, so no state declaration has been found for the April 2000 western winter storm (DR-1330), the spring 2001 floods and ice jams (DR-1375) or the May to June 2004 storms and floods (DR-1531); its 2005 orders before the November blizzard are not weather declarations either, and none has been found for the June 7 to 8, 2005 storms (DR-1596); Collection failed: South Dakota adapter: scrape failed (South Dakota: 0 orders parsed from the registry page: 67107 bytes, title 'South Dakota Secretary of State', 0 table(s), 0 table row(s), starts ' <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="HandheldFriendly"...)
-TIME total: collect 2211s, storm join 87s. Slowest: TX 622s+1s, NJ 222s+5s, NC 200s+1s, CT 184s+1s, SC 90s+2s, MI 74s+0s, HI 70s+0s, LA 62s+1s, SD 62s+1s, AZ 58s+1s
+TIME total: collect 2919s, storm join 85s. Slowest: TX 637s+1s, NJ 384s+6s, NC 330s+1s, CT 227s+2s, OR 211s+1s, VT 94s+0s, SC 85s+2s, MA 78s+5s, MI 81s+0s, LA 68s+0s
 WARNING kept saved records the state source did not return: KS (12)
 Row-loss check: no saved rows lost.
-Plus health: 43 green, 7 yellow, 0 red.
-Changes since the last run (2026-11-20 14:58 UTC):
+Plus health: 46 green, 4 yellow, 0 red.
+Changes since the last run (2026-11-22 14:39 UTC):
 
-- **Colorado** went from yellow to green.
-- **Connecticut** went from green to yellow. Declarations fell from 25 to 23 since the last run.
-- **Louisiana** went from green to yellow. Declarations fell from 62 to 61 since the last run.
-- **Montana** went from yellow to green.
-- **New Hampshire** went from green to yellow. Declarations fell from 17 to 16 since the last run.
+- **Connecticut** went from yellow to green.
+- **Louisiana** went from yellow to green.
+- **New Hampshire** went from yellow to green.
 
-Now 43 green, 7 yellow, 0 red.
+Now 46 green, 4 yellow, 0 red.
