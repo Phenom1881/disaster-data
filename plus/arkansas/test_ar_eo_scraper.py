@@ -118,7 +118,9 @@ class HandAddedDeclarationTests(unittest.TestCase):
         for row in rows:
             did, day = row["declaration_id"], row["date_signed"]
             if did.startswith("AR-SOE-"):
-                self.assertEqual(did, "AR-SOE-" + day)
+                # A declaration entered a second time as still in force for a
+                # later storm keeps its own signing date and says so in its id.
+                self.assertIn(did, ("AR-SOE-" + day, "AR-SOE-" + day + "-in-force"))
             else:
                 match = re.fullmatch(r"AR-DR-(\d\d)-(\d\d)", did)
                 self.assertTrue(match, did)
@@ -138,13 +140,44 @@ class HandAddedDeclarationTests(unittest.TestCase):
     def test_reviewed_event_dates_come_before_signing(self):
         signed = {r["declaration_id"]: r["date_signed"]
                   for name in ("manual_declarations.csv", "declarations_for_join.csv") for r in csv_rows(name)}
+        in_force = {"AR-SOE-2011-04-30-in-force"}
         for row in csv_rows("hazard_overrides.csv"):
             self.assertIn(row["declaration_id"], signed)
-            if row["event_date"]:
+            if row["event_date"] and row["declaration_id"] not in in_force:
                 self.assertLessEqual(row["event_date"], signed[row["declaration_id"]], row["declaration_id"])
         events = {r["declaration_id"]: r["event_date"] for r in csv_rows("hazard_overrides.csv")}
         self.assertEqual(events["AR-DR-06-22"], "2006-04-02")
         self.assertEqual(events["AR-SOE-2020-04-24"], "2020-04-12")
+        self.assertEqual(sorted(k for k in events if k.endswith("-in-force")), sorted(in_force))
+
+    def test_the_april_2011_declaration_counts_for_dr_4000_only_as_still_in_force(self):
+        # Per the ruling on it: Beebe's April 30, 2011 declaration for 57
+        # counties, among them Franklin, was within Arkansas's 60-day limit and
+        # not found terminated when the May 24 to 26 storms struck. It is
+        # compared on May 24 and flagged as in force with no renewal.
+        import importlib.util
+        url = "https://amp.claimsjournal.com/news/southcentral/2011/05/02/185237.htm"
+        rows = {r["declaration_id"]: r for r in csv_rows("manual_declarations.csv")}
+        row = rows["AR-SOE-2011-04-30-in-force"]
+        self.assertEqual((row["governor"], row["date_signed"], row["archive_record_url"]), ("Mike Beebe", "2011-04-30", url))
+        self.assertEqual(rows["AR-SOE-2011-04-30"]["date_signed"], row["date_signed"])
+        self.assertIn("among them Franklin County", row["event_description"])
+        self.assertIn("matches DR-4000 only as a declaration still in force, with no renewal", row["event_description"])
+        note = {r["declaration_id"]: r for r in csv_rows("hazard_overrides.csv")}["AR-SOE-2011-04-30-in-force"]
+        self.assertEqual((note["hazard_category_override"], note["source_url"], note["event_date"]),
+                         ("severe_storm,flood", url, "2011-05-24"))
+        self.assertIn("'No state of disaster emergency may continue for longer than sixty (60) days unless renewed by "
+                      "the Governor.'", note["review_note"])
+        self.assertIn("the list includes Franklin County but not Johnson County", note["review_note"])
+        self.assertIn("flagged as a declaration in force with no renewal", note["review_note"])
+        spec = importlib.util.spec_from_file_location("arkansas_adapter_2011", HERE / "arkansas.py")
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        self.assertIn("the May 2011 storms (DR-4000) count as matched only because Governor Beebe's April 30, 2011 "
+                      "declaration for 57 counties was still in force, with no renewal", adapter.COVERAGE_NOTE)
+        self.assertIn("(AR-SOE-2011-04-30-in-force), compared on May 24, 2011, as a declaration still in force with no "
+                      "renewal", adapter.CAPABILITIES["known_gaps"][1])
+        self.assertIn("as does DR-4460 (June 2019).", adapter.CAPABILITIES["known_gaps"][1])
 
 
 if __name__=="__main__": unittest.main()
