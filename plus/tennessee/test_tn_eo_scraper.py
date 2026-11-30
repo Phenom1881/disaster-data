@@ -89,6 +89,42 @@ class StateOfEmergencyRowTests(unittest.TestCase):
             self.assertIn(source, rows[key]["archive_record_url"], key)
             self.assertTrue(rows[key]["archive_record_url"].startswith("https://"), key)
 
+    def test_the_april_2011_emergency_counts_for_dr_4005_only_as_still_in_force(self):
+        # Per the ruling on it: Haslam's April 26, 2011 state of emergency was
+        # within Tennessee's 60-day limit and not found terminated when the
+        # June 18 to 24, 2011 storms struck. It is compared on June 18 and
+        # flagged as in force with no renewal.
+        import csv, importlib.util, os
+        from pathlib import Path
+        url = ("https://tn.gov/former-governor-haslam/news/2011/4/26/"
+               "haslam-declares-state-of-emergency-in-advance-of-flooding-storms.html")
+        rows = self.rows()
+        row = rows["TN-SOE-2011-04-26-in-force"]
+        self.assertEqual((row["governor"], row["date_signed"], row["archive_record_url"]), ("Bill Haslam", "2011-04-26", url))
+        self.assertEqual(rows["TN-SOE-2011-04-26"]["date_signed"], row["date_signed"])
+        self.assertIn('"because of the severe weather and forecast of Mississippi River flooding"', row["event_description"])
+        self.assertIn("matches DR-4005 only as a declaration still in force, with no renewal", row["event_description"])
+        self.assertTrue(tn.HAZARD_RE.search(row["event_description"]))
+        here = Path(os.path.dirname(os.path.abspath(__file__)))
+        with open(here / "hazard_overrides.csv", newline="", encoding="utf-8") as handle:
+            notes = {r["declaration_id"]: r for r in csv.DictReader(handle)}
+        self.assertEqual(list(notes), ["TN-SOE-2011-04-26-in-force"])
+        note = notes["TN-SOE-2011-04-26-in-force"]
+        self.assertEqual((note["hazard_category_override"], note["source_url"], note["event_date"]),
+                         ("severe_storm,flood", url, "2011-06-18"))
+        self.assertIn("'no state of emergency may continue for longer than sixty (60) days unless renewed by the "
+                      "governor.'", note["review_note"])
+        self.assertIn("on June 18, 2011, 53 days later", note["review_note"])
+        self.assertIn("flagged as a declaration in force with no renewal", note["review_note"])
+        spec = importlib.util.spec_from_file_location("tennessee_adapter_2011", here / "tennessee.py")
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        unmatched = adapter.COVERAGE_NOTE.split("with no dated state record yet:")[1].split(".")[0]
+        self.assertNotIn("DR-4005", unmatched)
+        self.assertIn("DR-4005 (June 18 to 24, 2011 storms) counts as matched only because Governor Haslam's state of "
+                      "emergency of April 26, 2011 for severe weather and Mississippi River flooding was still in force, "
+                      "with no renewal, within the 60 days state law allows.", adapter.COVERAGE_NOTE)
+
     def test_the_covid_19_emergency_rows_match_only_by_date(self):
         # The Level 3 state of emergency that began for COVID-19 was still in
         # force during the April 2020 tornadoes and the March 2021 storms. Each
