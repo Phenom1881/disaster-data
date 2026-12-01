@@ -87,6 +87,38 @@ class HandAddedDeclarationTests(unittest.TestCase):
                 self.assertLessEqual(override["event_date"], row["date_signed"])
 
 
+class HeleneDesigneeTests(unittest.TestCase):
+    """Per the ruling on it, the Transportation Cabinet's Declaration of
+    Emergency of September 24, 2024 counts for Helene (DR-4848) as a lesser
+    declaration by the Governor's authorized representative. It was made for
+    mutual aid to Florida and does not say Kentucky was affected."""
+
+    def test_the_cabinet_order_is_a_lesser_declaration_for_dr_4848(self):
+        url = "https://www.fmcsa.dot.gov/emergency/kentucky-declaration-emergency-no-113789-tropical-storm-helene"
+        row = {r["declaration_id"]: r for r in csv_rows("manual_declarations.csv")}["KY-SOE-2024-09-24"]
+        self.assertEqual((row["governor"], row["date_signed"], row["archive_record_url"]), ("Andy Beshear", "2024-09-24", url))
+        self.assertIn("Official Order No. 113789", row["event_description"])
+        self.assertIn("signed September 24, 2024 by Secretary Jim Gray", row["event_description"])
+        self.assertIn("for mutual aid to Florida and the surrounding areas", row["event_description"])
+        self.assertIn("so this lesser declaration by his Cabinet matches DR-4848", row["event_description"])
+        note = {r["declaration_id"]: r for r in csv_rows("hazard_overrides.csv")}["KY-SOE-2024-09-24"]
+        self.assertEqual((note["hazard_category_override"], note["source_url"], note["event_date"]), ("tropical", url, ""))
+        self.assertIn("'a state of emergency exists in Florida and in the surrounding areas due to a forecasted tropical "
+                      "depression'", note["review_note"])
+        self.assertIn("it does not say Kentucky was affected", note["review_note"])
+        self.assertIn("on September 27, 2024 the Governor said he had not declared one", note["review_note"])
+        self.assertIn("flagged as a lesser declaration by the Governor's authorized representative, made for another "
+                      "state's storm", note["review_note"])
+        spec = importlib.util.spec_from_file_location("kentucky_adapter_helene", HERE / "kentucky.py")
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        self.assertIn("and Helene in 2024 (DR-4848) counts as matched only by the Transportation Cabinet's Declaration of "
+                      "Emergency of September 24, 2024 (Official Order 113789), a lesser declaration", adapter.COVERAGE_NOTE)
+        self.assertIn("is added by hand (KY-SOE-2024-09-24) and counts for DR-4848 as a lesser declaration by the "
+                      "Governor's authorized representative; it does not say Kentucky was affected.",
+                      adapter.CAPABILITIES["known_gaps"][3])
+
+
 class AppendixTests(unittest.TestCase):
     def test_appendix_rows_quote_their_entry_with_the_order_number_and_date(self):
         overrides = {r["declaration_id"]: r for r in csv_rows("hazard_overrides.csv")}
