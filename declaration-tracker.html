@@ -292,6 +292,59 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
     return (r.programs||[]).map(function(p){ return '<span class="pill prog" title="'+({IA:'Individual Assistance',PA:'Public Assistance',HM:'Hazard Mitigation'}[p]||p)+'">'+p+'</span>'; }).join(' ');
   }
 
+  /* Manual updates from official releases and news reports, entered Dec 2, 2026.
+     Each one steps aside once the daily ledger carries the same outcome or request.
+     Delete this block when the ledger has caught up. */
+  var FEMA_PR='https://www.fema.gov/press-release/';
+  function rel(url,publisher,action,published,title){ return {url:url,publisher:publisher,action:action,published:published,title:title}; }
+  var CLOSE=[
+    {id:'al-dr-2026-10-23',set:{status:'declared',decision_date:'2026-12-01',declaration:{id:'DR-4963-AL'}},
+     src:rel(FEMA_PR+'20261202/president-donald-j-trump-approves-major-disaster-declaration-alabama','FEMA','approved','2026-12-02','President Donald J. Trump Approves Major Disaster Declaration for Alabama')},
+    {id:'ks-dr-2026-09-15',set:{status:'approved_per_source',decision_date:'2026-12-02'},
+     src:rel(FEMA_PR+'20261202/president-donald-j-trump-approves-major-disaster-declaration-kansas-0','FEMA','approved','2026-12-02','Kansas, severe storms and straight-line winds of Aug. 18-19')},
+    {id:'ks-dr-2026-10-29-announced',set:{status:'approved_per_source',decision_date:'2026-12-02',incident:'Severe Storms, Straight-line Winds, Tornadoes, and Flooding'},
+     src:rel(FEMA_PR+'20261202/president-donald-j-trump-approves-major-disaster-declaration-kansas','FEMA','approved','2026-12-02','Kansas, storms of Sept. 30 to Oct. 2')}
+  ];
+  function added(id,code,requester,requested,incident,extra,srcs){
+    return Object.assign({id:id,code:code,state:code,requester:requester,type:'DR',requested:requested,incident:incident,
+      appeal:false,programs:[],status:'open',source:'manual',sources:srcs,declaration:null,decision_date:null},extra||{});
+  }
+  var ADD=[
+    added('co-dr-2026-10-31','CO','Colorado','2026-10-31','Flooding and Debris Flows (Oct. 22-25)',null,
+      [rel('https://www.denver7.com/news/local-news/gov-polis-requests-major-presidential-disaster-declaration-for-southwestern-colorado-flood-recovery','Denver7','request','2026-10-31','Gov. Polis requests major presidential disaster declaration for southwestern Colorado flood recovery')]),
+    added('co-dr-2026-11-20','CO','Colorado','2026-11-20','Southwest Colorado and San Luis Valley Flooding',null,
+      [rel('https://www.kktv.com/2026/11/20/gov-jared-polis-requests-2nd-major-disaster-declaration-over-southwest-colorado-flooding/','KKTV','request','2026-11-20','Gov. Jared Polis requests 2nd major disaster declaration over Southwest Colorado flooding')]),
+    added('il-dr-2026-11-05-appeal','IL','Illinois','2026-11-05','Severe Storms, Straight-line Winds, Tornadoes, and Flooding',{appeal:true},
+      [rel('https://www.wglt.org/illinois/2026-11-06/pritzker-appeals-femas-decision-to-deny-illinois-disaster-aid','WGLT','request','2026-11-06','Pritzker appeals FEMA’s decision to deny Illinois disaster aid')]),
+    added('fl-dr-2026-11-09','FL','Florida','2026-11-09','Severe Storms and Flooding (from Oct. 31)',{status:'declared',decision_date:'2026-11-24',declaration:{id:'DR-4956-FL'}},
+      [rel('https://haridopolos.house.gov/sites/evo-subsites/haridopolos.house.gov/files/evo-media-document/expedited-major-disaster-declaration-request-2026-fall-flooding-compressed.pdf','Office of the Governor','request','2026-11-09','Request for Expedited Major Disaster Declaration, 2026 Fall Flooding'),
+       rel(FEMA_PR+'20261124/president-donald-j-trump-approves-major-disaster-declaration-florida','FEMA','approved','2026-11-24','President Donald J. Trump Approves Major Disaster Declaration for Florida')]),
+    added('fl-dr-2026-11-24','FL','Florida','2026-11-24','Severe Storms and Flooding (from Nov. 16)',{status:'declared',decision_date:'2026-11-26',declaration:{id:'DR-4957-FL'}},
+      [rel('https://floridianpress.com/2026/11/elected-officials-thank-trump-for-approving-floridas-major-disaster-declaration/','The Floridian','request','2026-11-25','Elected Officials Thank Trump for Approving Florida’s Major Disaster Declaration'),
+       rel(FEMA_PR+'20261127/president-donald-j-trump-approves-major-disaster-declaration-florida','FEMA','approved','2026-11-27','President Donald J. Trump Approves Major Disaster Declaration for Florida')])
+  ];
+  function applyManual(data){
+    var applied=0;
+    var reqs=(data.requests||[]).map(function(r){
+      var u=CLOSE.filter(function(c){ return c.id===r.id; })[0];
+      if(!u||r.status!=='open') return r;
+      applied++;
+      var o=Object.assign({},r,u.set,{sources:(r.sources||[]).concat([u.src])});
+      o.days=daysBetween(o.requested,o.decision_date);
+      return o;
+    });
+    ADD.forEach(function(a){
+      var have=reqs.some(function(r){
+        if(a.declaration && r.declaration && r.declaration.id===a.declaration.id) return true;
+        return r.requester===a.requester && r.type===a.type && !!r.appeal===a.appeal && Math.abs(daysBetween(a.requested,r.requested))<=3;
+      });
+      if(have) return;
+      applied++;
+      reqs.push(Object.assign({},a,{days:daysBetween(a.requested,a.decision_date||data.as_of)}));
+    });
+    return Object.assign({},data,{requests:reqs,manual_applied:applied});
+  }
+
   function render(data){
     var reqs=data.requests||[], last=data.last_brief_with_table||'';
     var waiting=reqs.filter(function(r){ return isWaiting(r,last); })
@@ -319,6 +372,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
       'and every status links to where it came from.';
     if(fetched) n+=' OpenFEMA last checked '+esc(fdLong(fetched))+'.';
     if(data.fema_note) n+=' '+esc(data.fema_note);
+    if(data.manual_applied) n+=' '+plural(data.manual_applied,'entry').replace('entrys','entries')+' updated by hand from linked releases and reports, ahead of the daily ledger.';
     $('notice').innerHTML=n;
     Array.prototype.forEach.call(document.querySelectorAll('.last-table'),function(el){ el.textContent=fdLong(last); });
     var hs=data.sources_checked||[];
@@ -392,6 +446,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
 
   fetch('/archive/ops-briefings/declaration-tracker.json',{cache:'no-cache'})
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(applyManual)
     .then(render)
     .catch(function(){
       $('notice').textContent='The tracker data could not be loaded right now. Please try again later.';
