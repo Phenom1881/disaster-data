@@ -162,9 +162,55 @@ class HandAddedDeclarationTests(unittest.TestCase):
 
     def test_each_row_names_its_order_and_links_the_statehouse_copy(self):
         for r in self.rows():
-            self.assertEqual(r["declaration_id"], "SC-EO-19" + r["eo_number"])     # 98-22 -> SC-EO-1998-22
-            self.assertIn("Executive Order No. " + r["eo_number"], r["event_description"])
-            self.assertTrue(r["archive_record_url"].startswith("https://www.scstatehouse.gov/Archives/ExecutiveOrders/"))
+            number = r["eo_number"]
+            full = number if len(number.split("-")[0]) == 4 else "19" + number   # 98-22 -> 1998-22
+            self.assertEqual(r["declaration_id"], "SC-EO-" + full)
+            self.assertIn("Executive Order No. " + number, r["event_description"])
+            self.assertTrue(r["archive_record_url"].startswith(("https://www.scstatehouse.gov/Archives/ExecutiveOrders/",
+                                                                "https://www.scstatehouse.gov/reports/ExecutiveOrders/")))
+
+    def test_the_february_2020_leave_order_is_a_lesser_declaration_for_dr_4479(self):
+        # Executive Order 2020-04 names the February 6, 2020 storms and grants
+        # leave with pay where state offices closed; it declares no emergency.
+        # Per the ruling on it, it counts for DR-4479, flagged as lesser.
+        import importlib.util, os
+        url = "https://www.scstatehouse.gov/reports/ExecutiveOrders/exor2020-4.pdf"
+        here = os.path.dirname(os.path.abspath(__file__))
+        row = {r["declaration_id"]: r for r in self.rows()}["SC-EO-2020-04"]
+        self.assertEqual((row["governor"], row["date_signed"], row["archive_record_url"]),
+                         ("Henry McMaster", "2020-02-19", url))
+        self.assertIn('"on February 6, 2020, a line of strong thunderstorms and severe weather moved across the State '
+                      'of South Carolina"', row["event_description"])
+        self.assertIn("so it is a lesser declaration that matches DR-4479", row["event_description"])
+        with open(os.path.join(here, "hazard_overrides.csv"), newline="", encoding="utf-8") as h:
+            note = {r["declaration_id"]: r for r in csv.DictReader(h)}["SC-EO-2020-04"]
+        self.assertEqual((note["hazard_category_override"], note["source_url"]), ("severe_storm,flood", url))
+        self.assertIn("It declares no emergency", note["review_note"])
+        self.assertIn("counts for DR-4479, flagged as a lesser declaration", note["review_note"])
+        spec = importlib.util.spec_from_file_location("sc_adapter_2020", os.path.join(here, "south_carolina.py"))
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        self.assertIn("is added by hand (SC-EO-2020-04) and counts for DR-4479 as a lesser declaration; DR-1625 "
+                      "stays unmatched", adapter.CAPABILITIES["known_gaps"][-1])
+
+    def test_the_refresh_note_matches_the_manifest(self):
+        import importlib.util, json, os, subprocess, tempfile
+        from pathlib import Path
+        here = Path(os.path.dirname(os.path.abspath(__file__)))
+        spec = importlib.util.spec_from_file_location("sc_adapter_note", here / "south_carolina.py")
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        with tempfile.TemporaryDirectory() as d:
+            original = subprocess.run
+            subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, 0, "", "")
+            try:
+                _, note = adapter.collect(d, scripts_dir=d)
+            finally:
+                subprocess.run = original
+        manifest = json.loads((here.parents[1] / "scripts" / "plus" / "state-manifest.json").read_text())
+        self.assertEqual(note, next(st["coverage_note"] for st in manifest["states"] if st["abbreviation"] == "SC"))
+        self.assertIn("the February 2020 storms (DR-4479) count as matched only by Executive Order 2020-04 of "
+                      "February 19, 2020, a lesser declaration", note)
 
 
 if __name__=="__main__": unittest.main()
