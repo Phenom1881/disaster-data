@@ -348,5 +348,92 @@ class HandRowTests(unittest.TestCase):
                       "Senator Edward Dupont was acting for Governor Gregg, is dated by the Hampton Union of "
                       "August 23, 1991, whose sentence does not say who called it.", adapter.COVERAGE_NOTE)
 
+    @staticmethod
+    def adapter():
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location("nh_adapter_batch", Path(__file__).resolve().parent / "new_hampshire.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_the_october_2011_irene_waiver_counts_for_the_snowstorm_as_a_lesser_declaration(self):
+        # Per the ruling on it: the Department of Safety's IRP and IFTA waiver,
+        # effective October 28, 2011 and in force through November 5, extends
+        # the Commissioner's regional emergency for Hurricane Irene. It counts
+        # for the October 29 to 30, 2011 snowstorm (DR-4049, EM-3344), flagged
+        # as a lesser declaration made for Irene. It does not say the
+        # Commissioner acted for the Governor, and the row and note say so.
+        from datetime import date
+        url = "https://www.iftach.org/bulletins/NH%20-%20Emergency%20Waiver%20Irene%20Extension%20%2010-28-11.pdf"
+        row = self.rows("declarations_for_join.csv")["NH-DOS-2011-10-28"]
+        note = self.rows("hazard_overrides.csv")["NH-DOS-2011-10-28"]
+        self.assertEqual((row["governor"], row["eo_number"], row["date_signed"], row["archive_record_url"]),
+                         ("John J. Barthelmes (Commissioner, New Hampshire Department of Safety)", "", "2011-10-28", url))
+        self.assertIn("effective 3:00 pm on October 28, 2011 and expiring November 5, 2011 at midnight",
+                      row["event_description"])
+        self.assertIn("has declared a regional emergency for Hurricane/Tropical Storm Irene", row["event_description"])
+        self.assertIn("so this lesser declaration, made for Irene, matches DR-4049 and EM-3344", row["event_description"])
+        self.assertEqual((note["hazard_category_override"], note["source_url"]), ("tropical", url))
+        for quote in ("'Effective 3:00 pm on October 28, 2011'", "'the Commissioner of Safety has declared a regional emergency'",
+                      "'Hurricane/Tropical Storm Irene'",
+                      "'those providing of restoration of utilities to severe weather impacted areas within New Hampshire'",
+                      "'This waiver will expire November 5, 2011 at midnight.'"):
+            self.assertIn(quote, note["review_note"])
+        self.assertIn("does not name the authority for the declaration or say that the Commissioner acted for the Governor",
+                      note["review_note"])
+        self.assertIn("per the ruling on it, it counts for both, flagged as a lesser declaration made for Hurricane Irene, "
+                      "not for the snowstorm", note["review_note"])
+        # In force from the day before the snowstorm through a week after it.
+        signed, expires = date(2011, 10, 28), date(2011, 11, 5)
+        self.assertEqual((date(2011, 10, 29) - signed).days, 1)
+        self.assertLessEqual(signed, date(2011, 10, 30))
+        self.assertGreaterEqual(expires, date(2011, 10, 30))
+        adapter = self.adapter()
+        self.assertIn("The October 29 to 30, 2011 snowstorm (DR-4049, EM-3344) counts as matched only by the Department "
+                      "of Safety's waiver of IRP and IFTA requirements of October 28, 2011, in force through November 5, "
+                      "a lesser declaration that extends the Commissioner of Safety's regional emergency for Hurricane Irene "
+                      "and was made for Irene, not the snowstorm", adapter.COVERAGE_NOTE)
+        unmatched = adapter.COVERAGE_NOTE.split("No dated state declaration has been found for")[1].split(";")[0]
+        for number in ("DR-4049", "EM-3344"):
+            self.assertNotIn(number, unmatched)
+        self.assertIn("added by hand (NH-DOS-2011-10-28) and counts for the October 29 to 30, 2011 snowstorm (DR-4049, "
+                      "EM-3344) as a lesser declaration made for Irene.", adapter.CAPABILITIES["known_gaps"][7])
+        self.assertIn("It does not name its authority or say the Commissioner acted for the Governor.",
+                      adapter.CAPABILITIES["known_gaps"][7])
+
+    def test_request_letters_that_say_no_state_of_emergency_was_declared(self):
+        import csv
+        from pathlib import Path
+        with open(Path(__file__).resolve().parent / "no_state_declaration.csv", newline="", encoding="utf-8") as handle:
+            letters = {row["fema_declaration"]: row for row in csv.DictReader(handle)}
+        expected = {
+            "DR-4622": ("While I did not declare a State of Emergency in NH",
+                        "Governor Sununu's request for a major disaster declaration for the July 17 to 19, 2021 severe "
+                        "storms and flooding, September 10, 2021",
+                        "https://www.governor.nh.gov/sites/g/files/ehbemt336/files/2021-09/"
+                        "july-17-19-2021-severe-storms-and-flooding-disaster-declaration-request.pdf"),
+            "DR-4761": ("While I did not declare a State of Emergency in New Hampshire",
+                        "Governor Sununu's request for a major disaster declaration for the December 17 to 21, 2023 severe "
+                        "storms and flooding, February 15, 2024",
+                        "https://www.hsem.dos.nh.gov/sites/g/files/ehbemt696/files/inline-documents/20240215-disaster-request.pdf"),
+            "DR-4947": ("While I did not declare a State of Emergency in New Hampshire",
+                        "Governor Ayotte's request for a major disaster declaration for the June 10 to 11, 2026 severe "
+                        "storm and flooding in Carroll County, July 8, 2026",
+                        "https://mm.nh.gov/files/uploads/hsem/documents/governor-declaration-request-june-2026-storm.pdf"),
+        }
+        for number, (statement, title, url) in expected.items():
+            row = letters[number]
+            self.assertEqual((row["statement"], row["source_title"], row["source_url"]), (statement, title, url), number)
+        self.assertEqual(sorted(letters), ["DR-4622", "DR-4624", "DR-4693", "DR-4740", "DR-4761", "DR-4771", "DR-4947"])
+        adapter = self.adapter()
+        self.assertIn("Seven federal declarations that the Governor's own request letter says had no state declaration "
+                      "(Governor Sununu's for DR-4622, DR-4624, DR-4693, DR-4740, DR-4761 and DR-4771, Governor Ayotte's "
+                      "for DR-4947) are shown with that statement instead of as gaps", adapter.COVERAGE_NOTE)
+        unmatched = adapter.COVERAGE_NOTE.split("No dated state declaration has been found for")[1].split(";")[0]
+        for number in letters:
+            self.assertNotIn(number, unmatched)
+        self.assertIn("the 2017 to 2024 storms (DR-4329, DR-4370, DR-4371, DR-4457, DR-4812)", unmatched)
+
 
 if __name__ == "__main__": unittest.main()
