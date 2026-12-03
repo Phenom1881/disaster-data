@@ -112,6 +112,32 @@ class ManualDeclarationTests(unittest.TestCase):
         self.assertIn("'Several counties were named in a State of Disaster Emergency declared by Gov. Sebelius",
                       notes["KS-SOE-2005-10-02"]["review_note"])
 
+    def test_the_july_2023_storms_count_by_the_governors_order_in_her_request(self):
+        # Per the ruling on it: Governor Kelly's request letter of September 8,
+        # 2023 says she ordered the Kansas Response Plan's disaster response and
+        # recovery portions activated. It counts as a lesser declaration and is
+        # compared on July 14, 2023, the first day of DR-4747.
+        url = "https://www.kansastag.gov/m/newsflash/Archive/Item/448?arcId=442"
+        row = {r["declaration_id"]: r for r in read(MANUAL)}["KS-SOE-2023-09-08"]
+        note = {r["declaration_id"]: r for r in read(OVERRIDES)}["KS-SOE-2023-09-08"]
+        self.assertEqual((row["governor"], row["date_signed"], row["archive_record_url"]), ("Laura Kelly", "2023-09-08", url))
+        self.assertIn("a lesser declaration", row["event_description"])
+        self.assertEqual((note["hazard_category_override"], note["source_url"], note["event_date"]),
+                         ("severe_storm,flood", url, "2023-07-14"))
+        self.assertIn("'I have ordered the adjutant general to activate the disaster response and recovery portions of the "
+                      "Kansas Response Plan'", note["review_note"])
+        self.assertIn("It does not say she declared a state of disaster emergency or when she gave the order", note["review_note"])
+        self.assertIn("flagged as a lesser declaration, and is compared on July 14, 2023, the first day of DR-4747",
+                      note["review_note"])
+        spec = importlib.util.spec_from_file_location("kansas_adapter_2023", HERE / "kansas.py")
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        self.assertIn("plus 35 declarations added by hand", adapter.COVERAGE_NOTE)
+        self.assertIn("DR-1849 (April-May 2009) or DR-1932 (June 2010). DR-4747 (July 2023) counts as matched only by the "
+                      "Governor's September 8, 2023 request letter", adapter.COVERAGE_NOTE)
+        self.assertIn("it is a lesser declaration, compared on July 14, 2023, the storm's first day.", adapter.COVERAGE_NOTE)
+        self.assertEqual(len(read(MANUAL)), 35)
+
     def test_no_long_dashes(self):
         for path in (MANUAL, OVERRIDES):
             text = path.read_text(encoding="utf-8")

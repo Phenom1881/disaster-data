@@ -71,11 +71,34 @@ class HandAddedDeclarationTests(unittest.TestCase):
             date.fromisoformat(row['date_signed'])
             self.assertNotIn(row['declaration_id'], collected)
             self.assertTrue(row['governor'])
-            # IOEM and news releases, and the Legislative Services Office's list
-            # of the Governor's COVID-19 proclamations.
+            # IOEM and news releases, the Legislative Services Office's list
+            # of the Governor's COVID-19 proclamations, and the Owyhee
+            # Avalanche's archived issues.
             self.assertTrue(row['archive_record_url'].startswith(('https://ioem.idaho.gov/', 'https://kivitv.com/',
-                                                                  'https://legislature.idaho.gov/')),
+                                                                  'https://legislature.idaho.gov/',
+                                                                  'https://owyhee.com/pastissues/')),
                             row['declaration_id'])
+
+    def test_the_january_2006_owyhee_disaster_emergency_is_dated_by_the_avalanche(self):
+        import csv, importlib.util
+        here = Path(__file__).resolve().parent
+        url = 'https://owyhee.com/pastissues/2006/01-11-06-A%20LR.pdf'
+        with (here / 'manual_declarations.csv').open(encoding='utf-8') as handle:
+            row = {r['declaration_id']: r for r in csv.DictReader(handle)}['ID-SOE-2006-01-06']
+        with (here / 'hazard_overrides.csv').open(encoding='utf-8') as handle:
+            note = {r['declaration_id']: r for r in csv.DictReader(handle)}['ID-SOE-2006-01-06']
+        self.assertEqual((row['governor'], row['date_signed'], row['archive_record_url']), ('Dirk Kempthorne', '2006-01-06', url))
+        self.assertIn('signed at 11:15 a.m. on Friday, January 6, 2006 (Owyhee Avalanche, January 11, 2006)', row['event_description'])
+        self.assertEqual((note['hazard_category_override'], note['source_url']), ('flood', url))
+        self.assertIn("'Idaho Gov. Dirk Kempthorne on Friday declared a disaster emergency in Owyhee County", note['review_note'])
+        self.assertIn("the governor signed the proclamation at 11:15 a.m. Friday'", note['review_note'])
+        self.assertIn('That Friday was January 6, 2006', note['review_note'])
+        spec = importlib.util.spec_from_file_location('idaho_adapter_2006', here / 'idaho.py')
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        source = (here / 'idaho.py').read_text(encoding='utf-8')
+        self.assertIn("Governor Kempthorne's January 6, 2006 disaster emergency for flooding in Owyhee County (DR-1630) "
+                      "is dated by the Owyhee Avalanche of January 11, 2006; no state declaration has been found for the May", source)
 
     def test_the_covid_19_extension_matches_the_january_2021_windstorm_only_by_date(self):
         # The COVID-19 emergency declaration, extended December 31, 2020, was in

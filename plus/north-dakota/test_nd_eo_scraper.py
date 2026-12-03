@@ -379,7 +379,32 @@ class HandAddedDeclarationTests(unittest.TestCase):
                           "ND-SOE-2006-03-30": "2006-03-30",
                           "ND-SOE-2007-08-27": "2007-08-27",
                           "ND-SOE-2009-03-16": "2009-03-16",
-                          "ND-SOE-2010-01-26": "2010-01-26"})
+                          "ND-SOE-2010-01-26": "2010-01-26",
+                          "ND-SOE-2010-02-26": "2010-02-26"})
+
+    def test_executive_order_2010_05_is_dated_by_the_ddot_sample_letter(self):
+        # Per the ruling on it: the only source for the order's date is a
+        # sample letter in the Department of Transportation's 2015 Emergency
+        # Relief Manual, and the row and its note say so.
+        url = "https://www.dot.nd.gov/divisions/localgov/docs/ddir/ER-Manual.pdf"
+        row = next(r for r in self.rows() if r["declaration_id"] == "ND-SOE-2010-02-26")
+        note = next(r for r in self.rows("hazard_overrides.csv") if r["declaration_id"] == "ND-SOE-2010-02-26")
+        self.assertEqual((row["governor"], row["eo_number"], row["archive_record_url"]), ("Hoeven", "2010-05", url))
+        self.assertIn("cited in a sample letter in the Department of Transportation's 2015 Emergency Relief Manual",
+                      row["event_description"])
+        self.assertEqual((note["hazard_category_override"], note["source_url"], note["event_date"]), ("flood", url, ""))
+        self.assertIn("'EXECUTIVE ORDER 2010-05, issued by Governor Hoeven's office on February 26, 2010.'", note["review_note"])
+        self.assertIn("The letter is labeled a sample", note["review_note"])
+        self.assertIn("flagged as dated by a sample letter", note["review_note"])
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("north_dakota_adapter_2010",
+                                                      os.path.join(os.path.dirname(os.path.abspath(__file__)), "north_dakota.py"))
+        north_dakota = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(north_dakota)
+        self.assertNotIn("DR-1907", north_dakota.COVERAGE_NOTE.split("no state record yet:")[1])
+        self.assertNotIn("EM-3309", north_dakota.COVERAGE_NOTE.split("no state record yet:")[1])
+        self.assertIn("Executive Order 2010-05 of February 26, 2010 for the spring flooding (dated only by a sample "
+                      "letter in the Department of Transportation's 2015 Emergency Relief Manual)", north_dakota.COVERAGE_NOTE)
 
     def test_the_november_2005_snow_emergency_carries_the_date_of_the_ap_report(self):
         # The AP's November 30, 2005 blizzard story says Hoeven declared a
