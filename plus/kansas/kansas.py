@@ -8,14 +8,17 @@ STATE = "KS"
 # Shown on the page after a refresh; scripts/plus/state-manifest.json carries the
 # same text for builds without collection.
 COVERAGE_NOTE = (
-    "2000-present: KDEM disaster-declarations page from 2011, plus 34 declarations added by hand (manual_"
+    "2000-present: KDEM disaster-declarations page from 2011, plus 35 declarations added by hand (manual_"
     "declarations.csv): seven 2011-2016 proclamations from scanned PDFs on that page, seven 2001-2007 dec"
     "larations cited by executive orders and legislation printed in the Kansas Register, two 2005 declara"
     "tions named in the Adjutant General's Department's 2005 annual report, which gives no signing days, "
     "so each carries the date of the storm it answered, and 2002-2022 declarations dated from Adjutant Ge"
     "neral releases (archived on the Wayback Machine), the Governor's releases and news coverage. No stat"
     "e declaration was found for DR-1327 (April 2000), DR-1535 and DR-1562 (2004), DR-1626 (November 2005"
-    "), DR-1849 (April-May 2009), DR-1932 (June 2010) or DR-4747 (summer 2023)."
+    "), DR-1849 (April-May 2009) or DR-1932 (June 2010). DR-4747 (July 2023) counts as matched only by th"
+    "e Governor's September 8, 2023 request letter, which the Adjutant General's release quotes as saying"
+    " she had ordered the disaster response and recovery portions of the Kansas Response Plan activated; "
+    "it is a lesser declaration, compared on July 14, 2023, the storm's first day."
 )
 
 CAPABILITIES = {

@@ -13,10 +13,12 @@ COVERAGE_NOTE = (
     "ept by FMCSA, FEMA's daily situation reports and dated news coverage (manual_declarations.csv); Gove"
     "rnor Heineman's February 5, 2010 state of emergency for possible ice jam flooding along the lower Pl"
     "atte River is compared on March 6, 2010, the first day of DR-1902 (severe storms, ice jams and flood"
-    "ing), which begins 29 days after it, outside the three-week window; no state declaration has been fo"
-    "und yet for DR-1373, DR-1394, DR-1590, DR-1627, DR-1706, DR-1714, DR-1721, DR-1779, DR-1853, DR-1864"
-    ", DR-1878, DR-1945, DR-4013, DR-4014, EM-3323, DR-4321 or DR-4662; some 2021-2026 fuel-supply orders"
-    " left unclassified pending individual PDF review"
+    "ing), which begins 29 days after it, outside the three-week window; Governor Heineman's May 24, 2011"
+    " state of emergency for flooding along the Platte and Missouri Rivers is dated by the Department of "
+    "Roads' November 2011 Emergency Relief damage report (NE11-1); no state declaration has been found ye"
+    "t for DR-1373, DR-1394, DR-1590, DR-1627, DR-1706, DR-1714, DR-1721, DR-1779, DR-1853, DR-1864, DR-1"
+    "878, DR-1945, DR-4014, EM-3323, DR-4321 or DR-4662; some 2021-2026 fuel-supply orders left unclassif"
+    "ied pending individual PDF review"
 )
 
 CAPABILITIES = {
