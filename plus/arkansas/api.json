@@ -543,6 +543,18 @@
     {
       "action_number": "",
       "action_type": "declaration",
+      "date_signed": "2011-04-30",
+      "declaration_id": "AR-SOE-2011-04-30-in-force",
+      "declaration_kind": "emergency",
+      "governor": "Mike Beebe",
+      "origin": "hand",
+      "source_url": "https://amp.claimsjournal.com/news/southcentral/2011/05/02/185237.htm",
+      "state": "AR",
+      "title": "Governor Beebe's disaster declaration of April 30, 2011 for 57 counties, among them Franklin County, after the April storms, tornadoes and flooding, still in force when the May 24 to 26, 2011 severe storms, tornadoes and flooding struck Franklin and Johnson counties: Arkansas law lets a state of disaster emergency run 60 days unless the Governor renews it, and no termination or renewal has been found. No declaration for the May storms themselves has been found, so it is compared on May 24, 2011 and matches DR-4000 only as a declaration still in force, with no renewal."
+    },
+    {
+      "action_number": "",
+      "action_type": "declaration",
       "date_signed": "2011-02-01",
       "declaration_id": "AR-SOE-2011-02-01",
       "declaration_kind": "emergency",
@@ -721,7 +733,7 @@
       "title": "State of emergency for the December 2000 ice storms, after the storm around Christmas Day left about half the southern Great Plains power outages in Arkansas (dated report of December 28, 2000; the signing day is not given)"
     }
   ],
-  "coverage": "2000-present: the current Governor's executive order archive from January 2023, plus earlier weather declarations added by hand from the Governor's disaster proclamations catalogued by the Arkansas State Library (2006-2011 and 2021) and dated news coverage; the only 2000-2005 declaration found so far is Governor Huckabee's state of emergency for the December 2000 ice storms (DR-1354, EM-3159), dated by an Associated Press report of December 28, 2000 that gives no signing day, and FEMA's 2001-2004 declarations and those for May 2011 and June 2019 still have no dated state declaration; the December 2009 declaration (DR-1872) is dated by a January 6, 2010 report that gives no signing day",
+  "coverage": "2000-present: the current Governor's executive order archive from January 2023, plus earlier weather declarations added by hand from the Governor's disaster proclamations catalogued by the Arkansas State Library (2006-2011 and 2021) and dated news coverage; the only 2000-2005 declaration found so far is Governor Huckabee's state of emergency for the December 2000 ice storms (DR-1354, EM-3159), dated by an Associated Press report of December 28, 2000 that gives no signing day, and FEMA's 2001-2004 declarations and the one for June 2019 still have no dated state declaration, the May 2011 storms (DR-4000) count as matched only because Governor Beebe's April 30, 2011 declaration for 57 counties was still in force, with no renewal, and the December 2009 declaration (DR-1872) is dated by a January 6, 2010 report that gives no signing day",
   "crosswalk": [
     {
       "date_signed": "2026-09-18",
@@ -2928,6 +2940,71 @@
       "title": "Disaster declaration for 57 counties for storms, tornadoes and flooding"
     },
     {
+      "date_signed": "2011-04-30",
+      "declaration_id": "AR-SOE-2011-04-30-in-force",
+      "federal_declaration": {
+        "begin": "2011-05-24",
+        "date": "2011-07-08",
+        "end": "2011-05-26",
+        "id": "DR-4000",
+        "incidentType": "Severe Storm",
+        "number": 4000,
+        "title": "SEVERE STORMS, TORNADOES, AND FLOODING",
+        "type": "DR"
+      },
+      "federal_status": "matched",
+      "noaa_areas": [
+        "ARKANSAS",
+        "ASHLEY",
+        "BAXTER",
+        "BENTON",
+        "CARROLL",
+        "CHICOT",
+        "CLAY",
+        "CLEVELAND",
+        "CRAIGHEAD",
+        "CRAWFORD",
+        "CRITTENDEN",
+        "CROSS",
+        "FRANKLIN",
+        "FULTON",
+        "GARLAND",
+        "GREENE",
+        "INDEPENDENCE",
+        "IZARD",
+        "JACKSON",
+        "JEFFERSON",
+        "JOHNSON",
+        "LAFAYETTE",
+        "LAWRENCE",
+        "LINCOLN",
+        "LOGAN",
+        "LONOKE",
+        "MONROE",
+        "MONTGOMERY",
+        "NEWTON",
+        "OUACHITA",
+        "PERRY",
+        "POINSETT",
+        "POPE",
+        "PULASKI",
+        "RANDOLPH",
+        "SALINE",
+        "SEBASTIAN",
+        "SHARP",
+        "ST. FRANCIS",
+        "STONE",
+        "UNION",
+        "WASHINGTON",
+        "WHITE",
+        "WOODRUFF",
+        "YELL"
+      ],
+      "noaa_match_count": 154,
+      "noaa_status": "matched",
+      "title": "Governor Beebe's disaster declaration of April 30, 2011 for 57 counties, among them Franklin County, after the April storms, tornadoes and flooding, still in force when the May 24 to 26, 2011 severe storms, tornadoes and flooding struck Franklin and Johnson counties: Arkansas law lets a state of disaster emergency run 60 days unless the Governor renews it, and no termination or renewal has been found. No declaration for the May storms themselves has been found, so it is compared on May 24, 2011 and matches DR-4000 only as a declaration still in force, with no renewal."
+    },
+    {
       "date_signed": "2011-02-01",
       "declaration_id": "AR-SOE-2011-02-01",
       "federal_declaration": null,
@@ -3771,16 +3848,6 @@
         "type": "DR"
       },
       {
-        "begin": "2011-05-24",
-        "date": "2011-07-08",
-        "end": "2011-05-26",
-        "id": "DR-4000",
-        "incidentType": "Severe Storm",
-        "number": 4000,
-        "title": "SEVERE STORMS, TORNADOES, AND FLOODING",
-        "type": "DR"
-      },
-      {
         "begin": "2004-05-30",
         "date": "2004-06-30",
         "end": "2004-07-09",
@@ -3844,13 +3911,13 @@
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-11-29",
+  "generated_on": "2026-12-06",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 60,
+    "action_count": 61,
     "federal_declaration_count": 89,
-    "severity_rows": 2001,
-    "storm_match_rows": 3933
+    "severity_rows": 2046,
+    "storm_match_rows": 4087
   },
   "name": "Arkansas",
   "noaa_data_through": "2026-08-21",
@@ -3859,10 +3926,10 @@
   "slug": "arkansas",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 50,
-    "federal_matched": 43,
+    "added_by_hand": 51,
+    "federal_matched": 44,
     "fmcsa_archive": 0,
-    "noaa_matched": 56,
+    "noaa_matched": 57,
     "noaa_none": 4,
     "noaa_pending": 0,
     "reviewed_not_weather": 0,

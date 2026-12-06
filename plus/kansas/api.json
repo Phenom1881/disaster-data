@@ -1026,8 +1026,17 @@
     {
       "date_signed": "2026-09-30",
       "declaration_id": "KS-PROC-4366",
-      "federal_declaration": null,
-      "federal_status": "no_federal_declaration_found",
+      "federal_declaration": {
+        "begin": "2026-09-30",
+        "date": "2026-12-01",
+        "end": "2026-10-02",
+        "id": "DR-4965",
+        "incidentType": "Severe Storm",
+        "number": 4965,
+        "title": "SEVERE STORMS, STRAIGHT-LINE WINDS, TORNADOES, AND FLOODING",
+        "type": "DR"
+      },
+      "federal_status": "matched",
       "noaa_areas": [],
       "noaa_match_count": 0,
       "noaa_status": "pending",
@@ -1036,8 +1045,17 @@
     {
       "date_signed": "2026-08-18",
       "declaration_id": "KS-PROC-4326",
-      "federal_declaration": null,
-      "federal_status": "no_federal_declaration_found",
+      "federal_declaration": {
+        "begin": "2026-08-18",
+        "date": "2026-12-01",
+        "end": "2026-08-19",
+        "id": "DR-4958",
+        "incidentType": "Severe Storm",
+        "number": 4958,
+        "title": "SEVERE STORMS AND STRAIGHT-LINE WINDS",
+        "type": "DR"
+      },
+      "federal_status": "matched",
       "noaa_areas": [
         "BARBER",
         "CLARK",
@@ -5579,7 +5597,7 @@
   ],
   "federal_match_window_days": 21,
   "federal_without_state": {
-    "compared": 53,
+    "compared": 55,
     "covered_by_extension": [],
     "declarations": [
       {
@@ -5656,11 +5674,11 @@
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-11-29",
+  "generated_on": "2026-12-06",
   "kept_saved_records": 12,
   "metrics": {
     "action_count": 85,
-    "federal_declaration_count": 96,
+    "federal_declaration_count": 98,
     "severity_rows": 3108,
     "storm_match_rows": 7640
   },
@@ -5672,7 +5690,7 @@
   "source_status": "partial",
   "sources": {
     "added_by_hand": 34,
-    "federal_matched": 58,
+    "federal_matched": 60,
     "fmcsa_archive": 0,
     "noaa_matched": 80,
     "noaa_none": 4,

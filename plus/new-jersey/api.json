@@ -1033,7 +1033,7 @@
       "title": "Ratifies verbal declaration by Acting Governor John Lynch of a limited State of Emergency."
     }
   ],
-  "coverage": "1990-present provisional structured coverage; 1962-1989 selectively represented; plus Acting Governor Codey's Executive Order 28 (April 2005 flooding) added by hand, since the order index the scraper reads does not reach his 2004-2006 orders; no state declaration has been found for the December 19 to 20, 2009 snowstorm (DR-1873), the remnants of Tropical Storm Lee in September 2011 (DR-4039), the June 30, 2012 derecho (DR-4070) or the June 23, 2015 storm (DR-4231): the executive order index lists no weather order for any of them (Corzine's 160, Nor'Ida, then 161 on December 22, 2009; Christie's 73, Irene, then 80, the October 2011 snowstorm; none in June or July 2012 or 2015)",
+  "coverage": "1990-present provisional structured coverage; 1962-1989 selectively represented; plus Acting Governor Codey's Executive Order 28 (April 2005 flooding) added by hand, since the order index the scraper reads does not reach his 2004-2006 orders; no state declaration has been found for the December 19 to 20, 2009 snowstorm (DR-1873), the remnants of Tropical Storm Lee in September 2011 (DR-4039), the June 30, 2012 derecho (DR-4070) or the June 23, 2015 storm (DR-4231): the executive order index lists no weather order for any of them (Corzine's 160, Nor'Ida, then 161 on December 22, 2009; Christie's 73, Irene, then 80, the October 2011 snowstorm; none in June or July 2012 or 2015); 1 saved record kept that this refresh's check of the state source did not return",
   "crosswalk": [
     {
       "date_signed": "2026-11-28",
@@ -1058,8 +1058,17 @@
     {
       "date_signed": "2026-09-25",
       "declaration_id": "NJ-SHERRILL-EO-25",
-      "federal_declaration": null,
-      "federal_status": "no_federal_declaration_found",
+      "federal_declaration": {
+        "begin": "2026-09-25",
+        "date": "2026-12-02",
+        "end": "2026-09-27",
+        "id": "DR-4967",
+        "incidentType": "Coastal Storm",
+        "number": 4967,
+        "title": "SEVERE STORMS",
+        "type": "DR"
+      },
+      "federal_status": "matched",
       "noaa_areas": [],
       "noaa_match_count": 0,
       "noaa_status": "pending",
@@ -3585,7 +3594,7 @@
   ],
   "federal_match_window_days": 21,
   "federal_without_state": {
-    "compared": 37,
+    "compared": 38,
     "covered_by_extension": [],
     "declarations": [
       {
@@ -3632,11 +3641,11 @@
     "no_state_declaration": [],
     "since": 1990
   },
-  "generated_on": "2026-11-29",
-  "kept_saved_records": 0,
+  "generated_on": "2026-12-06",
+  "kept_saved_records": 1,
   "metrics": {
     "action_count": 86,
-    "federal_declaration_count": 59,
+    "federal_declaration_count": 60,
     "severity_rows": 1397,
     "storm_match_rows": 2150
   },
@@ -3645,10 +3654,10 @@
   "official_source_url": "https://www.nj.gov/infobank/eo/",
   "schema_version": 1,
   "slug": "new-jersey",
-  "source_status": "ok",
+  "source_status": "partial",
   "sources": {
     "added_by_hand": 1,
-    "federal_matched": 33,
+    "federal_matched": 34,
     "fmcsa_archive": 0,
     "noaa_matched": 71,
     "noaa_none": 12,

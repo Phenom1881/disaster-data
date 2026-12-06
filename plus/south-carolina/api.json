@@ -181,6 +181,18 @@
       "title": "State of Emergency Due to Severe Weather Event"
     },
     {
+      "action_number": "2020-04",
+      "action_type": "declaration",
+      "date_signed": "2020-02-19",
+      "declaration_id": "SC-EO-2020-04",
+      "declaration_kind": "emergency",
+      "governor": "Henry McMaster",
+      "origin": "hand",
+      "source_url": "https://www.scstatehouse.gov/reports/ExecutiveOrders/exor2020-4.pdf",
+      "state": "SC",
+      "title": "Executive Order No. 2020-04, granting state employees leave with pay for the hazardous weather of February 6 to 7, 2020, which recites that \"on February 6, 2020, a line of strong thunderstorms and severe weather moved across the State of South Carolina\" and \"produced significant rainfall, extensive flooding, damaging winds and tornadoes\" (signed February 19, 2020). It does not declare a state of emergency and none has been found for these storms, so it is a lesser declaration that matches DR-4479 (February 6 to 13, 2020)."
+    },
+    {
       "action_number": "2019-26",
       "action_type": "declaration",
       "date_signed": "2019-08-31",
@@ -817,7 +829,7 @@
       "title": "This executive order by Governor Richard W. Riley declares a state of emergency in South Carolina due to a severe storm."
     }
   ],
-  "coverage": "1970-present from the official State Library collection (orders before 1970 left off), enriched from the 2017-present Governor archive; plus Executive Order 98-22 (Hurricane Bonnie, August 25, 1998), added by hand from the Statehouse's executive order archive because the library's copy is missing; no state declaration has been found for the August 1977 drought (EM-3047), the December 2005 ice storm (DR-1625) or the February 2020 storms (DR-4479)",
+  "coverage": "1970-present from the official State Library collection (orders before 1970 left off), enriched from the 2017-present Governor archive; plus Executive Order 98-22 (Hurricane Bonnie, August 25, 1998), added by hand from the Statehouse's executive order archive because the library's copy is missing; no state declaration has been found for the August 1977 drought (EM-3047) or the December 2005 ice storm (DR-1625), and the February 2020 storms (DR-4479) count as matched only by Executive Order 2020-04 of February 19, 2020, a lesser declaration granting state employees leave with pay for those storms, added by hand",
   "crosswalk": [
     {
       "date_signed": "2026-01-21",
@@ -1397,6 +1409,25 @@
       "noaa_match_count": 129,
       "noaa_status": "matched",
       "title": "State of Emergency Due to Severe Weather Event"
+    },
+    {
+      "date_signed": "2020-02-19",
+      "declaration_id": "SC-EO-2020-04",
+      "federal_declaration": {
+        "begin": "2020-02-06",
+        "date": "2020-03-17",
+        "end": "2020-02-13",
+        "id": "DR-4479",
+        "incidentType": "Severe Storm",
+        "number": 4479,
+        "title": "SEVERE STORMS, TORNADOES, STRAIGHT-LINE WINDS, AND FLOODING",
+        "type": "DR"
+      },
+      "federal_status": "matched",
+      "noaa_areas": [],
+      "noaa_match_count": 0,
+      "noaa_status": "none",
+      "title": "Executive Order No. 2020-04, granting state employees leave with pay for the hazardous weather of February 6 to 7, 2020, which recites that \"on February 6, 2020, a line of strong thunderstorms and severe weather moved across the State of South Carolina\" and \"produced significant rainfall, extensive flooding, damaging winds and tornadoes\" (signed February 19, 2020). It does not declare a state of emergency and none has been found for these storms, so it is a lesser declaration that matches DR-4479 (February 6 to 13, 2020)."
     },
     {
       "date_signed": "2019-08-31",
@@ -3066,16 +3097,6 @@
     "covered_by_extension": [],
     "declarations": [
       {
-        "begin": "2020-02-06",
-        "date": "2020-03-17",
-        "end": "2020-02-13",
-        "id": "DR-4479",
-        "incidentType": "Severe Storm",
-        "number": 4479,
-        "title": "SEVERE STORMS, TORNADOES, STRAIGHT-LINE WINDS, AND FLOODING",
-        "type": "DR"
-      },
-      {
         "begin": "2005-12-15",
         "date": "2006-01-20",
         "end": "2005-12-16",
@@ -3099,10 +3120,10 @@
     "no_state_declaration": [],
     "since": 1970
   },
-  "generated_on": "2026-11-29",
+  "generated_on": "2026-12-06",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 68,
+    "action_count": 69,
     "federal_declaration_count": 51,
     "severity_rows": 1168,
     "storm_match_rows": 2011
@@ -3114,11 +3135,11 @@
   "slug": "south-carolina",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 1,
-    "federal_matched": 43,
+    "added_by_hand": 2,
+    "federal_matched": 44,
     "fmcsa_archive": 0,
     "noaa_matched": 54,
-    "noaa_none": 14,
+    "noaa_none": 15,
     "noaa_pending": 0,
     "reviewed_not_weather": 0,
     "state_archive": 67
