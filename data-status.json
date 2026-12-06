@@ -1,29 +1,29 @@
 {
   "schemaVersion": 2,
-  "release": "2026.11.29.2",
+  "release": "2026.12.06.1",
   "status": "passed",
-  "builtAt": "2026-11-29T15:48:55Z",
-  "dataDate": "2026-11-29",
-  "fingerprint": "0176301d3e7ca8735941",
+  "builtAt": "2026-12-06T13:16:27Z",
+  "dataDate": "2026-12-06",
+  "fingerprint": "ec1317fe6d139900a3ba",
   "metrics": {
-    "dataDate": "2026-11-29",
+    "dataDate": "2026-12-06",
     "ageDays": 0,
-    "declarationsCurrent": 3558,
+    "declarationsCurrent": 3568,
     "declarationsCompletedFY": 3536,
-    "denials": 363,
+    "denials": 374,
     "statesTerritories": 57,
     "localities": 4195,
     "mapCounties": 3241,
-    "mapDeclarationEvents": 3558,
-    "eventCount": 3415,
-    "mapEventCount": 3414,
+    "mapDeclarationEvents": 3568,
+    "eventCount": 3422,
+    "mapEventCount": 3421,
     "statewideOnlyEvents": 1,
     "declIndexStates": 59,
     "jurisdictionPages": 3590,
-    "paJurisdictions": 3232,
-    "paTotalObligated": 285018832733.2,
-    "paProjects": 825658,
-    "paTimingJurisdictions": 3288,
+    "paJurisdictions": 3233,
+    "paTotalObligated": 285138822082.02,
+    "paProjects": 825892,
+    "paTimingJurisdictions": 3289,
     "hmaJurisdictions": 2996,
     "iaJurisdictions": 3266,
     "sviCounties": 3144,
@@ -32,10 +32,10 @@
     "nriRelease": "2025"
   },
   "changesFromPreviousRelease": {
-    "declarationsCurrent": 0.0,
+    "declarationsCurrent": 10.0,
     "jurisdictionPages": 0.0,
     "mapCounties": 0.0,
-    "eventCount": 0.0,
+    "eventCount": 7.0,
     "sviCounties": 0.0,
     "nriCounties": 0.0
   },
@@ -44,36 +44,36 @@
       "name": "FEMA Disaster Declarations Summaries",
       "status": "current",
       "file": "data.js",
-      "records": 3558,
+      "records": 3568,
       "release": "OpenFEMA v2",
-      "hash": "104fcecec67e5e5f",
+      "hash": "83cff339b0d150ca",
       "note": "Federal declaration history and jurisdiction assignments."
     },
     {
       "name": "FEMA Declaration Denials",
       "status": "current",
       "file": "data.js",
-      "records": 363,
+      "records": 374,
       "release": "OpenFEMA v1",
-      "hash": "104fcecec67e5e5f",
+      "hash": "83cff339b0d150ca",
       "note": "Turndown/denial records; the build can continue if the upstream endpoint is unavailable."
     },
     {
       "name": "FEMA Public Assistance",
       "status": "current",
       "file": "data.js",
-      "records": 3232,
+      "records": 3233,
       "release": "OpenFEMA v2",
-      "hash": "104fcecec67e5e5f",
+      "hash": "83cff339b0d150ca",
       "note": "Public Assistance project and county rollups."
     },
     {
       "name": "FEMA PA Grant Award Activities",
       "status": "current",
       "file": "pa-timing.json",
-      "records": 3288,
+      "records": 3289,
       "release": "OpenFEMA v2",
-      "hash": "56fe1d6b47c1d77e",
+      "hash": "fe53258f3249f342",
       "note": "Obligation timing used on jurisdiction profiles."
     },
     {
@@ -91,16 +91,16 @@
       "file": "ia.json",
       "records": 3266,
       "release": "OpenFEMA v2",
-      "hash": "f53fe3f6d2853352",
+      "hash": "c96df4ebbfedd870",
       "note": "Housing Assistance owner/renter rollups."
     },
     {
       "name": "DisasterData Event Index",
       "status": "current",
       "file": "events.json",
-      "records": 3415,
+      "records": 3422,
       "release": "Derived",
-      "hash": "a7439f06f544cdf8",
+      "hash": "e0256933752d8d8d",
       "note": "National event index derived from the committed declaration index; named tropical systems are grouped by storm name and year."
     },
     {
@@ -140,7 +140,7 @@
         "category": "Declarations",
         "status": "pass",
         "severity": "error",
-        "detail": "Parsed 3,558 unique declarations",
+        "detail": "Parsed 3,568 unique declarations",
         "metrics": {}
       },
       {
@@ -172,7 +172,7 @@
         "category": "Freshness",
         "status": "pass",
         "severity": "error",
-        "detail": "Data date: 2026-11-29",
+        "detail": "Data date: 2026-12-06",
         "metrics": {}
       },
       {
@@ -180,7 +180,7 @@
         "category": "Declarations",
         "status": "pass",
         "severity": "error",
-        "detail": "3,558 IDs; 0 duplicate(s); 0 blank ID(s)",
+        "detail": "3,568 IDs; 0 duplicate(s); 0 blank ID(s)",
         "metrics": {
           "duplicates": 0,
           "blankIds": 0
@@ -207,7 +207,7 @@
         "category": "Declarations",
         "status": "pass",
         "severity": "error",
-        "detail": "NATIONAL_TOTALS current=3,558; BROWSE=3,558",
+        "detail": "NATIONAL_TOTALS current=3,568; BROWSE=3,568",
         "metrics": {}
       },
       {
@@ -231,7 +231,7 @@
         "category": "Map",
         "status": "pass",
         "severity": "error",
-        "detail": "Map=3,558; BROWSE=3,558",
+        "detail": "Map=3,568; BROWSE=3,568",
         "metrics": {}
       },
       {
@@ -255,7 +255,7 @@
         "category": "Event indexes",
         "status": "pass",
         "severity": "error",
-        "detail": "Parsed 3,414 map event(s)",
+        "detail": "Parsed 3,421 map event(s)",
         "metrics": {}
       },
       {
@@ -263,7 +263,7 @@
         "category": "Event indexes",
         "status": "pass",
         "severity": "error",
-        "detail": "Parsed 3,415 detailed event(s)",
+        "detail": "Parsed 3,422 detailed event(s)",
         "metrics": {}
       },
       {
@@ -271,7 +271,7 @@
         "category": "Event indexes",
         "status": "pass",
         "severity": "error",
-        "detail": "3,414 rows; 0 duplicate ID(s); 0 core issue(s); 0 FIPS issue(s)",
+        "detail": "3,421 rows; 0 duplicate ID(s); 0 core issue(s); 0 FIPS issue(s)",
         "metrics": {}
       },
       {
@@ -279,7 +279,7 @@
         "category": "Event indexes",
         "status": "pass",
         "severity": "error",
-        "detail": "3,415 rows; 0 duplicate ID(s); 0 core issue(s); 0 FIPS issue(s); 0 state/disaster-number issue(s)",
+        "detail": "3,422 rows; 0 duplicate ID(s); 0 core issue(s); 0 FIPS issue(s); 0 state/disaster-number issue(s)",
         "metrics": {}
       },
       {
@@ -287,7 +287,7 @@
         "category": "Event indexes",
         "status": "pass",
         "severity": "error",
-        "detail": "3,414 detailed event(s) with county footprints; 0 missing from map; 0 unexpected map event(s); 1 statewide-only detailed event(s)",
+        "detail": "3,421 detailed event(s) with county footprints; 0 missing from map; 0 unexpected map event(s); 1 statewide-only detailed event(s)",
         "metrics": {}
       },
       {
@@ -295,7 +295,7 @@
         "category": "Event indexes",
         "status": "pass",
         "severity": "error",
-        "detail": "3,414 shared event(s); 0 field mismatch(es)",
+        "detail": "3,421 shared event(s); 0 field mismatch(es)",
         "metrics": {}
       },
       {
@@ -319,7 +319,7 @@
         "category": "Freshness",
         "status": "pass",
         "severity": "error",
-        "detail": "Homepage contains build date 2026-11-29",
+        "detail": "Homepage contains build date 2026-12-06",
         "metrics": {}
       },
       {
@@ -335,7 +335,7 @@
         "category": "Assistance",
         "status": "pass",
         "severity": "error",
-        "detail": "3,232 PA jurisdiction rollups; 0 invalid",
+        "detail": "3,233 PA jurisdiction rollups; 0 invalid",
         "metrics": {}
       },
       {
@@ -343,7 +343,7 @@
         "category": "Assistance",
         "status": "pass",
         "severity": "warning",
-        "detail": "3,288 jurisdiction rollups",
+        "detail": "3,289 jurisdiction rollups",
         "metrics": {}
       },
       {
@@ -439,7 +439,7 @@
         "category": "Website",
         "status": "pass",
         "severity": "error",
-        "detail": "3,438 sitemap URLs; 0 duplicate(s)",
+        "detail": "3,439 sitemap URLs; 0 duplicate(s)",
         "metrics": {}
       },
       {
