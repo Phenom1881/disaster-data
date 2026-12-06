@@ -64,11 +64,37 @@ class HandAddedDeclarationTests(unittest.TestCase):
         rows = self.rows('manual_declarations.csv')
         self.assertEqual({r['declaration_id']: r['date_signed'] for r in rows},
                          {'CO-EO-D-2006-026': '2006-12-28', 'CO-EO-D-2023-011': '2023-07-21',
-                          'CO-SOE-2026-06-28': '2026-06-28', 'CO-SOE-2026-06-29': '2026-06-29'})
+                          'CO-SOE-2026-06-28': '2026-06-28', 'CO-SOE-2026-06-29': '2026-06-29',
+                          'CO-SOE-2026-10-22': '2026-10-22'})
         notes = {r['declaration_id']: r for r in self.rows('hazard_overrides.csv')}
         for row in rows:
             self.assertEqual(notes[row['declaration_id']]['source_url'], row['archive_record_url'])
             self.assertIn("'", notes[row['declaration_id']]['review_note'])
+
+    def test_october_2026_southwest_flood_declaration(self):
+        """Polis's verbal declaration of October 22, 2026 is the state record
+        for DR-4966 (October 22 to 25, 2026 floods, Archuleta and Rio Grande
+        counties), quoted from the Governor's release."""
+        row = {r['declaration_id']: r for r in self.rows('manual_declarations.csv')}['CO-SOE-2026-10-22']
+        self.assertEqual(row['governor'], 'Jared Polis')
+        for county in ('Archuleta', 'Rio Grande', 'La Plata', 'Conejos'):
+            self.assertIn(county, row['event_description'])
+        note = {r['declaration_id']: r for r in self.rows('hazard_overrides.csv')}['CO-SOE-2026-10-22']
+        self.assertEqual(note['hazard_category_override'], 'flood')
+        self.assertEqual(note['event_date'], '')
+        self.assertIn("'Today at 8:36 pm, Governor Polis verbally declared a disaster emergency in response to flooding",
+                      note['review_note'])
+        self.assertIn('October 22, 2026', note['review_note'])
+        from colorado import collect
+        import subprocess
+        from unittest import mock
+        done = subprocess.CompletedProcess(args=[], returncode=0, stdout='', stderr='')
+        with tempfile.TemporaryDirectory() as tmp, mock.patch('subprocess.run', return_value=done):
+            _, coverage = collect(workdir=tmp, scripts_dir=tmp)
+        self.assertIn('Plus 5 declarations added by hand', coverage)
+        self.assertIn('the October 22, 2026 verbal declaration for the southwest Colorado floods (DR-4966)', coverage)
+        manifest = json.loads((Path(__file__).resolve().parents[2] / 'scripts' / 'plus' / 'state-manifest.json').read_text())
+        self.assertEqual(coverage, next(st['coverage_note'] for st in manifest['states'] if st['abbreviation'] == 'CO'))
 
     def test_a_refresh_keeps_the_memorializing_order_and_its_date(self):
         from _adapter_support import merge_overrides
