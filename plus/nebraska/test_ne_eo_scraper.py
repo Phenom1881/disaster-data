@@ -243,6 +243,29 @@ class HandAddedDeclarationTests(unittest.TestCase):
         unmatched = adapter.COVERAGE_NOTE.split("no state declaration has been found yet for")[1].split(";")[0]
         self.assertNotIn("DR-1902", unmatched)
 
+    def test_the_may_2011_flood_emergency_is_dated_by_the_roads_damage_report(self):
+        url = "https://govdocs.nebraska.gov/epubs/R6000/B296-2011.pdf"
+        row = next(r for r in self.rows("manual_declarations.csv") if r["declaration_id"] == "NE-SOE-2011-05-24")
+        note = next(r for r in self.rows("hazard_overrides.csv") if r["declaration_id"] == "NE-SOE-2011-05-24")
+        self.assertEqual((row["governor"], row["date_signed"], row["archive_record_url"]), ("Dave Heineman", "2011-05-24", url))
+        self.assertEqual((note["hazard_category_override"], note["source_url"], note["event_date"]), ("flood", url, ""))
+        self.assertIn("'On May 24, 2011, Nebraska Governor Dave Heineman declared a state of emergency as a preemptive measure "
+                      "to ready state resources for flooding along the Platte and Missouri Rivers", note["review_note"])
+        self.assertIn("EM-3323 (from June 17) and DR-4014 (June 19 to 21) begin more than three weeks later and stay open",
+                      note["review_note"])
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("nebraska_adapter_2011",
+                                                      os.path.join(os.path.dirname(os.path.abspath(__file__)), "nebraska.py"))
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        unmatched = adapter.COVERAGE_NOTE.split("no state declaration has been found yet for")[1]
+        self.assertNotIn("DR-4013", unmatched)
+        for number in ("DR-4014", "EM-3323"):
+            self.assertIn(number, unmatched)
+        self.assertIn("Governor Heineman's May 24, 2011 state of emergency for flooding along the Platte and Missouri Rivers "
+                      "is dated by the Department of Roads' November 2011 Emergency Relief damage report (NE11-1)",
+                      adapter.COVERAGE_NOTE)
+
     def test_every_override_names_a_declaration_the_page_can_hold(self):
         ids = {row["declaration_id"] for row in self.rows("manual_declarations.csv")}
         ids |= {row["declaration_id"] for row in self.rows("declarations_for_join.csv")}
