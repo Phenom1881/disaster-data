@@ -20,7 +20,6 @@
   var BRAND_HREF = "/";
   var ITEMS = [
     ["Overview", "/"],
-    ["Explore",  "/explore.html"],
     ["Map",      "/map.html"],
     ["Compare",  "/compare.html"],
     ["States",   "/states/"],
