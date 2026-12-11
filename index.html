@@ -278,7 +278,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
 
 <div class="container">
   <header class="masthead">
-    <div class="kicker reveal">Twenty-five years of federal disaster declarations</div>
+    <div class="kicker reveal">Federal disaster declarations since FY2000</div>
     <h1 class="headline reveal" style="animation-delay:.06s">Where disaster strikes, <em>and how often.</em></h1>
     <p class="standfirst reveal" style="animation-delay:.12s">Every federally declared disaster and emergency since FY2000: major disasters, emergencies, and fire-management programs. Start with your own community for a declaration history you can drop straight into a plan or report, then explore the national picture.</p>
 
@@ -323,15 +323,15 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
       <div class="stat"><div class="num" id="st-haz">25</div><div class="lab">hazard types tracked</div></div>
     </div>
     <div class="reveal" id="prov-stamp" style="animation-delay:.26s;margin-top:.9rem;font:500 .8rem/1.5 'Public Sans',sans-serif;color:#6b6357;display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:baseline">
-      <span id="prov-range">Totals: FY2000&ndash;FY2025</span>
+      <span id="prov-range">Totals: FY2000 to FY2025</span>
       <span aria-hidden="true">&middot;</span>
-      <span id="prov-asof">Latest declarations through &mdash;</span>
+      <span id="prov-asof">Latest declarations loading</span>
       <button type="button" id="prov-toggle" style="background:none;border:none;padding:0;margin:0;font:600 .8rem 'Public Sans',sans-serif;color:var(--accent);text-decoration:underline;cursor:pointer">Include the current partial year</button>
     </div>
     <p class="reveal" style="animation-delay:.27s;margin:.5rem 0 0;font:400 .8rem/1.5 'Public Sans',sans-serif;color:#6b6357;max-width:640px">A declaration is a government action authorizing federal assistance, not a count of disasters. One incident can produce several declarations, across states or over time, and some incidents receive none.</p>
 
     <div class="hero-cta reveal" style="animation-delay:.29s;margin-top:1.3rem">
-      <a href="explore.html" style="color:var(--accent);font-weight:600;text-decoration:none">Replay 25 years of declarations <span aria-hidden="true">&rarr;</span></a>
+      <a href="map.html" style="color:var(--accent);font-weight:600;text-decoration:none">See every declaration on the map <span aria-hidden="true">&rarr;</span></a>
       <a href="public-assistance-projects.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin-left:22px">Explore recovery funding <span aria-hidden="true">&rarr;</span></a>
     </div>
   </header>
@@ -458,7 +458,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
       </div>
     </div>
     <div class="tribal-note">
-      <strong>A note on tribal nations.</strong> Since 2013, a federally recognized tribal nation can request a declaration directly from the President &mdash; as a sovereign government &mdash; rather than through the state it sits within. Many did during the COVID-19 pandemic. Because a tribe's declaration is its own, it is recorded under the state where the tribe is located, and Oklahoma alone is home to nearly 40 tribal nations. That is why one event can appear as many separate declarations. In the state view, these carry a <span class="rec-tribal" style="margin-left:0">Tribal Nation</span> tag.
+      <strong>A note on tribal nations.</strong> Since 2013, a federally recognized tribal nation can request a declaration directly from the President, as a sovereign government, rather than through the state it sits within. Many did during the COVID-19 pandemic. Because a tribe's declaration is its own, it is recorded under the state where the tribe is located, and Oklahoma alone is home to nearly 40 tribal nations. That is why one event can appear as many separate declarations. In the state view, these carry a <span class="rec-tribal" style="margin-left:0">Tribal Nation</span> tag.
     </div>
   </section>
 
@@ -472,7 +472,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
 <footer id="about">
   <div class="container">
     <div class="foot">
-      <div class="disc">Built from OpenFEMA's Disaster Declarations Summaries (<span id="foot-range">FY2000 to FY2026</span>) — uses OpenFEMA data but is not endorsed by or affiliated with FEMA. Counts reflect declaration records, not official financial or loss reporting.<span id="foot-asof"></span></div>
+      <div class="disc">Built from OpenFEMA's Disaster Declarations Summaries (<span id="foot-range">FY2000 to FY2026</span>). It uses OpenFEMA data but is not endorsed by or affiliated with FEMA. Counts reflect declaration records, not official financial or loss reporting.<span id="foot-asof"></span></div>
       <div style="text-align:right;">Source: <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2" target="_blank" rel="noopener">OpenFEMA</a><br><a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">Report a Data Issue</a><br>DisasterData.IO is part of <a href="https://www.compliaid.com" target="_blank" rel="noopener">CompliAid</a><br><a href="states/index.html">Disaster declarations by state</a></div>
     </div>
   </div>
@@ -752,7 +752,7 @@ function drawTimeline(){
   pts.forEach(p=> g+=`<circle class="hit" cx="${p[0]}" cy="${p[1]}" r="16" fill="transparent" data-y="${p[2]}" data-c="${p[3]}"/>`);
   svg.innerHTML=g;
   var capEl=document.querySelector('.tl-cap span:first-child');
-  if(capEl) capEl.textContent = FOC ? (FOC.name+' — declarations by fiscal year') : 'Federal disaster & emergency declarations, by fiscal year';
+  if(capEl) capEl.textContent = FOC ? (FOC.name+': declarations by fiscal year') : 'Federal disaster & emergency declarations, by fiscal year';
 }
 
 const tip=document.getElementById('tip');
@@ -776,7 +776,7 @@ function updateProvStamp(a,b){
   if(!pr) return;
   var hasPartial = Y_MAX>Y_DEF_MAX;
   var partialShown = hasPartial && b>=Y_MAX;
-  pr.textContent = 'Totals: FY'+a+'\u2013FY'+Math.min(b,Y_DEF_MAX) + (partialShown ? ' (FY'+Y_MAX+' still in progress, included below)' : '');
+  pr.textContent = 'Totals: FY'+a+' to FY'+Math.min(b,Y_DEF_MAX) + (partialShown ? ' (FY'+Y_MAX+' still in progress, included below)' : '');
   if(pt){
     pt.style.display = hasPartial ? '' : 'none';
     pt.textContent = partialShown ? 'Show completed years only' : 'Include the current partial year';
@@ -848,7 +848,7 @@ function openState(ab){
   const nf=s.inc.find(h=>h[0]!=='Fire');
   const trbN=(DECLS[ab]||[]).filter(r=>r[5]&&inWin(r)).length;
   let _note = nf ? `Set fire-management aside, and ${s.name}'s leading disaster is ${nf[0].toLowerCase()} (${nf[1]} declarations).` : '';
-  if(trbN) _note += (_note?' ':'')+`${trbN} of these ${trbN===1?'was':'were'} requested directly by a federally recognized tribal nation \u2014 a sovereign government's own declaration, counted separately.`;
+  if(trbN) _note += (_note?' ':'')+`${trbN} of these ${trbN===1?'was':'were'} requested directly by a federally recognized tribal nation, a sovereign government's own declaration, counted separately.`;
   document.getElementById('m-note').textContent = _note;
   document.getElementById('m-map').href='map.html?state='+ab;
   document.getElementById('m-fund').href='public-assistance-projects.html?state='+ab;
