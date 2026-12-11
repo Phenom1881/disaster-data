@@ -4510,6 +4510,224 @@ def risk_context_html(j):
     )
 
 
+# ---------------------------------------------------------------- live band
+# The "Right now" band at the top of every locality page. The page itself only
+# carries static facts: the county code that weather alerts are matched on, the
+# state, and this place's declarations. /live.js fills in the live parts when
+# the page opens: National Weather Service alerts for the county, and federal
+# requests still pending in the state (from the Declaration Tracker, counted by
+# /tracker-requests.js, the same file the Tracker page itself uses). It checks
+# again only when someone presses "Check again", so nothing on the page updates
+# by itself and there is no moving content to pause (WCAG 2.2.2). If a source
+# can't be reached the band says so, and a failed check never reads as an
+# all-clear. The band is left out of printouts, since it goes stale on paper.
+
+LIVE_DECL_TYPE_WORDS = {
+    "DR": "Major disaster",
+    "EM": "Emergency",
+    "FM": "Fire management",
+}
+
+LIVE_CSS = (
+    "<style>"
+    ".ddlive{margin:1.4rem 0 1.6rem;padding:clamp(1rem,3vw,1.5rem);"
+    "background:#004c53;color:#fff;border-radius:18px;line-height:1.5}"
+    ".ddlive [hidden]{display:none!important}"
+    ".ddlive h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:1.6rem;"
+    "font-weight:600;line-height:1.2;color:#fff;letter-spacing:-.3px}"
+    ".ddlive a{color:#fff;text-decoration:underline}"
+    ".ddlive a:focus-visible,.ddlive button:focus-visible,"
+    ".ddlive summary:focus-visible{outline:3px solid #ffb37a;outline-offset:2px}"
+    ".ddlive-top{display:flex;flex-wrap:wrap;align-items:center;"
+    "justify-content:space-between;gap:.5rem 1rem;margin-bottom:.9rem}"
+    ".ddlive-head{display:flex;align-items:center;gap:.7rem}"
+    ".ddlive-pill{display:inline-flex;align-items:center;gap:.4rem;"
+    "padding:.1rem .6rem;border:1px solid #d3e4e2;border-radius:999px;"
+    "font-size:.82rem;font-weight:600}"
+    ".ddlive-dot{width:8px;height:8px;border-radius:50%;background:#ffb37a}"
+    ".ddlive-checked{margin:0;display:flex;flex-wrap:wrap;align-items:center;"
+    "gap:.5rem .8rem;font-size:.875rem;color:#d3e4e2}"
+    ".ddlive-again{min-height:44px;padding:0 1rem;border:1px solid #d3e4e2;"
+    "border-radius:10px;background:transparent;color:#fff;cursor:pointer;"
+    "font:600 .9rem 'Public Sans',system-ui,sans-serif}"
+    ".ddlive-again:hover{background:#0b5960}"
+    ".ddlive-status{margin:0;font-family:Fraunces,Georgia,serif;"
+    "font-size:1.3rem;line-height:1.3}"
+    ".ddlive-alerts{list-style:none;margin:.9rem 0 0;padding:0;display:grid;"
+    "gap:.75rem;align-items:start;"
+    "grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}"
+    ".ddlive-alert{min-width:0;padding:.75rem .9rem;background:#0b5960;"
+    "border-radius:12px}"
+    ".ddlive-alert:has(details[open]){grid-column:1/-1}"
+    ".ddlive-badge{display:inline-block;padding:.05rem .5rem;border-radius:6px;"
+    "font-size:.8rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase}"
+    ".ddlive-lv-warning{background:#ffb37a;color:#1d1813}"
+    ".ddlive-lv-watch{background:#ffd9a8;color:#1d1813}"
+    ".ddlive-lv-advisory{background:#d3e4e2;color:#00393f}"
+    ".ddlive-lv-statement{border:1px solid #d3e4e2;color:#fff}"
+    ".ddlive-event{margin:.35rem 0 0;font-family:Fraunces,Georgia,serif;"
+    "font-size:1.15rem;font-weight:600;line-height:1.25}"
+    ".ddlive-meta{margin:.2rem 0 0;font-size:.875rem;color:#d3e4e2}"
+    ".ddlive details{margin-top:.4rem;font-size:.9rem}"
+    ".ddlive summary{cursor:pointer;padding:.35rem 0;font-weight:600}"
+    ".ddlive-text{margin:.5rem 0 0;color:#fff;overflow-wrap:break-word}"
+    ".ddlive-tiles{display:grid;gap:.75rem;margin-top:1rem;"
+    "grid-template-columns:repeat(2,minmax(0,1fr))}"
+    ".ddlive-tile[data-tile='last']{grid-column:1/-1}"
+    "@media (min-width:640px){.ddlive-tiles{"
+    "grid-template-columns:repeat(3,minmax(0,1fr))}"
+    ".ddlive-tile[data-tile='last']{grid-column:auto}}"
+    "@media (max-width:340px){.ddlive-tiles{grid-template-columns:minmax(0,1fr)}}"
+    ".ddlive-tile{display:flex;flex-direction:column;gap:.15rem;padding:.85rem;"
+    "background:#0b5960;border-radius:12px}"
+    ".ddlive-tl,.ddlive-ts{font-size:.82rem;color:#d3e4e2}"
+    ".ddlive-tv{font-family:Fraunces,Georgia,serif;font-size:1.3rem;"
+    "font-weight:600;line-height:1.25}"
+    ".ddlive-id{white-space:nowrap}"
+    ".ddlive-foot{display:flex;flex-wrap:wrap;justify-content:space-between;"
+    "gap:.5rem 1.5rem;margin-top:1rem;padding-top:.85rem;"
+    "border-top:1px solid #2e6e74}"
+    ".ddlive-season{margin:0;flex:1 1 420px}"
+    ".ddlive-note{margin:0;flex:0 1 340px;font-size:.82rem;color:#d3e4e2}"
+    "@media print{.ddlive{display:none}}"
+    "</style>"
+)
+
+
+def live_band_html(j):
+    """The live "Right now" band. Static facts go in data attributes and a
+    no-script fallback; /live.js fills in the rest when the page opens."""
+    e = html.escape
+    lcfy = j.get("lcfy")
+    recs = j.get("allrecs") or []
+
+    def row(r):
+        return [
+            (r.get("declarationDate") or "")[:10],
+            r.get("femaDeclarationString") or "",
+            r.get("declarationType") or "",
+            r.get("incidentType") or "",
+        ]
+
+    # The same complete fiscal years the page's headline counts use, so the
+    # "this time of year" line and the lede always agree.
+    complete = sorted(
+        (
+            row(r)
+            for r in recs
+            if r.get("declarationDate")
+            and (lcfy is None or not _is_open(r, lcfy))
+        ),
+        key=lambda x: x[0],
+    )
+
+    dated = sorted(
+        (row(r) for r in recs if r.get("declarationDate")),
+        key=lambda x: x[0],
+        reverse=True,
+    )
+    latest = dated[0] if dated else None
+
+    fips = str(j.get("risk_fips") or "")
+    # Connecticut county pages also carry their planning regions' codes, in
+    # case the National Weather Service moves off the old county codes it
+    # still uses today.
+    alt = " ".join(
+        sorted(
+            {
+                str(r.get("fips") or "")
+                for r in (j.get("risk_regions") or [])
+                if r.get("fips")
+            }
+        )
+    )
+
+    place = j["name"]
+    if place.endswith(" (city)"):
+        place = "City of " + place[:-7].strip()
+
+    # Used mid-sentence ("this county's 12 federal declarations").
+    noun = (j.get("noun") or "").strip().lower() or (
+        "tribal nation" if j.get("kind") == "tribal" else "place"
+    )
+
+    if latest:
+        last_value = e(fmt_date(latest[0]))
+        last_sub = '%s, <span class="ddlive-id">%s</span>' % (
+            e(LIVE_DECL_TYPE_WORDS.get(latest[2], "Declaration")),
+            e(re.sub(r"-[A-Z]{2}$", "", latest[1])),
+        )
+    else:
+        last_value = "None yet"
+        last_sub = "Since FY2000"
+
+    def attr(value):
+        return e(value, quote=True)
+
+    return (
+        LIVE_CSS
+        + '<section class="ddlive" id="right-now" aria-labelledby="ddlive-h"'
+        ' data-fips="%s" data-alt-fips="%s" data-state="%s"'
+        ' data-state-name="%s" data-place="%s" data-noun="%s"'
+        ' data-decl="%s" data-latest="%s">'
+        '<div class="ddlive-top">'
+        '<div class="ddlive-head">'
+        '<h2 id="ddlive-h">Right now</h2>'
+        '<span class="ddlive-pill" hidden>'
+        '<span class="ddlive-dot" aria-hidden="true"></span>Live</span>'
+        '</div>'
+        '<p class="ddlive-checked">'
+        '<span class="ddlive-time">Live conditions load when the page opens.</span>'
+        '<button type="button" class="ddlive-again" hidden>Check again</button>'
+        '</p>'
+        '</div>'
+        '<p class="ddlive-status" role="status">'
+        'For current warnings, go to '
+        '<a href="https://www.weather.gov/">weather.gov</a>.'
+        '</p>'
+        '<ul class="ddlive-alerts" hidden></ul>'
+        '<div class="ddlive-tiles">'
+        '<div class="ddlive-tile" data-tile="alerts">'
+        '<span class="ddlive-tl">Weather alerts</span>'
+        '<span class="ddlive-tv">Not checked</span>'
+        '<span class="ddlive-ts">National Weather Service</span>'
+        '</div>'
+        '<div class="ddlive-tile" data-tile="requests">'
+        '<span class="ddlive-tl">Federal requests</span>'
+        '<span class="ddlive-tv">Not checked</span>'
+        '<span class="ddlive-ts">%s, '
+        '<a href="/declaration-tracker.html">Declaration Tracker</a></span>'
+        '</div>'
+        '<div class="ddlive-tile" data-tile="last">'
+        '<span class="ddlive-tl">Last federal declaration</span>'
+        '<span class="ddlive-tv">%s</span>'
+        '<span class="ddlive-ts">%s</span>'
+        '</div>'
+        '</div>'
+        '<div class="ddlive-foot">'
+        '<p class="ddlive-season" hidden></p>'
+        '<p class="ddlive-note">Not a warning system. For warnings, follow the '
+        'National Weather Service and your local emergency manager.</p>'
+        '</div>'
+        '</section>'
+        '<script src="/tracker-requests.js" defer></script>'
+        '<script src="/live.js" defer></script>'
+        % (
+            attr(fips),
+            attr(alt),
+            attr(STATE_AB),
+            attr(STATE_NAME),
+            attr(place),
+            attr(noun),
+            attr(json.dumps(complete, separators=(",", ":"))),
+            attr(json.dumps(latest, separators=(",", ":"))),
+            e(STATE_NAME),
+            last_value,
+            last_sub,
+        )
+    )
+
+
 # ---------------------------------------------------------------- jurisdiction page
 def render_page(j, others, lcfy):
     e = html.escape
@@ -5650,7 +5868,7 @@ def render_page(j, others, lcfy):
 
             lede,
 
-            map_html,
+            live_band_html(j) + map_html,
 
             provenance_stamp_html(lcfy),
 
