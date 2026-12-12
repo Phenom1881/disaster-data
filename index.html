@@ -98,6 +98,17 @@ nav{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.86);backdrop-f
 .reset svg{width:13px;height:13px;}
 
 section{padding:clamp(46px,6vw,80px) 0;border-top:1px solid var(--rule);}
+.follow{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));padding:clamp(28px,4vw,44px) 0 0;}
+.follow-card{display:flex;flex-direction:column;gap:6px;padding:20px 22px;background:var(--paper-2);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:12px;color:var(--ink);text-decoration:none;min-height:44px;transition:transform .12s,box-shadow .12s;}
+.follow-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(29,24,19,.08);}
+.follow-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+.follow-card.alt{border-left-color:#9a4119;}
+.follow-kick{font:700 .7rem/1.2 'Public Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#5f574b;}
+.follow-title{font-family:Fraunces,Georgia,serif;font-size:1.45rem;font-weight:600;line-height:1.2;}
+.follow-desc{font:400 .92rem/1.5 'Public Sans',sans-serif;color:#4a4339;margin:0;}
+.follow-live{font:600 .88rem/1.4 'Public Sans',sans-serif;color:var(--accent);margin-top:4px;}
+.follow-card.alt .follow-live{color:#9a4119;}
+@media (prefers-reduced-motion:reduce){.follow-card,.follow-card:hover{transition:none;transform:none;}}
 .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,38px);}
 .shead h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.8px;line-height:1.05;}
 .shead p{font-size:14px;color:var(--ink-2);max-width:52ch;margin-top:8px;}
@@ -335,6 +346,24 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
       <a href="public-assistance-projects.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin-left:22px">Explore recovery funding <span aria-hidden="true">&rarr;</span></a>
     </div>
   </header>
+</div>
+
+<!-- ===== Follow day to day ===== -->
+<div class="container">
+  <div class="follow" role="group" aria-label="Follow federal disaster activity day to day">
+    <a class="follow-card" href="/ops-briefings/">
+      <span class="follow-kick">Updated daily</span>
+      <span class="follow-title">FEMA Daily Ops Briefing</span>
+      <span class="follow-desc">Every day's FEMA National Watch Center briefing, archived and easy to look back through.</span>
+      <span class="follow-live" id="follow-dob">Open the briefing archive <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    <a class="follow-card alt" href="/declaration-tracker.html">
+      <span class="follow-kick">Updated daily</span>
+      <span class="follow-title">Declaration Tracker</span>
+      <span class="follow-desc">Federal declaration requests from states and tribes: what's waiting, what's been decided, and how long it took.</span>
+      <span class="follow-live" id="follow-dt">Open the Tracker <span aria-hidden="true">&rarr;</span></span>
+    </a>
+  </div>
 </div>
 
 <!-- ===== Latest declarations ===== -->
@@ -1360,5 +1389,25 @@ initBounds(); updateRange(); render(); renderHaz();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ceea2416f66a424981ba37fcb9440d68"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/tracker-requests.js" defer></script>
+<script defer>
+/* Live lines on the two "follow" boxes. Each keeps its plain link text if
+   its data can't be loaded. */
+(function(){
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function day(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');return m?MON[+m[2]-1]+' '+(+m[3])+', '+m[1]:'';}
+  function set(id,text){var el=document.getElementById(id);if(!el||!text)return;el.textContent=text+' ';var a=document.createElement('span');a.setAttribute('aria-hidden','true');a.textContent='\u2192';el.appendChild(a);}
+  fetch('/archive/ops-briefings/history.csv',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+    var last='';t.split('\n').slice(1).forEach(function(l){var d=l.split(',')[0];if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>last)last=d;});
+    if(last)set('follow-dob','Latest briefing: '+day(last));
+  }).catch(function(){});
+  fetch('/archive/ops-briefings/declaration-tracker.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(raw){
+    var T=window.DDTracker;if(!T||!raw||!Array.isArray(raw.requests))return;
+    var d=T.applyManual(raw),last=d.last_brief_with_table||'';
+    var n=d.requests.filter(function(r){return T.isWaiting(r,last);}).length;
+    set('follow-dt',n===0?'No requests waiting right now':n+(n===1?' request':' requests')+' waiting for a decision');
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
