@@ -60,7 +60,7 @@
        rel(CO_GOV,'Office of the Governor','denied','2026-12-02','Colorado governor release on the FEMA decisions for the two southwestern Colorado flood requests'),
        rel(CO_POL,'Colorado Politics','denied','2026-12-02','FEMA approves one Colorado flood aid request and rejects another')]),
     added('il-dr-2026-11-05-appeal','IL','Illinois','2026-11-05','Severe Storms, Straight-line Winds, Tornadoes, and Flooding (Aug. 11-16)',
-      {appeal:true,status:'turned_down',decision_date:'2026-12-02',denial_number:26158},
+      {appeal:true,status:'turned_down',decision_date:'2026-12-02',denial_number:26158,appealed_denial_number:26158},
       [rel('https://www.wglt.org/illinois/2026-11-06/pritzker-appeals-femas-decision-to-deny-illinois-disaster-aid','WGLT','announced','2026-11-06','Pritzker appeals FEMA’s decision to deny Illinois disaster aid'),
        rel('https://capitolnewsillinois.com/news/trump-administration-denies-illinois-appeal-for-disaster-relief-from-august-storms/','Capitol News Illinois','denied','2026-12-02','Trump administration denies Illinois’ appeal for disaster relief from August storms')]),
     added('fl-dr-2026-11-09','FL','Florida','2026-11-09','Severe Storms and Flooding (from Oct. 31)',
@@ -88,7 +88,22 @@
 
   function same(a,r){
     if(a.declaration && r.declaration && r.declaration.id===a.declaration.id) return true;
+    /* An appeal the ledger found in OpenFEMA carries the number it appeals, not a filing date. */
+    if(a.appeal && a.denial_number && r.appealed_denial_number===a.denial_number) return true;
+    if(!r.requested) return false;
     return r.requester===a.requester && r.type===a.type && !!r.appeal===a.appeal && Math.abs(daysBetween(a.requested,r.requested))<=3;
+  }
+  /* A row the ledger found in OpenFEMA alone lacks what a release says: the
+     filing date for a declaration or appeal, readable wording, the links. */
+  function fill(r,a){
+    var o=Object.assign({},r), urls={};
+    if(!o.requested && a.requested){ o.requested=a.requested; o.requested_dates_listed=[a.requested]; }
+    if(a.incident) o.incident=a.incident;
+    (o.sources||[]).forEach(function(s){ urls[s.url]=1; });
+    o.sources=(o.sources||[]).concat((a.sources||[]).filter(function(s){ return !urls[s.url]; }));
+    if(o.requested && o.decision_date) o.days=daysBetween(o.requested,o.decision_date);
+    if((a.sources||[]).length) o.source='manual';  /* now backed by the linked releases */
+    return o;
   }
   function settle(r,set,src){
     var o=Object.assign({},r,set,{sources:(r.sources||[]).concat(src?[src]:[])});
@@ -114,6 +129,7 @@
       for(var k=0;k<led.length && i<0;k++){ if(!claimed[k] && same(a,led[k])) i=k; }
       if(i>=0){
         claimed[i]=true;
+        if(reqs[i].source==='openfema'){ reqs[i]=fill(reqs[i],a); applied++; }
         if(reqs[i].status==='open' && a.status!=='open'){
           var set={status:a.status,decision_date:a.decision_date};
           if(a.declaration) set.declaration=a.declaration;

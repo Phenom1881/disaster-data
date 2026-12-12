@@ -208,6 +208,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
         <h3>Where requests come from</h3>
         <p>FEMA's Daily Operations Briefing included a "Declaration Requests in Process" table listing every pending request, the programs asked for, and the date it was filed. DisasterData.IO archives each briefing, and this tracker reads that table out of every archived copy, then follows each request from the first day it was listed to the last.</p>
         <p style="margin-top:8px;">The briefing stopped carrying the table after <span class="last-table">October 29, 2026</span>. Since then, requests are added when a governor's or territorial office announces one, with a link to that announcement.</p>
+        <p style="margin-top:8px;">Some requests are never listed or announced. Any declaration or turndown in OpenFEMA since the first archived table that no tracked request accounts for is added on its own, marked <b>Found in OpenFEMA</b>. OpenFEMA gives a filing date for turndowns but not for declarations, so a declaration found this way shows no request date or wait.</p>
       </div>
       <div class="mcard">
         <h3>How outcomes are decided</h3>
@@ -217,6 +218,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
           <li><b>Per the Ops Brief</b>: the briefing marked it approved or denied, but OpenFEMA has no matching record yet.</li>
           <li><b>Per an official release</b>: a governor's office announced the approval or denial, and OpenFEMA has no matching record yet. The release is linked.</li>
           <li><b>Left the briefing</b>: it dropped off the table and no outcome could be found.</li>
+          <li><b>Appeal turned down</b>: OpenFEMA keeps one record for a request and its appeal. When the appeal is decided, OpenFEMA replaces the record's date with the appeal decision. The tracker shows that date on the appeal and keeps the original's date from the day the briefing listed it as denied. The request number is counted once, on the original.</li>
         </ul>
       </div>
       <div class="mcard">
@@ -308,7 +310,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
       $('st-longest').innerHTML=waiting[0].days+'<small>days</small>';
       $('st-longest-lab').textContent='longest current wait ('+waiting[0].requester+')';
     }
-    var spans=decided.filter(function(r){ return r.status==='declared'||r.status==='turned_down'; }).map(function(r){ return r.days; });
+    var spans=decided.filter(function(r){ return (r.status==='declared'||r.status==='turned_down') && typeof r.days==='number'; }).map(function(r){ return r.days; });
     var med=median(spans);
     $('st-median').innerHTML=med==null?'&middot;':med+'<small>days</small>';
     $('st-tracked').textContent=reqs.length;
@@ -364,7 +366,9 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
     var maxDays=decided.reduce(function(m,r){ return Math.max(m,r.days||0); },1);
     function outcome(r){
       if(r.status==='declared') return '<span class="o declared">Declared</span> '+femaLink(r.declaration.id)+'<br><span class="d">'+esc(fd(r.decision_date))+'</span>';
-      if(r.status==='turned_down') return '<span class="o denied">Turned down</span><br><span class="d">'+esc(fd(r.decision_date))+' &middot; OpenFEMA request '+esc(r.denial_number)+'</span>';
+      if(r.status==='turned_down' && r.appealed_denial_number) return '<span class="o denied">Appeal turned down</span><br><span class="d">'+esc(fd(r.decision_date))+' &middot; appeal of OpenFEMA request '+esc(r.appealed_denial_number)+'</span>';
+      if(r.status==='turned_down' && !r.decision_date) return '<span class="o denied">Turned down</span><br><span class="d">'+(r.decision_window&&r.decision_window[1]?'before '+esc(fd(r.decision_window[1]))+', exact date not public':'date not public')+' &middot; OpenFEMA request '+esc(r.denial_number)+(r.appealed_by?', later appealed':'')+'</span>';
+      if(r.status==='turned_down') return '<span class="o denied">Turned down</span><br><span class="d">'+esc(fd(r.decision_date))+(r.decision_basis==='ops_brief'?' (listed denied in the Ops Brief)':'')+' &middot; OpenFEMA request '+esc(r.denial_number)+(r.appealed_by?', later appealed':'')+'</span>';
       if(r.status==='approved_per_brief') return '<span class="o other">Approved per the Ops Brief</span><br><span class="d">'+esc(fd(r.decision_date))+'; not in OpenFEMA yet</span>';
       if(r.status==='denied_per_brief') return '<span class="o denied">Denied per the Ops Brief</span><br><span class="d">'+esc(fd(r.decision_date))+'; not in OpenFEMA yet</span>';
       if(r.status==='denied_per_source') return '<span class="o denied">Denied, per an official release</span><br><span class="d">'+esc(fd(r.decision_date))+'; not in OpenFEMA yet</span>';
@@ -378,9 +382,10 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
         var k=kind(r), label=r.status==='left_brief'?'listed':(r.days===1?'day':'days');
         return '<div class="row">'+
           '<div class="who"><div class="n"><span class="ll-badge '+r.type+'">'+r.type+'</span>'+esc(r.requester)+(r.appeal?' <span class="pill appeal">Appeal</span>':'')+'</div>'+
-            '<div class="meta">'+(r.incident?esc(r.incident)+' &middot; ':'')+(r.source==='announced'?'announced ':'requested ')+esc(fd(r.requested))+'</div>'+sources(r)+'</div>'+
-          '<div class="bar-wrap"><div class="bar-track"><div class="bar '+k+'" style="width:'+Math.max(2,Math.round((r.days||0)/maxDays*100))+'%"></div></div>'+
-            '<div class="barnum">'+r.days+' <small>'+label+'</small></div></div>'+
+            '<div class="meta">'+(r.incident?esc(r.incident)+' &middot; ':'')+(r.requested?(r.source==='announced'?'announced ':(r.appeal?'appeal filed ':'requested '))+esc(fd(r.requested)):(r.appeal?'appeal date not public':'request date not public'))+
+              (r.source==='openfema'?' <span class="pill ann" title="Not listed in the Ops Brief or announced in a tracked release; found in OpenFEMA">Found in OpenFEMA</span>':'')+'</div>'+sources(r)+'</div>'+
+          '<div class="bar-wrap"><div class="bar-track"><div class="bar '+k+'" style="width:'+(r.days==null?0:Math.max(2,Math.round(r.days/maxDays*100)))+'%"></div></div>'+
+            (r.days==null?'<div class="barnum">&middot; <small>wait not known</small></div></div>':'<div class="barnum">'+r.days+' <small>'+label+'</small></div></div>')+
           '<div class="outcome">'+outcome(r)+'</div>'+
         '</div>';
       }).join(''):'<p class="placeholder">Nothing in this group.</p>';
