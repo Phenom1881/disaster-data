@@ -117,7 +117,7 @@
     var d = localDate(iso);
     return d ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
   }
-  function fmtClock(d) { return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); }
+  function fmtClock(d) { return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" }); }
   function fmtWhen(iso) {
     var d = new Date(iso);
     if (isNaN(d)) { return ""; }
@@ -464,10 +464,20 @@
       }
       return getJSON(NWS_ALERTS + encodeURIComponent(stateAb)).then(function (data) {
         if (!data || !Array.isArray(data.features)) { throw new Error("Unexpected NWS response"); }
-        var live = data.features.filter(function (f) {
+        var nowMs = Date.now();
+        var issued = data.features.filter(function (f) {
           var p = f && f.properties;
           return !!p && p.status === "Actual" && p.messageType !== "Cancel";
         });
+        /* An alert can be issued hours before its hazard begins. "In effect"
+           means its onset has passed; the rest are listed as starting later
+           and kept off the map and out of the counts. */
+        issued.forEach(function (f) {
+          var on = Date.parse(f.properties.onset || f.properties.effective || "");
+          f._later = !isNaN(on) && on > nowMs;
+        });
+        var live = issued.filter(function (f) { return !f._later; });
+        var laterAll = issued.filter(function (f) { return f._later; });
         var myCodes = codes.length ? codes : G.target.map(function (f) { return f.properties.fips; });
         var byCounty = {};
         live.forEach(function (f) {
@@ -484,9 +494,15 @@
             }
           });
         });
-        var mine = scope === "state" ? live : live.filter(function (f) {
-          return f._fips.some(function (c) { return myCodes.indexOf(c) >= 0; });
+        laterAll.forEach(function (f) {
+          f._lv = levelOf(f.properties.event);
+          f._fips = ((f.properties.geocode && f.properties.geocode.SAME) || []).map(String)
+            .filter(function (x) { return x.length === 6 && x.slice(1, 3) === stateFips; }).map(function (x) { return x.slice(1); });
         });
+        var isMine = function (f) { return f._fips.some(function (c) { return myCodes.indexOf(c) >= 0; }); };
+        var mine = scope === "state" ? live : live.filter(isMine);
+        var later = scope === "state" ? laterAll : laterAll.filter(isMine);
+        later.sort(function (a, b) { return String(a.properties.onset || "").localeCompare(String(b.properties.onset || "")); });
         mine.sort(function (a, b) {
           if (a._lv.rank !== b._lv.rank) { return a._lv.rank - b._lv.rank; }
           return String(a.properties.onset || a.properties.effective || "").localeCompare(String(b.properties.onset || b.properties.effective || ""));
@@ -495,16 +511,20 @@
         mine.forEach(function (f) { tally[f._lv.label] = (tally[f._lv.label] || 0) + 1; });
         var parts = LEVELS.map(function (l) { return tally[l.label] ? plural(tally[l.label], l.label.toLowerCase(), l.many) : null; }).filter(Boolean);
         var warnCounties = Object.keys(byCounty).filter(function (c) { return byCounty[c].key === "warning"; });
-        R.alerts = { n: mine.length, warn: tally.Warning || 0, parts: parts, elsewhere: live.length - mine.length, counties: byCounty, warnCounties: warnCounties };
-        renderAlertList(mine);
+        R.alerts = { n: mine.length, warn: tally.Warning || 0, parts: parts, elsewhere: live.length - mine.length, counties: byCounty, warnCounties: warnCounties, later: later.length };
+        renderAlertList(mine.concat(later));
+        var laterNote = later.length ? " " + plural(later.length, "more alert has", "more alerts have") + " been issued for a hazard that starts later" +
+          (later[0].properties.onset ? ", the first " + fmtWhen(later[0].properties.onset) : "") + "." : "";
         if (scope === "state") {
           var nCounties = Object.keys(byCounty).length;
-          setRow("alerts", mine.length ? plural(mine.length, "active", "active") : "None active",
-            mine.length ? [parts.join(", ") + "." + (nCounties ? " " + plural(nCounties, "county or city is", "counties or cities are") + " under at least one." : "")] : ["National Weather Service"],
+          setRow("alerts", mine.length ? mine.length + " in effect" : "None in effect",
+            mine.length ? [parts.join(", ") + " in effect now." + (nCounties ? " " + plural(nCounties, "county or city is", "counties or cities are") + " under at least one." : "") + laterNote]
+              : ["No alerts in effect right now." + laterNote],
             tally.Warning > 0);
         } else {
-          setRow("alerts", mine.length ? mine.length + " active" : "None active",
-            mine.length ? [parts.join(", ")] : [R.alerts.elsewhere > 0 ? plural(R.alerts.elsewhere, "alert is", "alerts are") + " active elsewhere in " + stateName + "." : "National Weather Service"],
+          setRow("alerts", mine.length ? mine.length + " in effect" : "None in effect",
+            mine.length ? [parts.join(", ") + " in effect now." + laterNote]
+              : [(R.alerts.elsewhere > 0 ? plural(R.alerts.elsewhere, "alert is", "alerts are") + " in effect elsewhere in " + stateName + "." : "No alerts in effect right now.") + laterNote],
             tally.Warning > 0);
         }
         drawAlerts(live, byCounty);
@@ -521,8 +541,9 @@
       var now = Date.now();
       items.slice(0, 25).forEach(function (f) {
         var p = f.properties, lv = f._lv;
-        var li = el("li", "d-alert d-lv-" + lv.key);
+        var li = el("li", "d-alert d-lv-" + lv.key + (f._later ? " d-later" : ""));
         li.appendChild(el("span", "d-badge d-lv-" + lv.key, lv.label));
+        if (f._later) { li.appendChild(el("span", "d-badge d-badge-later", "Not in effect yet")); }
         li.appendChild(el("p", "d-event", p.event || "Weather alert"));
         var meta = [];
         var start = Date.parse(p.onset || "");
@@ -624,9 +645,9 @@
           flood.sort(function (a, b) { return GAUGE_RANK[b.status] - GAUGE_RANK[a.status]; });
           setRow("rivers", GAUGE_WORDS[flood[0].status], [plural(flood.length, "gauge is", "gauges are") + " in flood: " + listMore(flood.map(gaugeName), 3) + "."], true);
         } else if (action.length) {
-          setRow("rivers", "Action stage", [plural(action.length, "gauge is", "gauges are") + " at action stage, below flood stage: " + listMore(action.map(gaugeName), 3) + "."], true);
+          setRow("rivers", plural(action.length, "gauge", "gauges") + " at action stage", [plural(action.length, "gauge is", "gauges are") + " at action stage, below flood stage: " + listMore(action.map(gaugeName), 3) + "."], true);
         } else {
-          setRow("rivers", "No flooding", [plural(inside.length, "gauge", "gauges") + ", none at action or flood stage."]);
+          setRow("rivers", "No gauges at or above action stage", [plural(inside.length, "gauge", "gauges") + " monitored. None at action or flood stage."]);
         }
         drawGauges(inside.concat(scope === "county" ? near : []));
         return forecastGauges(inside.length ? inside : near);
@@ -718,10 +739,10 @@
         });
         R.shel = { list: list };
         if (!list.length) {
-          setRow("shelters", "None open", ["None reported open " + (scope === "county" ? "in the county" : "in the state") + "."]);
+          setRow("shelters", "No open shelters reported", ["The FEMA shelter system lists none open " + (scope === "county" ? "in the county" : "in the state") + "."]);
         } else {
           var names = list.map(function (a) { return String(a.shelter_name || "Shelter").trim() + (a.city ? " (" + String(a.city).trim() + ")" : ""); });
-          setRow("shelters", list.length + " open", [listMore(names, 3) + "."], true);
+          setRow("shelters", plural(list.length, "open shelter", "open shelters") + " reported", [listMore(names, 3) + "."], true);
         }
         if (M.map) {
           M.shel.clearLayers();
@@ -755,8 +776,12 @@
           if (vs && !when) { var dt = new Date(isFinite(vs) ? +vs : vs); if (!isNaN(dt)) { when = dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); } }
         });
         var src = when ? "On the Drought Monitor map dated " + when + "." : "From the current weekly Drought Monitor map.";
-        if (top < 0) { setRow("drought", "None", [src]); }
-        else { setRow("drought", DROUGHT_WORDS[top] || "Drought", ["Highest category touching " + (scope === "county" ? "the county" : "the state") + " (D" + top + "). " + src], top >= 1); }
+        var area = scope === "county" ? "the county" : "the state";
+        if (top < 0) { setRow("drought", "No drought or abnormal dryness", ["None of " + area + " is shaded on the map. " + src]); }
+        else {
+          setRow("drought", "D" + top + (top === 0 ? " abnormally dry" : " drought") + " in portions of " + area,
+            [(DROUGHT_WORDS[top] || "Drought") + " is the highest category touching " + area + ". " + src], top >= 1);
+        }
       }).then(null, function () {
         setRow("drought", "Couldn't check", ["U.S. Drought Monitor. See ", link("https://droughtmonitor.unl.edu/", "droughtmonitor.unl.edu"), "."]);
       });
@@ -806,6 +831,7 @@
         var open = (data.requests || []).filter(function (r) { return r && r.state === stateAb && T.isWaiting(r, last); });
         var asOf = data.as_of ? "As of " + fmtDay(data.as_of) + ". " : "";
         var tl = link("/declaration-tracker.html", "Declaration Tracker");
+        R.req = { n: open.length };
         if (!open.length) {
           setRow("requests", "None pending", [stateName + ". " + asOf, tl]);
         } else {
@@ -816,6 +842,7 @@
           setRow("requests", open.length + " pending", [stateName + ". " + asOf + (open.length === 1 ? what : ""), tl], true);
         }
       }).then(null, function () {
+        R.req = { failed: true };
         setRow("requests", "Couldn't check", [stateName + ". ", link("/declaration-tracker.html", "Declaration Tracker")]);
       });
     }
@@ -910,16 +937,16 @@
         var nc = Object.keys(a.counties || {}).length;
         var nw = (a.warnCounties || []).length;
         if (!a.n) {
-          parts.push("No active weather alerts in " + stateName + ".");
+          parts.push("No weather alerts in effect in " + stateName + ".");
         } else if (a.warn) {
           parts.push(plural(a.warn, "warning", "warnings") + " in effect in " + stateName +
             (nw ? ", covering " + plural(nw, "county or city", "counties and cities") : "") + ".");
           if (nc > nw) { parts.push(" " + plural(nc, "place is", "places are") + " under at least one alert."); }
         } else {
-          parts.push(plural(a.n, "active weather alert", "active weather alerts") + " in " + stateName + ", none at warning level.");
+          parts.push(plural(a.n, "weather alert", "weather alerts") + " in effect in " + stateName + ", none at warning level.");
         }
       } else {
-        parts.push(a.n ? plural(a.n, "active weather alert", "active weather alerts") + " for " + place + "." : "No active weather alerts for " + place + ".");
+        parts.push(a.n ? plural(a.n, "weather alert", "weather alerts") + " in effect for " + place + "." : "No weather alerts in effect for " + place + ".");
       }
       if (!g.failed && g.inside) {
         var fl = g.inside.filter(function (x) { return GAUGE_RANK[x.status] >= 2; }).length;
@@ -927,8 +954,38 @@
         else if (g.inside.length) { parts.push(" Rivers are below flood stage."); }
       }
       if (!s.failed && s.list) { parts.push(s.list.length ? " " + plural(s.list.length, "shelter is", "shelters are") + " open." : " No open shelters reported."); }
+      if (!a.failed && a.later) { parts.push(" " + plural(a.later, "more alert is", "more alerts are") + " issued for later and not in effect yet."); }
       fill(statusEl, parts);
       if (flagEl) { flagEl.hidden = !(a && (a.warn > 0)); }
+    }
+
+    /* ---------- the snapshot cards above the map */
+    function snap(key, big, sub, hot) {
+      var c = q('[data-snap="' + key + '"]');
+      if (!c) { return; }
+      fill(c.querySelector(".d-snapn"), [big]);
+      fill(c.querySelector(".d-snaps"), [sub]);
+      c.className = "d-snapc" + (hot === true ? " d-snap-hot" : hot === false ? " d-snap-ok" : "");
+    }
+    function snapshot() {
+      var a = R.alerts || {}, g = R.gauges || {}, s = R.shel || {}, r = R.req || {};
+      if (R.unmatched) { return; }
+      if (a.failed) { snap("alerts", "", "Couldn't check"); }
+      else {
+        var nc = Object.keys(a.counties || {}).length;
+        var sub = scope === "state" ? (nc ? plural(nc, "county affected", "counties affected") : "None in effect") : (a.n ? "In effect now" : "None in effect");
+        if (a.later) { sub += ", " + a.later + " starting later"; }
+        snap("alerts", String(a.n || 0), sub, (a.n || 0) > 0);
+      }
+      if (g.failed || !g.inside) { snap("rivers", "", "Couldn't check"); }
+      else {
+        var el2 = g.inside.filter(function (x) { return GAUGE_RANK[x.status] >= 1; }).length;
+        snap("rivers", String(el2), g.inside.length ? plural(g.inside.length, "gauge monitored", "gauges monitored") : "No gauges here", el2 > 0);
+      }
+      if (s.failed || !s.list) { snap("shelters", "", "Couldn't check"); }
+      else { snap("shelters", String(s.list.length), s.list.length ? "Reported open" : "None reported", s.list.length > 0); }
+      if (r.failed || r.n == null) { snap("requests", "", "Couldn't check"); }
+      else { snap("requests", String(r.n), r.n ? "Waiting on a decision" : "None pending", r.n > 0); }
     }
 
     function dayDates() {
@@ -949,8 +1006,11 @@
       try { staticParts(); } catch (err) { if (seasonEl) { seasonEl.hidden = true; } }
       function done() {
         busy = false;
-        try { mapList(); summary(); } catch (err) { /* the rows already say what happened */ }
-        fill(timeEl, ["Checked " + fmtClock(new Date()) + "."]);
+        try { mapList(); summary(); snapshot(); } catch (err) { /* the rows already say what happened */ }
+        var stamp = "Last checked at " + fmtClock(new Date());
+        fill(timeEl, [stamp + "."]);
+        var chk = q(".d-checked");
+        if (chk) { fill(chk, [stamp]); }
       }
       var geo = loadGeometry().then(function () {
         try { buildMap(); } catch (err) { /* the list version still works */ }
