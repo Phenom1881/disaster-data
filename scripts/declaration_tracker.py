@@ -20,7 +20,12 @@ What this script does
      appeal or not, programs requested, the date requested, and the first and
      last briefing that listed it.
   3. Checks every request against OpenFEMA (declarations and denials) and
-     records the outcome, the decision date, and the days it waited.
+     records the outcome, the decision date, and the days it waited. When a
+     turndown was appealed, OpenFEMA's one record carries the appeal's date,
+     so that date goes on the appeal and the original keeps the date the
+     briefing listed it denied. Any OpenFEMA decision since the first table
+     that no tracked request accounts for is added as a request of its own
+     (source "openfema").
   4. Writes archive/ops-briefings/declaration-tracker.json, which the
      /declaration-tracker.html page reads, and a cache file beside it
      (declaration-tracker-cache.json) holding the parsed rows of every
@@ -88,7 +93,12 @@ TRIBE_STATES = {
     "Pueblo of Zuni": "NM",
     "Confederated Tribes and Bands of the Yakama Nation": "WA",
     "Confederated Tribes of the Colville Reservation": "WA",
+    "Navajo Nation": "AZ",
 }
+
+# Words that say nothing about which tribe a record is for.
+TRIBE_FILLER = {"tribe", "tribes", "tribal", "confederated", "bands", "band", "nation", "nations",
+                "reservation", "indian", "of", "the", "and", "pueblo", "community", "village"}
 
 MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
@@ -404,15 +414,19 @@ def fetch_fema(since: str) -> dict:
     decl_rows = _get_all(
         "DisasterDeclarationsSummaries", "v2",
         f"declarationDate ge '{since}T00:00:00.000Z' and declarationType ne 'FM'",
-        "femaDeclarationString,state,declarationType,declarationDate,declarationTitle,tribalRequest",
+        "femaDeclarationString,state,declarationType,declarationDate,declarationTitle,tribalRequest,"
+        "designatedArea",
     )
     decls: dict[str, dict] = {}
     for r in decl_rows:
         key = r["femaDeclarationString"]
+        area = r.pop("designatedArea", None)
         if key not in decls:
-            decls[key] = dict(r)
+            decls[key] = dict(r, designatedAreas=[])
         elif r.get("tribalRequest"):
             decls[key]["tribalRequest"] = True
+        if area and area not in decls[key]["designatedAreas"]:
+            decls[key]["designatedAreas"].append(area)
     denials = _get_all(
         "DeclarationDenials", "v1",
         f"declarationRequestDate ge '{_shift(since, -60)}T00:00:00.000Z'",
@@ -433,6 +447,46 @@ def _words(text: str) -> set[str]:
 
 
 DENIAL_TYPES = {"DR": "Major Disaster", "EM": "Emergency"}
+DENIAL_CODES = {v: k for k, v in DENIAL_TYPES.items()}
+
+
+def _tribe_words(text: str) -> set[str]:
+    return {w for w in norm_incident(text).split() if w not in TRIBE_FILLER}
+
+
+def tribe_in(text: str) -> str | None:
+    """A known tribe named in free text, such as a denial's incident name."""
+    words = _tribe_words(text)
+    scored = sorted(((len(_tribe_words(t) & words), t) for t in TRIBE_STATES), reverse=True)
+    if not scored or scored[0][0] == 0 or (len(scored) > 1 and scored[1][0] == scored[0][0]):
+        return None  # no tribe named, or two fit equally well
+    return scored[0][1]
+
+
+def plain_incident(name: str) -> str:
+    """OpenFEMA incident names often start with a region and state tag, as in
+    "R5 MN - September 2026 Flooding"; drop the tag for display."""
+    return re.sub(r"^\s*R\d{1,2}\s*[-\u2013]?\s*(?:[A-Z]{2}\b)?\s*[-\u2013]?\s*", "", name or "").strip() or (name or "")
+
+
+def _found_row(rid: str, state: str, tribe: str | None, typ: str, requested: str | None,
+               incident: str, appeal: bool = False) -> dict:
+    """A request the ledger learned about from OpenFEMA alone."""
+    if tribe:
+        requester = tribe
+    elif state:
+        requester = STATE_NAMES.get(state, state)
+    else:
+        requester = "Unknown"
+    return {
+        "id": rid, "code": state, "state": state, "tribe": tribe, "requester": requester,
+        "type": typ, "appeal": appeal, "incident": incident, "requested": requested,
+        "requested_dates_listed": [requested] if requested else [], "programs": None,
+        "first_seen": None, "last_seen": None, "last_listed_pending": None, "days_listed": 0,
+        "brief_status": None, "brief_status_date": None, "source": "openfema",
+        "status": None, "decision_date": None, "declaration": None, "denial_number": None,
+        "days": None, "still_listed_after_declaration": False,
+    }
 
 
 def resolve(requests: list[dict], fema: dict, table_dates: list[str], today: str) -> None:
@@ -505,6 +559,47 @@ def resolve(requests: list[dict], fema: dict, table_dates: list[str], today: str
         if best:
             take_denial(req, best[1])
 
+    # 1c. One turndown, two decisions. When a requester appeals, OpenFEMA keeps
+    #     the original request number and overwrites its status date with the
+    #     appeal decision. So the turndown's date belongs to the appeal, and
+    #     the original keeps the date the briefing first listed it as denied.
+    #     The number stays on the original row only, so it is counted once.
+    by_number = {den["declarationRequestNumber"]: den for den in fema.get("denials", [])}
+    for req in list(requests):
+        if req["status"] != "turned_down" or req["appeal"]:
+            continue
+        number, decided = req["denial_number"], req["decision_date"]
+        if not decided:
+            continue
+        appeals = [a for a in requests if a["appeal"] and not a["status"] and a["type"] == req["type"]
+                   and requester_key(a) == requester_key(req) and a["requested"]
+                   and req["requested"] < a["requested"] <= decided]
+        early = req["brief_status_date"] if req["brief_status"] == "denied" else None
+        if appeals:
+            appeal = min(appeals, key=lambda a: a["requested"])
+        elif early and decided > _shift(early, 14):
+            # Denied in the briefing weeks before OpenFEMA's date, with no
+            # appeal on record: the appeal was filed after the table stopped.
+            den = by_number.get(number, {})
+            appeal = _found_row(f"{requester_key(req).lower().replace(' ', '-')}-{req['type'].lower()}-{number}-appeal",
+                                req["state"], req["tribe"], req["type"], None,
+                                req["incident"] or plain_incident(den.get("incidentName", "")), appeal=True)
+            appeal.update({"code": req["code"], "requester": req["requester"], "programs": req["programs"]})
+            requests.append(appeal)
+        else:
+            continue
+        appeal.update({"status": "turned_down", "decision_date": decided, "denial_number": None,
+                       "appealed_denial_number": number, "appeal_of": req["id"]})
+        req["appealed_by"] = appeal["id"]
+        if early and (not appeal["requested"] or early <= appeal["requested"]):
+            req["decision_date"] = early
+            req["decision_basis"] = "ops_brief"
+        else:
+            req["decision_date"] = None
+            hi = appeal["requested"]
+            req["decision_window"] = [min(req["last_listed_pending"] or req["requested"], hi), hi]
+            req["decision_basis"] = "before_appeal"
+
     # 2. Declarations: same requester and type, declared on or after the
     #    request, closest to the day the briefing marked it approved or
     #    dropped it, with matching incident words as a tie breaker.
@@ -515,7 +610,7 @@ def resolve(requests: list[dict], fema: dict, table_dates: list[str], today: str
             return _shift(req["last_seen"], 1)
         return today
 
-    for req in sorted(requests, key=lambda r: (anchor(r), r["requested"])):
+    for req in sorted((r for r in requests if not r["status"]), key=lambda r: (anchor(r), r["requested"])):
         if req["status"] or req["brief_status"] == "denied":
             continue
         point = date.fromisoformat(anchor(req))
@@ -534,12 +629,19 @@ def resolve(requests: list[dict], fema: dict, table_dates: list[str], today: str
                     continue
             elif window_end(req) and declared > window_end(req):
                 continue
+            title = _words(dec.get("declarationTitle", ""))
             score = abs((date.fromisoformat(declared) - point).days) \
-                - 5 * len(_words(req["incident"]) & _words(dec.get("declarationTitle", "")))
+                - 5 * len(_words(req["incident"]) & title)
             if req["first_seen"] and declared < req["first_seen"]:
                 score += 30  # declared before the briefing ever listed it
-            if best is None or score < best[0]:
-                best = (score, dec)
+            if req["tribe"]:
+                areas = set().union(*(_tribe_words(a) for a in dec.get("designatedAreas") or [""]))
+                if _tribe_words(req["tribe"]) & areas:
+                    score -= 100  # the declared area names this tribe
+            # On a tie, prefer the title that adds the fewest words the request lacks.
+            extra = len(title - _words(req["incident"])) if req["incident"] else 0
+            if best is None or (score, extra) < best[0]:
+                best = ((score, extra), dec)
         if best:
             dec = best[1]
             used_decls.add(dec["femaDeclarationString"])
@@ -570,7 +672,46 @@ def resolve(requests: list[dict], fema: dict, table_dates: list[str], today: str
             end = req["last_seen"]
         else:
             end = req["decision_date"]
-        req["days"] = (date.fromisoformat(end) - date.fromisoformat(req["requested"])).days
+        req["days"] = (date.fromisoformat(end) - date.fromisoformat(req["requested"])).days \
+            if end and req["requested"] else None
+
+    # 4. Decisions OpenFEMA shows that no tracked request accounts for: requests
+    #    the briefing never listed and no release announced. Only decisions from
+    #    the first briefing table on, the period the tracker covers.
+    first_table = table_dates[0] if table_dates else None
+    if not first_table:
+        return
+    for den in fema.get("denials", []):
+        number, decided = den.get("declarationRequestNumber"), _day(den.get("requestStatusDate"))
+        typ = DENIAL_CODES.get(den.get("declarationRequestType"))
+        if number in used_denials or not typ or not decided or decided < first_table:
+            continue
+        if (den.get("currentRequestStatus") or "").lower() != "turndown":
+            continue
+        if any(r.get("appealed_denial_number") == number for r in requests):
+            continue
+        tribe = None
+        if den.get("tribalRequest"):
+            tribe = tribe_in(den.get("incidentName", "")) or f"Tribal request ({STATE_NAMES.get(den.get('stateAbbreviation'), den.get('stateAbbreviation'))}, not named in OpenFEMA)"
+        requested = _day(den.get("declarationRequestDate"))
+        row = _found_row(f"openfema-denial-{number}", den.get("stateAbbreviation"), tribe, typ,
+                         requested, plain_incident(den.get("incidentName", "")))
+        row.update({"status": "turned_down", "decision_date": decided, "denial_number": number,
+                    "days": (date.fromisoformat(decided) - date.fromisoformat(requested)).days if requested else None})
+        requests.append(row)
+    for dec in fema.get("declarations", []):
+        key, declared = dec["femaDeclarationString"], _day(dec.get("declarationDate"))
+        if key in used_decls or dec.get("declarationType") not in DENIAL_TYPES or not declared or declared < first_table:
+            continue
+        tribe = None
+        if dec.get("tribalRequest"):
+            areas = " ".join(dec.get("designatedAreas") or [])
+            tribe = tribe_in(areas) or f"Tribal request ({STATE_NAMES.get(dec.get('state'), dec.get('state'))}, not named in OpenFEMA)"
+        row = _found_row(f"openfema-{key.lower()}", dec.get("state"), tribe, dec["declarationType"], None,
+                         (dec.get("declarationTitle") or "").title())
+        row.update({"status": "declared", "decision_date": declared,
+                    "declaration": {"id": key, "title": dec.get("declarationTitle", "")}})
+        requests.append(row)
 
 
 # --------------------------------------------------------------------------
@@ -645,7 +786,7 @@ def build(today: str | None = None, fema_override: dict | None = None, scrape: b
         reqs = [dict(r) for r in brief_requests] + ds.announced_requests(accepted, STATE_NAMES)
         resolve(reqs, fema or {}, table_dates, today)
         orphans = ds.attach(reqs, accepted)
-        reqs.sort(key=lambda r: (r["requested"], r["id"]))
+        reqs.sort(key=lambda r: (r["requested"] or r["decision_date"] or "", r["id"]))
         return reqs, orphans
 
     requests, orphans = assemble()

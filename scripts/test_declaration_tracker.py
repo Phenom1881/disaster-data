@@ -185,9 +185,10 @@ TABLE_DAYS = ["2026-10-06", "2026-10-07", "2026-10-08", "2026-10-28", "2026-10-2
 
 
 def ledger(rows_by_day, fema, today="2026-11-04"):
-    briefs = {f"{d}.pdf": brief(d, rows_by_day.get(d, [])) for d in TABLE_DAYS}
+    days = sorted(set(TABLE_DAYS) | set(rows_by_day))
+    briefs = {f"{d}.pdf": brief(d, rows_by_day.get(d, [])) for d in days}
     reqs, _ = dt.fold_requests(briefs)
-    dt.resolve(reqs, fema, TABLE_DAYS, today)
+    dt.resolve(reqs, fema, days, today)
     return {q["id"]: q for q in reqs}
 
 
@@ -257,6 +258,156 @@ class ResolveTests(unittest.TestCase):
         rows = {"2026-10-06": [r("2026-10-06", "NE", "DR", "2026-09-15")]}
         q = ledger(rows, {})["ne-dr-2026-09-15"]
         self.assertEqual((q["status"], q["days"]), ("left_brief", 21))
+
+
+class AppealTests(unittest.TestCase):
+    """OpenFEMA keeps one Declaration Denials record for a request and its
+    appeal, and overwrites the record's status date when the appeal is decided.
+    These mirror the Dec. 2, 2026 batch, where that date landed on originals
+    the briefing had listed as denied weeks earlier."""
+
+    def test_illinois_original_keeps_the_briefing_date_and_the_appeal_is_added(self):
+        # Briefing listed IL denied Oct. 8; OpenFEMA's 26158 now reads Dec. 2.
+        rows = {"2026-10-07": [r("2026-10-07", "IL", "DR", "2026-09-15")],
+                "2026-10-08": [r("2026-10-08", "IL", "DR", None, status="denied")]}
+        got = ledger(rows, {"denials": [denial(26158, "IL", "2026-09-15", "2026-12-02")]}, today="2026-12-12")
+        q = got["il-dr-2026-09-15"]
+        self.assertEqual((q["status"], q["decision_date"], q["days"], q["denial_number"], q["decision_basis"]),
+                         ("turned_down", "2026-10-08", 23, 26158, "ops_brief"))
+        a = got["il-dr-26158-appeal"]
+        self.assertEqual((a["status"], a["appeal"], a["decision_date"], a["appealed_denial_number"],
+                          a["denial_number"], a["requested"], a["days"], a["source"]),
+                         ("turned_down", True, "2026-12-02", 26158, None, None, None, "openfema"))
+        self.assertEqual((q["appealed_by"], a["appeal_of"]), (a["id"], q["id"]))
+
+    def test_idaho_appeal_already_tracked_gets_the_appeal_decision(self):
+        rows = {"2026-09-02": [r("2026-09-02", "ID", "DR", "2026-07-22")],
+                "2026-09-03": [r("2026-09-03", "ID", "DR", None, status="denied")],
+                "2026-10-28": [r("2026-10-28", "ID", "DR", "2026-10-02", appeal=True)],
+                "2026-10-29": [r("2026-10-29", "ID", "DR", "2026-10-02", appeal=True)]}
+        got = ledger(rows, {"denials": [denial(26109, "ID", "2026-07-22", "2026-12-02")]}, today="2026-12-12")
+        self.assertEqual(got["id-dr-2026-07-22"]["decision_date"], "2026-09-03")
+        a = got["id-dr-2026-10-02-appeal"]
+        self.assertEqual((a["status"], a["decision_date"], a["days"], a["appealed_denial_number"]),
+                         ("turned_down", "2026-12-02", 61, 26109))
+        self.assertEqual(len(got), 2)  # no extra appeal row when one is already tracked
+
+    def test_nebraska_original_without_a_listed_denial_gets_a_window_not_a_date(self):
+        rows = {"2026-07-19": [r("2026-07-19", "NE", "DR", "2026-07-15")],
+                "2026-10-28": [r("2026-10-28", "NE", "DR", "2026-08-31", appeal=True)],
+                "2026-10-29": [r("2026-10-29", "NE", "DR", "2026-08-31", appeal=True)]}
+        got = ledger(rows, {"denials": [denial(26094, "NE", "2026-07-15", "2026-12-02")]}, today="2026-12-12")
+        q = got["ne-dr-2026-07-15"]
+        self.assertEqual((q["status"], q["decision_date"], q["days"], q["decision_window"]),
+                         ("turned_down", None, None, ["2026-07-19", "2026-08-31"]))
+        self.assertEqual(got["ne-dr-2026-08-31-appeal"]["decision_date"], "2026-12-02")
+
+    def test_a_denial_listed_after_the_appeal_was_filed_gets_a_sane_window(self):
+        rows = {"2026-10-06": [r("2026-10-06", "ID", "DR", "2026-07-22")],
+                "2026-10-07": [r("2026-10-07", "ID", "DR", None, status="denied")],
+                "2026-10-28": [r("2026-10-28", "ID", "DR", "2026-10-02", appeal=True)]}
+        got = ledger(rows, {"denials": [denial(26109, "ID", "2026-07-22", "2026-12-02")]}, today="2026-12-12")
+        lo, hi = got["id-dr-2026-07-22"]["decision_window"]
+        self.assertLessEqual(lo, hi)
+        self.assertEqual(hi, "2026-10-02")
+
+    def test_a_denial_dated_around_the_briefing_is_not_split(self):
+        # West Virginia: OpenFEMA Oct. 7, briefing listed it denied Oct. 8. One decision.
+        rows = {"2026-10-07": [r("2026-10-07", "WV", "DR", "2026-07-21")],
+                "2026-10-08": [r("2026-10-08", "WV", "DR", None, status="denied")]}
+        got = ledger(rows, {"denials": [denial(26100, "WV", "2026-07-21", "2026-10-07")]})
+        self.assertEqual(list(got), ["wv-dr-2026-07-21"])
+        self.assertEqual(got["wv-dr-2026-07-21"]["decision_date"], "2026-10-07")
+
+    def test_a_still_waiting_request_takes_the_latest_date(self):
+        # Indiana was on the last table, so Dec. 2 is its first decision.
+        rows = {"2026-10-29": [r("2026-10-29", "IN", "DR", "2026-08-06")]}
+        got = ledger(rows, {"denials": [denial(26127, "IN", "2026-08-06", "2026-12-02")]}, today="2026-12-12")
+        self.assertEqual(list(got), ["in-dr-2026-08-06"])
+        self.assertEqual(got["in-dr-2026-08-06"]["decision_date"], "2026-12-02")
+
+    def test_every_turndown_number_is_on_one_row(self):
+        rows = {"2026-10-06": [r("2026-10-06", "NE", "DR", "2026-07-15")],
+                "2026-10-07": [r("2026-10-07", "IL", "DR", "2026-09-15")],
+                "2026-10-08": [r("2026-10-08", "IL", "DR", None, status="denied")],
+                "2026-10-29": [r("2026-10-29", "NE", "DR", "2026-08-31", appeal=True)]}
+        fema = {"denials": [denial(26094, "NE", "2026-07-15", "2026-12-02"),
+                            denial(26158, "IL", "2026-09-15", "2026-12-02")]}
+        numbers = [q["denial_number"] for q in ledger(rows, fema, today="2026-12-12").values() if q["denial_number"]]
+        self.assertEqual(sorted(numbers), [26094, 26158])
+
+
+class FoundInOpenFemaTests(unittest.TestCase):
+    """Decisions in OpenFEMA that no listed or announced request accounts for."""
+
+    def test_unmatched_turndowns_are_added_with_their_wait(self):
+        fema = {"denials": [
+            denial(26185, "MN", "2026-11-02", "2026-12-02", name="R5 MN - September 2026 Flooding and Severe Storms"),
+            denial(26190, "AZ", "2026-11-17", "2026-12-02", name="Navajo Nation Severe Weather and Flooding", tribal=True),
+            denial(26182, "TX", "2026-10-30", "2026-12-02", name="Tropical Storm Edouard", tribal=True),
+        ]}
+        got = ledger({}, fema, today="2026-12-12")
+        mn = got["openfema-denial-26185"]
+        self.assertEqual((mn["requester"], mn["status"], mn["days"], mn["source"]), ("Minnesota", "turned_down", 30, "openfema"))
+        self.assertEqual((got["openfema-denial-26190"]["requester"], got["openfema-denial-26190"]["tribe"]),
+                         ("Navajo Nation", "Navajo Nation"))
+        self.assertIn("not named in OpenFEMA", got["openfema-denial-26182"]["requester"])
+        self.assertTrue(got["openfema-denial-26182"]["tribe"])
+
+    def test_unmatched_declarations_are_added_without_a_request_date(self):
+        got = ledger({}, {"declarations": [decl("DR-4956-FL", "FL", "DR", "2026-11-24", "SEVERE STORMS AND FLOODING"),
+                                           decl("EM-3661-IA", "IA", "EM", "2026-11-24", "MUNITIONS DETONATION")]},
+                     today="2026-12-12")
+        fl = got["openfema-dr-4956-fl"]
+        self.assertEqual((fl["status"], fl["declaration"]["id"], fl["decision_date"], fl["requested"], fl["days"]),
+                         ("declared", "DR-4956-FL", "2026-11-24", None, None))
+        self.assertEqual(got["openfema-em-3661-ia"]["type"], "EM")
+
+    def test_decisions_before_the_first_table_are_left_out(self):
+        fema = {"denials": [denial(26049, "HI", "2026-04-07", "2026-07-02", typ="Emergency")],
+                "declarations": [decl("DR-4924-MO", "MO", "DR", "2026-06-30", "SEVERE STORMS")]}
+        self.assertEqual(ledger({}, fema), {})
+
+    def test_matched_decisions_are_not_added_twice(self):
+        rows = {"2026-10-29": [r("2026-10-29", "AK", "DR", "2026-10-23", incident="Mukluk Fire")]}
+        got = ledger(rows, {"denials": [denial(26187, "AK", "2026-10-23", "2026-12-02")]}, today="2026-12-12")
+        self.assertEqual(list(got), ["ak-dr-2026-10-23"])
+
+    def test_release_matching_skips_rows_without_a_request_date(self):
+        import declaration_sources as ds
+        got = ledger({}, {"declarations": [decl("DR-4956-FL", "FL", "DR", "2026-11-24", "SEVERE STORMS")]},
+                     today="2026-12-12")
+        item = {"state": "FL", "action": "request", "type": "DR", "published": "2026-11-09",
+                "from_title": True, "appeal": False}
+        self.assertEqual(ds.match(item, list(got.values()))[0], "new")
+        item.update(action="approved", published="2026-11-25")
+        self.assertEqual(ds.match(item, list(got.values()))[0], None)
+
+
+class DeclarationChoiceTests(unittest.TestCase):
+    def test_kansas_same_day_declarations_go_to_the_closer_title(self):
+        # Both declared Dec. 1. The request's own words fit DR-4958 exactly.
+        rows = {"2026-10-29": [r("2026-10-29", "KS", "DR", "2026-09-15", incident="Severe Storm and Straight-line Winds"),
+                               r("2026-10-29", "KS", "DR", "2026-10-20", incident="")]}
+        fema = {"declarations": [
+            decl("DR-4965-KS", "KS", "DR", "2026-12-01", "SEVERE STORMS, STRAIGHT-LINE WINDS, TORNADOES, AND FLOODING"),
+            decl("DR-4958-KS", "KS", "DR", "2026-12-01", "SEVERE STORMS AND STRAIGHT-LINE WINDS")]}
+        got = ledger(rows, fema, today="2026-12-12")
+        self.assertEqual(got["ks-dr-2026-09-15"]["declaration"]["id"], "DR-4958-KS")
+        self.assertEqual(got["ks-dr-2026-10-20"]["declaration"]["id"], "DR-4965-KS")
+
+    def test_tribal_declarations_follow_the_designated_area(self):
+        yak, col = "Confederated Tribes and Bands of the Yakama Nation", "Confederated Tribes of the Colville Reservation"
+        rows = {"2026-10-29": [r("2026-10-29", "WA", "DR", "2026-10-01", incident="Wildfires", tribe=yak),
+                               r("2026-10-29", "WA", "DR", "2026-10-08", incident="Wildfires", tribe=col)]}
+        a = decl("DR-4961-WA", "WA", "DR", "2026-12-01", "WILDFIRES", tribal=True)
+        b = decl("DR-4962-WA", "WA", "DR", "2026-12-01", "WILDFIRES", tribal=True)
+        a["designatedAreas"], b["designatedAreas"] = ["Yakama Reservation"], ["Colville Indian Reservation"]
+        got = ledger(rows, {"declarations": [b, a]}, today="2026-12-12")
+        self.assertEqual(got[dt.request_id({"tribe": yak, "state": "WA", "code": "WA", "type": "DR",
+                                            "requested": "2026-10-01", "appeal": False})]["declaration"]["id"], "DR-4961-WA")
+        self.assertEqual(got[dt.request_id({"tribe": col, "state": "WA", "code": "WA", "type": "DR",
+                                            "requested": "2026-10-08", "appeal": False})]["declaration"]["id"], "DR-4962-WA")
 
 
 class BuildTests(unittest.TestCase):

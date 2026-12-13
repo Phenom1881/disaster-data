@@ -448,7 +448,9 @@ OPENISH = {"open", "left_brief"}
 def match(item: dict, requests: list[dict]) -> tuple[str | None, bool, str]:
     """(request id, "new", or None; strong?; reason) for a classified release."""
     pub, action, typ = item["published"], item["action"], item["type"]
-    pool = [r for r in requests if r["state"] == item["state"] and not r.get("tribe")]
+    # Rows found only in OpenFEMA can lack a request date; a release can't be
+    # placed against those by date, so they sit out of release matching.
+    pool = [r for r in requests if r["state"] == item["state"] and not r.get("tribe") and r.get("requested")]
     if typ:
         pool = [r for r in pool if r["type"] == typ]
     certain = item["from_title"] and bool(typ)
