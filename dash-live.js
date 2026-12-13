@@ -547,6 +547,26 @@
         more.appendChild(link(WEATHER_GOV, "weather.gov"));
         alertList.appendChild(more);
       }
+      /* Past three alerts, the rest fold away behind one button. */
+      var SHOW = 3;
+      var extra = Array.prototype.slice.call(alertList.children, SHOW);
+      if (Math.min(items.length, 25) > SHOW) {
+        var hiddenCount = Math.min(items.length, 25) - SHOW;
+        extra.forEach(function (n) { n.hidden = true; });
+        var wrap = el("li", "d-amore");
+        var btn = el("button", "d-btn2", "Show " + plural(hiddenCount, "more alert", "more alerts"));
+        btn.type = "button";
+        btn.setAttribute("aria-expanded", "false");
+        btn.addEventListener("click", function () {
+          var open = btn.getAttribute("aria-expanded") !== "true";
+          extra.forEach(function (n) { n.hidden = !open; });
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.textContent = open ? "Show fewer alerts" : "Show " + plural(hiddenCount, "more alert", "more alerts");
+          if (!open) { alertList.scrollIntoView({ block: "nearest" }); }
+        });
+        wrap.appendChild(btn);
+        alertList.appendChild(wrap);
+      }
       alertList.hidden = items.length === 0;
     }
 

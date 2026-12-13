@@ -30,7 +30,7 @@
 :root{
   color-scheme:light;            /* render in the intended light theme even on dark-mode devices */
   --paper:#f6f1e7;--paper-2:#fcfaf3;--paper-3:#f1ead9;
-  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#938a78;
+  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#6b6357;
   --rule:#e0d8c5;--rule-2:#cfc6b0;
   --accent:#004c53;--accent-2:#0a6b73;--accent-soft:#d7e9ea;
   --h1:#efddb9;--h2:#e6c089;--h3:#d98c4e;--h4:#c85c2e;--h5:#9e3a1e;
@@ -256,6 +256,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
   .ll-date{order:3;width:100%;text-align:left;}
   .ll-body{flex-basis:100%;order:2;}
 }
+.tribal-note summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .statelinks{font-size:13.5px;line-height:2.15;color:var(--ink-3);margin:0;}
 .statelinks a{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap;}
 .statelinks a:hover{text-decoration:underline;}
@@ -280,6 +281,8 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
 .cmp-spark{margin-top:14px;}
 .cmp-h{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--ink-3);margin:14px 0 8px;}
 @media(max-width:560px){.cmp-grid{grid-template-columns:1fr;}}
+
+.foot a{text-decoration:underline;display:inline-block;min-height:24px;line-height:24px}
 </style>
 </head>
 <body>
@@ -324,6 +327,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
     <input type="text" id="lsQ" placeholder="Search counties, parishes, boroughs, tribes..." autocomplete="off" aria-label="Search localities" style="width:100%;font:400 1rem 'Public Sans',sans-serif;padding:.7rem 1rem .7rem 2.6rem;border:1px solid #e4dccb;border-radius:10px;background:#f6f1e7;color:#2b2b2b;outline:none;box-sizing:border-box">
     <div id="lsR" style="display:none;position:absolute;top:100%;left:0;right:0;margin-top:4px;background:#fffdf7;border:1px solid #e4dccb;border-radius:10px;box-shadow:0 8px 24px rgba(40,30,10,.12);max-height:340px;overflow-y:auto;z-index:100"></div>
     </div>
+    <form id="statepick" class="statepick" action="/states/" method="get" style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem"><label for="stSel" style="font:600 .9rem 'Public Sans',sans-serif;color:#4a4339">Or open a state</label><select id="stSel" style="min-height:44px;font:400 1rem 'Public Sans',sans-serif;padding:0 .8rem;border:1px solid #e4dccb;border-radius:10px;background:#f6f1e7;color:#2b2b2b"><option value="/states/">All states and territories</option><option value="/states/alabama.html">Alabama</option><option value="/states/alaska.html">Alaska</option><option value="/states/american-samoa.html">American Samoa</option><option value="/states/arizona.html">Arizona</option><option value="/states/arkansas.html">Arkansas</option><option value="/states/california.html">California</option><option value="/states/colorado.html">Colorado</option><option value="/states/connecticut.html">Connecticut</option><option value="/states/delaware.html">Delaware</option><option value="/states/fed-states-of-micronesia.html">Fed. States of Micronesia</option><option value="/states/florida.html">Florida</option><option value="/states/georgia.html">Georgia</option><option value="/states/guam.html">Guam</option><option value="/states/hawaii.html">Hawaii</option><option value="/states/idaho.html">Idaho</option><option value="/states/illinois.html">Illinois</option><option value="/states/indiana.html">Indiana</option><option value="/states/iowa.html">Iowa</option><option value="/states/kansas.html">Kansas</option><option value="/states/kentucky.html">Kentucky</option><option value="/states/louisiana.html">Louisiana</option><option value="/states/maine.html">Maine</option><option value="/states/maryland.html">Maryland</option><option value="/states/massachusetts.html">Massachusetts</option><option value="/states/michigan.html">Michigan</option><option value="/states/minnesota.html">Minnesota</option><option value="/states/mississippi.html">Mississippi</option><option value="/states/missouri.html">Missouri</option><option value="/states/montana.html">Montana</option><option value="/states/n-mariana-islands.html">N. Mariana Islands</option><option value="/states/nebraska.html">Nebraska</option><option value="/states/nevada.html">Nevada</option><option value="/states/new-hampshire.html">New Hampshire</option><option value="/states/new-jersey.html">New Jersey</option><option value="/states/new-mexico.html">New Mexico</option><option value="/states/new-york.html">New York</option><option value="/states/north-carolina.html">North Carolina</option><option value="/states/north-dakota.html">North Dakota</option><option value="/states/ohio.html">Ohio</option><option value="/states/oklahoma.html">Oklahoma</option><option value="/states/oregon.html">Oregon</option><option value="/states/pennsylvania.html">Pennsylvania</option><option value="/states/puerto-rico.html">Puerto Rico</option><option value="/states/rhode-island.html">Rhode Island</option><option value="/states/south-carolina.html">South Carolina</option><option value="/states/south-dakota.html">South Dakota</option><option value="/states/tennessee.html">Tennessee</option><option value="/states/texas.html">Texas</option><option value="/states/us-virgin-islands.html">U.S. Virgin Islands</option><option value="/states/utah.html">Utah</option><option value="/states/vermont.html">Vermont</option><option value="/states/virginia.html">Virginia</option><option value="/states/washington.html">Washington</option><option value="/states/washington-dc.html">Washington D.C.</option><option value="/states/west-virginia.html">West Virginia</option><option value="/states/wisconsin.html">Wisconsin</option><option value="/states/wyoming.html">Wyoming</option></select><button type="submit" class="cmpbtn" style="min-height:44px">Go</button><button class="cmpbtn" style="min-height:44px" id="cmp-open" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18M16 21V3"/><path d="M3 8h5M16 16h5"/></svg>Compare states</button></form>
     </div>
     </section>
 
@@ -443,16 +447,6 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
     </div>
   </section>
 
-  <section id="board">
-    <div class="shead">
-      <div><h2>The states, ranked</h2><p>Ranked by federal declarations since FY2000. Toggle off <strong>FM</strong> above to set fire-management aside and see the disaster picture underneath.</p></div>
-      <div class="boardctl">
-        <button class="cmpbtn" id="cmp-open" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18M16 21V3"/><path d="M3 8h5M16 16h5"/></svg>Compare states</button>
-        <div class="sortseg" id="sortseg"><button class="on" data-sort="decl">By declarations</button><button data-sort="rate">By request denial rate</button></div>
-      </div>
-    </div>
-    <div id="scoreboard"></div>
-  </section>
 
   <section>
     <div class="shead">
@@ -486,15 +480,12 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
         <p class="tdesc">Funds the fighting of wildfires that threaten to become major disasters. Approved fast, often within hours, with a narrow scope and a lower bar than a major disaster. Its sheer volume is why fire tops the raw declaration counts.</p>
       </div>
     </div>
-    <div class="tribal-note">
-      <strong>A note on tribal nations.</strong> Since 2013, a federally recognized tribal nation can request a declaration directly from the President, as a sovereign government, rather than through the state it sits within. Many did during the COVID-19 pandemic. Because a tribe's declaration is its own, it is recorded under the state where the tribe is located, and Oklahoma alone is home to nearly 40 tribal nations. That is why one event can appear as many separate declarations. In the state view, these carry a <span class="rec-tribal" style="margin-left:0">Tribal Nation</span> tag.
-    </div>
+    <details class="tribal-note">
+      <summary><strong>A note on tribal nations</strong></summary>
+      <p style="margin:.5rem 0 0">Since 2013, a federally recognized tribal nation can request a declaration directly from the President, as a sovereign government, rather than through the state it sits within. Many did during the COVID-19 pandemic. Because a tribe's declaration is its own, it is recorded under the state where the tribe is located, and Oklahoma alone is home to nearly 40 tribal nations. That is why one event can appear as many separate declarations. In the state view, these carry a <span class="rec-tribal" style="margin-left:0">Tribal Nation</span> tag.
+    </p></details>
   </section>
 
-  <section id="statepages">
-    <div class="shead"><div><h2>Browse by state</h2><p>Every state and territory has its own page: the full declaration record since FY2000, denial history, and a page for each county or equivalent with a ready-to-use table for local mitigation plans.</p></div></div>
-    <p class="statelinks"><a href="states/alabama.html">Alabama</a><span class="sep">&middot;</span> <a href="states/alaska.html">Alaska</a><span class="sep">&middot;</span> <a href="states/american-samoa.html">American Samoa</a><span class="sep">&middot;</span> <a href="states/arizona.html">Arizona</a><span class="sep">&middot;</span> <a href="states/arkansas.html">Arkansas</a><span class="sep">&middot;</span> <a href="states/california.html">California</a><span class="sep">&middot;</span> <a href="states/colorado.html">Colorado</a><span class="sep">&middot;</span> <a href="states/connecticut.html">Connecticut</a><span class="sep">&middot;</span> <a href="states/delaware.html">Delaware</a><span class="sep">&middot;</span> <a href="states/fed-states-of-micronesia.html">Fed. States of Micronesia</a><span class="sep">&middot;</span> <a href="states/florida.html">Florida</a><span class="sep">&middot;</span> <a href="states/georgia.html">Georgia</a><span class="sep">&middot;</span> <a href="states/guam.html">Guam</a><span class="sep">&middot;</span> <a href="states/hawaii.html">Hawaii</a><span class="sep">&middot;</span> <a href="states/idaho.html">Idaho</a><span class="sep">&middot;</span> <a href="states/illinois.html">Illinois</a><span class="sep">&middot;</span> <a href="states/indiana.html">Indiana</a><span class="sep">&middot;</span> <a href="states/iowa.html">Iowa</a><span class="sep">&middot;</span> <a href="states/kansas.html">Kansas</a><span class="sep">&middot;</span> <a href="states/kentucky.html">Kentucky</a><span class="sep">&middot;</span> <a href="states/louisiana.html">Louisiana</a><span class="sep">&middot;</span> <a href="states/maine.html">Maine</a><span class="sep">&middot;</span> <a href="states/maryland.html">Maryland</a><span class="sep">&middot;</span> <a href="states/massachusetts.html">Massachusetts</a><span class="sep">&middot;</span> <a href="states/michigan.html">Michigan</a><span class="sep">&middot;</span> <a href="states/minnesota.html">Minnesota</a><span class="sep">&middot;</span> <a href="states/mississippi.html">Mississippi</a><span class="sep">&middot;</span> <a href="states/missouri.html">Missouri</a><span class="sep">&middot;</span> <a href="states/montana.html">Montana</a><span class="sep">&middot;</span> <a href="states/n-mariana-islands.html">N. Mariana Islands</a><span class="sep">&middot;</span> <a href="states/nebraska.html">Nebraska</a><span class="sep">&middot;</span> <a href="states/nevada.html">Nevada</a><span class="sep">&middot;</span> <a href="states/new-hampshire.html">New Hampshire</a><span class="sep">&middot;</span> <a href="states/new-jersey.html">New Jersey</a><span class="sep">&middot;</span> <a href="states/new-mexico.html">New Mexico</a><span class="sep">&middot;</span> <a href="states/new-york.html">New York</a><span class="sep">&middot;</span> <a href="states/north-carolina.html">North Carolina</a><span class="sep">&middot;</span> <a href="states/north-dakota.html">North Dakota</a><span class="sep">&middot;</span> <a href="states/ohio.html">Ohio</a><span class="sep">&middot;</span> <a href="states/oklahoma.html">Oklahoma</a><span class="sep">&middot;</span> <a href="states/oregon.html">Oregon</a><span class="sep">&middot;</span> <a href="states/pennsylvania.html">Pennsylvania</a><span class="sep">&middot;</span> <a href="states/puerto-rico.html">Puerto Rico</a><span class="sep">&middot;</span> <a href="states/rhode-island.html">Rhode Island</a><span class="sep">&middot;</span> <a href="states/south-carolina.html">South Carolina</a><span class="sep">&middot;</span> <a href="states/south-dakota.html">South Dakota</a><span class="sep">&middot;</span> <a href="states/tennessee.html">Tennessee</a><span class="sep">&middot;</span> <a href="states/texas.html">Texas</a><span class="sep">&middot;</span> <a href="states/us-virgin-islands.html">U.S. Virgin Islands</a><span class="sep">&middot;</span> <a href="states/utah.html">Utah</a><span class="sep">&middot;</span> <a href="states/vermont.html">Vermont</a><span class="sep">&middot;</span> <a href="states/virginia.html">Virginia</a><span class="sep">&middot;</span> <a href="states/washington.html">Washington</a><span class="sep">&middot;</span> <a href="states/washington-dc.html">Washington D.C.</a><span class="sep">&middot;</span> <a href="states/west-virginia.html">West Virginia</a><span class="sep">&middot;</span> <a href="states/wisconsin.html">Wisconsin</a><span class="sep">&middot;</span> <a href="states/wyoming.html">Wyoming</a></p>
-  </section>
 
 </div>
 
@@ -674,6 +665,7 @@ function rowHTML(s,rank,metric,curMax,fmOff){
 
 function render(){
   const types=activeTypes(), fmOff=!types.includes('FM'), board=document.getElementById('scoreboard');
+  if(!board) return;   /* the state ranking left the homepage; the filters still drive the charts */
   let data=STATES.map(s=>Object.assign({},s,{cnt:cntFor(s,types)})).filter(s=>s.cnt>0);
   data=data.filter(s=> incFilter==='All' || hazardsFor(s,false).includes(incFilter));
   if(!data.length){ board.innerHTML='<p style="color:var(--ink-3);padding:20px 0">No states match these filters.</p>'; return; }
@@ -840,7 +832,7 @@ function updateRange(){
 
 document.getElementById('rmin').addEventListener('input',updateRange);
 document.getElementById('rmax').addEventListener('input',updateRange);
-document.getElementById('sortseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#sortseg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sortMode=b.dataset.sort;render();});
+(document.getElementById('sortseg')||document.createElement('div')).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#sortseg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sortMode=b.dataset.sort;render();});
 document.getElementById('pills').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;document.querySelectorAll('#pills .pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');incFilter=b.dataset.inc;render();});
 document.getElementById('dtype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('on')&&activeTypes().length===1)return;b.classList.toggle('on');render();});
 document.getElementById('tribalseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tribalseg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');excludeTribal=b.dataset.t==='exc';buildFromBrowse();render();renderHaz();updateRange();if(!document.getElementById('mback').hidden&&recState)openState(recState.ab);});
@@ -890,7 +882,7 @@ function openState(ab){
   document.getElementById('mback').hidden=false; document.getElementById('mclose').focus();
 }
 function closeModal(){ document.getElementById('mback').hidden=true; }
-document.getElementById('scoreboard').addEventListener('click',e=>{ const r=e.target.closest('.row'); if(r&&r.dataset.ab) openState(r.dataset.ab); });
+(document.getElementById('scoreboard')||document.createElement('div')).addEventListener('click',e=>{ const r=e.target.closest('.row'); if(r&&r.dataset.ab) openState(r.dataset.ab); });
 document.getElementById('mclose').addEventListener('click',closeModal);
 document.getElementById('mback').addEventListener('click',e=>{ if(e.target.id==='mback') closeModal(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !document.getElementById('mback').hidden) closeModal(); });
@@ -1408,6 +1400,11 @@ initBounds(); updateRange(); render(); renderHaz();
     set('follow-dt',n===0?'No requests waiting right now':n+(n===1?' request':' requests')+' waiting for a decision');
   }).catch(function(){});
 })();
+</script>
+
+<script>
+(function(){var f=document.getElementById('statepick'),sel=document.getElementById('stSel');
+if(f&&sel){f.addEventListener('submit',function(e){e.preventDefault();location.href=sel.value;});}})();
 </script>
 </body>
 </html>

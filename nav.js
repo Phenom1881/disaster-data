@@ -23,7 +23,6 @@
     ["Map",      "/map.html"],
     ["Compare",  "/compare.html"],
     ["States",   "/states/"],
-    ["Plus",     "/plus/"],
     ["Local",    "/jurisdiction.html"],
     ["Funding",  "/public-assistance-projects.html"],
     ["Mitigation", "/mitigation.html"],

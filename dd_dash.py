@@ -426,7 +426,7 @@ def power_link(st, state_name):
 
 
 def needs_and_official(place, state_name, extra_links=(), st=""):
-    """What people need (211) and where the official word comes from. The
+    """Where the official word comes from. The
     National Weather Service office link is filled in live from the county's
     location; without JavaScript it falls back to weather.gov. st is the
     two-letter code that picks the state's road and power links."""
@@ -440,19 +440,11 @@ def needs_and_official(place, state_name, extra_links=(), st=""):
         ('<a href="%s">Power outages, PowerOutage.us</a>' % attr(power_link(st, state_name))),
     ] + list(extra_links)
     return (
-        '<div class="d-g2">'
-        '<section class="d-card" aria-labelledby="need-h" style="display:flex;flex-direction:column;gap:10px">'
-        '<h2 id="need-h" class="d-h3" style="font-size:19px">What people need</h2>'
-        '<p class="d-txt">After a disaster, calls to 211 show what households need most: utilities, housing, food. '
-        'Call or text 211, or search 211.org. In states that share their data, 211 Counts shows requests by county.</p>'
-        '<p style="margin:0;display:flex;flex-wrap:wrap;gap:8px"><a class="d-btn2" href="https://www.211.org/">211.org</a>'
-        '<a class="d-btn2" href="https://211counts.org/">211 Counts</a></p>'
-        '<p class="d-meta">Linked, not pulled in. 211 data is held by each state\'s 211 network.</p></section>'
-        '<section class="d-card" aria-labelledby="off-h" style="display:flex;flex-direction:column;gap:6px">'
+        '<section class="d-card d-official" aria-labelledby="off-h" style="display:flex;flex-direction:column;gap:6px">'
         '<h2 id="off-h" class="d-h3" style="font-size:19px">Official word</h2>'
         '<ul class="d-links">%s</ul>'
         '<p class="d-meta">Disaster Data is not a warning system. For warnings and orders in %s, follow the '
-        'National Weather Service and local emergency officials.</p></section></div>'
+        'National Weather Service and local emergency officials.</p></section>'
         % ("".join("<li>%s</li>" % l for l in links), e(place or state_name))
     )
 

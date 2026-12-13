@@ -2421,6 +2421,8 @@ def process_state(
         else:
             state_dir.mkdir(parents=True, exist_ok=True)
             (state_dir / "index.html").write_text(
+                redirect_page("/states/%s.html#state-orders" % state["slug"], state["name"])
+                if PLUS_PAGES_FOLDED else
                 render_state_page(
                     state, actions, federal_declarations, storm_rows, crosswalk, metrics, coverage,
                     sources=sources, federal_gaps=federal_gaps,
@@ -2485,6 +2487,33 @@ def retry_failed_sources(selected: list[dict], summaries: list[dict], repo_root:
               f"{updated['metrics']['federal_declaration_count']} federal declarations; "
               f"{updated['coverage']}")
     return [replaced.get(item["abbreviation"], item) for item in summaries]
+
+
+
+# Plus pages were folded into the main state dashboards (/states/<slug>.html,
+# "State emergency declarations" section). The data files under plus/ are still
+# built and published because the state dashboards, the county pages and the
+# API read them; only the HTML pages became pointers.
+PLUS_PAGES_FOLDED = True
+
+
+def redirect_page(target, label):
+    """A small page that sends old /plus/ links to where the content lives now.
+    GitHub Pages cannot send a server redirect, so this uses a meta refresh,
+    a canonical link and a plain link for anyone whose browser ignores both."""
+    from html import escape
+    t = escape(target, quote=True)
+    return (
+        "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        f"<title>Disaster Data | {escape(label)}</title>"
+        f"<link rel=\"canonical\" href=\"https://www.disasterdata.io{t}\">"
+        "<meta name=\"robots\" content=\"noindex, follow\">"
+        f"<meta http-equiv=\"refresh\" content=\"0; url={t}\"></head>"
+        "<body style=\"font-family:system-ui,sans-serif;background:#f6f1e7;color:#1d1813;padding:24px\">"
+        f"<p>State emergency declarations now live on each state's page. <a href=\"{t}\">Go to {escape(label)}</a>.</p>"
+        "</body></html>\n"
+    )
 
 
 def main() -> int:
@@ -2597,7 +2626,9 @@ def main() -> int:
             {"generated_on": date.today().isoformat(), "states": ordered},
         )
         (plus_dir / "index.html").write_text(
-            render_landing(ordered, all_states), encoding="utf-8"
+            redirect_page("/states/", "the state dashboards")
+            if PLUS_PAGES_FOLDED else render_landing(ordered, all_states),
+            encoding="utf-8",
         )
     elif not args.dry_run and storm_failures:
         print(
