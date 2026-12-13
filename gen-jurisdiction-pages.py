@@ -4851,6 +4851,8 @@ COUNTY_SOURCES = [
     ("OpenFEMA", "Declarations, Public Assistance, Individual Assistance and hazard mitigation", "Weekly"),
     ("DisasterData Plus", "Governor's emergency orders from state archives", "Weekly"),
     ("CDC Social Vulnerability Index and FEMA National Risk Index", "Vulnerability and risk", "When each is released"),
+    ("PowerOutage.us", "Power outages by county and utility", "Linked, not pulled in"),
+    ("State transportation department 511 service", "Road closures and conditions", "Linked, not pulled in"),
     ("211 Counts", "Community needs", "Linked, not pulled in"),
 ]
 
@@ -5590,7 +5592,7 @@ def render_page(j, others, lcfy):
         + dash_risk_html(j)
         + D.details("history", "History here", hist_sub, history_body)
         + dash_money_html(j)
-        + D.needs_and_official(place, STATE_NAME)
+        + D.needs_and_official(place, STATE_NAME, st=STATE_AB)
         + D.details(
             "sources",
             "Data and sources",

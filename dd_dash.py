@@ -335,15 +335,109 @@ def sources_table(rows):
     )
 
 
-def needs_and_official(place, state_name, extra_links=()):
+# ---------------------------------------------------------------- roads and power, linked not pulled in
+# Each state's own road conditions service, checked by hand in December 2026.
+# Maine, New Hampshire and Vermont share New England 511.
+_NE511 = ("New England 511", "https://newengland511.org/")
+STATE_ROADS = {
+    "AL": ("ALGO Traffic", "https://algotraffic.com/"),
+    "AK": ("Alaska 511", "https://511.alaska.gov/"),
+    "AZ": ("AZ511", "https://www.az511.gov/"),
+    "AR": ("IDrive Arkansas", "https://www.idrivearkansas.com/"),
+    "CA": ("Caltrans QuickMap", "https://quickmap.dot.ca.gov/"),
+    "CO": ("COtrip", "https://www.cotrip.org/"),
+    "CT": ("CTroads", "https://www.ctroads.org/"),
+    "DE": ("DelDOT traffic map", "https://deldot.gov/map/"),
+    "FL": ("FL511", "https://fl511.com/"),
+    "GA": ("511GA", "https://511ga.org/"),
+    "HI": ("GoAkamai", "https://www.goakamai.org/"),
+    "ID": ("Idaho 511", "https://511.idaho.gov/"),
+    "IL": ("Getting Around Illinois", "https://www.gettingaroundillinois.com/"),
+    "IN": ("INDOT Trafficwise", "https://511in.org/"),
+    "IA": ("Iowa 511", "https://511ia.org/"),
+    "KS": ("KanDrive", "https://www.kandrive.gov/"),
+    "KY": ("GoKY", "https://goky.ky.gov/"),
+    "LA": ("511LA", "https://www.511la.org/"),
+    "ME": _NE511,
+    "MD": ("Maryland CHART", "https://chart.maryland.gov/"),
+    "MA": ("Mass511", "https://mass511.com/"),
+    "MI": ("Mi Drive", "https://mdotjboss.state.mi.us/MiDrive/map"),
+    "MN": ("511MN", "https://511mn.org/"),
+    "MS": ("MDOTtraffic", "https://www.mdottraffic.com/"),
+    "MO": ("MoDOT Traveler Information", "https://traveler.modot.org/map/"),
+    "MT": ("511MT", "https://www.511mt.net/"),
+    "NE": ("Nebraska 511", "https://new.511.nebraska.gov/"),
+    "NV": ("Nevada 511", "https://www.nvroads.com/"),
+    "NH": _NE511,
+    "NJ": ("511NJ", "https://511nj.org/"),
+    "NM": ("NMRoads", "https://nmroads.com/"),
+    "NY": ("511NY", "https://511ny.org/"),
+    "NC": ("DriveNC", "https://drivenc.gov/"),
+    "ND": ("ND Roads", "https://travel.dot.nd.gov/"),
+    "OH": ("OHGO", "https://www.ohgo.com/"),
+    "OK": ("OKTraffic", "https://oktraffic.org/"),
+    "OR": ("TripCheck", "https://www.tripcheck.com/"),
+    "PA": ("511PA", "https://www.511pa.com/"),
+    "RI": ("RIDOT Traveler Information", "https://www.dot.ri.gov/travel/"),
+    "SC": ("511SC", "https://www.511sc.org/"),
+    "SD": ("SD511", "https://www.sd511.org/"),
+    "TN": ("SmartWay", "https://smartway.tn.gov/"),
+    "TX": ("DriveTexas", "https://drivetexas.org/"),
+    "UT": ("UDOT Traffic", "https://udottraffic.utah.gov/"),
+    "VT": _NE511,
+    "VA": ("511 Virginia", "https://511.vdot.virginia.gov/"),
+    "WA": ("WSDOT travel map", "https://wsdot.com/travel/real-time/map/"),
+    "WV": ("511WV", "https://wv511.org/"),
+    "WI": ("511WI", "https://511wi.gov/"),
+    "WY": ("WYDOT 511", "https://www.wyoroad.info/"),
+}
+# No statewide 511 service: the Federal Highway Administration's list of local
+# traffic links for the place, or its national list.
+ROADS_FALLBACK = {
+    "DC": "https://highways.dot.gov/traffic-info/district-columbia",
+    "PR": "https://highways.dot.gov/traffic-info/puerto-rico-and-us-virgin-islands",
+    "VI": "https://highways.dot.gov/traffic-info/puerto-rico-and-us-virgin-islands",
+}
+ROADS_NATIONAL = "https://highways.dot.gov/traffic-info"
+
+# PowerOutage.us has a live page for each state and DC. Its Puerto Rico page
+# is empty because LUMA Energy asked it to stop publishing, so Puerto Rico and
+# the other territories are treated as not tracked.
+POWER_HOME = "https://poweroutage.us/"
+POWER_PLACES = set(STATE_ROADS) | {"DC"}
+POWER_NAMES = {"DC": "District of Columbia"}
+
+
+def roads_link(st):
+    """(site name or None, url) for a state's road conditions."""
+    st = (st or "").upper()
+    if st in STATE_ROADS:
+        return STATE_ROADS[st]
+    return None, ROADS_FALLBACK.get(st, ROADS_NATIONAL)
+
+
+def power_link(st, state_name):
+    """PowerOutage.us page for the state, or its national map."""
+    from urllib.parse import quote
+    st = (st or "").upper()
+    if st in POWER_PLACES and state_name:
+        return POWER_HOME + "area/state/" + quote(POWER_NAMES.get(st, state_name))
+    return POWER_HOME
+
+
+def needs_and_official(place, state_name, extra_links=(), st=""):
     """What people need (211) and where the official word comes from. The
     National Weather Service office link is filled in live from the county's
-    location; without JavaScript it falls back to weather.gov."""
+    location; without JavaScript it falls back to weather.gov. st is the
+    two-letter code that picks the state's road and power links."""
+    road_name, road_url = roads_link(st)
     links = [
         ('<a href="https://www.weather.gov/" data-nws-office>National Weather Service</a>'),
         ('<a href="https://www.ready.gov/">Ready.gov, preparedness basics</a>'),
         ('<a href="/declaration-tracker.html">Federal declaration requests, Declaration Tracker</a>'),
-        ('<a href="https://www.fhwa.dot.gov/trafficinfo/">Road conditions, state 511 services</a>'),
+        ('<a href="%s">Road conditions, %s</a>'
+         % (attr(road_url), e(road_name or "Federal Highway Administration traffic links"))),
+        ('<a href="%s">Power outages, PowerOutage.us</a>' % attr(power_link(st, state_name))),
     ] + list(extra_links)
     return (
         '<div class="d-g2">'
@@ -369,6 +463,22 @@ def live_section(scope, data, place_label, decl_note):
     data-* attributes dash-live.js reads. Every value starts as "Not checked"
     so a reader without JavaScript never sees a false all-clear."""
     data = dict(data)
+    st, st_name = data.get("state", ""), data.get("state-name", "")
+    power_url = power_link(st, st_name)
+    if power_url != POWER_HOME:
+        power_value = '<a href="%s">Outages in %s</a>' % (attr(power_url), e(st_name))
+        power_text = "Live outage counts by county and utility. To report an outage, call your utility."
+    else:
+        power_value = "Not tracked here"
+        power_text = ('<a href="%s">PowerOutage.us</a> covers the 50 states and DC. '
+                      "For outages here, check with your local power utility." % attr(POWER_HOME))
+    road_name, road_url = roads_link(st)
+    if road_name:
+        road_label = "Open %s" % road_name
+        road_text = "Closures, crashes and conditions from the state's transportation department."
+    else:
+        road_label = "Find road conditions"
+        road_text = "No statewide 511 service here. This list from the Federal Highway Administration has local traffic links."
     last_value = data.pop("last-value", "None yet")
     last_text = data.pop("last-text", "")
     attrs = " ".join('data-%s="%s"' % (k, attr(v)) for k, v in data.items())
@@ -391,11 +501,10 @@ def live_section(scope, data, place_label, decl_note):
         + row("drought", "drought", "Drought", "U.S. Drought Monitor", "Not checked")
         + row("decl", "requests", "Federal requests", "Declaration Tracker", "Not checked")
         + row("clock", "last", "Last federal declaration", "OpenFEMA", last_value, last_text)
-        + row("power", "power", "Power", "Utilities", "No live feed",
-              "No free nationwide outage feed exists yet. Your utility's outage map has the current count.")
-        + row("road", "roads", "Roads", "State 511 services",
-              '<a href="https://www.fhwa.dot.gov/trafficinfo/">Find your 511</a>',
-              "Each state runs its own road closure service.")
+        + row("power", "power", "Power", "PowerOutage.us",
+              power_value, power_text)
+        + row("road", "roads", "Roads", e(road_name or "Federal Highway Administration"),
+              '<a href="%s">%s</a>' % (attr(road_url), e(road_label)), road_text)
     )
     return (
         '<section class="d-sec d-live" id="right-now" aria-labelledby="now-h" data-scope="%s" %s>'

@@ -1249,6 +1249,8 @@ REGION_SOURCES = [
     ("Declaration Tracker", "Federal declaration requests waiting on a decision", "Daily"),
     ("OpenFEMA", "Declarations, denials, Public Assistance, Individual Assistance and hazard mitigation", "Weekly"),
     ("CDC Social Vulnerability Index and FEMA National Risk Index", "County vulnerability and risk", "When each is released"),
+    ("PowerOutage.us", "Power outages by county and utility", "Linked, not pulled in"),
+    ("State transportation department 511 service", "Road closures and conditions", "Linked, not pulled in"),
     ("211 Counts", "Community needs", "Linked, not pulled in"),
 ]
 
@@ -1399,7 +1401,7 @@ def render_region_page(s, states, lcfy, recs):
         + D.details("history", "History here", "%s and %s since FY2000" % (
             D.plural(s["dr"], "major disaster"), D.plural(s["em"], "emergency", "emergencies")), history_body)
         + _region_money(s, recs, lcfy)
-        + D.needs_and_official(name, name)
+        + D.needs_and_official(name, name, st=ab)
         + D.details("sources", "Data and sources", "What each part of this page is built from, and how to cite it",
                     D.legacy(method_html()) + D.sources_table(REGION_SOURCES) + cite)
         + '<section class="d-sec" id="places" aria-labelledby="places-h"><h2 id="places-h" class="d-h2">County dashboards</h2>'
