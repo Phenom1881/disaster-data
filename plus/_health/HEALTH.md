@@ -1,35 +1,33 @@
 # Plus health report
 
-Checked 2026-12-13 03:09 UTC after the refresh. **47 green, 3 yellow, 0 red.**
+Checked 2026-12-13 21:44 UTC after the refresh. **49 green, 1 yellow, 0 red.**
 
-## Yellow: working with gaps (3)
+## Yellow: working with gaps (1)
 
 | State | Declarations | Why |
 |---|---:|---|
 | Kansas (KS) | 86 | The source left out 12 of 86 saved records; they are shown from earlier runs. |
-| Missouri (MO) | 72 | Collection failed or produced no declarations on 1 of the 3 runs before this one. |
-| South Dakota (SD) | 86 | Collection failed or produced no declarations on 1 of the 3 runs before this one. |
 
-## Green (47)
+## Green (49)
 
-AL, AK, AZ, AR, CA, CO, CT, DE, FL, GA, HI, ID, IL, IN, IA, KY, LA, ME, MD, MA, MI, MN, MS, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, TN, TX, UT, VT, VA, WA, WV, WI, WY
+AL, AK, AZ, AR, CA, CO, CT, DE, FL, GA, HI, ID, IL, IN, IA, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY
 
 ## Where the time went
 
-Collecting from state sources took 52.6 min in all, and matching storms took 2.0 min. The 10 slowest states:
+Collecting from state sources took 51.8 min in all, and matching storms took 1.9 min. The 10 slowest states:
 
 | State | Collecting | Matching storms |
 |---|---:|---:|
-| TX | 10.7 min | 2 s |
-| NJ | 9.8 min | 7 s |
-| NC | 6.3 min | 1 s |
-| CT | 4.2 min | 3 s |
-| MA | 1.9 min | 6 s |
-| LA | 1.8 min | 1 s |
-| VT | 1.6 min | 1 s |
+| TX | 10.7 min | 1 s |
+| NJ | 9.6 min | 9 s |
+| NC | 6.1 min | 1 s |
+| CT | 4.5 min | 3 s |
+| WI | 2.4 min | 1 s |
+| MA | 1.8 min | 8 s |
 | SC | 1.5 min | 2 s |
-| NY | 1.4 min | 1 s |
-| WA | 1.4 min | 1 s |
+| VT | 1.4 min | 0 s |
+| MI | 1.4 min | 0 s |
+| LA | 1.2 min | 1 s |
 
 ## FEMA declarations with no state declaration
 
@@ -78,7 +76,7 @@ The 10 states with the most:
 | MI | green | returned everything | 0 | 30 | 46 | 30 | 30 | 30 | 30 |  |
 | MN | green | returned everything | 0 | 50 | 81 | 50 | 50 | 50 | 46 | 1 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | MS | green | returned everything | 0 | 64 | 99 | 64 | 64 | 64 | 63 |  |
-| MO | yellow | returned everything | 0 | 72 | 88 | 72 | 72 | 72 | 67 | 5 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
+| MO | green | returned everything | 0 | 72 | 88 | 72 | 72 | 72 | 67 | 5 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | MT | green | returned everything | 0 | 50 | 113 | 47 | 50 | 50 | 43 | 4 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | NE | green | returned everything | 0 | 52 | 88 | 52 | 52 | 52 | 45 |  |
 | NV | green | returned everything | 0 | 16 | 116 | 16 | 16 | 16 | 13 |  |
@@ -94,7 +92,7 @@ The 10 states with the most:
 | PA | green | returned everything | 0 | 27 | 64 | 27 | 27 | 27 | 27 |  |
 | RI | green | returned everything | 0 | 15 | 31 | 15 | 15 | 15 | 14 |  |
 | SC | green | returned everything | 0 | 69 | 51 | 69 | 69 | 69 | 54 | 1 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
-| SD | yellow | returned everything | 0 | 86 | 99 | 86 | 86 | 86 | 72 | 8 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
+| SD | green | returned everything | 0 | 86 | 99 | 86 | 86 | 86 | 72 | 8 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | TN | green | returned everything | 0 | 59 | 97 | 59 | 59 | 59 | 46 | 5 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | TX | green | returned everything | 0 | 101 | 392 | 101 | 101 | 101 | 101 | 18 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | UT | green | returned everything | 0 | 36 | 62 | 36 | 36 | 36 | 25 | 11 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |

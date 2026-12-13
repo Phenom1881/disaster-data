@@ -61,7 +61,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/alabama/eo_storm_severity_summary.csv.tmp.
 
 AL: 70 actions, 104 federal declarations; 2000-present: the Governor's newsroom from 2017, plus November 2009 to April 2017 states of emergency from the Secretary of State's Record of Proclamations and 2000-2009 ones from dated news coverage and a Jefferson County order (among them the December 2000 Tuscaloosa tornado, Isidore, the November 2002 Abbeville tornado, the May 2003 storms, Ivan, Dennis, Katrina, the Enterprise tornado, Fay, Gustav and the March 2009 floods and the January 2012 tornadoes); no state declaration has been found for the January 2000 winter storms (DR-1317), the March 2000 storms (DR-1322), the February 2001 floods (DR-1362), the November 2001 tornadoes (DR-1399), the May 2009 floods (DR-1842) or Hurricane Helene in 2024 (EM-3618), and the October 2021 storms (DR-4632) count as matched only because Governor Ivey's COVID-19 state of emergency of August 13, 2021 was in force, run on to October 31 by her October 8, 2021 proclamation
-reused 219 document reading(s) from the previous refresh; read 34
+reused 220 document reading(s) from the previous refresh; read 33
 {"actions": 253, "declarations": 4, "relationships": 2, "overrides": 3, "review": 127}
 
 AK: declarations_for_join.csv: kept 2 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
@@ -628,7 +628,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/hawaii/eo_storm_severity_summary.csv.tmp.
 
 HI: 39 actions, 77 federal declarations; Current Governor emergency proclamations plus partial 2014-2022 State Procurement mirror; verified joining coverage is narrower. Plus 28 declarations added by hand from official announcements, order text and dated news coverage; compared from 2000; plus 3 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
-reused 313 document reading(s) from the previous refresh; read 105
+reused 314 document reading(s) from the previous refresh; read 104
 {"actions": 414, "declarations": 208, "relationships": 22, "overrides": 1, "review": 6}
 
 Applied 3 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/idaho/hazard_overrides.csv
@@ -1049,8 +1049,8 @@ Kansas: declarations page read from the Internet Archive copy from 2025-10-21 (t
 Kansas: 0 declaration(s) newer than the 2025-10-21 copy read from the KDEM News Flash
 Kansas: wrote 41 declaration(s) to /home/runner/work/disaster-data/disaster-data/plus/kansas/declarations_for_join.csv
 
-Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a69185c869bd51e7-LAX; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
-Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a6918645adda51e7-LAX; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
+Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a697e7435f9c3e6d-PDX; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
+Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a697e7c08a353e6d-PDX; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
 
 KS: declarations_for_join.csv: kept 12 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 KS: ks_emergency_actions_all.csv: kept 13 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
@@ -1317,10 +1317,10 @@ Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data
 MD: 48 actions, 38 federal declarations; 2000-present: the Governor's executive order archive from 2023, plus 2000-2022 weather declarations added by hand: 2000-2018 executive orders from the Department of Legislative Services' yearly compilations, and others from official announcements, order text and dated news coverage; no state declaration was found for the June 2006 flooding (DR-1652), and Tropical Storm Isaias in 2020 (DR-4583) counts as matched only because Governor Hogan's COVID-19 state of emergency, renewed on July 30, 2020, was in force when it struck
 Massachusetts scraper: collecting State Library executive-order records...
 Massachusetts scraper: fetching official text for 465 candidate record(s)...
-Done. 762 action(s), 72 relationship(s), 6 original weather declaration(s).
+Done. 762 action(s), 85 relationship(s), 6 original weather declaration(s).
 
-MA: ma_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 14 blank and 0 garbled field set(s)
-MA: ma_order_relationships.csv: kept 100 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
+MA: ma_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 10 blank and 0 garbled field set(s)
+MA: ma_order_relationships.csv: kept 87 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 MA: ma_emergency_actions_all.csv: left off 169 declaration(s) signed before 1970
 Applied 5 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/massachusetts/hazard_overrides.csv
 MA-EO-366: no matching storm events found in the date window.
@@ -2604,8 +2604,8 @@ SD-EO-2026-12: no matching storm events found in the date window.
 SD-EO-2023-08: searching around the reviewed event date 2023-04-09 (signed 2023-06-02)
 SD-EO-2023-14: no matching storm events found in the date window.
 SD-EO-2020-27: no matching storm events found in the date window.
-SD-EO-2019-13: no matching storm events found in the date window.
 SD-EO-2019-19: searching around the reviewed event date 2019-06-30 (signed 2019-08-13)
+SD-EO-2019-13: no matching storm events found in the date window.
 SD-EO-2019-28: searching around the reviewed event date 2019-09-10 (signed 2019-11-05)
 SD-EO-2018-06: searching around the reviewed event date 2018-05-17 (signed 2018-06-14)
 SD-EO-2017-03: searching around the reviewed event date 2016-12-24 (signed 2017-01-23)
@@ -3130,7 +3130,10 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/west-virginia/eo_storm_severity_summary.csv.tmp.
 
 WV: 81 actions, 86 federal declarations; 2000-present: the Governor's news archive from 2025, plus 2001-2024 weather declarations added by hand from the Governor's state of emergency proclamations in the Secretary of State's Executive Journal (and Executive Order 14-01 for the July 2001 flooding); the Journal holds no proclamations from Governor Underwood, so his state of emergency for the February 2000 floods (DR-1319) is taken from NOAA's monthly Storm Data, which gives no signing day, and is dated by the flooding it answered
-Wisconsin: 306 executive orders processed
+Wisconsin: 306 executive orders processed (read from the Internet Archive's copy made 2026-12-13 21:43 UTC; the Governor's site did not answer this run)
+
+Wisconsin archive not reachable after 3 tries (try 1: ConnectTimeout; try 2: ConnectTimeout; try 3: ConnectTimeout; last: HTTPSConnectionPool(host='evers.wi.gov', port=443): Max retries exceeded with url: /pages/newsroom/executive-orders.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='evers.wi.gov', port=443) at 0x796af552a490>, 'Connection to evers.wi.gov timed out. (connect timeout=10)')))
+  evers.wi.gov resolved to 165.189.150.37, 165.189.241.190; this machine is in US, nearest Cloudflare site PDX
 
 Applied 56 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/wisconsin/hazard_overrides.csv
 WI-EO-256: no matching storm events found in the date window.
@@ -3210,7 +3213,7 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/wisconsin/eo_storm_severity_summary.csv.tmp.
 
-WI: 74 actions, 57 federal declarations; 2000-present: the current Governor archive from January 2019, plus the 2000-2018 weather states of emergency (Governors Thompson, McCallum, Doyle and Walker) read from the Legislature's executive order archive (docs.legis.wisconsin.gov), as listed under States of Emergency in the Legislative Reference Bureau's Index to Executive Orders, added by hand; early PDFs may require OCR
+WI: 74 actions, 57 federal declarations; 2000-present: the current Governor archive from January 2019, plus the 2000-2018 weather states of emergency (Governors Thompson, McCallum, Doyle and Walker) read from the Legislature's executive order archive (docs.legis.wisconsin.gov), as listed under States of Emergency in the Legislative Reference Bureau's Index to Executive Orders, added by hand; early PDFs may require OCR; the Governor's site did not answer this run, so the archive was read from the Internet Archive's copy made 2026-12-13 21:43 UTC
 reused 41 document reading(s) from the previous refresh; read 28
 {"actions": 68, "declarations": 4, "relationships": 24, "overrides": 4, "review": 5}
 
@@ -3242,7 +3245,13 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/wyoming/eo_storm_severity_summary.csv.tmp.
 
 WY: 14 actions, 45 federal declarations; 2000-present: the Governor CMS executive-order archive from 2019, plus declarations added by hand from official announcements, order text and dated news coverage: Governor Freudenthal's June 2010 Fremont County flood disaster declaration and Governor Mead's flood declarations (2011, 2015, February 2017). No archive of earlier Wyoming governors' orders exists, and no state declaration has been found for the November 2000 winter storm (DR-1351), the August 2005 Wright tornado (DR-1599), the June 2017 floods (DR-4327) or the June 2023 Casper flood (DR-4739)
-TIME total: collect 3158s, storm join 119s. Slowest: TX 640s+2s, NJ 588s+7s, NC 380s+1s, CT 251s+3s, MA 112s+6s, LA 106s+1s, VT 99s+1s, SC 89s+2s, NY 82s+1s, WA 82s+1s
+TIME total: collect 3107s, storm join 116s. Slowest: TX 642s+1s, NJ 575s+9s, NC 368s+1s, CT 272s+3s, WI 143s+1s, MA 106s+8s, SC 91s+2s, VT 85s+0s, MI 85s+0s, LA 74s+1s
 WARNING kept saved records the state source did not return: AK (2), KS (12), NJ (1)
 Row-loss check: no saved rows lost.
-Plus health: 47 green, 3 yellow, 0 red.
+Plus health: 49 green, 1 yellow, 0 red.
+Changes since the last run (2026-12-13 03:09 UTC):
+
+- **Missouri** went from yellow to green.
+- **South Dakota** went from yellow to green.
+
+Now 49 green, 1 yellow, 0 red.
