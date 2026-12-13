@@ -3,6 +3,18 @@
     {
       "action_number": "",
       "action_type": "declaration",
+      "date_signed": "2026-10-22",
+      "declaration_id": "CO-SOE-2026-10-22",
+      "declaration_kind": "emergency",
+      "governor": "Jared Polis",
+      "origin": "hand",
+      "source_url": "https://uphelp.org/governor-polis-verbally-declares-a-disaster-emergency-in-response-to-heavy-rain-and-flooding-in-southwestern-colorado-_-colorado-governor-jared-polis/",
+      "state": "CO",
+      "title": "Disaster emergency, declared verbally, for flooding in La Plata, Archuleta, Montezuma, Dolores, Hinsdale, San Miguel, Ouray, San Juan, Mineral, Alamosa and Rio Grande counties; Conejos County added October 23"
+    },
+    {
+      "action_number": "",
+      "action_type": "declaration",
       "date_signed": "2026-06-29",
       "declaration_id": "CO-SOE-2026-06-29",
       "declaration_kind": "emergency",
@@ -1393,8 +1405,27 @@
       "title": "E X E C U T I V E O R D E R Declaring a Disaster Emergency Due to a Large Wildfire in Montezuma County and Ordering to State Active Duty Certain Elements of the Colorado National Guard"
     }
   ],
-  "coverage": "2000-2025 State Publications Library D-series; current Governor page blocked; 2026 backfill pending. Plus 4 declarations added by hand: Executive Order D 026 06 for the second December 2006 blizzard, from the Division of Emergency Management's after-action report; D 2023 011, which memorializes the June 22, 2023 verbal flood declaration and is compared on that day; and the June 2026 Gold Mountain and Aspen Acres fire declarations, from the Governor's update",
+  "coverage": "2000-2025 State Publications Library D-series; current Governor page blocked; 2026 backfill pending. Plus 5 declarations added by hand: Executive Order D 026 06 for the second December 2006 blizzard, from the Division of Emergency Management's after-action report; D 2023 011, which memorializes the June 22, 2023 verbal flood declaration and is compared on that day; the June 2026 Gold Mountain and Aspen Acres fire declarations, from the Governor's update; and the October 22, 2026 verbal declaration for the southwest Colorado floods (DR-4966), from the Governor's release",
   "crosswalk": [
+    {
+      "date_signed": "2026-10-22",
+      "declaration_id": "CO-SOE-2026-10-22",
+      "federal_declaration": {
+        "begin": "2026-10-22",
+        "date": "2026-12-01",
+        "end": "2026-10-25",
+        "id": "DR-4966",
+        "incidentType": "Flood",
+        "number": 4966,
+        "title": "SEVERE STORMS, FLOODING, LANDSLIDES, AND MUDSLIDES",
+        "type": "DR"
+      },
+      "federal_status": "matched",
+      "noaa_areas": [],
+      "noaa_match_count": 0,
+      "noaa_status": "pending",
+      "title": "Disaster emergency, declared verbally, for flooding in La Plata, Archuleta, Montezuma, Dolores, Hinsdale, San Miguel, Ouray, San Juan, Mineral, Alamosa and Rio Grande counties; Conejos County added October 23"
+    },
     {
       "date_signed": "2026-06-29",
       "declaration_id": "CO-SOE-2026-06-29",
@@ -5236,25 +5267,14 @@
   "federal_without_state": {
     "compared": 17,
     "covered_by_extension": [],
-    "declarations": [
-      {
-        "begin": "2026-10-22",
-        "date": "2026-12-01",
-        "end": "2026-10-25",
-        "id": "DR-4966",
-        "incidentType": "Flood",
-        "number": 4966,
-        "title": "SEVERE STORMS, FLOODING, LANDSLIDES, AND MUDSLIDES",
-        "type": "DR"
-      }
-    ],
+    "declarations": [],
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-12-06",
+  "generated_on": "2026-12-13",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 116,
+    "action_count": 117,
     "federal_declaration_count": 113,
     "severity_rows": 2015,
     "storm_match_rows": 2987
@@ -5266,12 +5286,12 @@
   "slug": "colorado",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 4,
-    "federal_matched": 65,
+    "added_by_hand": 5,
+    "federal_matched": 66,
     "fmcsa_archive": 0,
     "noaa_matched": 98,
     "noaa_none": 18,
-    "noaa_pending": 0,
+    "noaa_pending": 1,
     "reviewed_not_weather": 8,
     "state_archive": 112
   },

@@ -697,6 +697,18 @@
       "title": "Proclaims a Statewide Winter Storm Emergency"
     },
     {
+      "action_number": "2010-05",
+      "action_type": "declaration",
+      "date_signed": "2010-02-26",
+      "declaration_id": "ND-SOE-2010-02-26",
+      "declaration_kind": "emergency",
+      "governor": "Hoeven",
+      "origin": "hand",
+      "source_url": "https://www.dot.nd.gov/divisions/localgov/docs/ddir/ER-Manual.pdf",
+      "state": "ND",
+      "title": "Executive Order 2010-05, issued by Governor Hoeven's office on February 26, 2010, for the spring runoff flooding after severe winter storms on saturated soils (incident ND10-2; cited in a sample letter in the Department of Transportation's 2015 Emergency Relief Manual)"
+    },
+    {
       "action_number": "",
       "action_type": "declaration",
       "date_signed": "2010-01-26",
@@ -781,7 +793,7 @@
       "title": "Flood emergency declared March 29, 2004 for 10 counties and the Spirit Lake Indian Reservation, upgraded to a disaster declaration on April 20 and widened to six more northern counties on June 9 (dated report of June 29, 2004)."
     }
   ],
-  "coverage": "2000-present: the Governor's executive order archive, with Dalrymple's orders read by date and title from December 2010 and numbered orders from 2017, plus the current-EOs page (dates confirmed per order against news releases); Schafer's and Hoeven's 2000-2010 orders are not on the archive, so Hoeven's March 2004, March 2006 and March 2009 flood emergencies, June 2005 storm emergency, November 2005 snow emergency for the southeast, August 2007 Northwood tornado emergency and January 2010 snow emergency order are added by hand from dated news reports, FEMA's daily situation reports and the Governor's release, and his other orders and undated 2024-2026 orders are still to be backfilled. Orders signed weeks after the storm they declare (2020-41, 2021-14, 2022-09, 2025-06) are compared on the storm's first day, as the Governor's release for each states. Federal declarations since 2000 with no state record yet: DR-1334, DR-1353, DR-1376, DR-1431, DR-1483, EM-3196, DR-1616, DR-1713, DR-1725, DR-1907, EM-3309, DR-1901",
+  "coverage": "2000-present: the Governor's executive order archive, with Dalrymple's orders read by date and title from December 2010 and numbered orders from 2017, plus the current-EOs page (dates confirmed per order against news releases); Schafer's and Hoeven's 2000-2010 orders are not on the archive, so Hoeven's March 2004, March 2006 and March 2009 flood emergencies, June 2005 storm emergency, November 2005 snow emergency for the southeast, August 2007 Northwood tornado emergency and January 2010 snow emergency order, and Executive Order 2010-05 of February 26, 2010 for the spring flooding (dated only by a sample letter in the Department of Transportation's 2015 Emergency Relief Manual), are added by hand from dated news reports, FEMA's daily situation reports and the Governor's release, and his other orders and undated 2024-2026 orders are still to be backfilled. Orders signed weeks after the storm they declare (2020-41, 2021-14, 2022-09, 2025-06) are compared on the storm's first day, as the Governor's release for each states. Federal declarations since 2000 with no state record yet: DR-1334, DR-1353, DR-1376, DR-1431, DR-1483, EM-3196, DR-1616, DR-1713, DR-1725, DR-1901",
   "crosswalk": [
     {
       "date_signed": "2026-08-18",
@@ -2478,6 +2490,25 @@
       "title": "Proclaims a Statewide Winter Storm Emergency"
     },
     {
+      "date_signed": "2010-02-26",
+      "declaration_id": "ND-SOE-2010-02-26",
+      "federal_declaration": {
+        "begin": "2010-02-26",
+        "date": "2010-04-30",
+        "end": "2010-07-15",
+        "id": "DR-1907",
+        "incidentType": "Flood",
+        "number": 1907,
+        "title": "FLOODING",
+        "type": "DR"
+      },
+      "federal_status": "matched",
+      "noaa_areas": [],
+      "noaa_match_count": 0,
+      "noaa_status": "none",
+      "title": "Executive Order 2010-05, issued by Governor Hoeven's office on February 26, 2010, for the spring runoff flooding after severe winter storms on saturated soils (incident ND10-2; cited in a sample letter in the Department of Transportation's 2015 Emergency Relief Manual)"
+    },
+    {
       "date_signed": "2010-01-26",
       "declaration_id": "ND-SOE-2010-01-26",
       "federal_declaration": {
@@ -2757,16 +2788,6 @@
     "covered_by_extension": [],
     "declarations": [
       {
-        "begin": "2010-02-26",
-        "date": "2010-04-30",
-        "end": "2010-07-15",
-        "id": "DR-1907",
-        "incidentType": "Flood",
-        "number": 1907,
-        "title": "FLOODING",
-        "type": "DR"
-      },
-      {
         "begin": "2010-04-01",
         "date": "2010-04-21",
         "end": "2010-04-03",
@@ -2775,16 +2796,6 @@
         "number": 1901,
         "title": "SEVERE WINTER STORM",
         "type": "DR"
-      },
-      {
-        "begin": "2010-02-26",
-        "date": "2010-03-14",
-        "end": "2010-04-30",
-        "id": "EM-3309",
-        "incidentType": "Flood",
-        "number": 3309,
-        "title": "FLOODING",
-        "type": "EM"
       },
       {
         "begin": "2007-07-15",
@@ -2880,10 +2891,10 @@
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-12-06",
+  "generated_on": "2026-12-13",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 65,
+    "action_count": 66,
     "federal_declaration_count": 76,
     "severity_rows": 908,
     "storm_match_rows": 1787
@@ -2895,11 +2906,11 @@
   "slug": "north-dakota",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 7,
-    "federal_matched": 41,
+    "added_by_hand": 8,
+    "federal_matched": 42,
     "fmcsa_archive": 0,
     "noaa_matched": 41,
-    "noaa_none": 24,
+    "noaa_none": 25,
     "noaa_pending": 0,
     "reviewed_not_weather": 0,
     "state_archive": 58

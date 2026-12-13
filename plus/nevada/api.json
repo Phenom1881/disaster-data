@@ -179,9 +179,21 @@
       "source_url": "https://www.recordcourier.com/news/2006/jan/04/nice-weather-for-a-disaster/",
       "state": "NV",
       "title": "Disaster declaration for most of western Nevada, including Carson Valley, after the New Year's 2006 flooding"
+    },
+    {
+      "action_number": "",
+      "action_type": "declaration",
+      "date_signed": "2005-01-13",
+      "declaration_id": "NV-SOE-2005-01-13",
+      "declaration_kind": "emergency",
+      "governor": "Kenny Guinn",
+      "origin": "hand",
+      "source_url": "https://nnbw.com/news/2005/jan/13/overton-residents-help-each-other-after-flooding",
+      "state": "NV",
+      "title": "Flood emergency for Lincoln and Clark counties after the January 2005 floods"
     }
   ],
-  "coverage": "2000-present: the current Governor's executive and emergency-order archives from January 2023, plus Guinn's January 3, 2006 flood disaster declaration and 2008-2021 storm, flood and wildfire declarations (Gibbons, Sandoval and Sisolak) from news coverage and FMCSA's copy of the Tamarack order; no archive of earlier declarations was found, so the July 2004 Waterfall Fire and the winter 2004-2005 storms (DR-1540, EM-3202, EM-3204, DR-1583) have no state declaration; plus 2 weather declarations from FMCSA's archive of state emergency declarations (2017-present)",
+  "coverage": "2000-present: the current Governor's executive and emergency-order archives from January 2023, plus Guinn's January 13, 2005 flood emergency for Lincoln and Clark counties (DR-1583) and January 3, 2006 flood disaster declaration and 2008-2021 storm, flood and wildfire declarations (Gibbons, Sandoval and Sisolak) from news coverage and FMCSA's copy of the Tamarack order; no archive of earlier declarations was found, so the July 2004 Waterfall Fire (DR-1540) has no state declaration, and the record snows of the 2004-2005 winter (EM-3202, EM-3204) count as matched only because the January 13, 2005 flood emergency falls within three weeks of them; plus 2 weather declarations from FMCSA's archive of state emergency declarations (2017-present)",
   "crosswalk": [
     {
       "date_signed": "2026-08-23",
@@ -502,14 +514,11 @@
       "noaa_match_count": 10,
       "noaa_status": "matched",
       "title": "Disaster declaration for most of western Nevada, including Carson Valley, after the New Year's 2006 flooding"
-    }
-  ],
-  "federal_match_window_days": 21,
-  "federal_without_state": {
-    "compared": 11,
-    "covered_by_extension": [],
-    "declarations": [
-      {
+    },
+    {
+      "date_signed": "2005-01-13",
+      "declaration_id": "NV-SOE-2005-01-13",
+      "federal_declaration": {
         "begin": "2005-01-07",
         "date": "2005-03-07",
         "end": "2005-01-13",
@@ -519,26 +528,22 @@
         "title": "HEAVY RAINS AND FLOODING",
         "type": "DR"
       },
-      {
-        "begin": "2005-01-06",
-        "date": "2005-02-23",
-        "end": "2005-01-10",
-        "id": "EM-3204",
-        "incidentType": "Snowstorm",
-        "number": 3204,
-        "title": "SNOW",
-        "type": "EM"
-      },
-      {
-        "begin": "2004-12-29",
-        "date": "2005-02-17",
-        "end": "2005-01-02",
-        "id": "EM-3202",
-        "incidentType": "Snowstorm",
-        "number": 3202,
-        "title": "RECORD AND/OR NEAR RECORD SNOW",
-        "type": "EM"
-      },
+      "federal_status": "matched",
+      "noaa_areas": [
+        "CLARK",
+        "LINCOLN T SC",
+        "NORTHEAST CLARK"
+      ],
+      "noaa_match_count": 3,
+      "noaa_status": "matched",
+      "title": "Flood emergency for Lincoln and Clark counties after the January 2005 floods"
+    }
+  ],
+  "federal_match_window_days": 21,
+  "federal_without_state": {
+    "compared": 11,
+    "covered_by_extension": [],
+    "declarations": [
       {
         "begin": "2004-07-14",
         "date": "2004-08-26",
@@ -553,13 +558,13 @@
     "no_state_declaration": [],
     "since": 2000
   },
-  "generated_on": "2026-12-06",
+  "generated_on": "2026-12-13",
   "kept_saved_records": 0,
   "metrics": {
-    "action_count": 15,
+    "action_count": 16,
     "federal_declaration_count": 116,
-    "severity_rows": 69,
-    "storm_match_rows": 159
+    "severity_rows": 72,
+    "storm_match_rows": 162
   },
   "name": "Nevada",
   "noaa_data_through": "2026-08-21",
@@ -568,10 +573,10 @@
   "slug": "nevada",
   "source_status": "ok",
   "sources": {
-    "added_by_hand": 7,
-    "federal_matched": 10,
+    "added_by_hand": 8,
+    "federal_matched": 11,
     "fmcsa_archive": 2,
-    "noaa_matched": 12,
+    "noaa_matched": 13,
     "noaa_none": 2,
     "noaa_pending": 1,
     "reviewed_not_weather": 0,
