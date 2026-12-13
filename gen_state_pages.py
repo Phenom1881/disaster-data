@@ -1240,6 +1240,91 @@ def _region_money(s, recs, lcfy):
 
 
 
+# ---------------------------------------------------------------- state emergency declarations (was Plus)
+def _load_plus_api(slug):
+    """plus/<slug>/api.json, written by scripts/build-plus.py. {} if absent,
+    so a state with no Plus adapter (DC, territories) simply shows nothing."""
+    p = os.path.join(SRC_ROOT, "plus", slug, "api.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _region_state_orders(s):
+    d = _load_plus_api(s["slug"])
+    acts = d.get("actions") or []
+    if not acts:
+        return ""
+    e = html.escape
+    cross = {c.get("declaration_id"): c for c in d.get("crosswalk") or []}
+    src = d.get("sources") or {}
+    years = sorted(a["date_signed"][:4] for a in acts if (a.get("date_signed") or "")[:4].isdigit())
+    since = years[0] if years else ""
+    fed_n = sum(1 for c in cross.values() if c.get("federal_status") == "matched")
+    noaa_n = sum(1 for c in cross.values() if c.get("noaa_status") == "matched")
+    tiles = (
+        D.tile("{:,}".format(len(acts)), "governor's weather emergency declarations on record")
+        + D.tile("{:,}".format(fed_n), "followed by a federal declaration within %s days"
+                 % d.get("federal_match_window_days", 21))
+        + D.tile("{:,}".format(noaa_n), "with storm reports in NOAA Storm Events while in effect")
+    )
+    rows = []
+    for a in sorted(acts, key=lambda a: a.get("date_signed") or "", reverse=True):
+        c = cross.get(a.get("declaration_id")) or {}
+        num = a.get("action_number") or ""
+        url = a.get("source_url") or ""
+        order = ('<a href="%s" rel="noopener">%s</a>' % (D.attr(url), e(num or "Order"))) if url else e(num or "Not numbered")
+        fd = c.get("federal_declaration") or {}
+        if fd.get("id"):
+            fed = "%s, %s" % (e(fd["id"]), e(fmt_date(fd.get("date") or "")))
+        else:
+            fed = "None found"
+        ns = c.get("noaa_status")
+        if ns == "matched":
+            noaa = D.plural(int(c.get("noaa_match_count") or 0), "report")
+        elif ns == "pending":
+            noaa = "Not yet in NOAA data"
+        else:
+            noaa = "None found"
+        how = {"hand": "Added by hand from official records", "fmcsa": "Federal Motor Carrier Safety Administration record"}.get(a.get("origin"), "")
+        rows.append(
+            '<tr><td>%s</td><th scope="row">%s</th><td>%s%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+            % (e(fmt_date(a.get("date_signed") or "")), order, e(a.get("title") or ""),
+               ('<br><span class="d-meta">%s</span>' % how) if how else "",
+               e(a.get("governor") or ""), fed, noaa))
+    table = (
+        '<div class="d-tscroll" style="max-height:560px;overflow-y:auto"><table class="d-t" style="min-width:860px">'
+        '<caption class="d-sr">Governor\'s weather emergency declarations in %s, newest first</caption>'
+        '<thead><tr><th scope="col" style="width:11%%">Signed</th><th scope="col" style="width:9%%">Order</th>'
+        '<th scope="col">What for</th><th scope="col" style="width:15%%">Governor</th>'
+        '<th scope="col" style="width:14%%">Federal declaration</th><th scope="col" style="width:12%%">Storm reports</th></tr></thead>'
+        '<tbody>%s</tbody></table></div>' % (e(s["name"]), "".join(rows)))
+    gap = (d.get("federal_without_state") or {})
+    gap_list = gap.get("no_state_declaration") or []
+    gap_html = ""
+    if gap_list:
+        items = "".join(
+            '<li><a href="%s" rel="noopener">%s</a>%s</li>'
+            % (D.attr(g.get("fema_url") or "https://www.fema.gov/"), e(g.get("id") or ""),
+               (", " + e(g["source_title"])) if g.get("source_title") else "")
+            for g in gap_list)
+        gap_html = ('<p class="d-txt"><b>Federal declarations with no state declaration found.</b> Since %s, these federal '
+                    'declarations had no matching governor\'s declaration in the record:</p><ul class="d-txt">%s</ul>'
+                    % (e(str(gap.get("since") or since)), items))
+    official = d.get("official_source_url")
+    note = (
+        '<p class="d-meta">%s A missing order here does not mean none was signed. Federal matches use a %s day window. '
+        'Storm reports are NOAA Storm Events entries for the same hazard while the order was in effect%s.%s</p>'
+        % (e(((d.get("coverage") or "").strip().rstrip(".") + ".") if d.get("coverage") else ""), d.get("federal_match_window_days", 21),
+           (", with NOAA data through %s" % e(fmt_date(d["noaa_data_through"]))) if d.get("noaa_data_through") else "",
+           (' <a href="%s" rel="noopener">The state\'s own archive</a>.' % D.attr(official)) if official else ""))
+    body = '<div class="d-g3">%s</div>' % tiles + table + gap_html + note
+    return D.details("state-orders", "State emergency declarations",
+                     "%s since %s" % (D.plural(len(acts), "governor's declaration"), since), body)
+
+
 REGION_SOURCES = [
     ("National Weather Service alerts", "Watches, warnings and advisories by county", "Checked when the page opens"),
     ("NOAA river gauges (National Water Prediction Service)", "River levels and flood forecasts", "Checked when the page opens"),
@@ -1249,9 +1334,9 @@ REGION_SOURCES = [
     ("Declaration Tracker", "Federal declaration requests waiting on a decision", "Daily"),
     ("OpenFEMA", "Declarations, denials, Public Assistance, Individual Assistance and hazard mitigation", "Weekly"),
     ("CDC Social Vulnerability Index and FEMA National Risk Index", "County vulnerability and risk", "When each is released"),
+    ("State executive order archives, joined to NOAA Storm Events", "Governor's weather emergency declarations", "Weekly"),
     ("PowerOutage.us", "Power outages by county and utility", "Linked, not pulled in"),
     ("State transportation department 511 service", "Road closures and conditions", "Linked, not pulled in"),
-    ("211 Counts", "Community needs", "Linked, not pulled in"),
 ]
 
 
@@ -1401,6 +1486,7 @@ def render_region_page(s, states, lcfy, recs):
         + D.details("history", "History here", "%s and %s since FY2000" % (
             D.plural(s["dr"], "major disaster"), D.plural(s["em"], "emergency", "emergencies")), history_body)
         + _region_money(s, recs, lcfy)
+        + _region_state_orders(s)
         + D.needs_and_official(name, name, st=ab)
         + D.details("sources", "Data and sources", "What each part of this page is built from, and how to cite it",
                     D.legacy(method_html()) + D.sources_table(REGION_SOURCES) + cite)

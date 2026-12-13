@@ -3955,8 +3955,8 @@ def state_decl_html(j):
     more = (
         '<p class="pa-note">Showing the 40 most recent. '
         'The full record for this state is on the '
-        '<a href="/plus/%s/">Plus state page</a>.</p>'
-        % e(meta.get("slug") or "")
+        '<a href="/states/%s.html#state-orders">%s state page</a>.</p>'
+        % (e(STATE_SLUG), e(STATE_NAME))
         if len(rows) > 40
         else ""
     )
@@ -4081,9 +4081,9 @@ def state_decl_html(j):
         '%s'
 
         '<p class="pa-note">'
-        'Source: state executive order archives collected by DisasterData '
-        'Plus, joined to NOAA Storm Events. See the '
-        '<a href="/plus/">Plus overview</a> for per-state coverage and method.'
+        'Source: state executive order archives collected by Disaster Data, '
+        'joined to NOAA Storm Events. Statewide coverage and method are on the '
+        '<a href="/states/%s.html#state-orders">%s state page</a>.'
         '</p>'
 
         '</section>'
@@ -4093,6 +4093,8 @@ def state_decl_html(j):
             coverage,
             "".join(body),
             more,
+            e(STATE_SLUG),
+            e(STATE_NAME),
         )
     )
 
@@ -4849,11 +4851,10 @@ COUNTY_SOURCES = [
     ("Storm Prediction Center and Weather Prediction Center", "Severe storm and heavy rain outlooks", "Checked when the page opens"),
     ("Declaration Tracker", "Federal declaration requests waiting on a decision", "Daily"),
     ("OpenFEMA", "Declarations, Public Assistance, Individual Assistance and hazard mitigation", "Weekly"),
-    ("DisasterData Plus", "Governor's emergency orders from state archives", "Weekly"),
+    ("State executive order archives", "Governor's emergency orders, joined to NOAA Storm Events", "Weekly"),
     ("CDC Social Vulnerability Index and FEMA National Risk Index", "Vulnerability and risk", "When each is released"),
     ("PowerOutage.us", "Power outages by county and utility", "Linked, not pulled in"),
     ("State transportation department 511 service", "Road closures and conditions", "Linked, not pulled in"),
-    ("211 Counts", "Community needs", "Linked, not pulled in"),
 ]
 
 
