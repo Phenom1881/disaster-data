@@ -498,6 +498,11 @@ def live_section(scope, data, place_label, decl_note):
         + row("road", "roads", "Roads", e(road_name or "Federal Highway Administration"),
               '<a href="%s">%s</a>' % (attr(road_url), e(road_label)), road_text)
     )
+    snap_cards = "".join(
+        '<li class="d-snapc" data-snap="%s"><span class="d-snapl">%s</span>'
+        '<span class="d-snapn"></span><span class="d-snaps">Not checked</span></li>' % (k, lab)
+        for k, lab in (("alerts", "Weather alerts in effect"), ("rivers", "Elevated rivers"),
+                       ("shelters", "Open shelters"), ("requests", "Federal requests")))
     return (
         '<section class="d-sec d-live" id="right-now" aria-labelledby="now-h" data-scope="%s" %s>'
         '<div class="d-shead"><div class="d-hrow"><h2 id="now-h" class="d-h2">Right now</h2>'
@@ -506,6 +511,8 @@ def live_section(scope, data, place_label, decl_note):
         '<button type="button" class="d-again" hidden>Check again</button></p></div>'
         '<div class="d-banner"><span class="d-flag" hidden>Warning</span>'
         '<p class="d-status" role="status">For current warnings, go to <a href="https://www.weather.gov/">weather.gov</a>.</p></div>'
+        '<h3 class="d-sr" id="snap-h">%s</h3>'
+        '<ul class="d-snap" aria-labelledby="snap-h">%s</ul>'
         '<div class="d-gnow">'
         '<div class="d-card d-mapcard"><div class="d-shead"><h3 class="d-h3">Live map</h3>'
         '<span class="d-meta">%s</span></div>'
@@ -515,14 +522,15 @@ def live_section(scope, data, place_label, decl_note):
         '<details class="d-maplist"><summary class="d-lsum">Show the map as a list</summary>'
         '<div class="d-maplist-body"><p class="d-empty">The list fills in when live conditions load.</p></div></details>'
         '<p class="d-mapcap">County lines: U.S. Census Bureau. Base map: OpenStreetMap contributors and CARTO.</p></div>'
-        '<div class="d-card"><div class="d-shead"><h3 class="d-h3">Conditions</h3><span class="d-meta">Checked when the page opens</span></div>'
+        '<div class="d-card"><div class="d-shead"><h3 class="d-h3">Conditions</h3><span class="d-meta d-checked">Checked when the page opens</span></div>'
         '<ul class="d-rows">%s</ul></div>'
         '</div>'
-        '<ul class="d-alerts" hidden aria-label="Active weather alerts"></ul>'
+        '<ul class="d-alerts" hidden aria-label="Weather alerts"></ul>'
         '<p class="d-txt d-season-line" hidden></p>'
         '<p class="d-meta">Not a warning system. For warnings, follow the National Weather Service and your local emergency manager. %s</p>'
         '</section>'
-        % (scope, attrs, "Click a county to open it" if scope == "state" else "Click a neighbor to open it",
+        % (scope, attrs, "Statewide snapshot" if scope == "state" else "Snapshot", snap_cards,
+           "Click a county to open it" if scope == "state" else "Click a neighbor to open it",
            chips, e(place_label), key, rows, decl_note)
     )
 

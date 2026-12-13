@@ -103,6 +103,18 @@ a.d-lv:hover{border-color:var(--teal);color:var(--ink)}
 .d-alert .d-text{margin:6px 0 0;font-size:15px;max-width:75ch}
 .d-amore{list-style:none}
 .d-amore .d-btn2{background:var(--paper-2)}
+.d-snap{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.d-snapc{background:var(--paper-2);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.d-snapc.d-snap-ok{border-top-color:var(--teal)}
+.d-snapc.d-snap-hot{border-top-color:var(--ember)}
+.d-snapl{font-weight:600;font-size:14px;color:#1d1813}
+.d-snapn{font:600 30px/1.1 'Fraunces',Georgia,serif;color:var(--teal);min-height:33px}
+.d-snap-hot .d-snapn{color:#9a4119}
+.d-snaps{font-size:14px;color:#5f574b}
+@media (max-width:760px){.d-snap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.d-badge-later{margin-left:6px;background:transparent;border:1px dashed #5f574b;color:#5f574b}
+.d-alert.d-later{border-left-style:dashed}
+
 .d-badge{display:inline-flex;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;background:var(--ember-soft);color:var(--ember-text)}
 .d-badge.d-lv-watch{background:#f6e7cf;color:#7a5410}
 .d-badge.d-lv-advisory,.d-badge.d-lv-statement{background:#ede5d3;color:var(--muted)}
