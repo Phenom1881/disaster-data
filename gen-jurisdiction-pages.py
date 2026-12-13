@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
 """
-gen_jurisdiction_pages.py  --  Disaster Data per-jurisdiction pages (Virginia pilot).
+gen_jurisdiction_pages.py  --  Disaster Data county (locality) dashboards.
 
-Reads LOCALITY_DATA + BROWSE from data.js and writes one crawlable page per
-Virginia jurisdiction (counties, independent cities, and tribal areas), plus a
-hub, into states/virginia/. Joins each jurisdiction's declaration IDs back to
-BROWSE for full per-declaration detail, shown as one sortable table with Copy
-table and CSV export for hazard mitigation plans.
+Reads LOCALITY_DATA + BROWSE from data.js and writes one crawlable dashboard
+per jurisdiction (counties, independent cities, and tribal areas) in every
+state, plus a hub per state, into states/<state>/. Each page leads with live
+conditions (filled in the browser by /dash-live.js), then the next 3 days,
+who and what is at risk, the declaration history (one sortable table with
+Copy table and CSV export for hazard mitigation plans), recovery money, and
+sources. The shared parts and look live in dd_dash.py and /dash.css.
 
-Pilot is scoped to one state (STATE_AB below) but written to generalize.
+DD_STATE=VA renders one state for a fast check; with no DD_STATE it renders
+every state and rewrites locality-index.js.
 """
 
 import os, re, sys, json, html, datetime, hashlib, unicodedata
 from urllib.parse import quote
 from dd_classify import classify
+import dd_dash as D
 
 SITE = "https://disasterdata.io"
 OUT_ROOT = os.environ.get("DD_OUT", ".")
@@ -4510,94 +4514,18 @@ def risk_context_html(j):
     )
 
 
-# ---------------------------------------------------------------- live band
-# The "Right now" band at the top of every locality page. The page itself only
-# carries static facts: the county code that weather alerts are matched on, the
-# state, and this place's declarations. /live.js fills in the live parts when
-# the page opens: National Weather Service alerts for the county, and federal
-# requests still pending in the state (from the Declaration Tracker, counted by
-# /tracker-requests.js, the same file the Tracker page itself uses). It checks
-# again only when someone presses "Check again", so nothing on the page updates
-# by itself and there is no moving content to pause (WCAG 2.2.2). If a source
-# can't be reached the band says so, and a failed check never reads as an
-# all-clear. The band is left out of printouts, since it goes stale on paper.
+# ---------------------------------------------------------------- dashboard layout
+# The locality page is a live-first dashboard (see dd_dash.py): Right now,
+# Next 3 days, Who and what is at risk, then History here, Recovery money and
+# Data and sources as sections that fold. The panels below this line were
+# built for the older single-column page; the dashboard reuses them inside
+# its sections (dd_dash.legacy demotes their headings one level), so every
+# figure and caveat they carry is unchanged.
 
-LIVE_DECL_TYPE_WORDS = {
-    "DR": "Major disaster",
-    "EM": "Emergency",
-    "FM": "Fire management",
-}
-
-LIVE_CSS = (
-    "<style>"
-    ".ddlive{margin:1.4rem 0 1.6rem;padding:clamp(1rem,3vw,1.5rem);"
-    "background:#004c53;color:#fff;border-radius:18px;line-height:1.5}"
-    ".ddlive [hidden]{display:none!important}"
-    ".ddlive h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:1.6rem;"
-    "font-weight:600;line-height:1.2;color:#fff;letter-spacing:-.3px}"
-    ".ddlive a{color:#fff;text-decoration:underline}"
-    ".ddlive a:focus-visible,.ddlive button:focus-visible,"
-    ".ddlive summary:focus-visible{outline:3px solid #ffb37a;outline-offset:2px}"
-    ".ddlive-top{display:flex;flex-wrap:wrap;align-items:center;"
-    "justify-content:space-between;gap:.5rem 1rem;margin-bottom:.9rem}"
-    ".ddlive-head{display:flex;align-items:center;gap:.7rem}"
-    ".ddlive-pill{display:inline-flex;align-items:center;gap:.4rem;"
-    "padding:.1rem .6rem;border:1px solid #d3e4e2;border-radius:999px;"
-    "font-size:.82rem;font-weight:600}"
-    ".ddlive-dot{width:8px;height:8px;border-radius:50%;background:#ffb37a}"
-    ".ddlive-checked{margin:0;display:flex;flex-wrap:wrap;align-items:center;"
-    "gap:.5rem .8rem;font-size:.875rem;color:#d3e4e2}"
-    ".ddlive-again{min-height:44px;padding:0 1rem;border:1px solid #d3e4e2;"
-    "border-radius:10px;background:transparent;color:#fff;cursor:pointer;"
-    "font:600 .9rem 'Public Sans',system-ui,sans-serif}"
-    ".ddlive-again:hover{background:#0b5960}"
-    ".ddlive-status{margin:0;font-family:Fraunces,Georgia,serif;"
-    "font-size:1.3rem;line-height:1.3}"
-    ".ddlive-alerts{list-style:none;margin:.9rem 0 0;padding:0;display:grid;"
-    "gap:.75rem;align-items:start;"
-    "grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}"
-    ".ddlive-alert{min-width:0;padding:.75rem .9rem;background:#0b5960;"
-    "border-radius:12px}"
-    ".ddlive-alert:has(details[open]){grid-column:1/-1}"
-    ".ddlive-badge{display:inline-block;padding:.05rem .5rem;border-radius:6px;"
-    "font-size:.8rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase}"
-    ".ddlive-lv-warning{background:#ffb37a;color:#1d1813}"
-    ".ddlive-lv-watch{background:#ffd9a8;color:#1d1813}"
-    ".ddlive-lv-advisory{background:#d3e4e2;color:#00393f}"
-    ".ddlive-lv-statement{border:1px solid #d3e4e2;color:#fff}"
-    ".ddlive-event{margin:.35rem 0 0;font-family:Fraunces,Georgia,serif;"
-    "font-size:1.15rem;font-weight:600;line-height:1.25}"
-    ".ddlive-meta{margin:.2rem 0 0;font-size:.875rem;color:#d3e4e2}"
-    ".ddlive details{margin-top:.4rem;font-size:.9rem}"
-    ".ddlive summary{cursor:pointer;padding:.35rem 0;font-weight:600}"
-    ".ddlive-text{margin:.5rem 0 0;color:#fff;overflow-wrap:break-word}"
-    ".ddlive-tiles{display:grid;gap:.75rem;margin-top:1rem;"
-    "grid-template-columns:repeat(2,minmax(0,1fr))}"
-    ".ddlive-tile[data-tile='last']{grid-column:1/-1}"
-    "@media (min-width:640px){.ddlive-tiles{"
-    "grid-template-columns:repeat(3,minmax(0,1fr))}"
-    ".ddlive-tile[data-tile='last']{grid-column:auto}}"
-    "@media (max-width:340px){.ddlive-tiles{grid-template-columns:minmax(0,1fr)}}"
-    ".ddlive-tile{display:flex;flex-direction:column;gap:.15rem;padding:.85rem;"
-    "background:#0b5960;border-radius:12px}"
-    ".ddlive-tl,.ddlive-ts{font-size:.82rem;color:#d3e4e2}"
-    ".ddlive-tv{font-family:Fraunces,Georgia,serif;font-size:1.3rem;"
-    "font-weight:600;line-height:1.25}"
-    ".ddlive-id{white-space:nowrap}"
-    ".ddlive-foot{display:flex;flex-wrap:wrap;justify-content:space-between;"
-    "gap:.5rem 1.5rem;margin-top:1rem;padding-top:.85rem;"
-    "border-top:1px solid #2e6e74}"
-    ".ddlive-season{margin:0;flex:1 1 420px}"
-    ".ddlive-note{margin:0;flex:0 1 340px;font-size:.82rem;color:#d3e4e2}"
-    "@media print{.ddlive{display:none}}"
-    "</style>"
-)
-
-
-def live_band_html(j):
-    """The live "Right now" band. Static facts go in data attributes and a
-    no-script fallback; /live.js fills in the rest when the page opens."""
-    e = html.escape
+def _live_rows(j):
+    """(complete, latest) declaration rows for the live layer: the complete
+    fiscal years the headline counts use (for the "this time of year" line)
+    and the newest declaration of any year."""
     lcfy = j.get("lcfy")
     recs = j.get("allrecs") or []
 
@@ -4609,122 +4537,335 @@ def live_band_html(j):
             r.get("incidentType") or "",
         ]
 
-    # The same complete fiscal years the page's headline counts use, so the
-    # "this time of year" line and the lede always agree.
     complete = sorted(
-        (
-            row(r)
-            for r in recs
-            if r.get("declarationDate")
-            and (lcfy is None or not _is_open(r, lcfy))
-        ),
+        (row(r) for r in recs if r.get("declarationDate") and (lcfy is None or not _is_open(r, lcfy))),
         key=lambda x: x[0],
     )
+    dated = sorted((row(r) for r in recs if r.get("declarationDate")), key=lambda x: x[0], reverse=True)
+    return complete, (dated[0] if dated else None)
 
-    dated = sorted(
-        (row(r) for r in recs if r.get("declarationDate")),
-        key=lambda x: x[0],
-        reverse=True,
-    )
-    latest = dated[0] if dated else None
 
-    fips = str(j.get("risk_fips") or "")
-    # Connecticut county pages also carry their planning regions' codes, in
-    # case the National Weather Service moves off the old county codes it
-    # still uses today.
-    alt = " ".join(
-        sorted(
-            {
-                str(r.get("fips") or "")
-                for r in (j.get("risk_regions") or [])
-                if r.get("fips")
-            }
-        )
-    )
-
+def _display_place(j):
     place = j["name"]
     if place.endswith(" (city)"):
         place = "City of " + place[:-7].strip()
+    return place
 
-    # Used mid-sentence ("this county's 12 federal declarations").
-    noun = (j.get("noun") or "").strip().lower() or (
-        "tribal nation" if j.get("kind") == "tribal" else "place"
+
+def dash_storm_level(j):
+    """The Storm level link: the event profile of the most recent major
+    disaster here, or of the most recent declaration of any kind."""
+    ids = j.get("event_ids") or {}
+    names = D.event_names(SRC_ROOT)
+    recs = sorted(j.get("allrecs") or [], key=lambda r: r.get("declarationDate") or "", reverse=True)
+    for want_dr in (True, False):
+        for r in recs:
+            if want_dr and r.get("declarationType") != "DR":
+                continue
+            ev = ids.get(decl_num(r.get("femaDeclarationString", "")))
+            if ev:
+                nm, yr = names.get(ev, ("", None))
+                if not nm:
+                    nm = pretty_title(r.get("declarationTitle", ""))
+                    yr = (r.get("declarationDate") or "")[:4]
+                return ("storm", "Storm", D.short_event_label(nm, yr), "/disaster.html?event=%s" % quote(ev))
+    return ("storm", "Storm", "None on record", None)
+
+
+def dash_last_declaration(latest):
+    if not latest:
+        return "None yet", "Since FY2000"
+    words = {"DR": "Major disaster", "EM": "Emergency", "FM": "Fire management"}.get(latest[2], "Declaration")
+    return (
+        html.escape(fmt_date(latest[0])),
+        '%s, <span class="d-num">%s</span>' % (words, html.escape(re.sub(r"-[A-Z]{2}$", "", latest[1]))),
     )
 
-    if latest:
-        last_value = e(fmt_date(latest[0]))
-        last_sub = '%s, <span class="ddlive-id">%s</span>' % (
-            e(LIVE_DECL_TYPE_WORDS.get(latest[2], "Declaration")),
-            e(re.sub(r"-[A-Z]{2}$", "", latest[1])),
+
+def dash_live_data(j, st_fips):
+    complete, latest = _live_rows(j)
+    alt = " ".join(sorted({str(r.get("fips") or "") for r in (j.get("risk_regions") or []) if r.get("fips")}))
+    noun = (j.get("noun") or "").strip().lower() or ("tribal nation" if j.get("kind") == "tribal" else "place")
+    value, text = dash_last_declaration(latest)
+    return {
+        "fips": str(j.get("risk_fips") or ""),
+        "alt-fips": alt,
+        "name": j["name"].replace(" (city)", ""),
+        "kind": j.get("kind", ""),
+        "state": STATE_AB,
+        "state-fips": st_fips,
+        "state-name": STATE_NAME,
+        "state-slug": STATE_SLUG,
+        "place": _display_place(j),
+        "noun": noun,
+        "decl": json.dumps(complete, separators=(",", ":")),
+        "latest": json.dumps(latest, separators=(",", ":")),
+        "last-value": value,
+        "last-text": text,
+    }
+
+
+def _ordinal(n):
+    n = int(round(n))
+    suf = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return "%d%s" % (n, suf)
+
+
+SVI_THEMES = (
+    ("socioeconomic", "Socioeconomic status"),
+    ("household", "Household characteristics"),
+    ("minority", "Racial and ethnic minority status"),
+    ("housingTransportation", "Housing type and transportation"),
+)
+
+
+def dash_risk_html(j):
+    """Risk cards from the CDC SVI and FEMA NRI records already matched to
+    this place, with the full older risk panel folded underneath."""
+    svi = j.get("svi") or {}
+    nri = j.get("nri") or {}
+    cards = []
+    ov = svi.get("overall")
+    if isinstance(ov, (int, float)) and ov >= 0:
+        pct = ov * 100
+        high = [(lab, svi.get(k) * 100) for k, lab in SVI_THEMES
+                if isinstance(svi.get(k), (int, float)) and svi.get(k) * 100 >= 75]
+        high.sort(key=lambda x: -x[1])
+        text = "More vulnerable than about %d in 10 U.S. counties." % int(round(pct / 10.0)) if pct >= 50 else \
+            "Less vulnerable than about %d in 10 U.S. counties." % int(round((100 - pct) / 10.0))
+        if high:
+            text += " %s ranks at the %s percentile." % (html.escape(high[0][0]), _ordinal(high[0][1]))
+        cards.append(D.risk_card("Social vulnerability", "%s percentile" % _ordinal(pct), text,
+                                 "CDC Social Vulnerability Index, 2022", hot=pct >= 75))
+    ver = nri.get("version") or "December 2025"
+    if nri.get("riskRating"):
+        sc = nri.get("riskScore")
+        cards.append(D.risk_card(
+            "FEMA risk rating", nri["riskRating"],
+            ("Risk score %.1f of 100 for natural hazards, against every U.S. county." % sc) if isinstance(sc, (int, float)) else "Natural hazard risk against every U.S. county.",
+            "FEMA National Risk Index, %s" % html.escape(ver),
+            hot=nri["riskRating"] in ("Relatively High", "Very High")))
+    if nri.get("resilienceRating"):
+        sc = nri.get("resilienceScore")
+        cards.append(D.risk_card(
+            "Community resilience", nri["resilienceRating"],
+            ("Score %.1f of 100. Lower resilience means a community may take longer to recover." % sc) if isinstance(sc, (int, float)) else "Lower resilience means a community may take longer to recover.",
+            "FEMA National Risk Index, %s" % html.escape(ver),
+            hot=nri["resilienceRating"] in ("Very Low", "Relatively Low")))
+    if isinstance(nri.get("ealValue"), (int, float)):
+        cards.append(D.risk_card(
+            "Expected yearly loss", D.money(nri["ealValue"]),
+            "Average loss each year from natural hazards to buildings, people and agriculture%s." % (
+                (", rated %s" % html.escape(nri["ealRating"].lower())) if nri.get("ealRating") else ""),
+            "FEMA National Risk Index, %s" % html.escape(ver)))
+    full = risk_context_html(j)
+    if not cards and not full:
+        return (
+            '<section class="d-sec" id="risk" aria-labelledby="risk-h"><h2 id="risk-h" class="d-h2">Who and what is at risk</h2>'
+            '<p class="d-empty">National risk and vulnerability scores are published for counties and county equivalents, '
+            'so none are shown for this place.</p></section>'
         )
-    else:
-        last_value = "None yet"
-        last_sub = "Since FY2000"
-
-    def attr(value):
-        return e(value, quote=True)
-
     return (
-        LIVE_CSS
-        + '<section class="ddlive" id="right-now" aria-labelledby="ddlive-h"'
-        ' data-fips="%s" data-alt-fips="%s" data-state="%s"'
-        ' data-state-name="%s" data-place="%s" data-noun="%s"'
-        ' data-decl="%s" data-latest="%s">'
-        '<div class="ddlive-top">'
-        '<div class="ddlive-head">'
-        '<h2 id="ddlive-h">Right now</h2>'
-        '<span class="ddlive-pill" hidden>'
-        '<span class="ddlive-dot" aria-hidden="true"></span>Live</span>'
-        '</div>'
-        '<p class="ddlive-checked">'
-        '<span class="ddlive-time">Live conditions load when the page opens.</span>'
-        '<button type="button" class="ddlive-again" hidden>Check again</button>'
-        '</p>'
-        '</div>'
-        '<p class="ddlive-status" role="status">'
-        'For current warnings, go to '
-        '<a href="https://www.weather.gov/">weather.gov</a>.'
-        '</p>'
-        '<ul class="ddlive-alerts" hidden></ul>'
-        '<div class="ddlive-tiles">'
-        '<div class="ddlive-tile" data-tile="alerts">'
-        '<span class="ddlive-tl">Weather alerts</span>'
-        '<span class="ddlive-tv">Not checked</span>'
-        '<span class="ddlive-ts">National Weather Service</span>'
-        '</div>'
-        '<div class="ddlive-tile" data-tile="requests">'
-        '<span class="ddlive-tl">Federal requests</span>'
-        '<span class="ddlive-tv">Not checked</span>'
-        '<span class="ddlive-ts">%s, '
-        '<a href="/declaration-tracker.html">Declaration Tracker</a></span>'
-        '</div>'
-        '<div class="ddlive-tile" data-tile="last">'
-        '<span class="ddlive-tl">Last federal declaration</span>'
-        '<span class="ddlive-tv">%s</span>'
-        '<span class="ddlive-ts">%s</span>'
-        '</div>'
-        '</div>'
-        '<div class="ddlive-foot">'
-        '<p class="ddlive-season" hidden></p>'
-        '<p class="ddlive-note">Not a warning system. For warnings, follow the '
-        'National Weather Service and your local emergency manager.</p>'
-        '</div>'
-        '</section>'
-        '<script src="/tracker-requests.js" defer></script>'
-        '<script src="/live.js" defer></script>'
-        % (
-            attr(fips),
-            attr(alt),
-            attr(STATE_AB),
-            attr(STATE_NAME),
-            attr(place),
-            attr(noun),
-            attr(json.dumps(complete, separators=(",", ":"))),
-            attr(json.dumps(latest, separators=(",", ":"))),
-            e(STATE_NAME),
-            last_value,
-            last_sub,
+        '<section class="d-sec" id="risk" aria-labelledby="risk-h">'
+        '<div class="d-shead"><h2 id="risk-h" class="d-h2">Who and what is at risk</h2>'
+        '<p class="d-meta">Published yearly, not live</p></div>'
+        + ('<div class="d-g4">%s</div>' % "".join(cards) if cards else "")
+        + (('<details class="d-card"><summary class="d-lsum">More about these measures</summary>%s</details>'
+            % D.legacy(full)) if full else "")
+        + "</section>"
+    )
+
+
+def _event_key(r, ids):
+    return ids.get(decl_num(r.get("femaDeclarationString", ""))) or r.get("femaDeclarationString", "")
+
+
+def dash_season_html(j):
+    """Weather declarations here by the month the incident began, complete
+    fiscal years only, each event once, COVID-19 left out."""
+    lcfy = j.get("lcfy")
+    ids = j.get("event_ids") or {}
+    periods = j.get("periods") or {}
+    seen = {}
+    for r in j.get("allrecs") or []:
+        if not r.get("declarationDate") or (lcfy is not None and _is_open(r, lcfy)):
+            continue
+        if (r.get("incidentType") or "") == "Biological":
+            continue
+        key = _event_key(r, ids)
+        begin = (periods.get(r.get("femaDeclarationString", "")) or ("", ""))[0] or r.get("declarationDate")
+        if key not in seen or begin < seen[key]:
+            seen[key] = begin
+    counts = [0] * 12
+    for begin in seen.values():
+        try:
+            counts[int(begin[5:7]) - 1] += 1
+        except (ValueError, IndexError):
+            pass
+    total = sum(counts)
+    if not total:
+        return ""
+    now_m = datetime.date.today().month - 1
+    top = max(counts)
+    peak = [D.MONTHS_LONG[i] for i in range(12) if counts[i] == top]
+    lead = "%s since FY2000, by the month each one began." % D.plural(total, "weather disaster")
+    if counts[now_m]:
+        lead += " %s of them began in %s." % ("One" if counts[now_m] == 1 else "{:,}".format(counts[now_m]), D.MONTHS_LONG[now_m])
+    if top > 1 and len(peak) <= 3:
+        busiest = (" %s is the busiest month." % peak[0]) if len(peak) == 1 else (
+            " %s and %s are the busiest months." % (", ".join(peak[:-1]), peak[-1]))
+    else:
+        busiest = ""
+    return (
+        '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">When disasters hit here</h3>'
+        '<p class="d-txt">%s</p>%s'
+        '<p class="d-meta">This month is in orange.%s Each event counts once, even when it brought '
+        'more than one declaration. COVID-19 is left out.</p></div>'
+        % (lead, D.season_chart(counts, "Weather disasters by month:", now_m), busiest)
+    )
+
+
+def _days_between(a, b):
+    try:
+        return (datetime.date.fromisoformat(b[:10]) - datetime.date.fromisoformat(a[:10])).days
+    except Exception:
+        return None
+
+
+def _short_date(iso, with_year=True):
+    try:
+        d = datetime.date.fromisoformat(iso[:10])
+    except Exception:
+        return ""
+    return d.strftime("%b ") + str(d.day) + (d.strftime(", %Y") if with_year else "")
+
+
+def dash_chains_html(j, limit=3):
+    """From order to money: for the most recent major disasters with
+    Public Assistance here, the governor's order (when the state archive has
+    one within 21 days of the incident, the window DisasterData Plus uses),
+    the federal declaration, and the wait for the first federal money."""
+    pt = j.get("pa_timing") or {}
+    periods = j.get("periods") or {}
+    orders = [o for o in (j.get("statedecl") or []) if o.get("date")]
+    recs = sorted((r for r in j.get("allrecs") or []
+                   if r.get("declarationType") == "DR" and (r.get("incidentType") or "") != "Biological"),
+                  key=lambda r: r.get("declarationDate") or "", reverse=True)
+    out = []
+    used = set()
+    for r in recs:
+        dn = decl_num(r.get("femaDeclarationString", ""))
+        if dn in used or dn not in pt:
+            continue
+        used.add(dn)
+        row = pt[dn]
+        declared = r.get("declarationDate") or row[0]
+        begin = (periods.get(r.get("femaDeclarationString", "")) or ("", ""))[0] or declared
+        best = None
+        for o in orders:
+            gap = _days_between(begin, o["date"])
+            if gap is not None and abs(gap) <= 21 and o["date"] <= declared[:10]:
+                if best is None or abs(gap) < abs(_days_between(begin, best["date"])):
+                    best = o
+        steps = []
+        if best:
+            later = _days_between(best["date"], declared)
+            steps.append(('<span class="d-mk-gov" aria-hidden="true"></span>',
+                          "<strong>%s.</strong> Governor's order, %s" % (
+                              _short_date(best["date"]),
+                              ('<a href="%s">%s</a>' % (D.attr(best["url"]), html.escape(best.get("eo") or "state order")))
+                              if best.get("url") else html.escape(best.get("eo") or "state order"))))
+            fed_tail = ", %s later" % D.plural(later, "day") if later and later > 0 else ", the same day" if later == 0 else ""
+        else:
+            steps.append(('<span class="d-mk-none" aria-hidden="true"></span>',
+                          "<strong>%s.</strong> Incident began" % _short_date(begin)))
+            fed_tail = ""
+        steps.append(('<span class="d-mk-fed" aria-hidden="true"></span>',
+                      "<strong>%s.</strong> Major disaster, %s%s" % (
+                          _short_date(declared), html.escape(re.sub(r"-[A-Z]{2}$", "", r.get("femaDeclarationString", ""))), fed_tail)))
+        wait = _days_between(declared, row[1]) if row[1] else None
+        if wait is not None and wait >= 0:
+            steps.append(('<span class="d-mk-money" aria-hidden="true"></span>',
+                          "<strong>%s</strong> to the first federal money" % D.plural(wait, "day")))
+        else:
+            steps.append(('<span class="d-mk-none" aria-hidden="true"></span>', "No federal money on file yet"))
+        title = pretty_title(r.get("declarationTitle", ""))
+        out.append(
+            '<article class="d-card d-chain"><h4><span>%s</span><span>%s</span></h4><ol>%s</ol>'
+            '<p class="d-foot"><span class="d-lab">Public Assistance here</span><strong class="d-num">%s</strong></p></article>'
+            % (html.escape(title), (declared or "")[:4],
+               "".join("<li>%s<span>%s</span></li>" % s for s in steps), D.money(row[3]))
         )
+        if len(out) >= limit:
+            break
+    if not out:
+        return ""
+    return (
+        '<div style="display:flex;flex-direction:column;gap:10px"><div class="d-shead"><h3 class="d-h3">From order to money</h3>'
+        '<ul class="d-key" aria-label="Marker key"><li><span class="d-mk-gov" style="margin:0" aria-hidden="true"></span>Governor\'s order</li>'
+        '<li><span class="d-mk-fed" style="margin:0" aria-hidden="true"></span>Federal declaration</li>'
+        '<li><span class="d-mk-money" style="margin:0" aria-hidden="true"></span>First federal money</li></ul></div>'
+        '<div class="d-g3">%s</div>'
+        '<p class="d-meta">The most recent major disasters with Public Assistance here, COVID-19 left out. A governor\'s order shows when the '
+        'state archive has one within 21 days of the incident. First money is FEMA\'s first obligation, committed to the state, '
+        'which may not be paid out yet.</p></div>' % "".join(out)
+    )
+
+
+def dash_money_html(j):
+    tiles = []
+    if j.get("pa_obl"):
+        tiles.append(D.tile(D.money(j["pa_obl"]), "Public Assistance%s" % (
+            (", %s" % D.plural(int(j.get("pa_proj") or 0), "project")) if j.get("pa_proj") else "")))
+    ia = j.get("ia") or {}
+    if ia.get("ihp"):
+        tiles.append(D.tile(D.money(ia["ihp"]), "to %s" % D.plural(int(ia.get("app") or 0), "household")))
+    hm = j.get("hma") or {}
+    if hm.get("fed"):
+        tiles.append(D.tile(D.money(hm["fed"]), "hazard mitigation, %s" % D.plural(int(hm.get("n") or 0), "project")))
+    panels = (pa_split_html(j) + pa_breakdown_html(j) + pa_timing_html(j) + ia_html(j) + hma_html(j))
+    parts = []
+    if j.get("pa_obl"):
+        parts.append("%s in Public Assistance" % D.money(j["pa_obl"]))
+    if ia.get("ihp"):
+        parts.append("%s to households" % D.money(ia["ihp"]))
+    if hm.get("fed"):
+        parts.append("%s for mitigation" % D.money(hm["fed"]))
+    if parts:
+        sub = (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + " since FY2000"
+    else:
+        sub = "No FEMA aid on file here since FY2000"
+    body = ('<div class="d-g4">%s</div>' % "".join(tiles) if tiles else "") + (
+        D.legacy(panels) if panels else '<p class="d-empty">OpenFEMA shows no Public Assistance, Individual Assistance '
+                                        'or hazard mitigation money for this place since FY2000.</p>')
+    return D.details("money", "Recovery money", sub, body)
+
+
+COUNTY_SOURCES = [
+    ("National Weather Service alerts", "Watches, warnings and advisories", "Checked when the page opens"),
+    ("NOAA river gauges (National Water Prediction Service)", "River levels and flood forecasts", "Checked when the page opens"),
+    ("FEMA ESF#6 Shelter System", "Open shelters", "Checked when the page opens"),
+    ("U.S. Drought Monitor", "Drought category", "Checked when the page opens; the map is weekly"),
+    ("Storm Prediction Center and Weather Prediction Center", "Severe storm and heavy rain outlooks", "Checked when the page opens"),
+    ("Declaration Tracker", "Federal declaration requests waiting on a decision", "Daily"),
+    ("OpenFEMA", "Declarations, Public Assistance, Individual Assistance and hazard mitigation", "Weekly"),
+    ("DisasterData Plus", "Governor's emergency orders from state archives", "Weekly"),
+    ("CDC Social Vulnerability Index and FEMA National Risk Index", "Vulnerability and risk", "When each is released"),
+    ("211 Counts", "Community needs", "Linked, not pulled in"),
+]
+
+
+def dash_nearby_html(j, others):
+    e = html.escape
+    rest = sorted((o for o in others if o.get("slug") != j.get("slug")), key=lambda o: o["name"])
+    links = "".join('<li><a href="%s.html">%s</a></li>' % (D.attr(o["slug"]), e(o["name"])) for o in rest)
+    return (
+        '<section class="d-sec" id="nearby" aria-labelledby="near-h"><h2 id="near-h" class="d-h2">Nearby</h2>'
+        '<ul class="d-nearby" data-nearby><li><a href="/states/%s.html">All of %s</a></li></ul>'
+        '%s</section>'
+        % (STATE_SLUG, e(STATE_NAME),
+           ('<details class="d-card"><summary class="d-lsum">All %s other places in %s</summary>'
+            '<ul class="d-grid-all">%s</ul></details>' % ("{:,}".format(len(rest)), e(STATE_NAME), links)) if rest else "")
     )
 
 
@@ -4894,66 +5035,7 @@ def render_page(j, others, lcfy):
         for c in cards
     )
 
-    # embedded state map
-    st_fips = STATE_FIPS.get(
-        STATE_AB,
-        "",
-    )
-
-    if (
-        j["kind"] in (
-            "county",
-            "city",
-        )
-        and st_fips
-    ):
-        map_html = (
-            '<div id="locmap" '
-            'data-fips="%s" '
-            'data-name="%s" '
-            'data-st="%s" '
-            'data-kind="%s">'
-            '</div>'
-
-            '<p class="locmap-cap">'
-            'Highlighted: '
-            '<b>%s, %s</b>'
-            '</p>'
-        ) % (
-            st_fips,
-            html.escape(
-                j["name"].replace(
-                    " (city)",
-                    "",
-                ),
-                quote=True,
-            ),
-            STATE_AB,
-            j["kind"],
-            html.escape(
-                j["name"],
-                quote=True,
-            ),
-            STATE_AB,
-        )
-
-    else:
-        map_html = ""
-
-    haz = "".join(
-        '<li>%s <b>%d</b></li>'
-        % (
-            e(h),
-            n,
-        )
-        for h, n in j[
-            "hazards"
-        ][:8]
-    ) or (
-        "<li>"
-        "None recorded"
-        "</li>"
-    )
+    st_fips = STATE_FIPS.get(STATE_AB, "")
 
     # Every declaration, newest first, including the in-progress fiscal year.
     # Those rows carry a fiscal-year tag (FY2026, say) and are not in the totals above.
@@ -5186,20 +5268,6 @@ def render_page(j, others, lcfy):
                 )
             )
         )
-
-    grid = "".join(
-        (
-            '<a href="%s.html">%s</a>'
-            % (
-                o["slug"],
-                e(
-                    o["name"]
-                ),
-            )
-        )
-        for o in others
-        if o["slug"] != j["slug"]
-    )
 
     csv_rows = [
         [
@@ -5453,470 +5521,120 @@ def render_page(j, others, lcfy):
         )
     )
 
-    # ------------------------------------------------------------ map scripts
-    if map_html:
-        mapjs = (
-            '<script '
-            'src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">'
-            '</script>'
-
-            '<script '
-            'src="https://unpkg.com/topojson-client@3">'
-            '</script>'
-
-            '<script src="../../county-names.js"></script>'
-
-            '<script src="../../locality-index.js"></script>'
-
-            '<script>'
-
-            '(function(){'
-
-            'var el=document.getElementById("locmap");'
-            'if(!el)return;'
-
-            'var sf=el.dataset.fips,'
-            'sa=el.dataset.st,'
-            'knd=(el.dataset.kind||"");'
-
-            'var SX=['
-            '"county",'
-            '"parish",'
-            '"borough",'
-            '"census area",'
-            '"municipio",'
-            '"municipality",'
-            '"city and borough",'
-            '"island",'
-            '"district"'
-            '];'
-
-            'function norm(s){'
-            'return String(s||"")'
-            '.replace(/\\s*\\([^)]*\\)/g,"")'
-            '.trim()'
-            '.toLowerCase();'
-            '}'
-
-            'function base(v){'
-
-            'var s=norm(String(v).split(",")[0]);'
-
-            'for(var i=0;i<SX.length;i++){'
-
-            'if(s.endsWith(" "+SX[i])){'
-
-            's=s.slice('
-            '0,'
-            '-(SX[i].length+1)'
-            ').trim();'
-
-            'break;'
-
-            '}'
-
-            '}'
-
-            'return s;'
-
-            '}'
-
-            'var cnBase=base(el.dataset.name);'
-
-            'function go(){'
-
-            'if(!window.COUNTY_NAMES||!window.LOCALITY_INDEX){'
-            'setTimeout(go,100);'
-            'return;'
-            '}'
-
-            'var ul={};'
-
-            'window.LOCALITY_INDEX.forEach(function(r){'
-
-            'if(r[1]!==sa)return;'
-
-            'var full=r[0]'
-            '.replace(/ \\(city\\)$/i,"")'
-            '.toLowerCase();'
-
-            'ul[base(r[0])]=r[3];'
-            'ul[full]=r[3];'
-
-            '});'
-
-            'fetch('
-            '"https://unpkg.com/us-atlas@3/counties-10m.json"'
-            ')'
-
-            '.then(function(r){'
-            'return r.json();'
-            '})'
-
-            '.then(function(topo){'
-
-            'var fc={'
-            'type:"FeatureCollection",'
-            'features:topojson.feature('
-            'topo,'
-            'topo.objects.counties'
-            ').features.filter(function(f){'
-            'return String(f.id)'
-            '.padStart(5,"0")'
-            '.slice(0,2)===sf;'
-            '})'
-            '};'
-
-            'var matches=fc.features.filter(function(f){'
-            'return base('
-            'window.COUNTY_NAMES['
-            'String(f.id).padStart(5,"0")'
-            ']||""'
-            ')===cnBase;'
-            '});'
-
-            'var collide=matches.length>1;'
-
-            'function isTarget(f){'
-
-            'var fp=String(f.id).padStart(5,"0");'
-
-            'if(base(window.COUNTY_NAMES[fp]||"")!==cnBase)'
-            'return false;'
-
-            'if(collide){'
-
-            'var city=(+fp.slice(2))>=500;'
-
-            'return (knd==="city")===city;'
-
-            '}'
-
-            'return true;'
-
-            '}'
-
-            'var map=L.map('
-            '"locmap",'
-            '{'
-            'scrollWheelZoom:false,'
-            'zoomControl:true,'
-            'attributionControl:true'
-            '}'
-            ');'
-
-            'L.tileLayer('
-            '"https://{s}.basemaps.cartocdn.com/'
-            f'light_nolabels/{{z}}/{{x}}/{{y}}{{r}}.png?key={CARTO_BASEMAP_KEY}",'
-            '{'
-            'maxZoom:13,'
-            "attribution:'"
-            '&copy; <a href="https://www.openstreetmap.org/copyright">'
-            'OpenStreetMap</a> contributors &copy; '
-            '<a href="https://carto.com/attributions">CARTO</a>'
-            "'"
-            '}'
-            ').addTo(map);'
-
-            'var targetLayer=null;'
-
-            'var ly=L.geoJson(fc,{'
-
-            'style:function(f){'
-
-            'if(isTarget(f))'
-            'return{'
-            'fillColor:"#004c53",'
-            'fillOpacity:.55,'
-            'color:"#004c53",'
-            'weight:2'
-            '};'
-
-            'return{'
-            'fillColor:"#d7e9ea",'
-            'fillOpacity:.35,'
-            'color:"#938a78",'
-            'weight:1'
-            '};'
-
-            '},'
-
-            'onEachFeature:function(f,layer){'
-
-            'var fp=String(f.id).padStart(5,"0"),'
-            'lb=window.COUNTY_NAMES[fp]||"",'
-            'nm=lb.split(",")[0].trim();'
-
-            'var u='
-            'ul[base(nm)]||'
-            'ul[nm.toLowerCase()];'
-
-            'if(isTarget(f)){'
-
-            'targetLayer=layer;'
-
-            'layer.bindTooltip('
-            'nm,'
-            '{'
-            'permanent:true,'
-            'direction:"center",'
-            'className:"loc-lbl",'
-            'offset:[0,0]'
-            '}'
-            ');'
-
-            '}else{'
-
-            'layer.bindTooltip('
-            'nm,'
-            '{sticky:true}'
-            ');'
-
-            '}'
-
-            'if(u){'
-
-            'layer.on("click",function(){'
-            'window.location.href="../../"+u;'
-            '});'
-
-            'layer.on("mouseover",function(){'
-            'this._path.style.cursor="pointer";'
-            'this.setStyle({fillOpacity:.6});'
-            '});'
-
-            'layer.on("mouseout",function(){'
-            'this.setStyle({'
-            'fillOpacity:(this===targetLayer)?.55:.35'
-            '});'
-            '});'
-
-            '}'
-
-            '}'
-
-            '}).addTo(map);'
-
-            'map.fitBounds('
-            'ly.getBounds(),'
-            '{padding:[15,15]}'
-            ');'
-
-            '});'
-
-            '}'
-
-            'go();'
-
-            '})();'
-
-            '</script>'
+    # ------------------------------------------------------------ dashboard assembly
+    place = _display_place(j)
+    level_items = [
+        ("region", "Region", STATE_NAME, "/states/%s.html" % STATE_SLUG),
+        ("county", label, j["name"], None),
+        dash_storm_level(j),
+    ]
+
+    top = (
+        D.crumbs([
+            ("Disaster Data", "/"),
+            ("States", "/states/"),
+            (STATE_NAME, "/states/%s.html" % STATE_SLUG),
+            (j["name"], None),
+        ])
+        + D.levels(level_items, "county")
+        + D.title_row("%s, %s" % (j["name"], STATE_NAME), lede, kind_label=label)
+        + provenance_stamp_html(lcfy)
+    )
+
+    haz_items = [
+        ("COVID-19 (biological)" if h == "Biological" else h, "%d" % n, n)
+        for h, n in j["hazards"][:8]
+    ]
+    haz_max = max([n for _, _, n in haz_items] or [1])
+    hazards_card = (
+        '<div class="d-card" style="display:flex;flex-direction:column;gap:10px">'
+        '<h3 class="d-h3">Most common hazards</h3>%s'
+        '<p class="d-meta">Federal declarations by incident type since FY2000, every type counted.</p></div>'
+        % (
+            D.bars([(a, b, n * 100.0 / haz_max) for a, b, n in haz_items], "Federal declarations by incident type")
+            or '<p class="d-empty">None recorded.</p>'
         )
+    )
+    season = dash_season_html(j)
 
-    else:
-        mapjs = ""
+    hist_sub = "%s and %s since FY2000%s" % (
+        D.plural(j["dr"], "major disaster"),
+        D.plural(j["em"], "emergency", "emergencies"),
+        (", plus %s" % D.plural(j["fm"], "fire management grant")) if j["fm"] else "",
+    )
+    history_body = (
+        D.legacy('<div class="stats">%s</div>' % stats + summary_html(j) + recent_aid_html(j))
+        + ('<div class="d-g2">%s%s</div>' % (season, hazards_card) if season else hazards_card)
+        + dash_chains_html(j)
+        + D.legacy(state_decl_html(j))
+        + '<div id="every-declaration">'
+        + D.legacy('<h2>Every declaration on record</h2>' + history)
+        + "</div>"
+    )
+
+    sources_body = (
+        D.legacy(method_html(j["kind"], bool(j.get("spans"))))
+        + D.sources_table(COUNTY_SOURCES)
+        + D.legacy(citation_html(j, canonical))
+    )
+
+    body = (
+        top
+        + D.live_section(
+            "county",
+            dash_live_data(j, st_fips),
+            "%s, %s" % (place, STATE_NAME),
+            "",
+        )
+        + D.next3_section("county")
+        + dash_risk_html(j)
+        + D.details("history", "History here", hist_sub, history_body)
+        + dash_money_html(j)
+        + D.needs_and_official(place, STATE_NAME)
+        + D.details(
+            "sources",
+            "Data and sources",
+            "What each part of this page is built from, and how to cite it",
+            sources_body,
+        )
+        + dash_nearby_html(j, others)
+    )
 
     return (
-        '<!doctype html>'
-        '<html lang="en">'
-
-        '<head>'
-
-        '<meta charset="utf-8">'
-
-        '<meta name="viewport" '
-        'content="width=device-width, initial-scale=1">'
-
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
         '%s'
-
-        '<title>'
-        'Disaster Data | %s, %s FEMA Disaster Declarations '
-        'and Mitigation History'
-        '</title>'
-
+        '<title>Disaster Data | %s, %s FEMA Disaster Declarations and Mitigation History</title>'
         '<meta name="description" content="%s">'
-
         '<link rel="canonical" href="%s">'
-
-        '<meta property="og:title" '
-        'content="%s, %s: Federal Disaster Declarations">'
-
+        '<meta property="og:title" content="%s, %s: Federal Disaster Declarations">'
         '<meta property="og:description" content="%s">'
-
         '<meta property="og:type" content="website">'
-
         '<meta property="og:url" content="%s">'
-
         '<meta name="twitter:card" content="summary">'
-
         '%s'
-
-        '<script type="application/ld+json">'
+        '<script type="application/ld+json">%s</script>'
+        '</head><body>'
+        '<a class="d-skip" href="#main">Skip to main content</a>'
         '%s'
-        '</script>'
-
-        '</head>'
-
-        '<body>'
-
-        '%s'
-
-        '<main>'
-
-        '<div class="wrap">'
-
-        '<p class="crumb">'
-        '<a href="../../index.html">Disaster Data</a> / '
-        '<a href="../../states/index.html">States</a> / '
-        '<a href="../%s.html">%s</a> / '
-        '%s'
-        '</p>'
-
-        '<span class="badge %s">%s</span>'
-
-        '<h1>%s, %s</h1>'
-
-        '<p class="lede">%s</p>'
-
-        '%s'
-
-        '%s'
-
-        '<div class="stats">%s</div>'
-
-        '%s'
-
-        '%s'
-
-        '%s'
-
-        '<h2>Most common hazards</h2>'
-
-        '<ul class="haz">%s</ul>'
-
-        '<h2>Every declaration on record</h2>'
-
-        '%s'
-
-        '<div style="margin:2rem 0">'
-
-        '<a href="../%s.html">'
-        '&larr; %s statewide overview'
-        '</a> '
-
-        '&middot; '
-
-        '<a href="index.html">'
-        'All %s jurisdictions'
-        '</a>'
-
-        '</div>'
-
-        '%s'
-
-        '<h2>Other %s jurisdictions</h2>'
-
-        '<nav class="jgrid">'
-        '%s'
-        '</nav>'
-
-        '</div>'
-
-        '</main>'
-
-        '%s'
-
-        '%s'
-
-        '%s'
-
-        '</body>'
-
-        '</html>'
+        '<main id="main" class="d-wrap d-main">%s</main>'
+        '%s%s%s'
+        '</body></html>'
         % (
             robots,
-
-            e(j["name"]),
-            STATE_NAME,
-
+            e(j["name"]), STATE_NAME,
             e(desc),
-
             canonical,
-
-            e(j["name"]),
-            STATE_NAME,
-
+            e(j["name"]), STATE_NAME,
             e(desc),
-
             canonical,
-
-            HEAD,
-
+            D.head_assets(),
             json.dumps(ld),
-
             header_html(),
-
-            STATE_SLUG,
-            STATE_NAME,
-            e(j["name"]),
-
-            j["kind"],
-            label,
-
-            e(j["name"]),
-            STATE_NAME,
-
-            lede,
-
-            live_band_html(j) + map_html,
-
-            provenance_stamp_html(lcfy),
-
-            stats,
-
-            summary_html(j) + recent_aid_html(j),
-
-            risk_context_html(j),
-
-            (
-                pa_split_html(j)
-                + pa_breakdown_html(j)
-                + pa_timing_html(j)
-                + ia_html(j)
-                + hma_html(j)
-                + state_decl_html(j)
-            ),
-
-            haz,
-
-            history,
-
-            STATE_SLUG,
-            STATE_NAME,
-            STATE_NAME,
-
-            (
-                method_html(
-                    j["kind"],
-                    bool(
-                        j.get("spans")
-                    ),
-                )
-                + citation_html(
-                    j,
-                    canonical,
-                )
-            ),
-
-            STATE_NAME,
-
-            grid,
-
-            footer_html(),
-
+            body,
+            D.footer_html(),
             copyjs,
-
-            mapjs,
+            D.live_scripts(),
         )
     )
 
@@ -6481,9 +6199,13 @@ def build_state(
     tribal_plan,
     ia_timing=None,
     event_ids=None,
+    write=True,
 ):
     """
-    Generate all keep-localities plus hub for one state.
+    Generate all keep-localities plus hub for one state. With write=False
+    nothing is written: the prepared records come back for the region
+    dashboard (gen_state_pages.py), built by exactly the same code as the
+    pages, so a state's county table can never disagree with its counties.
     """
     global STATE_AB
     global STATE_NAME
@@ -7117,6 +6839,14 @@ def build_state(
         )
     )
 
+    if not write:
+        return (
+            len(js),
+            dropped,
+            len(stubs),
+            js,
+        )
+
     os.makedirs(
         OUT_DIR,
         exist_ok=True,
@@ -7187,41 +6917,57 @@ def build_state(
     )
 
 
-def main():
-    LOCALITY, BROWSE, NAMES, PA_COUNTY = load_data()
-
-    PA_TIMING = load_pa_timing()
-    HMA = load_hma()
-    IA = load_ia()
-    IA_TIMING = load_ia_timing()
-    EVENT_IDS = load_event_ids()
+def load_inputs():
+    """Everything build_state needs, loaded once. Shared by main() and by
+    gen_state_pages.py, which asks for each state's county records."""
     global PERIODS
+    LOCALITY, BROWSE, NAMES, PA_COUNTY = load_data()
     PERIODS = load_incident_periods()
     SVI = load_svi()
     NRI = load_nri()
-
-    SVI_LOOKUP = build_risk_lookup(
-        SVI
-    )
-    NRI_LOOKUP = build_risk_lookup(
-        NRI
-    )
-
-    by_id = {
-        r[
-            "femaDeclarationString"
-        ]: r
-        for r in BROWSE
+    return {
+        "LOCALITY": LOCALITY,
+        "BROWSE": BROWSE,
+        "NAMES": NAMES,
+        "PA_COUNTY": PA_COUNTY,
+        "PA_TIMING": load_pa_timing(),
+        "HMA": load_hma(),
+        "IA": load_ia(),
+        "IA_TIMING": load_ia_timing(),
+        "EVENT_IDS": load_event_ids(),
+        "SVI_LOOKUP": build_risk_lookup(SVI),
+        "NRI_LOOKUP": build_risk_lookup(NRI),
+        "by_id": {r["femaDeclarationString"]: r for r in BROWSE},
+        "lcfy": last_complete_fy(BROWSE),
+        "tribal_plan": build_tribal_plan(LOCALITY, NAMES),
     }
 
-    lcfy = last_complete_fy(
-        BROWSE
+
+def state_records(st, I, write=False):
+    """One state's locality records (and, with write=True, its pages)."""
+    return build_state(
+        st,
+        I["LOCALITY"],
+        I["by_id"],
+        I["lcfy"],
+        I["NAMES"],
+        I["PA_COUNTY"].get(st, {}),
+        I["PA_TIMING"].get(st, {}),
+        I["HMA"].get(st, {}),
+        I["IA"].get(st, {}),
+        I["SVI_LOOKUP"],
+        I["NRI_LOOKUP"],
+        I["tribal_plan"],
+        ia_timing=I["IA_TIMING"].get(st, {}),
+        event_ids=I["EVENT_IDS"],
+        write=write,
     )
 
-    tribal_plan = build_tribal_plan(
-        LOCALITY,
-        NAMES,
-    )
+
+def main():
+    I = load_inputs()
+    LOCALITY, NAMES = I["LOCALITY"], I["NAMES"]
+    lcfy = I["lcfy"]
 
     one = os.environ.get(
         "DD_STATE"
@@ -7254,37 +7000,7 @@ def main():
             dropped,
             stubs_n,
             js,
-        ) = build_state(
-            st,
-            LOCALITY,
-            by_id,
-            lcfy,
-            NAMES,
-            PA_COUNTY.get(
-                st,
-                {},
-            ),
-            PA_TIMING.get(
-                st,
-                {},
-            ),
-            HMA.get(
-                st,
-                {},
-            ),
-            IA.get(
-                st,
-                {},
-            ),
-            SVI_LOOKUP,
-            NRI_LOOKUP,
-            tribal_plan,
-            ia_timing=IA_TIMING.get(
-                st,
-                {},
-            ),
-            event_ids=EVENT_IDS,
-        )
+        ) = state_records(st, I, write=True)
 
         grand_drop += dropped
         grand_stubs += stubs_n
