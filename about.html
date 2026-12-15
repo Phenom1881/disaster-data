@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
 <title>Disaster Data | About</title>
-<meta name="description" content="What Disaster Data is, where the numbers come from, and the 25 federal hazard types it tracks.">
+<meta name="description" content="Who builds DisasterData.IO, where the numbers come from, the 25 federal hazard types it tracks, and the free data files and API behind the site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -131,6 +131,32 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
   .mm-section a:hover,.mm-section a.on{color:var(--accent);background:var(--accent-soft);}
 }
 p a,div[style*="text-align:right"] a{text-decoration:underline}
+/* ---- api page ---- */
+.ep{margin-top:26px;border:1px solid var(--rule);border-radius:10px;background:var(--paper-2);overflow:hidden;max-width:860px;}
+.ep-h{padding:15px 20px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;}
+.ep-h .verb{font-size:10.5px;font-weight:700;letter-spacing:.8px;color:#fff;background:var(--accent);border-radius:4px;padding:2px 7px;}
+.ep-h code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:500;color:var(--accent);word-break:break-all;}
+.ep-b{padding:16px 20px 18px;}
+.ep-b p{font-size:14px;color:var(--ink-2);line-height:1.6;}
+.ep-b > * + *{margin-top:12px;}
+pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.ep-b pre{background:var(--paper-3);border:1px solid var(--rule-2);border-radius:8px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;overflow-x:auto;white-space:pre;}
+.ep-b a{color:var(--accent);word-break:break-all;}
+table.params{width:100%;border-collapse:collapse;font-size:13px;}
+table.params th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-3);padding:6px 10px 6px 0;border-bottom:1px solid var(--rule);}
+table.params td{padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2);}
+table.params td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);white-space:nowrap;}
+table.params tr:last-child td{border-bottom:0;}
+.base{margin-top:22px;max-width:860px;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;}
+.base .l{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;}
+.base code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--accent);word-break:break-all;}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;}
+.toc a{font-size:13px;font-weight:500;color:var(--ink-2);text-decoration:none;border:1px solid var(--rule-2);border-radius:999px;padding:5px 13px;background:var(--paper-2);}
+.toc a:hover{color:var(--accent);border-color:var(--accent);}
+.api-head{margin-top:6px}
+.section h3.sub{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.5vw,25px);letter-spacing:-.5px;line-height:1.15;margin:40px 0 14px;}
+.section h4.sub2{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:-.2px;margin:30px 0 10px;}
+.section .prose+h3.sub,.section h3.sub:first-child{margin-top:34px;}
 </style>
 </head>
 <body>
@@ -144,56 +170,54 @@ p a,div[style*="text-align:right"] a{text-decoration:underline}
     <h1 class="headline reveal" style="animation-delay:.06s">The Federal Disaster Record, <em>Made Legible</em></h1>
     <p class="standfirst reveal" style="animation-delay:.12s">Disaster Data is a free, open window into every federal disaster and emergency declaration since 2000, built so a county commissioner, a reporter, or a resident can explore it without a FEMA login or a GIS background.</p>
     <div class="facts">
-      <div class="fact"><div class="n">Since FY2000</div><div class="l">25 years of declarations</div></div>
+      <div class="fact"><div class="n">Since FY2000</div><div class="l">every fiscal year on record</div></div>
       <div class="fact"><div class="n">57</div><div class="l">states &amp; territories</div></div>
       <div class="fact"><div class="n">25</div><div class="l">hazard types tracked</div></div>
     </div>
   </header>
 
   <main>
-    <section class="section">
+<section class="section" id="about-me">
+      <div class="eyebrow">Who built this</div>
+      <h2>Built by an Emergency Manager</h2>
+      <div class="prose">
+        <p>DisasterData.IO is built and maintained by Joseph Moore, an emergency manager based in Roanoke, Virginia. His work has covered the full disaster cycle. At the Virginia Department of Emergency Management he worked regional recovery and mitigation, coordinated regional recovery from the regional emergency operations center after Hurricane Helene, and led the recovery section at the Virginia Emergency Operations Center during a statewide wildfire response. Before that he worked in federal disaster recovery with FEMA Public Assistance at Michael Baker International.</p>
+        <p>He built this site because the federal disaster record is public but hard to use. Local officials, emergency managers, reporters and residents should be able to see a community's disaster history, the recovery funding that followed and the requests still waiting, without learning how OpenFEMA works. DisasterData.IO is an independent project, not affiliated with FEMA or with any employer. The site and its <a href="/tools/">tools</a> are built for the real constraints of rural and local government: privacy-first, no ads, nothing tracked for sale.</p>
+        <p>If something looks off, <a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">report a data issue</a> and we will investigate.</p>
+        <p>Questions, feedback or interested in collaborating? Reach out on <a href="https://www.linkedin.com/in/reallyjosephreally" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="what">
       <div class="eyebrow">What this is</div>
-      <h2>Every Federal Declaration Since 2000, Mapped and Ranked</h2>
+      <h2>Every Federal Declaration, Down to Your County</h2>
       <div class="prose">
         <p>Since 2000, the federal government has issued thousands of disaster and emergency declarations: the formal decisions that unlock federal help after a hurricane, flood, wildfire, ice storm, or public-health crisis. The full record is public, but it lives in spreadsheets and APIs built for analysts.</p>
-        <p>Disaster Data puts that record on a map and a scoreboard. Drag the year range to watch a decade reshape the rankings, filter by hazard, and drill into any state to see its individual declarations and how often requests were denied. No account, no cost, nothing to install.</p>
-        <p>Every county, parish, borough, and tribal nation also has <a href="states/index.html">its own page</a> with a full declaration history and a ready-to-use previous-occurrences table for local hazard mitigation plans. Over 3,600 jurisdictions, all searchable from the homepage.</p>
+        <p>Disaster Data puts that record on a map and in a dashboard for every state, county, parish, borough, and tribal nation. Each <a href="/states/">community page</a> shows its declaration history, the recovery funding that followed, current local conditions, and a ready-to-use previous-occurrences table for hazard mitigation plans. The <a href="/declaration-tracker.html">Declaration Tracker</a> follows federal requests from filing to decision, and the <a href="/ops-briefings/">briefing archive</a> keeps every FEMA Daily Operations Briefing. No account, no cost, nothing to install.</p>
+        <p>For practice rather than research, <a href="leadtime.html">Lead Time</a> is a free browser game about the calls an emergency manager makes as a disaster unfolds, one decision at a time.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="eyebrow">Where the data comes from</div>
-      <h2>Straight From OpenFEMA, Refreshed Automatically</h2>
+    <section class="section" id="numbers">
+      <div class="eyebrow">How the numbers work</div>
+      <h2>Where the Numbers Come From and What They Mean</h2>
       <div class="prose">
-        <p>Every figure here is drawn from FEMA's <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2" target="_blank" rel="noopener">Disaster Declarations Summaries (v2)</a>, published through the OpenFEMA program and refreshed on a schedule so the dashboard stays current.</p>
-        <p>Disaster Data uses OpenFEMA data but is <strong>not endorsed by or affiliated with FEMA</strong>. It's an independent project. Any errors or interpretations are ours, not the agency's. Where a number here disagrees with an official FEMA source, treat the official source as authoritative.</p>
+        <p>Every figure is drawn from FEMA's OpenFEMA datasets: <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2" target="_blank" rel="noopener">Disaster Declarations Summaries (v2)</a> for declarations and Declaration Denials (v1) for turndowns, rebuilt automatically each week. Disaster Data is an independent project, <strong>not endorsed by or affiliated with FEMA</strong>. Any errors or interpretations are ours. Where a number here disagrees with an official FEMA source, treat the official source as authoritative.</p>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">How these numbers are built</div>
-      <h2>Source, Definitions, and How Counts Are Made</h2>
+      <h3 class="sub">What Counts as a Declaration</h3>
       <div class="prose">
-        <p><strong>Source.</strong> Every figure is drawn from FEMA's OpenFEMA datasets: <em>Disaster Declarations Summaries</em> (v2) for declarations and <em>Declaration Denials</em> (v1) for turndowns. It is rebuilt automatically each week. Uses OpenFEMA data but is not endorsed by or affiliated with FEMA.</p>
         <p><strong>What counts as a &ldquo;declaration.&rdquo;</strong> FEMA's file lists one row per county per declaration. We collapse those to one row per <em>declaration</em>: a unique combination of declaration type (DR / EM / FM), disaster number, and state. A single disaster affecting five states therefore counts as five declarations. Counts reflect declaration records, not dollars, damage, or loss.</p>
-        <p><strong>Years are federal fiscal years</strong> (Oct 1 to Sep 30), matching FEMA's own <code>fyDeclared</code> field. FY2000 begins October 1, 1999. The headline view shows complete fiscal years only; the current, in-progress year stays one slider-drag away.</p>
+        <p><strong>Years are federal fiscal years</strong> (Oct 1 to Sep 30), matching FEMA's own <code>fyDeclared</code> field. FY2000 begins October 1, 1999. Headline totals use complete fiscal years, so the year in progress is shown separately.</p>
         <p><strong>Declaration-request denial rate.</strong> The share of declaration requests turned down = turndowns &divide; (declarations + turndowns). This is the rate at which a governor or tribal leader's <em>request for a federal declaration</em> was denied, not a rate of individual assistance denials. Denials are tracked in a separate FEMA dataset from approved declarations, so this figure cannot be reproduced from the summaries file alone.</p>
-        <p><strong>Fire-management (FM)</strong> declarations fund wildfire suppression under a faster, lower-threshold program. They're counted as their own type. Toggle FM off anywhere on the site to see the disaster picture underneath.</p>
+        <p><strong>Fire-management (FM)</strong> declarations fund wildfire suppression under a faster, lower-threshold program. They're counted as their own type. Most views let you leave them out to see the disaster picture underneath.</p>
+              <p><strong>Days to approve</strong> is the average time between a request and its decision, a rough read on how quickly assistance moved.</p>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">What the numbers mean</div>
-      <h2>Declarations, Not Dollars</h2>
+      <h3 class="sub">Declarations, Not Dollars</h3>
       <div class="prose">
         <p>Every count on this site is a count of <strong>declaration records</strong>, how many times a federal declaration was issued, not a measure of damage, cost, or lives affected. A small county flood and a multi-state hurricane each register as one declaration; the dollars behind them can differ by orders of magnitude.</p>
         <p>A few things worth knowing before you cite a figure. <strong>Fire</strong> is the largest category by far, but that's inflated by Fire Management Assistance declarations, which a single fast-moving wildfire can generate quickly. It doesn't mean fire is the most damaging hazard. The four biggest categories (Fire, Severe Storm, Hurricane, and Flood) make up roughly five of every six declarations. And a <strong>denial</strong> reflects a governor or tribal leader's request for a federal declaration being turned down, not an individual being denied assistance under an approved declaration; it is a measure of process and eligibility at the declaration stage, not of how severe an event was.</p>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">How declarations are classified</div>
-      <h2>Three Kinds of Declaration</h2>
+      <h3 class="sub">Three Kinds of Declaration</h3>
       <div class="prose">
         <p>FEMA issues declarations under three programs. Disaster Data color-codes them the same way everywhere they appear.</p>
       </div>
@@ -211,22 +235,14 @@ p a,div[style*="text-align:right"] a{text-decoration:underline}
           <p>Fire Management Assistance, for wildfires threatening to become major disasters. Busy fire seasons can generate many of these in a short window.</p>
         </div>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">How declarations are decided</div>
-      <h2>The Math Behind a Major Disaster Declaration</h2>
+      <h3 class="sub">How a Declaration Is Decided</h3>
       <div class="prose">
         <p>Public Assistance has a published per capita indicator. Individual Assistance has no threshold at all. Our teaching sheet covers what each measures, the fiscal year 2026 Public Assistance figure for every state and territory, and why no single number decides a request.</p>
         <p><a href="declaration-logic.html">Read how a declaration is actually decided.</a></p>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">What we track</div>
-      <h2>The 25 Hazard Types</h2>
+      <h3 class="sub">The 25 Hazard Types</h3>
       <div class="prose">
-        <p>FEMA tags every declaration with an incident type. Disaster Data tracks all 25 that appear in the record, grouped here into families. On the dashboard the hazard count ticks down as you narrow the years: the rarest types drop out of short windows.</p>
+        <p>FEMA tags every declaration with an incident type. Disaster Data tracks all 25 that appear in the record, grouped here into families.</p>
       </div>
       <div class="families">
         <div class="fam">
@@ -267,19 +283,14 @@ p a,div[style*="text-align:right"] a{text-decoration:underline}
       </div>
     </section>
 
-    <section class="section">
-      <div class="eyebrow">Reading the dashboard</div>
-      <h2>A Few Terms</h2>
-      <div class="defs">
-        <div class="def"><div class="def-t">Fiscal year</div><div class="def-d">Declarations are grouped by federal fiscal year, which runs October through September. A declaration issued in October 2025 counts toward FY2026, so recent-year totals can look different from calendar-year ones.</div></div>
-        <div class="def"><div class="def-t">Declaration-request denial rate</div><div class="def-d">The share of a state or tribe's <em>declaration</em> requests that were denied, out of all such requests (approved plus denied). This is the President denying a governor or tribal leader's request for a federal declaration, not an individual being denied assistance under an approved declaration. It reflects process and eligibility, not how severe an event was.</div></div>
-        <div class="def"><div class="def-t">Days to approve</div><div class="def-d">The average time between a request and its decision, a rough read on how quickly assistance moved.</div></div>
+    <section class="section" id="data">
+      <div class="eyebrow">Use the data</div>
+      <h2>Free Data Files and an API</h2>
+      <div class="prose">
+        <p>The site is one way in. The same cleaned, joined record it runs on is published as static files and through a read-only API, refreshed on the same weekly schedule. No key and no sign-up.</p>
+        <p><strong>Free to use, with credit.</strong> For federal data: <em>Source: DisasterData.IO utilizes OpenFEMA.org, FEMA.gov</em>. For state declarations: <em>Source: DisasterData.IO, state executive order archives joined to NOAA Storm Events</em>. Existing fields will not be renamed or removed without a new version, so what you build keeps working. The data is derived from public records and is not endorsed by any state government, FEMA, or NOAA. Where it disagrees with the issuing agency, the agency is authoritative.</p>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">For builders and analysts</div>
-      <h2>The Data Behind the Dashboard, Yours to Use</h2>
+      <h3 class="sub">Federal Declaration Files</h3>
       <div class="prose">
         <p>The dashboard is one way in. If you would rather work with the data directly, the same federal record that powers this site is published as a small set of static JSON files you can fetch straight from a browser or a script. No key, no login, no rate limit, refreshed on the same weekly schedule as the rest of the site.</p>
         <p>These are not a copy of FEMA's raw files. They are the cleaned, joined version this site runs on: declarations collapsed to one row each, independent cities and counties correctly distinguished, the same storm grouped into a single event across state lines, and Public Assistance obligations rolled up by county and disaster. It is the work you would otherwise redo from the raw OpenFEMA endpoints.</p>
@@ -310,16 +321,7 @@ const declarations = await fetch(BASE + <span class="s">'/data/decl-index/VA.jso
 
 <span class="c">// Discover which state files exist</span>
 const manifest = await fetch(BASE + <span class="s">'/data/decl-index/manifest.json'</span>).then(r =&gt; r.json());</pre>
-      <div class="prose" style="margin-top:22px;">
-        <p><strong>Free to use.</strong> If you publish something built on this, please credit it: <em>Source: DisasterData.IO utilizes OpenFEMA.org, FEMA.gov</em>.</p>
-        <p><strong>The shape is stable.</strong> New fields may be added over time, but existing fields will not be renamed or removed without a versioned path, so anything you build today keeps working.</p>
-        <p><strong>Same caveat as the rest of the site.</strong> This is derived from public FEMA data but is not endorsed by or affiliated with FEMA. Where a figure here disagrees with an official FEMA source, treat the official source as authoritative.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">For builders and analysts</div>
-      <h2>State Declarations, Published the Same Way</h2>
+      <h3 class="sub">State Emergency Declarations</h3>
       <div class="prose">
         <p>A federal declaration is the end of a sequence, not the start of one. Before FEMA arrives, a governor declares. Those state emergency declarations live in fifty separate state archives, in fifty different formats, and no one publishes them as a single dataset. DisasterData Plus collects them, classifies each one by hazard from the order text, and joins it to NOAA Storm Events so you can see what was actually reported on the ground while the order was in effect.</p>
         <p>All fifty states are collected. Counts below describe the current build: 1,381 state declarations across the states with resolved local evidence, 9,661 county and declaration pairs, covering 2,148 counties in 42 states. The other eight states are collected but have no county-resolved evidence yet, for reasons given in each one's coverage note.</p>
@@ -354,36 +356,103 @@ const local = states.VA.counties[<span class="s">'51161'</span>];</pre>
       <div class="prose" style="margin-top:22px;">
         <p><strong>Read the county attribution carefully.</strong> A declaration listed under a county does not mean the governor named that county in the order. Most state declarations apply statewide and name no localities at all. It means NOAA Storm Events recorded reports of the matched hazard in that county while the order was in effect. That is evidence of local impact during a declared state emergency, which is usually what you want, but it is an inference from two joined sources and not a quotation from the order. Treat it as evidence, not as a designation.</p>
         <p><strong>What is left out is left out on purpose.</strong> Only county typed storm reports are resolved into the county file. NOAA forecast zones do not align to county boundaries and are not folded in silently; they stay in the per state row level file. Declarations whose text matches no hazard keyword are skipped rather than guessed at. Area names that cannot be resolved to a real county are dropped and counted, not approximated. The counts above are what survived that, not what was collected.</p>
-        <p><strong>Free to use.</strong> If you publish something built on this, please credit it: <em>Source: DisasterData.IO, state executive order archives joined to NOAA Storm Events</em>. The underlying state orders and NOAA records are public; the collection, classification, and join are the work being credited.</p>
-        <p><strong>Same caveat as the rest of the site.</strong> This is derived from public records but is not endorsed by or affiliated with any state government, FEMA, or NOAA. Where a figure here disagrees with the issuing state's own archive, treat the state as authoritative.</p>
+      </div>
+      <h3 class="sub" id="api">The API</h3>
+      <div class="prose"><p>Federal disaster declarations by state, county and declaration number, and each state's own weather emergency declarations matched to federal declarations and NOAA storm reports. Free, read-only JSON. No key, no sign-up.</p></div>
+      <div class="api-head"><div class="base"><div class="l">Base address</div><code>https://disasterdata-api.disasterdata.workers.dev</code></div>
+      <div class="toc" role="navigation" aria-label="On this page"><a href="#start">Quick start</a><a href="#states">States</a><a href="#declarations">Declarations</a><a href="#county">Counties</a><a href="#actions">State declarations</a><a href="#crosswalk">Crosswalk</a><a href="#responses">Responses</a><a href="#limits">Limits</a><a href="#data-notes">About the data</a></div></div>
+      <h4 class="sub2" id="start">Quick Start</h4>
+      <div class="prose">
+        <p>Everything is a GET request that returns JSON. Declarations naming Roanoke County, Virginia, since 2020:</p>
+      </div>
+      <pre class="data-code" tabindex="0"><span class="c">// JavaScript</span>
+const r = await fetch(<span class="s">'https://disasterdata-api.disasterdata.workers.dev/v1/counties/51161?type=EM&amp;since=2020-01-01'</span>);
+const { name, count, declarations } = await r.json();
+
+<span class="c"># curl</span>
+curl <span class="s">'https://disasterdata-api.disasterdata.workers.dev/v1/states/VA/crosswalk'</span>
+
+<span class="c"># Python</span>
+import requests
+data = requests.get(<span class="s">'https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/actions'</span>).json()</pre>
+      <div class="prose" style="margin-top:20px;">
+        <p>The root address lists every endpoint. The API reads the same files this site publishes, so an answer from it always matches what the site shows, and it updates on the same weekly schedule.</p>
+      </div>
+      <h4 class="sub2">Endpoints</h4>
+      <div class="prose"><p>Replace {ST} with a postal code such as VA. Federal data covers the states, the District of Columbia and the territories. State weather declarations cover the 50 states.</p></div>
+      <div class="ep" id="states"><div class="ep-h"><span class="verb">GET</span><code>/v1/states</code></div><div class="ep-b"><p>Every state and territory with its count of federal declarations, its number of localities, and, for the 50 states, its count of state weather declarations.</p><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states" target="_blank" rel="noopener">/v1/states</a></p><pre tabindex="0">{
+  "api_version": "v1",
+  "data_date": "2026-10-08",
+  "count": 56,
+  "states": [
+    { "state": "AK", "name": "Alaska", "federal_declarations": 95,
+      "jurisdictions": 32, "state_declarations": 23, "href": "/v1/states/AK" }
+  ],
+  "sources": ["https://disasterdata.io/data/decl-index/manifest.json"],
+  "attribution": "..."
+}</pre></div></div><div class="ep" id="state"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}</code></div><div class="ep-b"><p>One state in a single answer: federal declaration totals by type, its most recent federal declaration, and how many state weather declarations it has, with the coverage note that goes with them. Includes links to the other endpoints for that state.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code, for example VA.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/VA" target="_blank" rel="noopener">/v1/states/VA</a></p></div></div><div class="ep" id="declarations"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/declarations</code></div><div class="ep-b"><p>A state's federal declarations, newest first. Each lists every county or equivalent it names, by FIPS code, and whether FEMA designated the whole state.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code, for example VA.</td></tr><tr><td>type</td><td>DR, EM or FM: major disaster, emergency, or fire management assistance.</td></tr><tr><td>since</td><td>Only declarations on or after this date, written YYYY-MM-DD.</td></tr><tr><td>until</td><td>Only declarations on or before this date, written YYYY-MM-DD.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/VA/declarations?type=EM&amp;since=2020-01-01" target="_blank" rel="noopener">/v1/states/VA/declarations?type=EM&amp;since=2020-01-01</a></p><pre tabindex="0">{
+  "state": "VA",
+  "count": 12,
+  "filters": { "type": "EM", "since": "2020-01-01" },
+  "declarations": [
+    { "fema_id": "DR-4863-VA", "id": "DR-4863", "type": "DR",
+      "title": "SEVERE WINTER STORMS AND FLOODING",
+      "incidentType": "Severe Storm",
+      "date": "2025-04-04", "begin": "2025-02-10", "end": "2025-02-18",
+      "statewide": false, "programs": ["PA"],
+      "fips": ["51007", "51011", "..."] }
+  ]
+}</pre><p>date is the declaration date. begin and end are the incident period.</p></div></div><div class="ep" id="declaration"><div class="ep-h"><span class="verb">GET</span><code>/v1/declarations/{id}</code></div><div class="ep-b"><p>One federal declaration, written the way FEMA writes it: type, number, then state. Returns its dates, incident period, programs, and the named areas with their FIPS codes and names.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{id}</td><td>For example DR-4898-TN or EM-3592-FL: type, number, two letter state.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/declarations/DR-4863-VA" target="_blank" rel="noopener">/v1/declarations/DR-4863-VA</a></p></div></div><div class="ep" id="county"><div class="ep-h"><span class="verb">GET</span><code>/v1/counties/{FIPS}</code></div><div class="ep-b"><p>Every federal declaration that names one county, including statewide declarations, which name every county in the state. Each is marked county or statewide.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{FIPS}</td><td>Five digit county FIPS code. 51161 is Roanoke County, Virginia.</td></tr><tr><td>type</td><td>DR, EM or FM: major disaster, emergency, or fire management assistance.</td></tr><tr><td>since</td><td>Only declarations on or after this date, written YYYY-MM-DD.</td></tr><tr><td>until</td><td>Only declarations on or before this date, written YYYY-MM-DD.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/counties/51161?type=EM&amp;since=2020-01-01" target="_blank" rel="noopener">/v1/counties/51161?type=EM&amp;since=2020-01-01</a></p></div></div><div class="ep" id="actions"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/actions</code></div><div class="ep-b"><p>The state's own weather emergency declarations: the governor, the signing date, the order number and a link to the source record. The response also carries the coverage note, which says how far back that state's archive goes and what is missing.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code of one of the 50 states.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/actions" target="_blank" rel="noopener">/v1/states/FL/actions</a></p><pre tabindex="0">{
+  "state": "FL",
+  "name": "Florida",
+  "generated_on": "2026-10-08",
+  "coverage": "2020-present structured Governor archive; ...",
+  "count": 26,
+  "actions": [
+    { "declaration_id": "FL-EO-2026-202",
+      "governor": "Ron DeSantis",
+      "action_number": "2026-202",
+      "date_signed": "2026-10-06",
+      "title": "#2026-202 re: Emergency Management: Tropical Depression Nine",
+      "source_url": "https://www.flgov.com/eog/news/executive-orders" }
+  ]
+}</pre><p>Only original weather declarations are listed. Extensions, amendments, administrative orders and records reviewed as not a weather event are left out.</p></div></div><div class="ep" id="crosswalk"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/crosswalk</code></div><div class="ep-b"><p>Each state declaration beside its closest federal declaration and the NOAA Storm Events zones and counties matched to it. This is the join behind the Plus pages.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code of one of the 50 states.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/crosswalk" target="_blank" rel="noopener">/v1/states/FL/crosswalk</a></p><pre tabindex="0">{
+  "declaration_id": "FL-EO-2026-33",
+  "date_signed": "2026-02-09",
+  "federal_status": "no_federal_declaration_found",
+  "federal_declaration": null,
+  "noaa_status": "matched",
+  "noaa_match_count": 128,
+  "noaa_areas": ["BAKER", "COASTAL BAY", "..."]
+}</pre><p>federal_declaration is an automated candidate: the closest federal declaration whose incident period falls within 21 days of the state signing date. It is not a confirmed legal link. A federal_status of no_federal_declaration_found is a result, not missing data. A declaration signed after the NOAA data ends shows no storm match yet.</p></div></div><div class="ep" id="health"><div class="ep-h"><span class="verb">GET</span><code>/v1/health</code></div><div class="ep-b"><p>A service check. Not rate limited.</p><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/health" target="_blank" rel="noopener">/v1/health</a></p><pre tabindex="0">{ "api_version": "v1", "status": "ok" }</pre></div></div>
+      <h4 class="sub2" id="responses">Every Response Has the Same Frame</h4>
+      <div class="prose">
+        <p><strong>api_version</strong> is v1. <strong>data_date</strong> or <strong>generated_on</strong> says when the underlying file was built. <strong>sources</strong> lists the published files the answer came from. <strong>attribution</strong> carries the credit line, which you should keep with the data if you republish it.</p>
+        <p><strong>Errors</strong> are JSON with an error message and the status:</p>
+      </div>
+      <div class="defs">
+        <div class="def"><div class="def-t"><code class="path">400</code></div><div class="def-d">A parameter is malformed: a date not written YYYY-MM-DD, a type other than DR, EM or FM, a declaration id not written like DR-4898-TN, or a county that is not five digits.</div></div>
+        <div class="def"><div class="def-t"><code class="path">404</code></div><div class="def-d">Nothing there: an unknown state, a county no declaration names, or a declaration that is not in the published data.</div></div>
+        <div class="def"><div class="def-t"><code class="path">429</code></div><div class="def-d">Rate limit reached. Wait a minute. The Retry-After header says how long.</div></div>
+        <div class="def"><div class="def-t"><code class="path">502 and 503</code></div><div class="def-d">The data file could not be read, or a state's declaration data is not published yet. Try again shortly.</div></div>
+      </div>
+      <h4 class="sub2" id="limits">Limits and Good Manners</h4>
+      <div class="prose">
+        <p><strong>Rate limit.</strong> 10 requests a minute per IP address on the public tier. Past that the API answers 429.</p>
+        <p><strong>Caching.</strong> Data changes once a week. Responses can be cached for an hour, and you are welcome to cache longer.</p>
+        <p><strong>Browsers.</strong> Cross-origin requests are allowed, so you can call the API from a web page. GET only.</p>
+        <p><strong>Stability.</strong> Fields may be added inside /v1. Nothing will be renamed or removed without a new version path.</p>
+        <p><strong>Need more?</strong> If you need a higher limit, or a feed built for your system, <a href="https://www.linkedin.com/in/reallyjosephreally" target="_blank" rel="noopener">get in touch</a>.</p>
+      </div>
+      <h4 class="sub2" id="data-notes">Read This Before You Build on It</h4>
+      <div class="prose">
+        <p><strong>Federal declarations</strong> come from OpenFEMA's Disaster Declarations Summaries, with the counties each declaration names.</p>
+        <p><strong>State declarations</strong> are collected from each state's own records. Coverage varies by state, and a missing declaration is not evidence that none was signed. Each state's response carries a coverage note that says how far back its archive goes and what is not covered. Each state page shows the same notes under State emergency declarations.</p>
+        <p><strong>Storm matches</strong> use NOAA's Storm Events database, which runs about two months behind. A recent declaration shows no storm match until the data catches up.</p>
+        <p><strong>Candidate matches are not legal links.</strong> The federal match for a state declaration is an automated candidate based on dates.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="eyebrow">Beyond the dashboard</div>
-      <h2>Lead Time, a Training Game</h2>
-      <div class="prose">
-        <p><a href="leadtime.html">Lead Time</a> is a free, browser-based game about the decisions an emergency manager actually makes. You work an unfolding disaster one call at a time, weighing incomplete information against limited time and resources, and your choices decide how the event turns out. It runs entirely in your browser and keeps a service record and commendations that carry across sessions, with no account or install.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">Who's behind it</div>
-      <h2>Built for Emergency Managers</h2>
-      <div class="prose">
-        <p>Disaster Data and its <a href="/tools/">tools</a> are built on a few principles: privacy-first, no ads, nothing tracked for sale, and tools designed for the real constraints of rural and local government.</p>
-        <p>The aim is simple: make public disaster data genuinely usable by the people who live with disasters, not just the people who study them.</p>
-        <p>If something looks off, <a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">report a data issue</a> and we will investigate.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="eyebrow">Get in touch</div>
-      <h2>Connect on LinkedIn</h2>
-      <div class="prose">
-        <p>Questions, feedback, or interested in collaborating? Reach out on <a href="https://www.linkedin.com/in/reallyjosephreally" target="_blank" rel="noopener">LinkedIn</a>.</p>
-      </div>
-    </section>
   </main>
 </div>
 

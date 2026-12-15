@@ -356,7 +356,7 @@ function apiIndex() {
   return {
     api_version: API_VERSION,
     name: "DisasterData API",
-    documentation: `${SITE_ORIGIN}/api.html`,
+    documentation: `${SITE_ORIGIN}/about.html#api`,
     rate_limit: "10 requests per minute per IP address",
     updated: "Weekly, with the site",
     endpoints: {
