@@ -56,6 +56,8 @@ a.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:in
 /* ---- sections ---- */
 main{display:block;}
 .section{padding:clamp(34px,5vw,58px) 0;border-top:1px solid var(--rule);}
+.section.first{border-top:0;padding-top:clamp(40px,7vw,84px);}
+.section h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.6vw,46px);letter-spacing:-1px;line-height:1.08;margin-bottom:18px;}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px;}
 .section h2{font-family:var(--serif);font-weight:500;font-size:clamp(23px,3.3vw,33px);letter-spacing:-.8px;line-height:1.1;max-width:22ch;margin-bottom:18px;}
 .prose{max-width:64ch;color:var(--ink-2);font-size:clamp(15px,1.6vw,17px);line-height:1.7;}
@@ -174,21 +176,11 @@ table.params tr:last-child td{border-bottom:0;}
 <div class="wrap">
 
 <div class="container">
-  <header class="masthead">
-    <div class="kicker reveal">About</div>
-    <h1 class="headline reveal" style="animation-delay:.06s">The Federal Disaster Record, <em>Made Legible</em></h1>
-    <p class="standfirst reveal" style="animation-delay:.12s">Disaster Data is a free, open window into every federal disaster and emergency declaration since 2000, built so a county commissioner, a reporter, or a resident can explore it without a FEMA login or a GIS background.</p>
-    <div class="facts">
-      <div class="fact"><div class="n">Since FY2000</div><div class="l">every fiscal year on record</div></div>
-      <div class="fact"><div class="n">57</div><div class="l">states &amp; territories</div></div>
-      <div class="fact"><div class="n">25</div><div class="l">hazard types tracked</div></div>
-    </div>
-  </header>
 
   <main>
-    <section class="section" id="about-me">
+    <section class="section first" id="about-me">
       <div class="eyebrow">Who built this</div>
-      <h2>About</h2>
+      <h1>About</h1>
       <div class="prose">
         <p>DisasterData.IO is built and maintained by Joseph Moore, an emergency manager. Joseph believes in trust and transparency. His work has covered the full disaster cycle.</p>
         <p>The site was built because the federal disaster record is public but hard to use. Local officials, emergency managers, reporters and residents should be able to see a community's disaster history, the recovery funding that followed and the requests still waiting, without learning how OpenFEMA works. DisasterData.IO is an independent project, not affiliated with FEMA or with any employer. The site and its <a href="/tools/">tools</a> are built for the real constraints of rural and local government: privacy-first, no ads, nothing tracked for sale.</p>
@@ -204,7 +196,7 @@ table.params tr:last-child td{border-bottom:0;}
       <div class="eyebrow">Tools and resources</div>
       <h2>Tools and Resources</h2>
       <div class="prose"><p>Free tools for the work around the data, and official places to turn for help after a disaster.</p></div>
-      <div class="tcards"><a class="tcard" href="/tools/react/"><span class="tcard-h">REACT</span><span class="tcard-d">Ask a question about FEMA Public Assistance policy in plain language.</span></a><a class="tcard" href="/tools/fieldics/"><span class="tcard-h">FieldICS</span><span class="tcard-d">ICS and HICS forms, activity logs and cost documentation that keep working with no signal.</span></a><a class="tcard" href="/tools/checklist/"><span class="tcard-h">PA Documentation Checklist</span><span class="tcard-d">Track required and submitted documents for each Public Assistance category, with the PA, IA and Hazard Mitigation policy guides to review.</span></a><a class="tcard" href="/tools/checklist/#guides"><span class="tcard-h">FEMA Policy Guides</span><span class="tcard-d">The Public Assistance, Individual Assistance and Hazard Mitigation Assistance policy guides, current and prior versions, with the dates each one covers.</span></a><a class="tcard" href="/leadtime.html"><span class="tcard-h">Lead Time</span><span class="tcard-d">A free browser game about the calls an emergency manager makes as a disaster unfolds.</span></a><a class="tcard" href="/resources.html"><span class="tcard-h">Help After a Disaster</span><span class="tcard-d">Where to apply for assistance, get warnings, find shelter and talk to someone.</span></a></div>
+      <div class="tcards"><a class="tcard" href="/tools/react/"><span class="tcard-h">REACT</span><span class="tcard-d">Ask a question about FEMA Public Assistance policy in plain language.</span></a><a class="tcard" href="/tools/fieldics/"><span class="tcard-h">FieldICS</span><span class="tcard-d">ICS and HICS forms, activity logs and cost documentation that keep working with no signal.</span></a><a class="tcard" href="/tools/checklist/"><span class="tcard-h">PA Documentation Checklist</span><span class="tcard-d">Track required and submitted documents for each Public Assistance category, with the PA, IA and Hazard Mitigation policy guides to review.</span></a><a class="tcard" href="/library/"><span class="tcard-h">FEMA Policy Guide Library</span><span class="tcard-d">The Public Assistance, Individual Assistance and Hazard Mitigation Assistance policy guides, current and prior versions, with the dates each one covers.</span></a><a class="tcard" href="/leadtime.html"><span class="tcard-h">Lead Time</span><span class="tcard-d">A free browser game about the calls an emergency manager makes as a disaster unfolds.</span></a><a class="tcard" href="/resources.html"><span class="tcard-h">Help After a Disaster</span><span class="tcard-d">Where to apply for assistance, get warnings, find shelter and talk to someone.</span></a></div>
       <p class="tmore"><a href="/tools/">All tools</a></p>
     </section>
 

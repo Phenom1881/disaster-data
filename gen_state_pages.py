@@ -1573,6 +1573,10 @@ def render_sitemap(states):
     # daily briefing job writes; robots.txt lists both sitemaps.
     for page in SITEMAP_PAGES:
         parts.append(u("%s/%s" % (SITE, page), overall))
+    # The policy guide PDFs in the Document Library, dated by each guide's
+    # effective date, so search engines can find and index the files themselves.
+    for f, lm in LIBRARY_FILES:
+        parts.append(u("%s/library/%s" % (SITE, f), lm))
     for s in states:
         parts.append(u("%s/states/%s.html" % (SITE, s["slug"]), latest(s) or overall))
     return ('<?xml version="1.0" encoding="UTF-8"?>'
@@ -1581,8 +1585,16 @@ def render_sitemap(states):
 
 SITEMAP_PAGES = ["denials.html", "compare.html", "mitigation.html", "jurisdiction.html",
                  "declaration-logic.html", "weather/",
-                 "resources.html",
+                 "resources.html", "library/",
                  "tools/", "tools/react/", "tools/fieldics/", "tools/checklist/"]
+
+LIBRARY_FILES = [("PAPPG-v5-2025-01-06.pdf", "2025-01-06"),
+                 ("PAPPG-v4-2020-06-01.pdf", "2020-06-01"),
+                 ("IAPPG-v1.1-2025-07.pdf", "2025-07-01"),
+                 ("IAPPG-v1-2019-03-01.pdf", "2019-03-01"),
+                 ("HMA-Guide-v2.1-2025-01-20.pdf", "2025-01-20"),
+                 ("HMA-Guide-v2-2024-07-30.pdf", "2024-07-30"),
+                 ("HMA-Guide-v1.1-2023-03-23.pdf", "2023-03-23")]
 
 
 def render_robots():
