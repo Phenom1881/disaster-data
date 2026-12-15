@@ -29,7 +29,7 @@ No arguments needed. Re-running overwrites cleanly and is idempotent.
 
 import os, re, json, html, datetime
 from urllib.parse import quote
-from dd_classify import classify
+from dd_classify import classify, canonical_locality_data
 
 SITE = "https://disasterdata.io"
 OUT_ROOT = os.environ.get("DD_OUT", ".")           # repo root (output)
@@ -63,7 +63,7 @@ def build_from_live(text):
     denials = _grab_js(text, "DENIALS")
     summary = _grab_js(text, "SUMMARY")
     try:
-        loc = _grab_js(text, "LOCALITY_DATA")
+        loc = canonical_locality_data(_grab_js(text, "LOCALITY_DATA"))
     except Exception:
         loc = {}
     try:
@@ -1574,6 +1574,63 @@ def render_robots():
 
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- homepage data
+TYPE_INDEX = {"DR": 0, "EM": 1, "FM": 2}
+
+
+def write_home_data(lcfy, event_ids):
+    """home-data.js: the small slice of data.js the homepage needs (one row per
+    declaration), so the homepage no longer downloads all of data.js.
+        rows: [date, state, type (0 DR, 1 EM, 2 FM), incident index, number, FY, tribal]
+    Also carries {number: eventId} for the newest declarations, so the
+    "Latest declarations" list can open the storm view."""
+    p = os.path.join(SRC_ROOT, "data.js")
+    try:
+        text = open(p, encoding="utf-8").read()
+        browse = _grab_js(text, "BROWSE")
+        names = _grab_js(text, "STATE_NAMES")
+        asof = _grab_js(text, "DATA_DATE")
+    except Exception as e:
+        print("home-data.js not written (%s)" % e)
+        return
+    incidents = sorted({(b.get("incidentType") or "Other") for b in browse})
+    inc_ix = {t: i for i, t in enumerate(incidents)}
+    rows = []
+    for b in browse:
+        parts = str(b.get("femaDeclarationString") or "").split("-")
+        typ = b.get("declarationType") or (parts[0] if parts else "")
+        if typ not in TYPE_INDEX or len(parts) < 2 or not parts[1].isdigit():
+            continue
+        date = str(b.get("declarationDate") or "")[:10]
+        if len(date) != 10:
+            continue
+        rows.append([date, b.get("state") or "", TYPE_INDEX[typ],
+                     inc_ix[b.get("incidentType") or "Other"], int(parts[1]),
+                     int(b.get("fyDeclared") or fy_of(date)), 1 if b.get("tribal") else 0])
+    rows.sort(key=lambda r: (r[0], r[4]), reverse=True)
+    newest = {str(r[4]): event_ids[str(r[4])] for r in rows[:40]
+              if r[2] != 2 and str(r[4]) in event_ids}
+    body = {
+        "asof": asof, "completedFY": lcfy, "incidents": incidents,
+        "names": names, "slugs": {ab: slugify(n) for ab, n in names.items()},
+        "events": newest, "rows": rows,
+    }
+    with open(os.path.join(OUT_ROOT, "home-data.js"), "w", encoding="utf-8") as fh:
+        fh.write("window.HOME_DATA=" + json.dumps(body, separators=(",", ":"), ensure_ascii=False) + ";\n")
+    print("wrote home-data.js (%d declarations, %d KB)" % (len(rows), os.path.getsize(os.path.join(OUT_ROOT, "home-data.js")) // 1024))
+
+
+def write_lifelines(names):
+    """lifelines.js: each state's road conditions service and PowerOutage.us
+    page, the same links the dashboards use, for pages built in the browser."""
+    out = {}
+    for ab, name in sorted(names.items()):
+        road_name, road_url = D.roads_link(ab)
+        out[ab] = [road_name or "", road_url, D.power_link(ab, name)]
+    with open(os.path.join(OUT_ROOT, "lifelines.js"), "w", encoding="utf-8") as fh:
+        fh.write("window.DD_LIFELINES=" + json.dumps(out, separators=(",", ":")) + ";\n")
+
+
 def main():
     STATES, DECLS, DENS, YOY, KEEP, PA_COUNTY = load_data()
     lcfy = last_complete_fy(YOY)
@@ -1619,6 +1676,8 @@ def main():
     open(os.path.join(OUT_ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         render_sitemap(rows))
     open(os.path.join(OUT_ROOT, "robots.txt"), "w", encoding="utf-8").write(render_robots())
+    write_home_data(lcfy, EVENT_IDS)
+    write_lifelines({s["ab"]: s["name"] for s in rows})
 
     print("generated %d state pages + hub, through FY%d" % (len(rows), lcfy))
     print("national total (complete FY): %d declarations, %d major disasters"

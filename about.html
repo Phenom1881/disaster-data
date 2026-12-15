@@ -13,7 +13,7 @@
 :root{
   color-scheme:light;
   --paper:#f6f1e7;--paper-2:#fcfaf3;--paper-3:#f1ead9;
-  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#938a78;
+  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#6b6357;
   --rule:#e0d8c5;--rule-2:#cfc6b0;
   --accent:#004c53;--accent-2:#0a6b73;--accent-soft:#d7e9ea;
   --h1:#efddb9;--h2:#e6c089;--h3:#d98c4e;--h4:#c85c2e;--h5:#9e3a1e;
@@ -130,6 +130,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
   .mm-section a{font-size:15px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:10px 12px 10px 22px;border-radius:8px;}
   .mm-section a:hover,.mm-section a.on{color:var(--accent);background:var(--accent-soft);}
 }
+p a,div[style*="text-align:right"] a{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -301,7 +302,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
           <div class="def-d">Event footprints for the map overlay: each event with the full list of county FIPS codes it touched. Delivered as a JavaScript global (window.MAP_EVENTS) rather than plain JSON.</div>
         </div>
       </div>
-      <pre class="data-code"><span class="c">// Your live origin. Edit this one line if your domain differs.</span>
+      <pre class="data-code" tabindex="0"><span class="c">// Your live origin. Edit this one line if your domain differs.</span>
 const BASE = <span class="s">'https://disasterdata.io'</span>;
 
 <span class="c">// List Virginia's declarations, no key required</span>
@@ -341,7 +342,7 @@ const manifest = await fetch(BASE + <span class="s">'/data/decl-index/manifest.j
           <div class="def-d">The full join for one state, one row per declaration and reporting area, including the NOAA forecast zone rows that are not resolvable to a county. Use this if you want the zone level detail that state-declarations.json deliberately leaves out.</div>
         </div>
       </div>
-      <pre class="data-code"><span class="c">// Your live origin. Edit this one line if your domain differs.</span>
+      <pre class="data-code" tabindex="0"><span class="c">// Your live origin. Edit this one line if your domain differs.</span>
 const BASE = <span class="s">'https://disasterdata.io'</span>;
 
 <span class="c">// What is covered, and how well, state by state</span>

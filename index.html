@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta name="dd-data-date" content="2026-12-13">
 <title>Disaster Data | FEMA Disaster Declarations</title>
-<meta name="description" content="Explore every US federal disaster and emergency declaration since FY2000, mapped and ranked by state, hazard, and declaration type. Built from FEMA OpenFEMA data.">
+<meta name="description" content="A national overview of US federal disaster and emergency declarations since FY2000: declarations by state, the latest declarations, the Daily Ops Briefing, the Declaration Tracker and HHS emPOWER medical power needs. Built from FEMA OpenFEMA data.">
 <meta property="og:title" content="Disaster Data: FEMA disaster data made navigable, from the national picture to your jurisdiction">
-<meta property="og:description" content="Every US federal disaster and emergency declaration since FY2000, mapped and ranked by state, hazard, and declaration type. Built from FEMA OpenFEMA data.">
+<meta property="og:description" content="Every US federal disaster and emergency declaration since FY2000, mapped by state and locality. Built from FEMA OpenFEMA data.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.disasterdata.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,1389 +22,361 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f6f1e7">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.disasterdata.io/#website","url":"https://www.disasterdata.io/","name":"Disaster Data","alternateName":"DisasterData.IO","description":"Explore every US federal disaster and emergency declaration since FY2000, mapped and ranked by state, hazard, and declaration type. Built from FEMA OpenFEMA data.","publisher":{"@type":"Organization","name":"Disaster Data","url":"https://www.disasterdata.io/"}},{"@context":"https://schema.org","@type":"Dataset","@id":"https://www.disasterdata.io/#dataset","name":"US Federal Disaster and Emergency Declarations, FY2000 to present","description":"Every US federal disaster and emergency declaration since FY2000, one record per unique combination of declaration type (DR, EM, FM), disaster number, and state, with denial records tracked separately. Derived from FEMA OpenFEMA and rebuilt weekly.","url":"https://www.disasterdata.io/","creator":{"@type":"Organization","name":"Disaster Data","url":"https://www.disasterdata.io/"},"isBasedOn":["https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2"],"isAccessibleForFree":true,"temporalCoverage":"1999-10-01/..","spatialCoverage":{"@type":"Place","name":"United States"},"keywords":["FEMA","disaster declarations","emergency management","OpenFEMA","major disaster","fire management assistance","hazard mitigation"]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/geo/states.json" as="fetch" crossorigin>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.disasterdata.io/#website","url":"https://www.disasterdata.io/","name":"Disaster Data","alternateName":"DisasterData.IO","description":"Explore every US federal disaster and emergency declaration since FY2000, mapped and ranked by state, hazard, and declaration type. Built from FEMA OpenFEMA data.","publisher":{"@type":"Organization","name":"Disaster Data","url":"https://www.disasterdata.io/"}},{"@context":"https://schema.org","@type":"Dataset","@id":"https://www.disasterdata.io/#dataset","name":"US Federal Disaster and Emergency Declarations, FY2000 to present","description":"Every US federal disaster and emergency declaration since FY2000, one record per unique combination of declaration type (DR, EM, FM), disaster number, and state, with denial records tracked separately. Derived from FEMA OpenFEMA and rebuilt weekly.","url":"https://www.disasterdata.io/","creator":{"@type":"Organization","name":"Disaster Data","url":"https://www.disasterdata.io/"},"isBasedOn":["https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2"],"isAccessibleForFree":true,"temporalCoverage":"1999-10-01/..","spatialCoverage":{"@type":"Place","name":"United States"},"keywords":["FEMA","disaster declarations","emergency management","OpenFEMA","major disaster","fire management assistance","hazard mitigation","HHS emPOWER"]}]</script>
 <style>
 :root{
-  color-scheme:light;            /* render in the intended light theme even on dark-mode devices */
-  --paper:#f6f1e7;--paper-2:#fcfaf3;--paper-3:#f1ead9;
-  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#6b6357;
-  --rule:#e0d8c5;--rule-2:#cfc6b0;
-  --accent:#004c53;--accent-2:#0a6b73;--accent-soft:#d7e9ea;
-  --h1:#efddb9;--h2:#e6c089;--h3:#d98c4e;--h4:#c85c2e;--h5:#9e3a1e;
-  --ember:#c85c2e;
-  --serif:'Fraunces',Georgia,serif;--sans:'Public Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  color-scheme:light;
+  --paper:#f6f1e7;--card:#fcfaf3;--ink:#1d1813;--ink-2:#3d4a48;--muted:#5f574b;
+  --line:#e0d8c5;--line-2:#ece5d4;--teal:#004c53;--teal-2:#0a6b73;--head:#0e3a3c;
+  --ember:#c85c2e;--ember-text:#9a4119;
+  --serif:'Fraunces',Georgia,serif;--sans:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --gap:22px;--pad:26px;
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
-::selection{background:var(--accent);color:#fff;}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(rgba(120,100,60,.05) 1px,transparent 1px);background-size:4px 4px;}
-.wrap{position:relative;z-index:1;}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(1220px,100% - 2*clamp(16px,4vw,48px));margin:0 auto}
 
-nav{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.86);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,48px);height:60px;}
-.brand{display:flex;align-items:baseline;gap:10px;}
-.brand .mark{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.4px;color:var(--accent);}
-.brand .beta{font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:2px 6px;text-transform:uppercase;transform:translateY(-1px);}
-.navlinks{display:flex;align-items:center;gap:4px;}
-.navlinks a{font-size:13px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:7px 12px;border-radius:6px;transition:.15s;letter-spacing:.2px;}
-.navlinks a:hover{color:var(--ink);background:var(--paper-3);}
-.navlinks a.on{color:var(--accent);background:var(--accent-soft);}
-.navmeta{font-size:11px;color:var(--ink-3);letter-spacing:.5px;font-variant-numeric:tabular-nums;}
-@media(max-width:720px){nav{height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;padding-top:11px;padding-bottom:11px;}.navmeta{display:none;}.navlinks{flex-wrap:wrap;gap:4px;}}
+/* page head */
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;padding:34px 0 22px}
+h1{font:500 clamp(36px,4.2vw,52px)/1.06 var(--serif);letter-spacing:-.04em;color:var(--head)}
+.asof{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 
-.container{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,48px);}
+/* hero cards */
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:270px;padding:30px 32px 30px;border-radius:16px;color:#fffef7;text-decoration:none;background:linear-gradient(105deg,#003638 18%,#005256 100%);transition:box-shadow .2s}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("/assets/home/briefing.svg") right center/auto 100% no-repeat;transition:transform .35s;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#003638 4%,rgba(0,54,56,.8) 44%,rgba(0,54,56,0) 84%);pointer-events:none}
+.hero.rust{background:linear-gradient(105deg,#762913 18%,#a94727 100%)}
+.hero.rust::before{background-image:url("/assets/home/tracker.svg")}
+.hero.rust::after{background:linear-gradient(90deg,#762913 9%,rgba(118,41,19,.86) 49%,rgba(118,41,19,0) 81%)}
+.hero:hover{box-shadow:0 8px 22px rgba(11,39,37,.16)}
+.hero:hover::before{transform:scale(1.03)}
+.cap{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#c5e5da}
+.rust .cap{color:#ffddc3}
+.hero h2{font:500 clamp(30px,2.7vw,38px)/1.12 var(--serif);letter-spacing:-.04em;margin:16px 0 10px;color:#fffef7}
+.hero p{font-size:15px;line-height:1.6;color:#fffefa;max-width:30em;text-shadow:0 1px 4px rgba(0,0,0,.25)}
+.btn{display:inline-flex;align-items:center;gap:12px;margin-top:auto;min-height:44px;padding:10px 18px;border-radius:8px;background:#fffdf5;color:#00494b;font-weight:600;font-size:14.5px}
+.hero p+.btn{margin-top:24px}
+.rust .btn{color:#85341d}
+.btn svg{transition:transform .2s}
+.hero:hover .btn svg{transform:translateX(3px)}
 
-.masthead{padding:clamp(40px,7vw,84px) 0 clamp(28px,4vw,44px);}
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14px;font-weight:600;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:12px 22px;text-decoration:none;transition:.15s;}
-.btn:hover{background:var(--accent-2);border-color:var(--accent-2);}
-.hero-cta{margin-top:clamp(20px,3vw,28px);}
-.kicker{font-size:12px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);margin-bottom:22px;}
-.headline{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6.2vw,68px);line-height:1.02;letter-spacing:-1.5px;max-width:17ch;}
-.headline em{font-style:italic;font-weight:300;}
-.standfirst{font-size:clamp(16px,2vw,19px);color:var(--ink-2);max-width:56ch;margin-top:24px;line-height:1.55;}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:clamp(32px,4vw,46px);}
-.stat{background:var(--paper-2);padding:20px 22px;}
-.stat .num{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,38px);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;}
-.stat .lab{font-size:12px;color:var(--ink-2);margin-top:9px;letter-spacing:.3px;}
-.stat .num small{font-size:.5em;font-weight:600;color:var(--ink-3);letter-spacing:0;margin-left:2px;}
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr);}}
+/* cards */
+.grid{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(0,1fr);gap:var(--gap);margin-top:var(--gap)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--pad);min-width:0;box-shadow:0 2px 4px rgba(22,47,39,.03)}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.card h2,.local h2{font:500 27px/1.15 var(--serif);letter-spacing:-.035em;color:var(--head)}
+.sub{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.5}
+.link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:14.5px;color:var(--teal);text-decoration:none}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
 
-.deck-shell{position:sticky;top:60px;z-index:40;background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
-.deck{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(18px,3vw,36px);padding:16px 0;}
-.fgroup{display:flex;flex-direction:column;gap:9px;}
-.flabel{font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-3);}
-.flabel .v{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700;}
-.range{position:relative;width:clamp(180px,22vw,240px);height:24px;display:flex;align-items:center;}
-.range .track{position:absolute;left:0;right:0;height:4px;background:var(--rule-2);border-radius:4px;}
-.range .fill{position:absolute;height:4px;background:var(--accent);border-radius:4px;}
-.range input{position:absolute;left:0;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:24px;}
-.range input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:17px;height:17px;border-radius:50%;background:var(--paper-2);border:2px solid var(--accent);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .12s;}
-.range input::-webkit-slider-thumb:active{transform:scale(1.12);}
-.range input::-moz-range-thumb{pointer-events:auto;width:17px;height:17px;border-radius:50%;background:var(--paper-2);border:2px solid var(--accent);cursor:pointer;}
-.pills{display:flex;flex-wrap:wrap;gap:6px;}
-.pill{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--rule-2);border-radius:20px;padding:5px 12px;cursor:pointer;transition:.13s;white-space:nowrap;}
-.pill:hover{border-color:var(--accent);color:var(--ink);}
-.pill.on{background:var(--accent);border-color:var(--accent);color:#fff;}
-.seg{display:inline-flex;align-self:flex-start;border:1px solid var(--rule-2);border-radius:7px;overflow:hidden;background:var(--paper-2);}
-.seg button{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.4px;color:var(--ink-3);background:none;border:none;border-right:1px solid var(--rule-2);padding:6px 13px;cursor:pointer;transition:.12s;}
-.seg button:last-child{border-right:none;}
-.seg button.on{background:var(--accent);color:#fff;}
-.seg button:hover:not(.on){background:var(--paper-3);}
-.reset{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--ink-2);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:5px;padding:6px 4px;transition:.12s;}
-.reset:hover{color:var(--accent);}
-.reset svg{width:13px;height:13px;}
+/* map card */
+.mapcard{display:flex;flex-direction:column}
+.tabs{display:inline-flex;align-self:flex-start;gap:4px;padding:4px;margin-bottom:18px;background:#ece6d8;border-radius:10px}
+.tabs button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 16px;border:0;border-radius:8px;background:transparent;font:600 14.5px var(--sans);color:#2f3f3e;cursor:pointer}
+.tabs button:hover{background:rgba(255,255,255,.55)}
+.tabs button[aria-selected="true"]{background:var(--teal);color:#fff}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.ctrls[hidden]{display:none}
+#emp-ctrls{width:100%}
+#emp-ctrls .sel{flex:1 1 150px;min-width:0}
+#emp-ctrls .sel select{width:100%}
+#decl-ctrls .sel select{max-width:220px}
+.sel{position:relative;display:inline-flex}
+.sel select{-webkit-appearance:none;appearance:none;min-height:42px;max-width:100%;padding:8px 34px 8px 12px;border:1px solid #d3cab5;border-radius:8px;background:#fff;font:500 14px var(--sans);color:var(--ink);cursor:pointer}
+.sel select:hover{border-color:#8aa7a2}
+.sel select:disabled{color:#6b6357;background:#f4f0e6;cursor:default}
+.sel svg{position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
+.mapbox{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:240px;margin:14px 0 10px}
+.mapbox svg{display:block;width:100%;height:auto;max-height:430px}
+.mapmsg{max-width:30em;text-align:center;color:var(--muted);font-size:14.5px;padding:40px 10px}
+.st{stroke:var(--card);stroke-width:1.5;stroke-linejoin:round;cursor:pointer}
+.st:hover{stroke:#1d1813;stroke-width:2}
+.co{stroke:var(--card);stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}
+.co:hover{stroke:#1d1813;stroke-width:1.6px}
+.co.on{stroke:var(--ember);stroke-width:3.5px}
+.lbl{font:600 13.5px var(--sans);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lead{stroke:#6b6357;stroke-width:.9}
+.legendrow{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;border-top:1px solid var(--line-2);padding-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;font-size:12.5px;color:#3f3a33}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:16px;height:13px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(29,24,19,.12)}
+.srcline{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line-2);margin-top:8px;padding-top:4px}
+.srcline[hidden]{display:none}
+#tip{position:fixed;z-index:1300;display:none;max-width:280px;padding:7px 11px;border-radius:7px;background:#1d1813;color:#fff;font-size:13px;line-height:1.4;pointer-events:none}
+details.astable{margin-top:2px}
+details.astable summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14px;color:var(--teal);cursor:pointer}
+.tscroll{max-height:340px;overflow:auto;border:1px solid var(--line-2);border-radius:10px;background:#fff}
+.tscroll table{width:100%;border-collapse:collapse;font-size:14px}
+.tscroll th,.tscroll td{padding:8px 12px;border-bottom:1px solid var(--line-2);text-align:left}
+.tscroll thead th{position:sticky;top:0;background:#f4efe3;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#4a4339}
+.tscroll tbody th{font-weight:500}
+.tscroll .n{text-align:right;font-variant-numeric:tabular-nums}
 
-section{padding:clamp(46px,6vw,80px) 0;border-top:1px solid var(--rule);}
-.follow{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));padding:clamp(28px,4vw,44px) 0 0;}
-.follow-card{display:flex;flex-direction:column;gap:6px;padding:20px 22px;background:var(--paper-2);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:12px;color:var(--ink);text-decoration:none;min-height:44px;transition:transform .12s,box-shadow .12s;}
-.follow-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(29,24,19,.08);}
-.follow-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
-.follow-card.alt{border-left-color:#9a4119;}
-.follow-kick{font:700 .7rem/1.2 'Public Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#5f574b;}
-.follow-title{font-family:Fraunces,Georgia,serif;font-size:1.45rem;font-weight:600;line-height:1.2;}
-.follow-desc{font:400 .92rem/1.5 'Public Sans',sans-serif;color:#4a4339;margin:0;}
-.follow-live{font:600 .88rem/1.4 'Public Sans',sans-serif;color:var(--accent);margin-top:4px;}
-.follow-card.alt .follow-live{color:#9a4119;}
-@media (prefers-reduced-motion:reduce){.follow-card,.follow-card:hover{transition:none;transform:none;}}
-.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,38px);}
-.shead h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.8px;line-height:1.05;}
-.shead p{font-size:14px;color:var(--ink-2);max-width:52ch;margin-top:8px;}
-.sortseg,.toggseg{display:inline-flex;border:1px solid var(--rule-2);border-radius:8px;overflow:hidden;background:var(--paper-2);}
-.sortseg button,.toggseg button{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink-2);background:none;border:none;border-right:1px solid var(--rule-2);padding:9px 16px;cursor:pointer;transition:.12s;white-space:nowrap;}
-.sortseg button:last-child,.toggseg button:last-child{border-right:none;}
-.sortseg button.on,.toggseg button.on{background:var(--ink);color:var(--paper);}
-.sortseg button:hover:not(.on),.toggseg button:hover:not(.on){background:var(--paper-3);}
+/* side card: latest declarations and the emPOWER panel */
+.side{display:flex;flex-direction:column}
+.side>div[hidden]{display:none}
+.lt-list{list-style:none;margin-top:6px}
+.lt{display:flex;align-items:center;gap:14px;min-height:74px;padding:12px 0;border-bottom:1px solid var(--line-2);text-decoration:none;color:var(--ink)}
+.lt-list li:last-child .lt{border-bottom:0}
+.lt-ic{position:relative;flex:none;width:42px;height:42px;border-radius:11px}
+.lt-ic::after{content:"";position:absolute;inset:10px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.ic-rain{color:#316793;background:#e7f0fb;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 15a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.2 8.1 4 4 0 0 0 6 16'/%3E%3Cpath d='M9 19l1-2M13 21l1-2M16 18l1-2'/%3E%3C/svg%3E")}
+.ic-flood{color:#006f75;background:#dbf1ef;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0'/%3E%3C/svg%3E")}
+.ic-storm{color:#8a5605;background:#fff1cf;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 16a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.2 9.1 4 4 0 0 0 6 17'/%3E%3Cpath d='M13 11l-3 5h4l-3 5'/%3E%3C/svg%3E")}
+.ic-hurricane{color:#70549b;background:#f0eafa;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Cpath d='M15 4.5C9.5 3 4.5 6.5 5 12.5M9 19.5c5.5 1.5 10.5-2 10-8'/%3E%3C/svg%3E")}
+.ic-fire{color:#b34b28;background:#fce9df;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c1 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.2 1-3.8 2.2-4.8.2 1.9 1.1 2.9 1.9 3.3-.6-3.3.4-6.4.9-9z'/%3E%3C/svg%3E")}
+.ic-winter{color:#3f6b85;background:#e6f0f5;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2'/%3E%3C/svg%3E")}
+.ic-quake{color:#7a5a2e;background:#f3ebdd;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12h4l2.5-6 3 12 3-9 2 3H22'/%3E%3C/svg%3E")}
+.ic-other{color:#256954;background:#e1f1e8;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l10 18H2z'/%3E%3Cpath d='M12 10v4M12 17.5v.01'/%3E%3C/svg%3E")}
+.lt-b{flex:1;min-width:0}
+.lt-b b{display:block;font-size:16px;font-weight:600}
+.lt-b small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.lt time{font-size:13px;color:var(--muted);white-space:nowrap}
+.lt-go{flex:none;width:16px;height:16px;background:#6f857f;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s}
+.lt:hover b{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.lt:hover .lt-go{transform:translateX(3px)}
+.cap2{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+.sideh{margin-top:10px}
+.big{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:10px}
+.big b{font:500 44px/1.05 var(--serif);letter-spacing:-.04em;color:var(--head)}
+.chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;background:#e3efe9;color:#14524d;font-size:13.5px;font-weight:600}
+.side h3{margin-top:22px;font:500 21px/1.2 var(--serif);letter-spacing:-.03em;color:var(--head)}
+.rank{list-style:none;margin-top:6px}
+.rank button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 2px;border:0;border-bottom:1px solid var(--line-2);background:none;font:400 15px var(--sans);color:var(--ink);text-align:left;cursor:pointer}
+.rank li:last-child button{border-bottom:0}
+.rank button b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.rank button svg{color:#6f857f}
+.rank button:hover span{color:var(--teal);text-decoration:underline}
+.care{margin-top:6px}
+.care div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:15px}
+.care dd{font-weight:600;font-variant-numeric:tabular-nums}
+.note{margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.pbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:18px;padding:10px 18px;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
+.pbtn:hover{background:#00393f}
+.xlinks{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
+.xl{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:14px;color:var(--teal);text-decoration:none}
+.xl:hover{text-decoration:underline;text-underline-offset:3px}
 
-.chartcard{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;padding:clamp(18px,3vw,30px);}
-#timeline{width:100%;height:auto;display:block;}
-.hit{cursor:pointer;}
-.tl-cap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:12.5px;color:var(--ink-2);}
-.tl-cap b{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums;}
-.tip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-130%);background:var(--ink);color:var(--paper);font-size:12px;font-weight:500;padding:7px 11px;border-radius:7px;white-space:nowrap;transition:opacity .12s;z-index:5;line-height:1.3;}
-.tip b{font-family:var(--serif);font-weight:600;font-size:14px;}
-.tip::after{content:'';position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid var(--ink);}
+/* find your community */
+.local{display:flex;align-items:center;flex-wrap:wrap;gap:16px 20px;margin-top:var(--gap);padding:22px 26px;background:#e6f0eb;border:1px solid #cfe0d8;border-radius:14px}
+.localicon{flex:none;display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:var(--teal);color:#fff}
+.localtext{flex:1 1 280px;min-width:0}
+.local p{margin-top:4px;font-size:14.5px;color:#34413f}
+.localsearch{position:relative;flex:0 1 360px;min-width:min(100%,260px)}
+.localfield{display:flex;align-items:center;gap:10px;height:50px;padding:0 6px 0 14px;border:1px solid #c3d3cc;border-radius:10px;background:#fff;color:var(--muted)}
+.localfield:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px rgba(0,76,83,.25)}
+.localfield input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:400 16px var(--sans);color:var(--ink)}
+.localfield input::placeholder{color:#6b6357;opacity:1}
+.localfield input::-webkit-search-cancel-button{-webkit-appearance:none}
+.localfield button{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:8px;background:none;color:var(--teal);cursor:pointer}
+.localfield button:hover{background:#e6f0eb}
+.local .alls{flex-basis:100%;margin-top:-6px;font-size:13.5px;color:#34413f}
 
-.tier{margin-bottom:30px;}
-.tier-h{display:flex;align-items:baseline;gap:12px;padding:0 0 12px;border-bottom:2px solid var(--ink);margin-bottom:6px;}
-.tier-h .t{font-family:var(--serif);font-weight:500;font-size:19px;letter-spacing:-.3px;}
-.tier-h .c{font-size:12px;color:var(--ink-3);letter-spacing:.4px;font-variant-numeric:tabular-nums;}
-.row{display:grid;grid-template-columns:34px 1.6fr 2.4fr auto;align-items:center;gap:16px;padding:11px 10px;border-bottom:1px solid var(--rule);cursor:pointer;transition:background .12s,transform .12s;border-radius:6px;}
-.row:hover{background:var(--paper-2);transform:translateX(3px);}
-.rank{font-family:var(--serif);font-weight:500;font-size:17px;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:right;}
-.sname{display:flex;flex-direction:column;gap:1px;min-width:0;}
-.sname .n{font-weight:600;font-size:15px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sname .meta{font-size:11.5px;color:var(--ink-3);}
-.bar-wrap{display:flex;align-items:center;gap:12px;}
-.bar-track{flex:1;height:13px;background:var(--paper-3);border-radius:3px;overflow:hidden;min-width:40px;}
-.bar{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.22,1,.36,1);}
-.barnum{font-family:var(--serif);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;min-width:38px;text-align:right;}
-.right{display:flex;align-items:center;gap:14px;}
-.deny{display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:54px;}
-.deny .d{font-weight:600;font-size:13.5px;font-variant-numeric:tabular-nums;}
-.deny .dl{font-size:9.5px;color:var(--ink-3);letter-spacing:.6px;text-transform:uppercase;}
-.chev{color:var(--rule-2);transition:.13s;}
-.row:hover .chev{color:var(--accent);transform:translateX(2px);}
-@media(max-width:720px){.row{grid-template-columns:26px 1fr;gap:8px 10px;}.bar-wrap{grid-column:1/-1;}.right{grid-column:1/-1;justify-content:space-between;}}
+/* over time and hazards */
+.chart{margin:22px 0 4px}
+.chart svg{display:block;width:100%;height:auto}
+.bar{fill:#2f8a83}
+.bar:hover{fill:var(--ember)}
+.base{stroke:#cfc6b0;stroke-width:1}
+.tick{font:500 12px var(--sans);fill:#5f574b;text-anchor:middle}
+.haz{list-style:none;margin-top:18px}
+.haz li{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14.5px}
+.haz .hn{flex:0 0 128px}
+.haz .hb{flex:1;height:10px;border-radius:8px;background:#e9ece4}
+.haz .hb i{display:block;height:100%;border-radius:8px;background:var(--teal)}
+.haz b{flex:0 0 56px;text-align:right;font-variant-numeric:tabular-nums}
+.footnote{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin:18px 0 0;font-size:13.5px;color:var(--muted)}
+.footnote .link{font-size:13.5px}
 
-.haz{display:flex;flex-direction:column;gap:11px;}
-.hrow{display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:14px;}
-.hrow .hn{font-size:13.5px;font-weight:500;text-align:right;}
-.hrow .ht{height:22px;background:var(--paper-3);border-radius:4px;overflow:hidden;}
-.hrow .hb{height:100%;border-radius:4px;background:var(--accent);transition:width .6s cubic-bezier(.22,1,.36,1);}
-.hrow.fire .hb{background:var(--ember);}
-.hrow .hv{font-family:var(--serif);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;}
-.hnote{margin-top:22px;font-size:13.5px;color:var(--ink-2);max-width:64ch;line-height:1.6;border-left:3px solid var(--ember);padding-left:14px;border-radius:0;}
-.hazmore{margin-top:16px;background:none;border:none;color:var(--accent);font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;padding:3px 0;border-bottom:1px solid transparent;transition:border-color .15s;}
-.hazmore:hover{border-bottom-color:var(--accent);}
-@media(max-width:720px){.hrow{grid-template-columns:96px 1fr 44px;gap:10px;}.hrow .hn{font-size:12px;}}
+/* footer */
+.sitefoot{margin-top:44px;padding:26px 0;background:var(--card);border-top:1px solid var(--line)}
+.sitefoot .row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
+.fbrand{display:inline-flex;align-items:center;gap:9px;font:600 21px var(--serif);letter-spacing:-.5px;color:var(--teal);text-decoration:none}
+.flogo{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:var(--teal)}
+.flinks{display:flex;flex-wrap:wrap;gap:0 22px}
+.flinks a{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-weight:600;font-size:14.5px;color:var(--teal);text-decoration:none}
+.flinks a:hover{text-decoration:underline}
+.fsmall{margin-top:6px;font-size:13px;color:var(--muted)}
 
-.types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,28px);}
-.tcard{background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;padding:22px 24px;}
-.tcode{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-.5px;line-height:1;}
-.tname{font-family:var(--serif);font-weight:500;font-size:18px;margin-top:3px;letter-spacing:-.2px;}
-.tstat{font-size:11px;font-weight:600;letter-spacing:.4px;color:var(--ink-3);margin-top:9px;font-variant-numeric:tabular-nums;text-transform:uppercase;}
-.tdesc{font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-top:12px;}
-@media(max-width:720px){.types-grid{grid-template-columns:1fr;}}
-.whatlink{font-size:10px;font-weight:600;letter-spacing:.3px;color:var(--accent);text-decoration:none;text-transform:none;border-bottom:1px solid transparent;margin-left:5px;}
-.whatlink:hover{border-bottom-color:var(--accent);}
-.modal-back{position:fixed;inset:0;z-index:100;background:rgba(29,24,19,.42);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:20px;}
-.modal-back[hidden]{display:none;}
-.modal{background:var(--paper);border:1px solid var(--rule-2);border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow-y:auto;padding:clamp(24px,4vw,36px);position:relative;box-shadow:0 24px 60px rgba(29,24,19,.22);}
-.m-close{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--ink-3);cursor:pointer;padding:6px;border-radius:6px;transition:.12s;}
-.m-close:hover{color:var(--ink);background:var(--paper-3);}
-.m-rank{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);}
-.m-name{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.6px;margin-top:6px;line-height:1;}
-.m-sub{font-size:13px;color:var(--ink-3);margin-top:8px;}
-.m-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:22px;}
-.m-stat{background:var(--paper-2);padding:14px 10px;text-align:center;}
-.m-stat .mn{font-family:var(--serif);font-weight:600;font-size:22px;font-variant-numeric:tabular-nums;line-height:1;}
-.m-stat .ml{font-size:10px;color:var(--ink-3);margin-top:6px;letter-spacing:.3px;}
-.m-sec{margin-top:24px;}
-.m-h{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px;}
-.mbars{display:flex;flex-direction:column;gap:9px;}
-.mbar{display:grid;grid-template-columns:118px 1fr 34px;align-items:center;gap:12px;}
-.mbar .mbl{font-size:13px;font-weight:500;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.mbar .mbl span{color:var(--ink-3);font-weight:400;font-size:11px;}
-.mbar .mbt{height:14px;background:var(--paper-3);border-radius:3px;overflow:hidden;}
-.mbar .mbf{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.22,1,.36,1);}
-.mbar .mbv{font-family:var(--serif);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;}
-.m-note{font-size:13.5px;color:var(--ink-2);line-height:1.55;margin-top:22px;border-left:3px solid var(--ember);padding-left:13px;}
-@media(max-width:560px){.m-stats{grid-template-columns:repeat(2,1fr);}.mbar{grid-template-columns:84px 1fr 30px;}}
-.m-recs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
-.recseg{display:inline-flex;border:1px solid var(--rule-2);border-radius:7px;overflow:hidden;background:var(--paper-2);}
-.recseg button{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--ink-2);background:none;border:none;border-right:1px solid var(--rule-2);padding:6px 11px;cursor:pointer;transition:.12s;}
-.recseg button:last-child{border-right:none;}
-.recseg button.on{background:var(--ink);color:var(--paper);}
-.recseg button b{font-weight:700;opacity:.7;margin-left:3px;font-variant-numeric:tabular-nums;}
-.m-reclist{max-height:300px;overflow-y:auto;border:1px solid var(--rule);border-radius:8px;background:var(--paper-2);}
-.rec{padding:10px 14px;border-bottom:1px solid var(--rule);}
-.rec:last-child{border-bottom:none;}
-.rec-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
-.rec-id{font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:-.2px;}
-.rec-date{font-size:11px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;}
-.rec-deny{display:inline-block;font-family:var(--sans);font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#9e3a1e;border:1px solid #d98c4e;border-radius:3px;padding:1px 5px;margin-left:6px;}
-.rec-sub{font-size:11.5px;color:var(--ink-2);margin-top:3px;}
-.rec-title{color:var(--ink-3);text-transform:capitalize;}
-.rec-idwrap{display:inline-flex;align-items:baseline;min-width:0;flex-wrap:wrap;}
-.rec-tribal{display:inline-block;font-family:var(--sans);font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#7a4a1e;background:#f0e2c8;border-radius:3px;padding:1px 6px;margin-left:8px;white-space:nowrap;}
-.rec-area{color:#7a4a1e;font-weight:600;}
-.tribal-note{margin-top:24px;padding:16px 18px;background:var(--paper-3);border-left:3px solid #c89a5e;border-radius:0 6px 6px 0;font-family:var(--sans);font-size:13.5px;line-height:1.62;color:var(--ink-2);}
-.tribal-note strong{color:var(--ink);font-weight:600;}
-#tribal-fgroup[hidden]{display:none;}
-.rec-empty{padding:18px;text-align:center;color:var(--ink-3);font-size:13px;}
-.m-map{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--rule-2);border-radius:7px;padding:7px 13px;transition:.12s;}
-.m-map:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
-.m-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
-.m-links .m-map{margin-top:0;}
-footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--ink-3);line-height:1.7;}
-.foot a{color:var(--accent);text-decoration:none;}
-.foot a:hover{text-decoration:underline;}
-.foot .disc{max-width:62ch;}
-
-@media(prefers-reduced-motion:no-preference){
-  .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.22,1,.36,1) forwards;}
-  @keyframes rise{to{opacity:1;transform:none;}}
+@media (max-width:1040px){
+  .grid{grid-template-columns:minmax(0,1fr)}
 }
-/* ===== Latest declarations (homepage teaser) ===== */
-#latest{padding-top:clamp(30px,4vw,48px);}
-.ll-all{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap;align-self:flex-end;}
-.ll-all:hover{text-decoration:underline;}
-.ll-updated{font-size:12px;color:var(--ink-3);letter-spacing:.3px;margin:0 0 14px;font-variant-numeric:tabular-nums;}
-.ll-placeholder{color:var(--ink-3);font-size:14px;}
-.ll-grid{display:flex;flex-direction:column;gap:10px;}
-.ll-card{display:flex;align-items:center;gap:14px;background:var(--paper-2);border:1px solid var(--rule);border-radius:11px;padding:13px 16px;transition:border-color .13s;}
-.ll-card:hover{border-color:var(--rule-2);}
-.ll-badge{flex:none;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.6px;color:#fff;padding:3px 8px;border-radius:5px;line-height:1.4;}
-.ll-badge.DR{background:var(--accent);}
-.ll-badge.EM{background:#9c6a00;}
-.ll-badge.FM{background:var(--ember);}
-.ll-body{flex:1;min-width:0;}
-.ll-title{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--ink);line-height:1.25;}
-.ll-title a{color:var(--accent);text-decoration:none;}
-.ll-title a:hover{text-decoration:underline;}
-.ll-meta{font-size:12.5px;color:var(--ink-2);margin-top:3px;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;}
-.ll-meta a{color:var(--accent);text-decoration:none;font-weight:600;}
-.ll-meta a:hover{text-decoration:underline;}
-.ll-num{font-variant-numeric:tabular-nums;}
-.ll-date{flex:none;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
-@media(max-width:560px){
-  .ll-card{flex-wrap:wrap;gap:6px 12px;}
-  .ll-date{order:3;width:100%;text-align:left;}
-  .ll-body{flex-basis:100%;order:2;}
+@media (max-width:760px){
+  :root{--gap:16px;--pad:20px}
+  .heroes{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:0;padding:24px 22px}
+  .hero::before{background-size:72% auto;background-position:right -24px bottom -6px;opacity:.7}
+  .hero p{font-size:14.5px}
+  .pagehead{padding:24px 0 16px}
+  .card h2,.local h2{font-size:24px}
+  .tabs{align-self:stretch}
+  .tabs button{flex:1;justify-content:center;padding:8px 10px}
+  .ctrls{width:100%}
+  .ctrls .sel{flex:1 1 140px}
+  .ctrls .sel select{width:100%}
+  .local{padding:20px}
+  .localsearch{flex-basis:100%}
+  .haz .hn{flex-basis:104px}
+  .lbl{font-size:25px}
+  .lbl.sm,.lead{display:none}
+  .tick{font-size:19px}
 }
-.tribal-note summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
-.statelinks{font-size:13.5px;line-height:2.15;color:var(--ink-3);margin:0;}
-.statelinks a{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap;}
-.statelinks a:hover{text-decoration:underline;}
-.statelinks .sep{color:var(--rule-2);margin:0 .5em;}
-/* linked state focus */
-.row.rowfocused{background:#fbeee2;box-shadow:inset 3px 0 0 var(--ember);}
-#focus-chip:hover{background:#9e3a1e !important;border-color:#9e3a1e !important;}
-/* state compare */
-.cmpbtn{font-family:var(--sans);font-size:12.5px;font-weight:600;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:9px 15px;cursor:pointer;transition:.12s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;}
-.cmpbtn:hover{background:var(--accent-2);border-color:var(--accent-2);}
-.boardctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
-.cmp-pick{display:flex;align-items:center;gap:12px;margin:22px 0 6px;flex-wrap:wrap;}
-.cmp-pick select{font:600 14px 'Public Sans',sans-serif;color:var(--ink);background:var(--paper-2);border:1px solid var(--rule-2);border-radius:8px;padding:9px 12px;cursor:pointer;flex:1;min-width:150px;}
-.cmp-pick .vs{font-family:var(--serif);font-style:italic;color:var(--ink-3);font-size:15px;}
-.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
-.cmp-col{background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;padding:18px;}
-.cmp-col h4{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.3px;margin-bottom:2px;}
-.cmp-col .ab{font-size:11.5px;color:var(--ink-3);margin-bottom:12px;}
-.cmp-m{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--ink-2);}
-.cmp-m b{font-family:var(--serif);font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;}
-.cmp-m.win b{color:var(--ember);}
-.cmp-spark{margin-top:14px;}
-.cmp-h{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--ink-3);margin:14px 0 8px;}
-@media(max-width:560px){.cmp-grid{grid-template-columns:1fr;}}
-
-.foot a{text-decoration:underline;display:inline-block;min-height:24px;line-height:24px}
+@media (max-width:420px){
+  .tabs button{font-size:14px;padding:8px 6px;gap:6px}
+  .tabs button svg{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <script src="/nav.js"></script>
 
-<div class="wrap">
+<main id="main" class="wrap">
+  <div class="pagehead">
+    <h1>National overview</h1>
+    <p class="asof"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Declaration data as of <time id="asof" datetime="2026-12-13">Dec 13, 2026</time></p>
+  </div>
 
-<div class="container">
-  <header class="masthead">
-    <div class="kicker reveal">Federal disaster declarations since FY2000</div>
-    <h1 class="headline reveal" style="animation-delay:.06s">Where disaster strikes, <em>and how often.</em></h1>
-    <p class="standfirst reveal" style="animation-delay:.12s">Every federally declared disaster and emergency since FY2000: major disasters, emergencies, and fire-management programs. Start with your own community for a declaration history you can drop straight into a plan or report, then explore the national picture.</p>
+  <div class="heroes">
+    <a class="hero" href="/ops-briefings/">
+      <span class="cap"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>FEMA National Watch Center</span>
+      <h2>Daily Ops Briefing</h2>
+      <p><span id="brief-date">FEMA's daily briefing, archived every morning.</span><br>Hazards, incidents and response updates.</p>
+      <span class="btn">Read briefing <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="hero rust" href="/declaration-tracker.html">
+      <span class="cap"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 18h14M6 10v8M10 10v8M14 10v8M18 10v8M3 9l9-6 9 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>Federal requests</span>
+      <h2>Declaration Tracker</h2>
+      <p id="track-line">Federal declaration requests, from submission to decision.</p>
+      <span class="btn">Open tracker <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
 
-    <!-- Locality search: the primary action on the page -->
-    <section id="loc-search" class="reveal" style="animation-delay:.16s;max-width:980px;margin:1.2rem 0 0;padding:0">
-    <!-- Your locality (personalized, populated from localStorage or ?loc= by the script below) -->
-    <div id="your-locality" hidden style="background:#004c53;color:#fff;border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:0 4px 14px rgba(0,76,83,.18)">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem">
-        <div style="font-size:.68rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;opacity:.82" id="yl-kicker">Your saved locality</div>
-        <button id="yl-clear" type="button" aria-label="Clear your saved locality" style="background:rgba(255,255,255,.14);border:none;color:#fff;font:600 .72rem 'Public Sans',sans-serif;border-radius:6px;padding:.3rem .6rem;cursor:pointer">Clear</button>
+  <div class="grid">
+    <section class="card mapcard" aria-labelledby="map-h">
+      <div class="tabs" id="map-tabs" role="tablist" aria-label="Map data">
+        <button type="button" role="tab" id="tab-decl" aria-selected="true" aria-controls="panel-map"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4zM9 4v13M15 6.5v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Declarations</button>
+        <button type="button" role="tab" id="tab-emp" aria-selected="false" aria-controls="panel-map" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11h2l1-2 2 4 1-2h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>HHS emPOWER</button>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-top:.5rem">
-        <div style="min-width:0">
-          <a id="yl-name" href="#" style="font-family:'Fraunces',Georgia,serif;font-size:clamp(1.3rem,2.6vw,1.6rem);font-weight:600;color:#fff;text-decoration:none;line-height:1.1;display:inline-block"></a>
-          <div id="yl-sub" style="font-size:.9rem;opacity:.85;margin-top:.2rem"></div>
+      <div id="panel-map" role="tabpanel" aria-labelledby="tab-decl" class="mapcard" style="flex:1">
+        <div class="cardhead">
+          <h2 id="map-h">Declarations by state</h2>
+          <div class="ctrls" id="decl-ctrls">
+            <label class="sel"><span class="sr">Time period</span><select id="decl-period"><option value="ytd">This year to date</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
+            <label class="sel"><span class="sr">Declaration type</span><select id="decl-type"><option value="DR">Major disasters</option><option value="EM">Emergencies</option><option value="FM">Fire management</option><option value="ALL">All types</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
+          </div>
+          <div class="ctrls" id="emp-ctrls" hidden>
+            <label class="sel"><span class="sr">State</span><select id="emp-st"><option value="">United States</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
+            <label class="sel"><span class="sr">County</span><select id="emp-co" disabled><option value="">Choose a state first</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
+            <label class="sel"><span class="sr">Measure</span><select id="emp-metric"><option value="count">People</option><option value="rate">Share of Medicare beneficiaries</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
+          </div>
         </div>
-        <div style="text-align:right;flex:none">
-          <div id="yl-count" style="font-family:'Fraunces',Georgia,serif;font-size:clamp(1.6rem,3.4vw,2.1rem);font-weight:600;line-height:1;font-variant-numeric:tabular-nums"></div>
-          <div style="font-size:.66rem;letter-spacing:.5px;opacity:.8;text-transform:uppercase;margin-top:.15rem">FEMA declarations</div>
+        <p class="sub" id="map-sub" aria-live="polite">Major disasters declared this year, by state.</p>
+        <div class="mapbox" id="mapbox"><p class="mapmsg">The map loads with the page. The same numbers are in the table below it.</p></div>
+        <div class="legendrow">
+          <ul class="legend" id="legend" aria-label="Map key"></ul>
+          <a class="link" id="map-more" href="/map.html">Explore map <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
+        <p class="srcline" id="emp-src" hidden><a class="link" href="https://empowerprogram.hhs.gov/empowermap.html" rel="noopener">HHS emPOWER <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span id="emp-src-date"></span></p>
+        <details class="astable"><summary>Show the map as a table</summary><div id="map-table"></div></details>
       </div>
-      <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:.9rem">
-        <a id="yl-link" href="#" style="display:inline-flex;align-items:center;gap:.35rem;background:#fff;color:#004c53;font:600 .82rem 'Public Sans',sans-serif;text-decoration:none;border-radius:8px;padding:.45rem .85rem">View full history <span aria-hidden="true">&rarr;</span></a>
-        <button id="yl-share" type="button" style="display:inline-flex;align-items:center;gap:.35rem;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;font:600 .82rem 'Public Sans',sans-serif;border-radius:8px;padding:.45rem .85rem;cursor:pointer">Copy share link</button>
-      </div>
-    </div>
-    <div style="background:#fffdf7;border:1px solid #e4dccb;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(40,30,10,.04)">
-    <h2 style="font-family:'Fraunces',Georgia,serif;color:#004c53;font-size:1.3rem;margin:0 0 .25rem">Find your community</h2>
-    <p style="margin:0 0 .8rem;color:#6b6357;font-size:.9rem;line-height:1.5">Search 3,600+ counties, parishes, boroughs, and tribal nations. Each has its full FEMA declaration history, ready to cite or export for a hazard mitigation plan or grant application.</p>
-    <div id="lsBox" style="position:relative;max-width:520px">
-    <svg style="position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#938a78;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input type="text" id="lsQ" placeholder="Search counties, parishes, boroughs, tribes..." autocomplete="off" aria-label="Search localities" style="width:100%;font:400 1rem 'Public Sans',sans-serif;padding:.7rem 1rem .7rem 2.6rem;border:1px solid #e4dccb;border-radius:10px;background:#f6f1e7;color:#2b2b2b;outline:none;box-sizing:border-box">
-    <div id="lsR" style="display:none;position:absolute;top:100%;left:0;right:0;margin-top:4px;background:#fffdf7;border:1px solid #e4dccb;border-radius:10px;box-shadow:0 8px 24px rgba(40,30,10,.12);max-height:340px;overflow-y:auto;z-index:100"></div>
-    </div>
-    <form id="statepick" class="statepick" action="/states/" method="get" style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem"><label for="stSel" style="font:600 .9rem 'Public Sans',sans-serif;color:#4a4339">Or open a state</label><select id="stSel" style="min-height:44px;font:400 1rem 'Public Sans',sans-serif;padding:0 .8rem;border:1px solid #e4dccb;border-radius:10px;background:#f6f1e7;color:#2b2b2b"><option value="/states/">All states and territories</option><option value="/states/alabama.html">Alabama</option><option value="/states/alaska.html">Alaska</option><option value="/states/american-samoa.html">American Samoa</option><option value="/states/arizona.html">Arizona</option><option value="/states/arkansas.html">Arkansas</option><option value="/states/california.html">California</option><option value="/states/colorado.html">Colorado</option><option value="/states/connecticut.html">Connecticut</option><option value="/states/delaware.html">Delaware</option><option value="/states/fed-states-of-micronesia.html">Fed. States of Micronesia</option><option value="/states/florida.html">Florida</option><option value="/states/georgia.html">Georgia</option><option value="/states/guam.html">Guam</option><option value="/states/hawaii.html">Hawaii</option><option value="/states/idaho.html">Idaho</option><option value="/states/illinois.html">Illinois</option><option value="/states/indiana.html">Indiana</option><option value="/states/iowa.html">Iowa</option><option value="/states/kansas.html">Kansas</option><option value="/states/kentucky.html">Kentucky</option><option value="/states/louisiana.html">Louisiana</option><option value="/states/maine.html">Maine</option><option value="/states/maryland.html">Maryland</option><option value="/states/massachusetts.html">Massachusetts</option><option value="/states/michigan.html">Michigan</option><option value="/states/minnesota.html">Minnesota</option><option value="/states/mississippi.html">Mississippi</option><option value="/states/missouri.html">Missouri</option><option value="/states/montana.html">Montana</option><option value="/states/n-mariana-islands.html">N. Mariana Islands</option><option value="/states/nebraska.html">Nebraska</option><option value="/states/nevada.html">Nevada</option><option value="/states/new-hampshire.html">New Hampshire</option><option value="/states/new-jersey.html">New Jersey</option><option value="/states/new-mexico.html">New Mexico</option><option value="/states/new-york.html">New York</option><option value="/states/north-carolina.html">North Carolina</option><option value="/states/north-dakota.html">North Dakota</option><option value="/states/ohio.html">Ohio</option><option value="/states/oklahoma.html">Oklahoma</option><option value="/states/oregon.html">Oregon</option><option value="/states/pennsylvania.html">Pennsylvania</option><option value="/states/puerto-rico.html">Puerto Rico</option><option value="/states/rhode-island.html">Rhode Island</option><option value="/states/south-carolina.html">South Carolina</option><option value="/states/south-dakota.html">South Dakota</option><option value="/states/tennessee.html">Tennessee</option><option value="/states/texas.html">Texas</option><option value="/states/us-virgin-islands.html">U.S. Virgin Islands</option><option value="/states/utah.html">Utah</option><option value="/states/vermont.html">Vermont</option><option value="/states/virginia.html">Virginia</option><option value="/states/washington.html">Washington</option><option value="/states/washington-dc.html">Washington D.C.</option><option value="/states/west-virginia.html">West Virginia</option><option value="/states/wisconsin.html">Wisconsin</option><option value="/states/wyoming.html">Wyoming</option></select><button type="submit" class="cmpbtn" style="min-height:44px">Go</button><button class="cmpbtn" style="min-height:44px" id="cmp-open" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18M16 21V3"/><path d="M3 8h5M16 16h5"/></svg>Compare states</button></form>
-    </div>
     </section>
 
-    <div class="stats reveal" style="animation-delay:.24s">
-      <div class="stat"><div class="num" id="st-total">3,536</div><div class="lab">declarations in range</div></div>
-      <div class="stat"><div class="num" id="st-states">57</div><div class="lab">states &amp; territories</div></div>
-      <div class="stat"><div class="num" id="st-denied">11.8<small>%</small></div><div class="lab">of declaration requests denied</div></div>
-      <div class="stat"><div class="num" id="st-haz">25</div><div class="lab">hazard types tracked</div></div>
-    </div>
-    <div class="reveal" id="prov-stamp" style="animation-delay:.26s;margin-top:.9rem;font:500 .8rem/1.5 'Public Sans',sans-serif;color:#6b6357;display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:baseline">
-      <span id="prov-range">Totals: FY2000 to FY2025</span>
-      <span aria-hidden="true">&middot;</span>
-      <span id="prov-asof">Latest declarations loading</span>
-      <button type="button" id="prov-toggle" style="background:none;border:none;padding:0;margin:0;font:600 .8rem 'Public Sans',sans-serif;color:var(--accent);text-decoration:underline;cursor:pointer">Include the current partial year</button>
-    </div>
-    <p class="reveal" style="animation-delay:.27s;margin:.5rem 0 0;font:400 .8rem/1.5 'Public Sans',sans-serif;color:#6b6357;max-width:640px">A declaration is a government action authorizing federal assistance, not a count of disasters. One incident can produce several declarations, across states or over time, and some incidents receive none.</p>
-
-    <div class="hero-cta reveal" style="animation-delay:.29s;margin-top:1.3rem">
-      <a href="map.html" style="color:var(--accent);font-weight:600;text-decoration:none">See every declaration on the map <span aria-hidden="true">&rarr;</span></a>
-      <a href="public-assistance-projects.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin-left:22px">Explore recovery funding <span aria-hidden="true">&rarr;</span></a>
-    </div>
-  </header>
-</div>
-
-<!-- ===== Follow day to day ===== -->
-<div class="container">
-  <div class="follow" role="group" aria-label="Follow federal disaster activity day to day">
-    <a class="follow-card" href="/ops-briefings/">
-      <span class="follow-kick">Updated daily</span>
-      <span class="follow-title">FEMA Daily Ops Briefing</span>
-      <span class="follow-desc">Every day's FEMA National Watch Center briefing, archived and easy to look back through.</span>
-      <span class="follow-live" id="follow-dob">Open the briefing archive <span aria-hidden="true">&rarr;</span></span>
-    </a>
-    <a class="follow-card alt" href="/declaration-tracker.html">
-      <span class="follow-kick">Updated daily</span>
-      <span class="follow-title">Declaration Tracker</span>
-      <span class="follow-desc">Federal declaration requests from states and tribes: what's waiting, what's been decided, and how long it took.</span>
-      <span class="follow-live" id="follow-dt">Open the Tracker <span aria-hidden="true">&rarr;</span></span>
-    </a>
-  </div>
-</div>
-
-<!-- ===== Latest declarations ===== -->
-<div class="container">
-  <section id="latest">
-    <div class="shead">
-      <div>
-        <h2>Latest declarations</h2>
-        <p>The most recent federal disaster and emergency declarations, straight from OpenFEMA and refreshed each week.</p>
-      </div>
-    </div>
+    <section class="card side" aria-label="Latest declarations and medical power needs">
+      <div id="side-latest">
+        <div class="cardhead">
+          <h2>Latest declarations</h2>
+          <a class="link" href="/declaration-tracker.html">Declaration Tracker <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <p class="sub">Major disasters and emergencies, newest first.</p>
+        <div id="latest-rows">
     <!-- LATEST:START -->
-<p class="ll-updated">Data current through Dec 2, 2026</p>
-<div class="ll-grid">
-<div class="ll-card" title="SEVERE STORMS"><span class="ll-badge DR">DR</span><div class="ll-body"><div class="ll-title">New Jersey</div><div class="ll-meta"><span class="ll-num">DR-4967</span><span>Coastal Storm</span><span>3 areas</span><a href="https://www.fema.gov/disaster/4967" target="_blank" rel="noopener">FEMA &#8599;</a></div></div><div class="ll-date">Dec 2, 2026</div></div>
-<div class="ll-card" title="SEVERE STORMS, FLOODING, LANDSLIDES, AND MUDSLIDES"><span class="ll-badge DR">DR</span><div class="ll-body"><div class="ll-title">Colorado</div><div class="ll-meta"><span class="ll-num">DR-4966</span><span>Flood</span><span>2 areas</span><a href="https://www.fema.gov/disaster/4966" target="_blank" rel="noopener">FEMA &#8599;</a></div></div><div class="ll-date">Dec 1, 2026</div></div>
-<div class="ll-card" title="SEVERE STORMS, STRAIGHT-LINE WINDS, TORNADOES, AND FLOODING"><span class="ll-badge DR">DR</span><div class="ll-body"><div class="ll-title">Kansas</div><div class="ll-meta"><span class="ll-num">DR-4965</span><span>Severe Storm</span><span>12 areas</span><a href="https://www.fema.gov/disaster/4965" target="_blank" rel="noopener">FEMA &#8599;</a></div></div><div class="ll-date">Dec 1, 2026</div></div>
-<div class="ll-card" title="SEVERE STORMS AND FLOODING ASSOCIATED WITH HURRICANE POLO"><span class="ll-badge DR">DR</span><div class="ll-body"><div class="ll-title">New Mexico</div><div class="ll-meta"><span class="ll-num">DR-4964</span><span>Flood</span><span>17 areas</span><a href="https://www.fema.gov/disaster/4964" target="_blank" rel="noopener">FEMA &#8599;</a></div></div><div class="ll-date">Dec 1, 2026</div></div>
-<div class="ll-card" title="HURRICANE ISAIAS"><span class="ll-badge DR">DR</span><div class="ll-body"><div class="ll-title">Alabama</div><div class="ll-meta"><span class="ll-num">DR-4963</span><span>Hurricane</span><span>23 areas</span><a href="https://www.fema.gov/disaster/4963" target="_blank" rel="noopener">FEMA &#8599;</a></div></div><div class="ll-date">Dec 1, 2026</div></div>
-</div>
+<ul class="lt-list">
+<li><a class="lt" href="/states/new-jersey.html"><span class="lt-ic ic-rain" aria-hidden="true"></span><span class="lt-b"><b>New Jersey</b><small>Coastal Storm · DR-4967 · Major disaster</small></span><time datetime="2026-12-02">Dec 2</time><span class="lt-go" aria-hidden="true"></span></a></li>
+<li><a class="lt" href="/states/colorado.html"><span class="lt-ic ic-flood" aria-hidden="true"></span><span class="lt-b"><b>Colorado</b><small>Flood · DR-4966 · Major disaster</small></span><time datetime="2026-12-01">Dec 1</time><span class="lt-go" aria-hidden="true"></span></a></li>
+<li><a class="lt" href="/states/kansas.html"><span class="lt-ic ic-storm" aria-hidden="true"></span><span class="lt-b"><b>Kansas</b><small>Severe Storm · DR-4965 · Major disaster</small></span><time datetime="2026-12-01">Dec 1</time><span class="lt-go" aria-hidden="true"></span></a></li>
+<li><a class="lt" href="/states/new-mexico.html"><span class="lt-ic ic-flood" aria-hidden="true"></span><span class="lt-b"><b>New Mexico</b><small>Flood · DR-4964 · Major disaster</small></span><time datetime="2026-12-01">Dec 1</time><span class="lt-go" aria-hidden="true"></span></a></li>
+<li><a class="lt" href="/states/alabama.html"><span class="lt-ic ic-hurricane" aria-hidden="true"></span><span class="lt-b"><b>Alabama</b><small>Hurricane · DR-4963 · Major disaster</small></span><time datetime="2026-12-01">Dec 1</time><span class="lt-go" aria-hidden="true"></span></a></li>
+<li><a class="lt" href="/states/washington.html"><span class="lt-ic ic-fire" aria-hidden="true"></span><span class="lt-b"><b>Washington</b><small>Fire · DR-4962 · Major disaster</small></span><time datetime="2026-12-01">Dec 1</time><span class="lt-go" aria-hidden="true"></span></a></li>
+</ul>
     <!-- LATEST:END -->
-  </section>
-</div>
-
-<div class="deck-shell">
-  <div class="container">
-    <div class="deck">
-      <div class="fgroup">
-        <div class="flabel">Years <span class="v" id="yr-read">2000 to 2025</span></div>
-        <div class="range" id="range">
-          <div class="track"></div><div class="fill" id="rfill"></div>
-          <input type="range" id="rmin" min="2000" max="2026" value="2000" step="1" aria-label="Start year">
-          <input type="range" id="rmax" min="2000" max="2026" value="2026" step="1" aria-label="End year">
         </div>
       </div>
-      <div class="fgroup">
-        <div class="flabel">Incident type</div>
-        <div class="pills" id="pills">
-          <button class="pill on" data-inc="All">All</button>
-          <button class="pill" data-inc="Severe Storm">Severe storm</button>
-          <button class="pill" data-inc="Hurricane">Hurricane</button>
-          <button class="pill" data-inc="Flood">Flood</button>
-          <button class="pill" data-inc="Typhoon">Typhoon</button>
-          <button class="pill" data-inc="Fire">Fire</button>
-        </div>
-      </div>
-      <div class="fgroup">
-        <div class="flabel">Declaration type: DR = Major Disaster, EM = Emergency, FM = Fire Management <a href="#types" class="whatlink">what's this?</a></div>
-        <div class="seg" id="dtype">
-          <button class="on" data-d="DR" title="Major Disaster">DR</button>
-          <button data-d="EM" title="Emergency">EM</button>
-          <button data-d="FM" title="Fire Management">FM</button>
-        </div>
-      </div>
-      <div class="fgroup" id="tribal-fgroup" hidden>
-        <div class="flabel">Tribal declarations <a href="#types" class="whatlink">what's this?</a></div>
-        <div class="seg" id="tribalseg">
-          <button class="on" data-t="inc">Counted</button>
-          <button data-t="exc">Set aside</button>
-        </div>
-      </div>
-      <button class="reset" id="reset" aria-label="Reset filters">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset
-      </button>
-    </div>
+      <div id="side-emp" hidden aria-live="polite"></div>
+    </section>
   </div>
-</div>
 
-<div class="container">
-
-  <section style="border-top:none;padding-top:clamp(40px,5vw,64px)">
-    <div class="shead"><div><h2>The shape of a quarter-century</h2><p>Declarations spike with the country's worst years: record tornado outbreaks in 2011, the pandemic in 2020. Hover any year for its count.</p></div></div>
-    <div class="chartcard">
-      <svg id="timeline" viewBox="0 0 1000 330" role="img" aria-label="Area chart of FEMA disaster declarations by fiscal year, 2000 to 2025"></svg>
-      <div class="tip" id="tip"></div>
-      <div class="tl-cap"><span>Federal disaster &amp; emergency declarations, by fiscal year</span><span><b id="tl-sum">3,536</b> declarations across the selected window</span></div>
+  <section class="local" aria-labelledby="local-h">
+    <span class="localicon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+    <div class="localtext">
+      <h2 id="local-h">Find your community</h2>
+      <p>Check local hazards, power outages, road conditions and disaster history.</p>
     </div>
+    <form class="localsearch" id="comm-form" role="search" action="/jurisdiction.html">
+      <label class="sr" for="comm-q">Search states and localities</label>
+      <div class="localfield">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="comm-q" name="q" type="search" placeholder="Search states and localities" enterkeyhint="go">
+        <button type="submit" aria-label="Go to the first result"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul id="comm-res"></ul>
+      <span class="sr" id="comm-status" role="status"></span>
+    </form>
+    <p class="alls">Or <a href="/states/">browse every state and territory</a>.</p>
   </section>
 
-
-  <section>
-    <div class="shead">
-      <div><h2>What kind of disaster?</h2><p>Wildfire looks like the nation's top hazard, until you separate out fire-management declarations, a faster, lower-threshold program of its own.</p></div>
-      <div class="toggseg" id="haztog"><button class="on" data-h="all">All declarations</button><button data-h="nofm">Disasters only</button></div>
-    </div>
-    <div class="haz" id="hazbars"></div>
-    <button class="hazmore" id="hazmore" hidden>Show all 25 hazard types &darr;</button>
-    <p class="hnote" id="haznote"></p>
-  </section>
-
-  <section id="types">
-    <div class="shead"><div><h2>The three kinds of declaration</h2><p>Not every federal declaration means the same thing. The type sets what aid is unlocked, how high the bar is, and how fast it moves.</p></div></div>
-    <div class="types-grid">
-      <div class="tcard">
-        <div class="tcode" style="color:var(--ink)">DR</div>
-        <div class="tname">Major Disaster</div>
-        <div class="tstat">1,640 declarations · ~45 days to a decision</div>
-        <p class="tdesc">The broadest declaration. A governor requests one when an event overwhelms state and local resources, and it can unlock FEMA's full toolkit: individual assistance, public assistance, and hazard-mitigation funding. Reserved for the most serious disasters, and the slowest to approve.</p>
+  <div class="grid">
+    <section class="card" aria-labelledby="time-h">
+      <div class="cardhead">
+        <h2 id="time-h">Declarations over time</h2>
+        <label class="sel"><span class="sr">Declaration type</span><select id="time-type"><option value="DR">Major disasters</option><option value="EM">Emergencies</option><option value="FM">Fire management</option><option value="ALL">All types</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
       </div>
-      <div class="tcard">
-        <div class="tcode" style="color:var(--accent)">EM</div>
-        <div class="tname">Emergency</div>
-        <div class="tstat">505 declarations · ~22 days to a decision</div>
-        <p class="tdesc">A narrower, often faster form of help to protect lives, property, and public health, sometimes declared before an event even arrives. More limited in scope and funding than a major disaster. The nationwide COVID-19 response in 2020 came as emergency declarations.</p>
-      </div>
-      <div class="tcard">
-        <div class="tcode" style="color:var(--ember)">FM</div>
-        <div class="tname">Fire Management Assistance</div>
-        <div class="tstat">1,391 declarations · approved within a day</div>
-        <p class="tdesc">Funds the fighting of wildfires that threaten to become major disasters. Approved fast, often within hours, with a narrow scope and a lower bar than a major disaster. Its sheer volume is why fire tops the raw declaration counts.</p>
-      </div>
+      <p class="sub" id="time-sub">By federal fiscal year, October to September.</p>
+      <div class="chart" id="time-chart"></div>
+      <details class="astable"><summary>Show the chart as a table</summary><div id="time-table"></div></details>
+    </section>
+    <section class="card" aria-labelledby="haz-h">
+      <h2 id="haz-h">Top hazards</h2>
+      <p class="sub" id="haz-sub">By declaration count, fiscal years 2000 onward.</p>
+      <ul class="haz" id="haz-list"></ul>
+      <p class="note">Follows the declaration type chosen for the chart.</p>
+    </section>
+  </div>
+
+  <p class="footnote">
+    <span>Source <a class="link" href="https://www.fema.gov/about/openfema/data-sets" rel="noopener">OpenFEMA <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+    <span>Declaration data through <time id="foot-asof" datetime="2026-12-13">Dec 13, 2026</time></span>
+    <a class="link" href="/compare.html">Compare states <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </p>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="row">
+      <a class="fbrand" href="/"><span class="flogo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" focusable="false"><rect x="4" y="13" width="4" height="7" rx="1" fill="#fff"/><rect x="10" y="9" width="4" height="11" rx="1" fill="#fff"/><rect x="16" y="5" width="4" height="15" rx="1" fill="#fff"/></svg></span>Disaster Data</a>
+      <nav class="flinks" aria-label="Footer"><a href="/about.html">About</a><a href="/api.html">API</a><a href="/status.html">Data status</a><a href="https://www.fema.gov/about/openfema/data-sets" rel="noopener">OpenFEMA <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
     </div>
-    <details class="tribal-note">
-      <summary><strong>A note on tribal nations</strong></summary>
-      <p style="margin:.5rem 0 0">Since 2013, a federally recognized tribal nation can request a declaration directly from the President, as a sovereign government, rather than through the state it sits within. Many did during the COVID-19 pandemic. Because a tribe's declaration is its own, it is recorded under the state where the tribe is located, and Oklahoma alone is home to nearly 40 tribal nations. That is why one event can appear as many separate declarations. In the state view, these carry a <span class="rec-tribal" style="margin-left:0">Tribal Nation</span> tag.
-    </p></details>
-  </section>
-
-
-</div>
-
-<footer id="about">
-  <div class="container">
-    <div class="foot">
-      <div class="disc">Built from OpenFEMA's Disaster Declarations Summaries (<span id="foot-range">FY2000 to FY2026</span>). It uses OpenFEMA data but is not endorsed by or affiliated with FEMA. Counts reflect declaration records, not official financial or loss reporting.<span id="foot-asof"></span></div>
-      <div style="text-align:right;">Source: <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2" target="_blank" rel="noopener">OpenFEMA</a><br><a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">Report a Data Issue</a><br>DisasterData.IO is part of <a href="https://www.compliaid.com" target="_blank" rel="noopener">CompliAid</a><br><a href="states/index.html">Disaster declarations by state</a></div>
-    </div>
+    <p class="fsmall">Independent of FEMA and HHS. Archived and weekly data, not live alerts. For warnings, follow the National Weather Service and your local emergency manager.</p>
   </div>
 </footer>
 
-<div class="modal-back" id="mback" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-name">
-    <button class="m-close" id="mclose" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <div class="m-rank" id="m-rank"></div>
-    <h3 class="m-name" id="m-name"></h3>
-    <div class="m-sub" id="m-sub"></div>
-    <div class="m-links">
-      <a class="m-map" id="m-map" href="#">View on map <span aria-hidden="true">&rarr;</span></a>
-      <a class="m-map" id="m-fund" href="public-assistance-projects.html">View funding <span aria-hidden="true">&rarr;</span></a>
-      <a class="m-map" id="m-page" href="states/index.html">Full state page <span aria-hidden="true">&rarr;</span></a>
-      <button class="m-map" id="m-focus" type="button">Focus charts on this state <span aria-hidden="true">&uarr;</span></button>
-      <button class="m-map" id="m-compare" type="button">Compare with another state <span aria-hidden="true">&rarr;</span></button>
-    </div>
-    <div class="m-stats">
-      <div class="m-stat"><div class="mn" id="m-decl"></div><div class="ml">declarations</div></div>
-      <div class="m-stat"><div class="mn" id="m-den"></div><div class="ml">requests denied</div></div>
-      <div class="m-stat"><div class="mn" id="m-rate"></div><div class="ml">request denial rate</div></div>
-      <div class="m-stat"><div class="mn" id="m-days"></div><div class="ml">avg days</div></div>
-    </div>
-    <div class="m-sec"><div class="m-h">By declaration type</div><div id="m-types" class="mbars"></div></div>
-    <div class="m-sec"><div class="m-h">Most common hazards</div><div id="m-haz" class="mbars"></div></div>
-    <div class="m-sec"><div class="m-recs-head"><div class="m-h" style="margin:0">Records</div><div class="recseg" id="recseg"><button class="on" data-r="decl">Declarations <b id="rc-d">0</b></button><button data-r="den">Denials <b id="rc-n">0</b></button></div></div><div class="m-reclist" id="m-reclist"></div></div>
-    <p class="m-note" id="m-note"></p>
-  </div>
-</div>
-
-<div class="modal-back" id="cmpback" hidden>
-  <div class="modal" style="max-width:780px" role="dialog" aria-modal="true" aria-labelledby="cmp-title">
-    <button class="m-close" id="cmpclose" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <div class="m-rank">Compare</div>
-    <h3 class="m-name" id="cmp-title" style="font-size:30px">State vs. state</h3>
-    <div class="m-sub" id="cmp-sub"></div>
-    <div class="cmp-pick"><select id="cmp-a" aria-label="First state to compare"></select><span class="vs">vs</span><select id="cmp-b" aria-label="Second state to compare"></select></div>
-    <div class="cmp-grid" id="cmp-grid"></div>
-  </div>
-</div>
-
-</div>
-
-<!-- Live data from build.py (OpenFEMA pipeline). Loads if present; the file falls back to baked-in data when it is absent. -->
-<script src="data.js"></script>
-<!-- Baked-in fallback dataset, split into its own cacheable file. Loads after data.js; the inline script below overrides it with live data when data.js is present. -->
-<script src="decls.js"></script>
-<script>
-/* ── live data: when data.js (build.py output) is present, rebuild the model from it ── */
-var RAW_BROWSE=null, RAW_NAMES={}, DEN_MAP={}, HAS_TRIBAL=false, excludeTribal=false;
-(function(){
-  if(!window.BROWSE || !window.STATE_SUMMARY) return;            /* standalone file: keep baked-in data */
-  try{
-    var B=window.BROWSE, NM=window.STATE_NAMES||{}, DN=window.DENIALS||[];
-    RAW_BROWSE=B; RAW_NAMES=NM;
-    /* records list (every declaration, with tribal tag) — independent of the count filter */
-    var byState={}; B.forEach(function(r){ (byState[r.state]=byState[r.state]||[]).push(r); });
-    var decls={};
-    Object.keys(byState).forEach(function(st){
-      decls[st]=byState[st].map(function(r){ return [r.femaDeclarationString,r.declarationType,r.incidentType,(r.declarationDate||'').slice(0,10),r.declarationTitle,(r.tribal?1:0),(r.area||'')]; });
-    });
-    DECLS=decls;
-    /* denials: newest-first list + per-state count */
-    var dens={}, dm={};
-    DN.forEach(function(r){ var st=r.stateAbbreviation; if(!st) return;
-      (dens[st]=dens[st]||[]).push([String(r.declarationRequestNumber),r.declarationRequestType,r.requestedIncidentTypes,(r.declarationRequestDate||'').slice(0,10)]);
-      dm[st]=(dm[st]||0)+1; });
-    Object.keys(dens).forEach(function(st){ dens[st].sort(function(a,b){ return (b[3]||'').localeCompare(a[3]||''); }); });
-    DENS=dens; DEN_MAP=dm;
-    HAS_TRIBAL = B.some(function(r){ return r.tribal; });
-    if(HAS_TRIBAL){ var tf=document.getElementById('tribal-fgroup'); if(tf) tf.hidden=false; }
-    buildFromBrowse();   /* initial counts, tribal included */
-    console.log('Disaster Data: live data.js loaded \u2014 '+B.length+' declarations'+(HAS_TRIBAL?', tribal-aware':'')+', as of '+(window.DATA_DATE||'unknown')+'.');
-  }catch(e){ console.warn('Disaster Data: data.js present but could not be parsed; using baked-in data.', e); }
-})();
-
-/* Derive declaration counts from the deduped BROWSE list (single source). When excludeTribal is on, tribal-requested declarations are set aside. Denials come from the denial dataset and are unaffected. */
-function buildFromBrowse(){
-  if(!RAW_BROWSE) return;
-  var B = excludeTribal ? RAW_BROWSE.filter(function(r){ return !r.tribal; }) : RAW_BROWSE;
-  var byState={};
-  B.forEach(function(r){ (byState[r.state]=byState[r.state]||[]).push(r); });
-  var states=[];
-  Object.keys(byState).forEach(function(st){
-    var rows=byState[st], c={DR:0,EM:0,FM:0}, incC={}, dsum=0, dn=0;
-    rows.forEach(function(r){
-      if(c[r.declarationType]!=null) c[r.declarationType]++;
-      var it=r.incidentType||'Unknown'; incC[it]=(incC[it]||0)+1;
-      if(typeof r.days_to_approve==='number' && r.days_to_approve>=0){ dsum+=r.days_to_approve; dn++; }
-    });
-    var inc=Object.keys(incC).map(function(it){ return [it,incC[it]]; }).sort(function(a,b){ return b[1]-a[1]; });
-    var decl=rows.length, den=DEN_MAP[st]||0;
-    states.push({ab:st,name:RAW_NAMES[st]||st,decl:decl,dr:c.DR,em:c.EM,fm:c.FM,den:den,
-      rate:(decl+den)?+(den/(decl+den)*100).toFixed(2):0, days:dn?+(dsum/dn).toFixed(1):0, inc:inc});
-  });
-  STATES=states;
-  var yc={}; B.forEach(function(r){ var y=r.fyDeclared; if(y) yc[y]=(yc[y]||0)+1; });
-  YOY=Object.keys(yc).map(function(y){ return [+y,yc[y]]; }).sort(function(a,b){ return a[0]-b[0]; });
-  var allC={}, nofmC={}, typeSet={};
-  B.forEach(function(r){ var it=r.incidentType||'Unknown'; typeSet[it]=1; allC[it]=(allC[it]||0)+1; if(r.declarationType!=='FM') nofmC[it]=(nofmC[it]||0)+1; });
-  HAZ=Object.keys(allC).map(function(it){ return {n:it,all:allC[it],nofm:nofmC[it]||0,fire:it==='Fire'}; }).sort(function(a,b){ return b.all-a.all; }).slice(0,8);
-  var totD=0,totN=0; states.forEach(function(x){ totD+=x.decl; totN+=x.den; });
-  var ss=document.getElementById('st-states'); if(ss) ss.textContent=states.length;
-  var sd=document.getElementById('st-denied'); if(sd) sd.innerHTML=(totN/((totD+totN)||1)*100).toFixed(1)+'<small>%</small>';
-  var sh=document.getElementById('st-haz');    if(sh) sh.textContent=Object.keys(typeSet).length;
-}
-
-/* Re-aggregate the per-state board for a fiscal-year window [a,b].
-   Declarations come from RAW_BROWSE, denials from DENS, both filtered by fiscal year.
-   Leaves YOY (timeline) and the hazard chart untouched — they window themselves. */
-function buildStatesForWindow(a,b){
-  if(!RAW_BROWSE){ return; }
-  function _fy(iso){ var p=(iso||'').split('-'); return (+p[0])+((+p[1])>=10?1:0); }
-  var B = excludeTribal ? RAW_BROWSE.filter(function(r){ return !r.tribal; }) : RAW_BROWSE;
-  B = B.filter(function(r){ return r.fyDeclared>=a && r.fyDeclared<=b; });
-  var byState={}; B.forEach(function(r){ (byState[r.state]=byState[r.state]||[]).push(r); });
-  var denW={};
-  Object.keys(DENS).forEach(function(st){ var A=DENS[st], n=0; for(var i=0;i<A.length;i++){ var f=_fy(A[i][3]); if(f>=a&&f<=b) n++; } if(n) denW[st]=n; });
-  var states=[], typeSet={}, totD=0, totN=0;
-  Object.keys(byState).forEach(function(st){
-    var rows=byState[st], c={DR:0,EM:0,FM:0}, incC={}, dsum=0, dn=0;
-    rows.forEach(function(r){
-      if(c[r.declarationType]!=null) c[r.declarationType]++;
-      var it=r.incidentType||'Unknown'; incC[it]=(incC[it]||0)+1; typeSet[it]=1;
-      if(typeof r.days_to_approve==='number' && r.days_to_approve>=0){ dsum+=r.days_to_approve; dn++; }
-    });
-    var inc=Object.keys(incC).map(function(it){ return [it,incC[it]]; }).sort(function(x,y){ return y[1]-x[1]; });
-    var decl=rows.length, den=denW[st]||0; totD+=decl; totN+=den;
-    states.push({ab:st,name:RAW_NAMES[st]||st,decl:decl,dr:c.DR,em:c.EM,fm:c.FM,den:den,
-      rate:(decl+den)?+(den/(decl+den)*100).toFixed(2):0, days:dn?+(dsum/dn).toFixed(1):0, inc:inc});
-  });
-  STATES=states;
-  var ss=document.getElementById('st-states'); if(ss) ss.textContent=states.length;
-  var sd=document.getElementById('st-denied'); if(sd) sd.innerHTML=(totN/((totD+totN)||1)*100).toFixed(1)+'<small>%</small>';
-  var sh=document.getElementById('st-haz');    if(sh) sh.textContent=Object.keys(typeSet).length;
-}
-
-let sortMode='decl', incFilter='All', yrMin=2000, yrMax=2026, hazMode='all', Y_MIN=2000, Y_MAX=2026;
-Y_MIN = (YOY[0]?YOY[0][0]:2000); Y_MAX = (YOY.length?YOY[YOY.length-1][0]:2026);
-/* default the view to the last COMPLETE fiscal year (FY runs Oct 1 to Sep 30), so the
-   headline never includes an in-progress year; the partial year stays one slider-drag away */
-var Y_DEF_MAX = (function(){ var n=new Date(), curFY=(n.getMonth()>=9?n.getFullYear()+1:n.getFullYear()), d=Math.min(Y_MAX,curFY-1); return (d>=Y_MIN)?d:Y_MAX; })();
-const heat=['#efddb9','#e6c089','#d98c4e','#c85c2e','#9e3a1e'];
-function heatFor(v){ if(v>=200)return heat[4]; if(v>=100)return heat[3]; if(v>=50)return heat[2]; if(v>=20)return heat[1]; return heat[0]; }
-function rateColor(r){ if(r>=25)return '#9e3a1e'; if(r>=15)return '#c85c2e'; if(r>=8)return '#d98c4e'; if(r>0)return '#5b5346'; return '#1d9e75'; }
-let maxRate=Math.max(...STATES.map(s=>s.rate));
-const TIERS=[{t:"Most disaster-prone",sub:"100+ declarations",min:100},{t:"Frequently declared",sub:"50 to 99",min:50},{t:"Periodically hit",sub:"20 to 49",min:20},{t:"Rarely declared",sub:"fewer than 20",min:0}];
-
-function activeTypes(){ return [...document.querySelectorAll('#dtype button.on')].map(b=>b.dataset.d); }
-function cntFor(s,t){ return t.reduce((n,x)=> n + (x==='DR'?s.dr:x==='EM'?s.em:s.fm),0); }
-function hazardsFor(s,fmOff){ let l=s.inc.map(x=>x[0]); if(fmOff) l=l.filter(h=>h!=='Fire'); return l.slice(0,2); }
-function chev(){return '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';}
-
-function rowHTML(s,rank,metric,curMax,fmOff){
-  const isRate=metric==='rate';
-  const barVal=isRate?s.rate:s.cnt, barMax=isRate?maxRate:curMax;
-  const pct=Math.max(3,(barVal/barMax)*100);
-  const barCol=isRate?rateColor(s.rate):heatFor(s.cnt);
-  const haz=hazardsFor(s,fmOff).join(' · ')||'None';
-  const bignum=isRate?s.rate.toFixed(1)+'%':s.cnt;
-  const _foc=(typeof FOCUS!=='undefined'&&FOCUS&&FOCUS.ab===s.ab)?' rowfocused':'';
-  return `<div class="row${_foc}" data-ab="${s.ab}">
-    <div class="rank">${rank}</div>
-    <div class="sname"><div class="n">${s.name}</div><div class="meta">${s.ab} · ${haz}</div></div>
-    <div class="bar-wrap"><div class="bar-track"><div class="bar" style="width:${pct}%;background:${barCol}"></div></div><div class="barnum">${bignum}</div></div>
-    <div class="right">${ isRate ? `<div class="deny"><div class="d" style="color:${heatFor(s.cnt)}">${s.cnt}</div><div class="dl">declared</div></div>` : `<div class="deny"><div class="d" style="color:${rateColor(s.rate)}">${s.rate.toFixed(1)}%</div><div class="dl">denied</div></div>` }${chev()}</div>
-  </div>`;
-}
-
-function render(){
-  const types=activeTypes(), fmOff=!types.includes('FM'), board=document.getElementById('scoreboard');
-  if(!board) return;   /* the state ranking left the homepage; the filters still drive the charts */
-  let data=STATES.map(s=>Object.assign({},s,{cnt:cntFor(s,types)})).filter(s=>s.cnt>0);
-  data=data.filter(s=> incFilter==='All' || hazardsFor(s,false).includes(incFilter));
-  if(!data.length){ board.innerHTML='<p style="color:var(--ink-3);padding:20px 0">No states match these filters.</p>'; return; }
-  const curMax=Math.max(...data.map(s=>s.cnt));
-  maxRate=Math.max(...data.map(s=>s.rate),0.01); /* scale rate bars to the current window */
-
-  if(sortMode==='rate'){
-    data.sort((a,b)=> b.rate-a.rate || b.cnt-a.cnt);
-    let h='<div class="tier"><div class="tier-h"><span class="t">Ranked by denial rate</span><span class="c">denial rate, highest first · '+data.length+' shown</span></div>';
-    data.forEach((s,i)=> h+=rowHTML(s,i+1,'rate',curMax,fmOff));
-    board.innerHTML=h+'</div>';
-  } else {
-    data.sort((a,b)=> b.cnt-a.cnt);
-    data.forEach((s,i)=> s._r=i+1);
-    let h='';
-    TIERS.forEach((tier,ti)=>{
-      const upper= ti===0?Infinity:TIERS[ti-1].min;
-      const inT=data.filter(s=> s.cnt>=tier.min && s.cnt<upper);
-      if(!inT.length) return;
-      h+='<div class="tier"><div class="tier-h"><span class="t">'+tier.t+'</span><span class="c">'+tier.sub+' · '+inT.length+(inT.length===1?' state':' states')+'</span></div>';
-      inT.forEach(s=> h+=rowHTML(s,s._r,'decl',curMax,fmOff));
-      h+='</div>';
-    });
-    board.innerHTML=h;
-  }
-}
-
-/* ── hazard breakdown ── */
-let hazExpanded=false, HAZ_TYPES=null;
-function renderHaz(){
-  const box=document.getElementById('hazbars'), key=hazMode;
-  if(!HAZ_TYPES){ const set={}; for(const st in DECLS){ const A=DECLS[st]; for(let i=0;i<A.length;i++) set[A[i][2]||'Unknown']=1; } HAZ_TYPES=Object.keys(set); }
-  /* hazard counts within the selected year range, honoring the tribal filter (fiscal year from each record's date) */
-  const allC={}, nofmC={};
-  const _scope=(typeof FOCUS!=='undefined'&&FOCUS)?[FOCUS.ab]:Object.keys(DECLS);
-  for(const st of _scope){ const A=DECLS[st]||[]; for(let i=0;i<A.length;i++){ const r=A[i]; if(excludeTribal&&r[5]) continue; const p=(r[3]||'').split('-'), fy=(+p[0])+((+p[1])>=10?1:0); if(fy<yrMin||fy>yrMax) continue; const it=r[2]||'Unknown'; allC[it]=(allC[it]||0)+1; if(r[1]!=='FM') nofmC[it]=(nofmC[it]||0)+1; } }
-  if(!box.dataset.built){
-    box.innerHTML=HAZ_TYPES.map(n=>`<div class="hrow${n==='Fire'?' fire':''}" data-n="${n}"><div class="hn">${n}</div><div class="ht"><div class="hb"></div></div><div class="hv"></div></div>`).join('');
-    box.dataset.built='1';
-  }
-  const present=HAZ_TYPES.map(n=>({n:n,v:(key==='all'?(allC[n]||0):(nofmC[n]||0))})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
-  const max=present.length?present[0].v:1;
-  const rankOf={}; present.forEach((x,i)=>rankOf[x.n]=i);
-  HAZ_TYPES.forEach(n=>{
-    const row=box.querySelector('[data-n="'+n+'"]'); if(!row) return;
-    const rank=rankOf[n];
-    if(rank===undefined || (rank>=8 && !hazExpanded)){ row.style.display='none'; return; }
-    const v=(key==='all'?(allC[n]||0):(nofmC[n]||0));
-    row.style.display=''; row.style.order=rank;
-    row.querySelector('.hb').style.width=Math.max(2,(v/max)*100)+'%';
-    row.querySelector('.hv').textContent=v.toLocaleString();
-  });
-  const btn=document.getElementById('hazmore');
-  if(btn){ if(present.length>8){ btn.hidden=false; btn.textContent=hazExpanded?'Show top 8 \u2191':('Show all '+present.length+' hazard types \u2193'); } else { btn.hidden=true; } }
-  /* narrative note, range-aware */
-  const fa=allC['Fire']||0, fn=nofmC['Fire']||0;
-  const topAll=present[0];
-  const topNofm=HAZ_TYPES.map(n=>({n:n,v:nofmC[n]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0];
-  let note='';
-  if(key==='all'){
-    if(topAll && topAll.n==='Fire')
-      note=`Counting every declaration, <strong style="color:var(--ink)">fire ranks first at ${fa.toLocaleString()}</strong>, but most of those are fire-management (FM) declarations, a separate program with a lower threshold and faster turnaround.`;
-    else if(topAll)
-      note=`In the selected window, <strong style="color:var(--ink)">${topAll.n.toLowerCase()} leads at ${topAll.v.toLocaleString()}</strong> declarations.`;
-  } else {
-    if(topNofm)
-      note=`Set fire-management aside and the picture flips: <strong style="color:var(--ink)">${topNofm.n.toLowerCase()} leads at ${topNofm.v.toLocaleString()}</strong>${fa>0?`. Fire as a major-disaster or emergency falls to just ${fn.toLocaleString()}`:''}.`;
-  }
-  document.getElementById('haznote').innerHTML=note;
-}
-
-/* ── timeline ── */
-function niceMax(v){ v=Math.max(6,v); var mag=Math.pow(10,Math.floor(Math.log10(v))); var n=Math.ceil(v/mag)*mag; if(n<v*1.08)n+=mag; return n; }
-function drawTimeline(){
-  const svg=document.getElementById('timeline');
-  const FOC=(typeof FOCUS!=='undefined')?FOCUS:null;
-  const SERIES = FOC ? focusSeries(FOC.ab) : YOY;   /* focus: one state's per-year curve; else national */
-  const W=1000,H=330,padL=46,padR=24,padT=58,padB=44;
-  const smax = SERIES.reduce((m,d)=>Math.max(m,d[1]),0);
-  const yMax = FOC ? niceMax(smax) : 360;
-  const grid = FOC ? [0,Math.round(yMax/3),Math.round(2*yMax/3),yMax] : [0,100,200,300];
-  const xs=i=> padL + i*((W-padL-padR)/(SERIES.length-1));
-  const ys=v=> H-padB - (v/yMax)*(H-padT-padB);
-  let g='';
-  grid.forEach(v=>{const y=ys(v);g+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e0d8c5" stroke-width="1"/><text x="${padL-10}" y="${y+4}" text-anchor="end" font-family="Public Sans" font-size="11" fill="#938a78">${v}</text>`;});
-  const pts=SERIES.map((d,i)=>[xs(i),ys(d[1]),d[0],d[1]]);
-  const area=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+` L ${xs(SERIES.length-1).toFixed(1)} ${H-padB} L ${padL} ${H-padB} Z`;
-  g+=`<path d="${area}" fill="#d98c4e" fill-opacity="0.16"/>`;
-  g+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#c85c2e" stroke-width="2.4" stroke-linejoin="round"/>`;
-  let lo=0; SERIES.forEach((d,i)=>{ if(d[0]<yrMin) lo=i+1; });
-  let hi=SERIES.length-1; for(let i=SERIES.length-1;i>=0;i--){ if(SERIES[i][0]>yrMax) hi=i-1; }
-  const x0=xs(Math.min(lo,SERIES.length-1)), x1=xs(Math.max(hi,0));
-  if(yrMin>Y_MIN) g+=`<rect x="${padL}" y="${padT}" width="${Math.max(0,x0-padL)}" height="${H-padT-padB}" fill="#f6f1e7" fill-opacity="0.64"/>`;
-  if(yrMax<Y_MAX) g+=`<rect x="${x1}" y="${padT}" width="${Math.max(0,W-padR-x1)}" height="${H-padT-padB}" fill="#f6f1e7" fill-opacity="0.64"/>`;
-  pts.forEach(p=>{
-    const inr=p[2]>=yrMin&&p[2]<=yrMax;
-    if(!FOC && ANNOT[p[2]]){                          /* national-event annotations only in the national view */
-      g+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#9e3a1e"/>`;
-      g+=`<text x="${p[0]}" y="${p[1]-30}" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="15" fill="#1d1813">${p[2]}</text>`;
-      ANNOT[p[2]].forEach((ln,li)=> g+=`<text x="${p[0]}" y="${p[1]-16+li*12}" text-anchor="middle" font-family="Public Sans" font-size="10.5" fill="#5b5346">${ln}</text>`);
-    } else if(inr){ g+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#c85c2e"/>`; }
-  });
-  SERIES.forEach((d,i)=>{ if((d[0]%5===0&&(SERIES.length-1-i)>1)||i===SERIES.length-1) g+=`<text x="${xs(i)}" y="${H-padB+22}" text-anchor="middle" font-family="Public Sans" font-size="11" fill="#938a78">${d[0]}</text>`; });
-  g+=`<circle id="tl-dot" r="5.5" fill="none" stroke="#1d1813" stroke-width="2" opacity="0"/>`;
-  pts.forEach(p=> g+=`<circle class="hit" cx="${p[0]}" cy="${p[1]}" r="16" fill="transparent" data-y="${p[2]}" data-c="${p[3]}"/>`);
-  svg.innerHTML=g;
-  var capEl=document.querySelector('.tl-cap span:first-child');
-  if(capEl) capEl.textContent = FOC ? (FOC.name+': declarations by fiscal year') : 'Federal disaster & emergency declarations, by fiscal year';
-}
-
-const tip=document.getElementById('tip');
-function showTip(c){
-  const card=document.querySelector('.chartcard').getBoundingClientRect(), r=c.getBoundingClientRect();
-  tip.innerHTML='<b>'+c.dataset.c+'</b> declarations<br>fiscal year '+c.dataset.y;
-  tip.style.left=(r.left+r.width/2-card.left)+'px';
-  tip.style.top=(r.top+r.height/2-card.top)+'px';
-  tip.style.opacity='1';
-  const dot=document.getElementById('tl-dot');
-  if(dot){ dot.setAttribute('cx',c.getAttribute('cx')); dot.setAttribute('cy',c.getAttribute('cy')); dot.setAttribute('opacity','1'); }
-}
-function hideTip(){ tip.style.opacity='0'; const d=document.getElementById('tl-dot'); if(d) d.setAttribute('opacity','0'); }
-const svg=document.getElementById('timeline');
-svg.addEventListener('mouseover',e=>{ if(e.target.classList.contains('hit')) showTip(e.target); });
-svg.addEventListener('mouseout',e=>{ if(e.target.classList.contains('hit')) hideTip(); });
-svg.addEventListener('click',e=>{ if(e.target.classList.contains('hit')) showTip(e.target); });
-
-function updateProvStamp(a,b){
-  var pr=document.getElementById('prov-range'), pt=document.getElementById('prov-toggle');
-  if(!pr) return;
-  var hasPartial = Y_MAX>Y_DEF_MAX;
-  var partialShown = hasPartial && b>=Y_MAX;
-  pr.textContent = 'Totals: FY'+a+' to FY'+Math.min(b,Y_DEF_MAX) + (partialShown ? ' (FY'+Y_MAX+' still in progress, included below)' : '');
-  if(pt){
-    pt.style.display = hasPartial ? '' : 'none';
-    pt.textContent = partialShown ? 'Show completed years only' : 'Include the current partial year';
-    pt.setAttribute('aria-pressed', partialShown ? 'true' : 'false');
-  }
-}
-document.getElementById('prov-toggle').addEventListener('click',function(){
-  var rmax=document.getElementById('rmax'), atMax = (+rmax.value >= Y_MAX && Y_MAX>Y_DEF_MAX);
-  rmax.value = atMax ? Y_DEF_MAX : Y_MAX;
-  updateRange();
-});
-
-function updateRange(){
-  const a0=+document.getElementById('rmin').value, b0=+document.getElementById('rmax').value;
-  let a=Math.min(a0,b0), b=Math.max(a0,b0);
-  yrMin=a; yrMax=b;
-  const sp=(Y_MAX-Y_MIN)||1; const lo=(a-Y_MIN)/sp*100, hi=(b-Y_MIN)/sp*100;
-  document.getElementById('rfill').style.left=lo+'%';
-  document.getElementById('rfill').style.width=(hi-lo)+'%';
-  document.getElementById('yr-read').textContent=a+' to '+b;
-  updateProvStamp(a,b);
-  const _series=(typeof FOCUS!=='undefined'&&FOCUS)?focusSeries(FOCUS.ab):YOY;
-  const w=_series.filter(d=>d[0]>=a&&d[0]<=b).reduce((s,d)=>s+d[1],0);
-  document.getElementById('st-total').textContent=w.toLocaleString();
-  document.getElementById('tl-sum').textContent=w.toLocaleString();
-  /* re-aggregate the per-state board + headline stats for the selected window, then redraw it */
-  buildStatesForWindow(a,b);
-  render();
-  drawTimeline();
-  renderHaz();
-}
-
-document.getElementById('rmin').addEventListener('input',updateRange);
-document.getElementById('rmax').addEventListener('input',updateRange);
-(document.getElementById('sortseg')||document.createElement('div')).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#sortseg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sortMode=b.dataset.sort;render();});
-document.getElementById('pills').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;document.querySelectorAll('#pills .pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');incFilter=b.dataset.inc;render();});
-document.getElementById('dtype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('on')&&activeTypes().length===1)return;b.classList.toggle('on');render();});
-document.getElementById('tribalseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tribalseg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');excludeTribal=b.dataset.t==='exc';buildFromBrowse();render();renderHaz();updateRange();if(!document.getElementById('mback').hidden&&recState)openState(recState.ab);});
-document.getElementById('haztog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#haztog button').forEach(x=>x.classList.remove('on'));b.classList.add('on');hazMode=b.dataset.h;renderHaz();});
-document.getElementById('hazmore').addEventListener('click',()=>{hazExpanded=!hazExpanded;renderHaz();});
-document.getElementById('reset').addEventListener('click',()=>{
-  if(typeof clearFocus==='function') clearFocus(true);   /* drop any state focus, no re-render (reset re-renders below) */
-  sortMode='decl'; incFilter='All';
-  document.getElementById('rmin').value=Y_MIN; document.getElementById('rmax').value=Y_DEF_MAX;
-  document.querySelectorAll('#sortseg button').forEach((x,i)=>x.classList.toggle('on',i===0));
-  document.querySelectorAll('#pills .pill').forEach(x=>x.classList.toggle('on',x.dataset.inc==='All'));
-  document.querySelectorAll('#dtype button').forEach(x=>x.classList.toggle('on',x.dataset.d==='DR'));
-  excludeTribal=false;
-  document.querySelectorAll('#tribalseg button').forEach(x=>x.classList.toggle('on',x.dataset.t==='inc'));
-  if(RAW_BROWSE) buildFromBrowse();
-  updateRange(); render(); renderHaz();
-});
-
-const rankByDecl=STATES.slice().sort((a,b)=>b.decl-a.decl);
-function mbars(arr,max){ return arr.map(x=>`<div class="mbar"><div class="mbl">${x.l}${x.s?` <span>${x.s}</span>`:''}</div><div class="mbt"><div class="mbf" style="width:${Math.max(2,x.v/max*100)}%;background:${x.c}"></div></div><div class="mbv">${x.v}</div></div>`).join(''); }
-function openState(ab){
-  const s=STATES.find(x=>x.ab===ab); if(!s) return;
-  document.getElementById('m-rank').textContent='#'+(STATES.slice().sort(function(x,y){return y.decl-x.decl;}).indexOf(s)+1)+' by declarations';
-  document.getElementById('m-name').textContent=s.name;
-  document.getElementById('m-sub').textContent=s.ab+' · '+s.inc.slice(0,2).map(x=>x[0]).join(' · ');
-  document.getElementById('m-decl').textContent=s.decl;
-  document.getElementById('m-den').textContent=s.den;
-  document.getElementById('m-rate').textContent=s.rate.toFixed(1)+'%';
-  document.getElementById('m-days').textContent=s.days.toFixed(1);
-  const tmax=Math.max(s.dr,s.em,s.fm,1);
-  document.getElementById('m-types').innerHTML=mbars([{l:'DR',s:'Major Disaster',v:s.dr,c:'#1d1813'},{l:'EM',s:'Emergency',v:s.em,c:'#004c53'},{l:'FM',s:'Fire Mgmt',v:s.fm,c:'#c85c2e'}],tmax);
-  const hmax=s.inc.length?s.inc[0][1]:1;
-  document.getElementById('m-haz').innerHTML=mbars(s.inc.map(h=>({l:h[0],v:h[1],c:heatFor(h[1])})),hmax);
-  const nf=s.inc.find(h=>h[0]!=='Fire');
-  const trbN=(DECLS[ab]||[]).filter(r=>r[5]&&inWin(r)).length;
-  let _note = nf ? `Set fire-management aside, and ${s.name}'s leading disaster is ${nf[0].toLowerCase()} (${nf[1]} declarations).` : '';
-  if(trbN) _note += (_note?' ':'')+`${trbN} of these ${trbN===1?'was':'were'} requested directly by a federally recognized tribal nation, a sovereign government's own declaration, counted separately.`;
-  document.getElementById('m-note').textContent = _note;
-  document.getElementById('m-map').href='map.html?state='+ab;
-  document.getElementById('m-fund').href='public-assistance-projects.html?state='+ab;
-  document.getElementById('m-page').href='states/'+s.name.toLowerCase().replace(/\./g,'').replace(/ /g,'-')+'.html';
-  recState=s; recMode='decl';
-  document.getElementById('rc-d').textContent=(DECLS[ab]||[]).filter(inWin).length;
-  document.getElementById('rc-n').textContent=(DENS[ab]||[]).filter(inWin).length;
-  document.querySelectorAll('#recseg button').forEach((x,i)=>x.classList.toggle('on',i===0));
-  renderRecs();
-  document.getElementById('mback').hidden=false; document.getElementById('mclose').focus();
-}
-function closeModal(){ document.getElementById('mback').hidden=true; }
-(document.getElementById('scoreboard')||document.createElement('div')).addEventListener('click',e=>{ const r=e.target.closest('.row'); if(r&&r.dataset.ab) openState(r.dataset.ab); });
-document.getElementById('mclose').addEventListener('click',closeModal);
-document.getElementById('mback').addEventListener('click',e=>{ if(e.target.id==='mback') closeModal(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !document.getElementById('mback').hidden) closeModal(); });
-
-let recState=null, recMode='decl';
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function fdate(iso){ const p=(iso||'').split('-'); return p.length>=2 ? MON[+p[1]-1]+' '+p[0] : (iso||''); }
-/* is a DECLS/DENS record (date at index 3) inside the currently selected fiscal-year window? */
-function inWin(rec){ const p=(rec[3]||'').split('-'); const f=(+p[0])+((+p[1])>=10?1:0); return f>=yrMin && f<=yrMax; }
-const TCOL={DR:'#1d1813',EM:'#004c53',FM:'#c85c2e'};
-function renderRecs(){
-  if(!recState) return;
-  const ab=recState.ab, box=document.getElementById('m-reclist');
-  if(recMode==='decl'){
-    const list=(DECLS[ab]||[]).filter(inWin);
-    box.innerHTML = list.length ? list.map(r=>{
-      const trb=r[5]?'<span class="rec-tribal">Tribal Nation</span>':'';
-      const area=(r[5]&&r[6])?` &middot; <span class="rec-area">${r[6]}</span>`:'';
-      return `<div class="rec"><div class="rec-top"><span class="rec-idwrap"><span class="rec-id" style="color:${TCOL[r[1]]||'#1d1813'}">${r[0]}</span>${trb}</span><span class="rec-date">${fdate(r[3])}</span></div><div class="rec-sub">${r[2]} &middot; <span class="rec-title">${r[4]}</span>${area}</div></div>`;
-    }).join('') : '<div class="rec-empty">No declarations in the dataset.</div>';
-  } else {
-    const list=(DENS[ab]||[]).filter(inWin);
-    box.innerHTML = list.length ? list.map(r=>`<div class="rec"><div class="rec-top"><span class="rec-id">Request #${r[0]}</span><span class="rec-date">${fdate(r[3])}<span class="rec-deny">Denied</span></span></div><div class="rec-sub">${r[1]} &middot; ${r[2]}</div></div>`).join('') : '<div class="rec-empty">No denied requests on record.</div>';
-  }
-}
-document.getElementById('recseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#recseg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');recMode=b.dataset.r;renderRecs();});
-
-function initBounds(){
-  const rmin=document.getElementById('rmin'), rmax=document.getElementById('rmax');
-  rmin.min=rmax.min=Y_MIN; rmin.max=rmax.max=Y_MAX;
-  rmin.value=Y_MIN; rmax.value=Y_DEF_MAX;
-  document.getElementById('yr-read').textContent=Y_MIN+' to '+Y_DEF_MAX;
-  var fr=document.getElementById('foot-range'); if(fr) fr.textContent='FY'+Y_MIN+' to FY'+Y_MAX;
-  var fa=document.getElementById('foot-asof');
-  var asofText='';
-  if(window.DATA_DATE){ var mm=/^(\d{4})-(\d{2})-(\d{2})/.exec(window.DATA_DATE);
-    if(mm) asofText=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mm[2]-1]+' '+(+mm[3])+', '+mm[1]; }
-  if(fa) fa.textContent = asofText ? ' Data current through '+asofText+'.' : '';
-  var pa=document.getElementById('prov-asof'); if(pa && asofText) pa.textContent='Latest declarations through '+asofText;
-  updateProvStamp(Y_MIN, Y_DEF_MAX);
-}
-/* ── Linked state focus: tie the timeline + hazard chart to one state, dismissible via a chip.
-   The scoreboard stays national (it's the picker) and highlights the focused row. ── */
-var FOCUS=null;
-function _reduceMotion(){ return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-function focusSeries(ab){
-  var counts={}, y; for(y=Y_MIN;y<=Y_MAX;y++) counts[y]=0;
-  var A=DECLS[ab]||[];
-  for(var i=0;i<A.length;i++){ var r=A[i]; if(excludeTribal&&r[5]) continue; var p=(r[3]||'').split('-'); var fy=(+p[0])+((+p[1])>=10?1:0); if(fy>=Y_MIN&&fy<=Y_MAX) counts[fy]++; }
-  var out=[]; for(y=Y_MIN;y<=Y_MAX;y++) out.push([y,counts[y]]); return out;
-}
-function _focusChip(){
-  var chip=document.getElementById('focus-chip');
-  if(!chip){
-    var deck=document.querySelector('.deck'); if(!deck) return null;
-    chip=document.createElement('button');
-    chip.id='focus-chip'; chip.type='button'; chip.hidden=true;
-    chip.setAttribute('style',"align-self:center;align-items:center;gap:8px;font:600 12px 'Public Sans',system-ui,sans-serif;color:#fff;background:var(--ember);border:1px solid var(--ember);border-radius:20px;padding:6px 12px;cursor:pointer;white-space:nowrap;transition:background .12s;display:none");
-    chip.addEventListener('click',function(){ clearFocus(); });
-    deck.appendChild(chip);
-  }
-  return chip;
-}
-function setFocus(ab){
-  var s=STATES.find(function(x){return x.ab===ab;});
-  FOCUS={ab:ab, name:(s?s.name:ab)};
-  var chip=_focusChip();
-  if(chip){ chip.innerHTML='Focused on '+FOCUS.name+' <span aria-hidden="true" style="font-size:15px;line-height:1">×</span>'; chip.hidden=false; chip.style.display='inline-flex'; }
-  updateRange();   /* fans out to buildStatesForWindow → render → drawTimeline → renderHaz */
-  var tl=document.getElementById('timeline');
-  if(tl&&tl.scrollIntoView) tl.scrollIntoView({behavior:_reduceMotion()?'auto':'smooth',block:'center'});
-}
-function clearFocus(skipRender){
-  FOCUS=null;
-  var chip=document.getElementById('focus-chip'); if(chip){ chip.hidden=true; chip.style.display='none'; }
-  if(!skipRender){ updateRange(); }
-}
-var _mfocus=document.getElementById('m-focus');
-if(_mfocus) _mfocus.addEventListener('click',function(){ if(recState){ setFocus(recState.ab); closeModal(); } });
-
-initBounds(); updateRange(); render(); renderHaz();
-</script>
-<script>
-/* Disaster Data — chart export, citation, and shareable filtered views (vanilla, all client-side) */
-(function () {
-  function exportSvgToPng(svgEl, filename, scale) {
-    if (!svgEl) return;
-    filename = filename || 'disaster-data'; scale = scale || 2;
-    var r = svgEl.getBoundingClientRect();
-    var w = Math.ceil(r.width) || 1000, h = Math.ceil(r.height) || 330;
-    var SVGNS = 'http://www.w3.org/2000/svg';
-    var clone = svgEl.cloneNode(true);
-    clone.setAttribute('xmlns', SVGNS);
-    clone.setAttribute('width', w); clone.setAttribute('height', h);
-    var style = document.createElementNS(SVGNS, 'style');
-    style.textContent = "text{font-family:'Public Sans',system-ui,sans-serif}";
-    clone.insertBefore(style, clone.firstChild);
-    var bg = document.createElementNS(SVGNS, 'rect');
-    bg.setAttribute('width', '100%'); bg.setAttribute('height', '100%'); bg.setAttribute('fill', '#f6f1e7');
-    clone.insertBefore(bg, style.nextSibling);
-    var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
-    var img = new Image();
-    img.onload = function () {
-      var c = document.createElement('canvas');
-      c.width = w * scale; c.height = h * scale;
-      var ctx = c.getContext('2d'); ctx.scale(scale, scale); ctx.drawImage(img, 0, 0);
-      c.toBlob(function (b) {
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(b); a.download = filename + '.png'; a.click();
-        URL.revokeObjectURL(a.href);
-      }, 'image/png');
-    };
-    img.src = url;
-  }
-
-  /* describe / link / cite the CURRENT filtered view (reads the page's own filter state) */
-  function viewLabel() {
-    var bits = ['FY' + yrMin + ' to FY' + yrMax];
-    if (typeof incFilter === 'string' && incFilter !== 'All') bits.unshift(incFilter + ' declarations');
-    return bits.join(', ');
-  }
-  function viewLink() {
-    var base = location.origin + location.pathname, p = new URLSearchParams();
-    if (!(yrMin === Y_MIN && yrMax === Y_DEF_MAX)) p.set('y', yrMin + '-' + yrMax);
-    if (typeof incFilter === 'string' && incFilter !== 'All') p.set('h', incFilter);
-    var types = activeTypes();
-    if (!(types.length === 1 && types[0] === 'DR')) p.set('t', types.join('.'));
-    var q = p.toString();
-    return q ? base + '?' + q : base;
-  }
-  function citation() {
-    var d = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-    return 'Disaster Data (' + viewLabel() + '). Derived from FEMA OpenFEMA Disaster Declarations Summaries. Accessed ' + d + '. ' + viewLink();
-  }
-
-  /* apply ?y / ?h / ?t from a shared link onto the controls; returns true if anything changed */
-  function applyURLState() {
-    var changed = false;
-    try {
-      var p = new URLSearchParams(location.search);
-      var y = p.get('y');
-      if (y) { var mm = y.split('-');
-        if (mm.length === 2) { var a = +mm[0], b = +mm[1];
-          if (!isNaN(a) && !isNaN(b)) {
-            a = Math.max(Y_MIN, Math.min(Y_MAX, a)); b = Math.max(Y_MIN, Math.min(Y_MAX, b));
-            if (a > b) { var sw = a; a = b; b = sw; }
-            document.getElementById('rmin').value = a; document.getElementById('rmax').value = b; changed = true;
-          }
-        }
-      }
-      var h = p.get('h');
-      if (h) { var pills = document.querySelectorAll('#pills .pill'), found = null;
-        pills.forEach(function (x) { if (x.dataset.inc === h) found = x; });
-        if (found) { pills.forEach(function (x) { x.classList.remove('on'); }); found.classList.add('on'); incFilter = h; changed = true; }
-      }
-      var tt = p.get('t');
-      if (tt) { var want = tt.split('.').filter(Boolean), btns = document.querySelectorAll('#dtype button'), any = false;
-        btns.forEach(function (b) { var on = want.indexOf(b.dataset.d) >= 0; b.classList.toggle('on', on); if (on) any = true; });
-        if (!any) btns.forEach(function (b) { b.classList.toggle('on', b.dataset.d === 'DR'); });
-        else changed = true;
-      }
-    } catch (e) {}
-    return changed;
-  }
-
-  /* inject "Download chart (PNG)" under the timeline */
-  var tl = document.getElementById('timeline');
-  var card = tl && tl.closest ? tl.closest('.chartcard') : null;
-  if (card) {
-    var dl = document.createElement('button');
-    dl.type = 'button'; dl.textContent = '\u2193 Download chart (PNG)';
-    dl.setAttribute('style', "display:inline-block;margin-top:.6rem;font:600 .8rem 'Public Sans',system-ui,sans-serif;color:#004c53;background:none;border:1px solid #004c53;border-radius:8px;padding:.4rem .8rem;cursor:pointer");
-    dl.addEventListener('click', function () { exportSvgToPng(tl, 'disaster-data-timeline'); });
-    card.appendChild(dl);
-  }
-
-  /* wire the "Cite this view" button */
-  var ci = document.getElementById('dd-cite-btn');
-  if (ci) {
-    ci.addEventListener('click', function () {
-      var txt = citation();
-      var done = function () { var prev = ci.textContent; ci.textContent = 'Copied to clipboard'; setTimeout(function () { ci.textContent = prev; }, 1600); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(done, function () { window.prompt('Copy citation:', txt); });
-      } else { window.prompt('Copy citation:', txt); }
-    });
-  }
-
-  /* ---- download the current ranking as CSV / JSON (reuses the page's own render pipeline) ---- */
-  function currentRanking() {
-    var types = activeTypes();
-    var fmOff = types.indexOf('FM') === -1;
-    var rows = STATES.map(function (s) { return Object.assign({}, s, { cnt: cntFor(s, types) }); })
-                     .filter(function (s) { return s.cnt > 0; })
-                     .filter(function (s) { return incFilter === 'All' || hazardsFor(s, false).indexOf(incFilter) >= 0; });
-    rows.sort(sortMode === 'rate'
-      ? function (a, b) { return b.rate - a.rate || b.cnt - a.cnt; }
-      : function (a, b) { return b.cnt - a.cnt; });
-    return { rows: rows, types: types, fmOff: fmOff };
-  }
-  function csvCell(v) { v = (v == null) ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-  function downloadBlob(text, mime, filename) {
-    var blob = new Blob([text], { type: mime }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = filename; a.click(); URL.revokeObjectURL(a.href);
-  }
-  function fileStub() {
-    var bits = ['disaster-data', 'FY' + yrMin + '-' + yrMax];
-    if (typeof incFilter === 'string' && incFilter !== 'All') bits.push(incFilter.replace(/\s+/g, '-'));
-    return bits.join('_');
-  }
-  function exportCSV() {
-    var r = currentRanking();
-    var head = ['Rank', 'State', 'Abbr', 'DR (major disaster)', 'EM (emergency)', 'FM (fire mgmt)', 'Total declarations', 'Denials', 'Denial rate (%)', 'Avg days to a decision', 'Top hazards'];
-    var lines = [head.map(csvCell).join(',')];
-    r.rows.forEach(function (s, i) {
-      lines.push([i + 1, s.name, s.ab, s.dr, s.em, s.fm, s.decl, s.den,
-        (typeof s.rate === 'number' ? s.rate.toFixed(2) : ''),
-        (typeof s.days === 'number' ? s.days.toFixed(1) : ''),
-        hazardsFor(s, r.fmOff).join('; ')].map(csvCell).join(','));
-    });
-    downloadBlob(lines.join('\r\n'), 'text/csv;charset=utf-8', fileStub() + '.csv');
-  }
-  function exportJSON() {
-    var r = currentRanking();
-    var payload = {
-      source: 'FEMA OpenFEMA Disaster Declarations Summaries and Declaration Denials',
-      generated: new Date().toISOString().slice(0, 10),
-      view: { fiscalYears: 'FY' + yrMin + ' to FY' + yrMax, hazardFilter: incFilter, declarationTypes: r.types, sortedBy: sortMode === 'rate' ? 'denial rate' : 'declarations' },
-      url: viewLink(),
-      states: r.rows.map(function (s, i) {
-        return { rank: i + 1, state: s.name, abbr: s.ab, dr: s.dr, em: s.em, fm: s.fm, totalDeclarations: s.decl, denials: s.den, denialRatePct: s.rate, avgDaysToDecision: s.days, topHazards: hazardsFor(s, r.fmOff) };
-      })
-    };
-    downloadBlob(JSON.stringify(payload, null, 2), 'application/json', fileStub() + '.json');
-  }
-  /* inject the download control just above the ranking */
-  var sb = document.getElementById('scoreboard');
-  if (sb && sb.parentNode) {
-    var bar = document.createElement('div');
-    bar.setAttribute('style', 'display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 1rem');
-    var lbl = document.createElement('span');
-    lbl.textContent = 'Download this view:';
-    lbl.setAttribute('style', "font:600 .8rem 'Public Sans',system-ui,sans-serif;color:#5b5347");
-    bar.appendChild(lbl);
-    [['CSV', exportCSV], ['JSON', exportJSON]].forEach(function (pair) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.textContent = pair[0];
-      b.setAttribute('style', "font:600 .8rem 'Public Sans',system-ui,sans-serif;color:#004c53;background:none;border:1px solid #004c53;border-radius:8px;padding:.35rem .75rem;cursor:pointer");
-      b.addEventListener('click', pair[1]);
-      bar.appendChild(b);
-    });
-    sb.parentNode.insertBefore(bar, sb);
-  }
-
-  /* if opened from a shared link, restore that exact view */
-  if (applyURLState() && typeof updateRange === 'function') { updateRange(); }
-})();
-</script>
-<script>
-/* Timeline "Play": step the year window forward one fiscal year at a time so declarations
-   visibly accumulate. Pure add-on — reuses the rmin/rmax sliders + updateRange(); the chart's
-   existing "future" shading recedes as the window grows, so no drawing changes are needed. */
-(function(){
-  var tl=document.getElementById('timeline');
-  var card=tl&&tl.closest?tl.closest('.chartcard'):null;
-  if(!card||typeof updateRange!=='function'||typeof Y_MIN==='undefined'||typeof Y_MAX==='undefined')return;
-  var rmin=document.getElementById('rmin'), rmax=document.getElementById('rmax');
-  if(!rmin||!rmax)return;
-  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-  function icon(on){
-    return on
-      ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause'
-      : '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 7 5.5z"/></svg>'+(reduce?'Show all years':'Play');
-  }
-  var btn=document.createElement('button');
-  btn.type='button';
-  btn.setAttribute('aria-label','Play the timeline: watch declarations accumulate year by year');
-  btn.setAttribute('style',"position:absolute;top:14px;right:14px;z-index:6;display:inline-flex;align-items:center;gap:6px;font:600 .8rem 'Public Sans',system-ui,sans-serif;color:#fff;background:#004c53;border:1px solid #004c53;border-radius:8px;padding:.42rem .8rem;cursor:pointer;transition:background .12s");
-  btn.innerHTML=icon(false);
-  btn.addEventListener('mouseenter',function(){btn.style.background='#0a6b73';});
-  btn.addEventListener('mouseleave',function(){btn.style.background='#004c53';});
-  card.appendChild(btn);
-
-  var playing=false, timer=null, holdMin=Y_MIN, curY=Y_MIN, STEP_MS=380;
-
-  function setWindow(a,b){ rmin.value=a; rmax.value=b; updateRange(); }
-  function stop(){ playing=false; if(timer){clearInterval(timer);timer=null;} btn.innerHTML=icon(false); }
-  function step(){
-    curY++;
-    if(curY>=Y_MAX){ setWindow(holdMin,Y_MAX); stop(); return; }
-    setWindow(holdMin,curY);
-  }
-  function play(){
-    holdMin=Math.min(+rmin.value,+rmax.value);
-    if(holdMin>=Y_MAX) holdMin=Y_MIN;          /* already at the end: replay from the start */
-    curY=holdMin;
-    playing=true; btn.innerHTML=icon(true);
-    if(reduce){ setWindow(holdMin,Y_MAX); stop(); return; }   /* honor reduced-motion: jump, don't animate */
-    setWindow(holdMin,curY);
-    timer=setInterval(step,STEP_MS);
-  }
-  btn.addEventListener('click',function(){ playing?stop():play(); });
-})();
-</script>
-<script src="locality-index.js"></script>
-<script>
-(function(){
-  var input=document.getElementById('lsQ'),box=document.getElementById('lsR'),wrap=document.getElementById('lsBox');
-  if(!input||!window.LOCALITY_INDEX)return;
-  var IDX=window.LOCALITY_INDEX,aidx=-1;
-  function norm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,'');}
-  function find(q){
-    if(!q||q.length<2)return[];
-    var nq=norm(q),parts=nq.split(/\s+/),out=[];
-    for(var i=0;i<IDX.length;i++){
-      var r=IDX[i],nn=norm(r[0]+' '+r[1]+' '+r[2]);
-      var ok=true;for(var p=0;p<parts.length;p++){if(nn.indexOf(parts[p])<0){ok=false;break;}}
-      if(!ok)continue;
-      var ns=norm(r[0]),sc=r[4];
-      if(ns.indexOf(parts[0])===0)sc+=10000;
-      if(ns===nq)sc+=50000;
-      out.push([sc,r]);
-    }
-    out.sort(function(a,b){return b[0]-a[0];});
-    return out.slice(0,12).map(function(s){return s[1];});
-  }
-  function render(hits){
-    if(!hits.length){box.innerHTML='<div style="padding:.8rem 1rem;color:#6b6357;font-size:.9rem">No matching localities found.</div>';box.style.display='block';return;}
-    box.innerHTML=hits.map(function(r,i){
-      return '<a href="'+r[3]+'" data-i="'+i+'" style="display:flex;align-items:baseline;gap:.5rem;padding:.55rem 1rem;text-decoration:none;color:#2b2b2b;border-bottom:1px solid #f0ebe0">'
-        +'<span style="font-weight:600;color:#004c53">'+r[0]+'</span>'
-        +'<span style="color:#6b6357;font-size:.85rem">'+r[1]+'</span>'
-        +'<span style="margin-left:auto;color:#6b6357;font-size:.82rem;white-space:nowrap">'+r[4]+' decl.</span></a>';
-    }).join('');
-    box.style.display='block';aidx=-1;
-  }
-  input.addEventListener('input',function(){var q=this.value.trim();if(q.length<2){box.style.display='none';return;}render(find(q));});
-  input.addEventListener('keydown',function(e){
-    var links=box.querySelectorAll('a');if(!links.length)return;
-    if(e.key==='ArrowDown'){e.preventDefault();aidx=Math.min(aidx+1,links.length-1);links.forEach(function(a,i){a.style.background=i===aidx?'#d7e9ea':'';});}
-    else if(e.key==='ArrowUp'){e.preventDefault();aidx=Math.max(aidx-1,0);links.forEach(function(a,i){a.style.background=i===aidx?'#d7e9ea':'';});}
-    else if(e.key==='Enter'&&aidx>=0){e.preventDefault();links[aidx].click();}
-    else if(e.key==='Escape'){box.style.display='none';}
-  });
-  document.addEventListener('click',function(e){if(!wrap.contains(e.target))box.style.display='none';});
-  window.addEventListener('scroll',function(){box.style.display='none';},{passive:true});
-  input.addEventListener('focus',function(){if(this.value.trim().length>=2){var h=find(this.value.trim());if(h.length)render(h);}});
-})();
-</script>
-<script>
-/* "Your locality": remember the locality a visitor picks (localStorage) and surface it up top
-   on return visits; also honor a shareable ?loc=<slug> link. Pure add-on over LOCALITY_INDEX. */
-(function(){
-  if(!window.LOCALITY_INDEX) return;
-  var IDX=window.LOCALITY_INDEX, KEY='dd.locality';
-  var card=document.getElementById('your-locality');
-  if(!card) return;
-  function slug(url){ return (url||'').split('/').pop().replace(/\.html$/,''); }
-  function byUrl(u){ for(var i=0;i<IDX.length;i++){ if(IDX[i][3]===u) return IDX[i]; } return null; }
-  function bySlug(s){ for(var i=0;i<IDX.length;i++){ if(slug(IDX[i][3])===s) return IDX[i]; } return null; }
-  function save(u){ try{ localStorage.setItem(KEY,u); }catch(e){} }
-  function load(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
-
-  function show(r, fromShare){
-    var name=document.getElementById('yl-name'), sub=document.getElementById('yl-sub'),
-        cnt=document.getElementById('yl-count'), link=document.getElementById('yl-link'),
-        kick=document.getElementById('yl-kicker');
-    name.textContent=r[0]; name.href=r[3];
-    var type=(r[6]||'').toString();
-    sub.textContent=[type, r[2]].filter(Boolean).join(' · ');
-    cnt.textContent=(typeof r[4]==='number'?r[4]:0).toLocaleString();
-    link.href=r[3];
-    kick.textContent=fromShare?'Shared locality':'Your saved locality';
-    card.hidden=false;
-  }
-  function hide(){ card.hidden=true; try{ localStorage.removeItem(KEY); }catch(e){} }
-
-  /* remember a pick: the search results are anchors to the jurisdiction pages */
-  var results=document.getElementById('lsR');
-  if(results) results.addEventListener('click',function(e){
-    var a=e.target.closest('a'); if(!a) return;
-    var r=byUrl(a.getAttribute('href')); if(r) save(r[3]);
-  }, true);
-
-  document.getElementById('yl-clear').addEventListener('click',hide);
-  document.getElementById('yl-share').addEventListener('click',function(){
-    var r=card._rec; if(!r) return;
-    var url=location.origin+location.pathname+'?loc='+encodeURIComponent(slug(r[3]));
-    var btn=this, done=function(){ var t=btn.textContent; btn.textContent='Link copied'; setTimeout(function(){ btn.textContent=t; },1500); };
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done,function(){ window.prompt('Copy link:',url); });
-    else window.prompt('Copy link:',url);
-  });
-
-  /* on load: ?loc= (shareable) wins, else the saved locality */
-  var locp=null; try{ locp=new URLSearchParams(location.search).get('loc'); }catch(e){}
-  var rec = locp ? bySlug(locp) : (function(){ var u=load(); return u?byUrl(u):null; })();
-  if(rec){ card._rec=rec; if(locp) save(rec[3]); show(rec, !!locp); }
-})();
-</script>
-<script>
-/* State-vs-state compare: two-column side-by-side over the current year window.
-   Reuses STATES (windowed), focusSeries() for sparklines, and mbars()/heatFor() for bars. */
-(function(){
-  var back=document.getElementById('cmpback'), grid=document.getElementById('cmp-grid'),
-      selA=document.getElementById('cmp-a'), selB=document.getElementById('cmp-b'),
-      sub=document.getElementById('cmp-sub');
-  if(!back||typeof STATES==='undefined'||typeof focusSeries!=='function') return;
-
-  function winSeries(ab){ return focusSeries(ab).filter(function(d){ return d[0]>=yrMin&&d[0]<=yrMax; }); }
-  function options(sel,current){
-    var list=STATES.slice().sort(function(a,b){ return a.name<b.name?-1:(a.name>b.name?1:0); });
-    sel.innerHTML=list.map(function(s){ return '<option value="'+s.ab+'">'+s.name+'</option>'; }).join('');
-    if(current && list.some(function(s){ return s.ab===current; })) sel.value=current;
-  }
-  function spark(ab,gmax){
-    var S=winSeries(ab); if(S.length<2){ return '<div style="height:46px"></div>'; }
-    var W=240,H=46,pad=2, span=(H-2*pad-6);
-    var xs=function(i){ return pad+i*((W-2*pad)/(S.length-1)); };
-    var ys=function(v){ return H-pad-(v/(gmax||1))*span; };
-    var line=S.map(function(d,i){ return (i?'L':'M')+xs(i).toFixed(1)+' '+ys(d[1]).toFixed(1); }).join(' ');
-    var area=line+' L '+xs(S.length-1).toFixed(1)+' '+(H-pad)+' L '+pad+' '+(H-pad)+' Z';
-    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="46" preserveAspectRatio="none" role="img" aria-label="Declarations by fiscal year">'
-      +'<path d="'+area+'" fill="#d98c4e" fill-opacity="0.16"/><path d="'+line+'" fill="none" stroke="#c85c2e" stroke-width="1.6"/></svg>';
-  }
-  function col(s,other,gmax){
-    function win(a,b){ return a>=b?' win':''; }
-    var types=mbars([{l:'DR',s:'Major',v:s.dr,c:'#1d1813'},{l:'EM',s:'Emergency',v:s.em,c:'#004c53'},{l:'FM',s:'Fire Mgmt',v:s.fm,c:'#c85c2e'}],Math.max(s.dr,s.em,s.fm,1));
-    var hmax=s.inc.length?s.inc[0][1]:1;
-    var haz=mbars(s.inc.slice(0,5).map(function(h){ return {l:h[0],v:h[1],c:heatFor(h[1])}; }),hmax);
-    return '<div class="cmp-col"><h4>'+s.name+'</h4><div class="ab">'+s.ab+'</div>'
-      +'<div class="cmp-m'+win(s.decl,other.decl)+'"><span>Declarations</span><b>'+s.decl+'</b></div>'
-      +'<div class="cmp-m'+win(s.den,other.den)+'"><span>Denials</span><b>'+s.den+'</b></div>'
-      +'<div class="cmp-m'+win(s.rate,other.rate)+'"><span>Denial rate</span><b>'+s.rate.toFixed(1)+'%</b></div>'
-      +'<div class="cmp-m'+(s.days<=other.days?' win':'')+'"><span>Avg days to decision</span><b>'+s.days.toFixed(1)+'</b></div>'
-      +'<div class="cmp-spark">'+spark(s.ab,gmax)+'</div>'
-      +'<div class="cmp-h">By declaration type</div><div class="mbars">'+types+'</div>'
-      +'<div class="cmp-h">Top hazards</div><div class="mbars">'+haz+'</div></div>';
-  }
-  function draw(){
-    var a=STATES.find(function(s){ return s.ab===selA.value; }), b=STATES.find(function(s){ return s.ab===selB.value; });
-    if(!a||!b){ grid.innerHTML=''; return; }
-    function smax(ab){ return winSeries(ab).reduce(function(m,d){ return Math.max(m,d[1]); },0); }
-    var gmax=Math.max(smax(a.ab),smax(b.ab),1);   /* shared sparkline scale for a fair comparison */
-    sub.innerHTML='Within FY'+yrMin+' to FY'+yrMax+'. Leading value in each row is <span style="color:var(--ember);font-weight:600">amber</span>; spark lines share one scale.';
-    grid.innerHTML=col(a,b,gmax)+col(b,a,gmax);
-  }
-  function open(preA){
-    var top=STATES.slice().sort(function(a,b){ return b.decl-a.decl; });
-    var curA=preA||selA.value||(top[0]&&top[0].ab);
-    options(selA,curA);
-    var curB=selB.value||(top[1]&&top[1].ab);
-    if(curB===selA.value){ var alt=top.find(function(s){ return s.ab!==selA.value; }); curB=alt&&alt.ab; }
-    options(selB,curB);
-    draw();
-    back.hidden=false; document.getElementById('cmpclose').focus();
-  }
-  function close(){ back.hidden=true; }
-  selA.addEventListener('change',draw); selB.addEventListener('change',draw);
-  document.getElementById('cmpclose').addEventListener('click',close);
-  back.addEventListener('click',function(e){ if(e.target===back) close(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!back.hidden) close(); });
-  var ob=document.getElementById('cmp-open'); if(ob) ob.addEventListener('click',function(){ open(); });
-  var mc=document.getElementById('m-compare');
-  if(mc) mc.addEventListener('click',function(){ var ab=(typeof recState!=='undefined'&&recState)?recState.ab:null; if(typeof closeModal==='function') closeModal(); open(ab); });
-})();
-</script>
-<script src="latest-data.js"></script>
-<script>
-/* Homepage "Latest declarations": build.py bakes these cards into the LATEST markers at build
-   time. When the page ships un-built (the placeholder is still present), render the same cards
-   client-side from latest-data.js so the teaser is never empty. Markup mirrors build.py's
-   render_latest_cards_html(); a real build replaces the placeholder, so this then no-ops. */
-(function(){
-  var ph=document.querySelector('#latest .ll-placeholder');
-  if(!ph || !window.LATEST_DECLARATIONS || !window.LATEST_DECLARATIONS.length) return;
-  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var NAMES=window.STATE_NAMES||{};
-  function esc(s){ s=(s==null)?'':String(s); return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-  function fdate(iso){ if(!iso) return ''; var p=String(iso).slice(0,10).split('-'); if(p.length<3) return String(iso).slice(0,10); var m=+p[1]; if(!m) return String(iso).slice(0,10); return MON[m-1]+' '+(+p[2])+', '+p[0]; }
-  var items=window.LATEST_DECLARATIONS.slice(0,5);
-  var html='';
-  var newest=items[0]&&items[0].declarationDate;
-  if(newest) html+='<p class="ll-updated">Data current through '+fdate(newest)+'</p>';
-  html+='<div class="ll-grid">';
-  items.forEach(function(d){
-    var t=esc(d.declarationType||''), num=esc(d.disasterNumber||''), abbr=d.state||'';
-    var sname=esc(NAMES[abbr]||abbr);
-    var cnt=d.areaCount||1, areas=(cnt>1?(cnt+' areas'):'1 area');
-    var incC=d.incidentType?('<span>'+esc(d.incidentType)+'</span>'):'';
-    var full=esc(d.declarationTitle||'');
-    html+='<div class="ll-card" title="'+full+'"><span class="ll-badge '+t+'">'+t+'</span><div class="ll-body"><div class="ll-title">'+sname+'</div><div class="ll-meta"><span class="ll-num">'+t+'-'+num+'</span>'+incC+'<span>'+areas+'</span><a href="https://www.fema.gov/disaster/'+num+'" target="_blank" rel="noopener">FEMA &#8599;</a></div></div><div class="ll-date">'+fdate(d.declarationDate)+'</div></div>';
-  });
-  html+='</div>';
-  ph.outerHTML=html;
-})();
-</script>
-<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ceea2416f66a424981ba37fcb9440d68"}'></script><!-- End Cloudflare Web Analytics -->
+<div id="tip" role="presentation"></div>
+<script src="/home-data.js" defer></script>
+<script src="/lifelines.js" defer></script>
 <script src="/tracker-requests.js" defer></script>
-<script defer>
-/* Live lines on the two "follow" boxes. Each keeps its plain link text if
-   its data can't be loaded. */
-(function(){
-  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  function day(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');return m?MON[+m[2]-1]+' '+(+m[3])+', '+m[1]:'';}
-  function set(id,text){var el=document.getElementById(id);if(!el||!text)return;el.textContent=text+' ';var a=document.createElement('span');a.setAttribute('aria-hidden','true');a.textContent='\u2192';el.appendChild(a);}
-  fetch('/archive/ops-briefings/history.csv',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
-    var last='';t.split('\n').slice(1).forEach(function(l){var d=l.split(',')[0];if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>last)last=d;});
-    if(last)set('follow-dob','Latest briefing: '+day(last));
-  }).catch(function(){});
-  fetch('/archive/ops-briefings/declaration-tracker.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(raw){
-    var T=window.DDTracker;if(!T||!raw||!Array.isArray(raw.requests))return;
-    var d=T.applyManual(raw),last=d.last_brief_with_table||'';
-    var n=d.requests.filter(function(r){return T.isWaiting(r,last);}).length;
-    set('follow-dt',n===0?'No requests waiting right now':n+(n===1?' request':' requests')+' waiting for a decision');
-  }).catch(function(){});
-})();
-</script>
-
-<script>
-(function(){var f=document.getElementById('statepick'),sel=document.getElementById('stSel');
-if(f&&sel){f.addEventListener('submit',function(e){e.preventDefault();location.href=sel.value;});}})();
-</script>
+<script src="/empower.js?v=2458ff2fb1" defer></script>
+<script src="/home.js?v=5dd4daba0e" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ceea2416f66a424981ba37fcb9440d68"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

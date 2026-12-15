@@ -16,7 +16,7 @@ every state and rewrites locality-index.js.
 
 import os, re, sys, json, html, datetime, hashlib, unicodedata
 from urllib.parse import quote
-from dd_classify import classify
+from dd_classify import classify, canonical_locality_data
 import dd_dash as D
 
 SITE = "https://disasterdata.io"
@@ -54,7 +54,7 @@ def load_data():
         pa_county = {}
 
     return (
-        _grab_js(t, "LOCALITY_DATA"),
+        canonical_locality_data(_grab_js(t, "LOCALITY_DATA")),
         _grab_js(t, "BROWSE"),
         _grab_js(t, "STATE_NAMES"),
         pa_county,
@@ -7064,6 +7064,34 @@ def main():
             OUT_ROOT,
             "locality-index.js",
         )
+
+        # Coverage guard. On December 12, 2026 OpenFEMA renamed every county
+        # ("Anson (County)" became "Anson County") and this index fell from
+        # 3,590 places to 688 with nothing failing. Stop the build instead of
+        # publishing a search that has lost places: every state must keep
+        # county entries, and the index may not shrink by more than a tenth.
+        # Set DD_ALLOW_INDEX_SHRINK=1 for a deliberate, reviewed reduction.
+        fifty = set(
+            "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI "
+            "MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT "
+            "VT VA WA WV WI WY".split()
+        )
+        no_counties = sorted(
+            fifty - {r[1] for r in all_jurisdictions if len(r) > 5 and r[5] == "county"}
+        )
+        prior_n = 0
+        try:
+            prior = open(idx_path, encoding="utf-8").read()
+            prior_n = len(json.loads(prior[prior.index("=") + 1:].strip().rstrip(";")))
+        except (OSError, ValueError):
+            prior_n = 0
+        shrank = prior_n >= 1000 and len(all_jurisdictions) < 0.9 * prior_n
+        if (no_counties or shrank) and os.environ.get("DD_ALLOW_INDEX_SHRINK") != "1":
+            raise SystemExit(
+                "locality index check failed: %d entries (was %d); states with no "
+                "county entries: %s. The search index was not rewritten."
+                % (len(all_jurisdictions), prior_n, ", ".join(no_counties) or "none")
+            )
 
         idx_rows = [
             row[:7]

@@ -24,7 +24,7 @@
   --paper-3:#f1ead9;
   --ink:#1d1813;
   --ink-2:#5b5346;
-  --ink-3:#938a78;
+  --ink-3:#6b6357;
   --rule:#e0d8c5;
   --rule-2:#cfc6b0;
   --accent:#004c53;
@@ -73,6 +73,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,64px);line-
 footer{border-top:1px solid var(--rule);padding:28px 0 44px;color:var(--ink-3);font-size:12px}
 footer a{text-decoration:none}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:20px}.searchrow{flex-direction:column}.searchrow button{min-height:44px}.searchresult{align-items:flex-start}.searchresult .count{display:none}}
+footer .wrap a,.wrap>a{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -92,7 +93,7 @@ footer a{text-decoration:none}
     <form class="searchbox" id="jurisdictionSearch" role="search">
       <label for="jurisdictionQuery">Search for your locality</label>
       <div class="searchrow">
-        <input id="jurisdictionQuery" type="search" autocomplete="off" placeholder="Try Kanawha County, WV or Pottawatomie County, OK" aria-controls="jurisdictionResults" aria-expanded="false">
+        <input id="jurisdictionQuery" type="search" role="combobox" aria-autocomplete="list" autocomplete="off" placeholder="Try Kanawha County, WV or Pottawatomie County, OK" aria-controls="jurisdictionResults" aria-expanded="false">
         <button type="submit">Search</button>
       </div>
       <p class="searchhint">Search counties, parishes, boroughs, independent cities, and tribal jurisdictions.</p>
@@ -144,9 +145,17 @@ footer a{text-decoration:none}
     return clean ? '/' + clean : '#';
   }
 
+  /* Commas, periods and other punctuation are ignored and every word typed
+     must appear, so "Wake County, NC", "wake nc" and "St. Louis" all match. */
+  function words(s){
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').replace(/\bsaint\b/g, 'st').trim();
+  }
+
   function search(q){
-    const needle = String(q || '').trim().toLowerCase();
+    const needle = words(q);
     if (needle.length < 2) return [];
+    const parts = needle.split(' ');
 
     return rows.map(function(r){
       const name = String(r[0] || '');
@@ -155,15 +164,17 @@ footer a{text-decoration:none}
       const url = String(r[3] || '');
       const count = Number(r[4] || 0);
       const kind = String(r[5] || 'jurisdiction');
-      const hay = (name + ' ' + ab + ' ' + state).toLowerCase();
-      const n = name.toLowerCase();
-      const s = state.toLowerCase();
-      if (!hay.includes(needle)) return null;
+      const n = words(name);
+      const s = words(state);
+      const hay = ' ' + n + ' ' + ab.toLowerCase() + ' ' + s + ' ';
+      for (let i = 0; i < parts.length; i++) {
+        if (hay.indexOf(' ' + parts[i]) < 0) return null;
+      }
 
       let rank = 4;
-      if (n === needle || (n + ', ' + ab.toLowerCase()) === needle) rank = 0;
+      if (n === needle || (n + ' ' + ab.toLowerCase()) === needle || (n + ' ' + s) === needle) rank = 0;
       else if (n.startsWith(needle)) rank = 1;
-      else if (hay.startsWith(needle)) rank = 2;
+      else if (n.startsWith(parts[0])) rank = 2;
       else if (s.startsWith(needle)) rank = 3;
 
       return {name:name,ab:ab,state:state,url:url,count:count,kind:kind,rank:rank};
