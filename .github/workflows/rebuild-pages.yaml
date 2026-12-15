@@ -74,6 +74,10 @@ jobs:
         if: ${{ inputs.state == '' }}
         run: python -u .github/workflows/release.py
 
+      - name: Tell search engines which pages changed (IndexNow)
+        continue-on-error: true
+        run: python -u scripts/indexnow.py sitemap.xml
+
       - name: Commit and push if changed
         run: |
           git config user.name  "github-actions[bot]"

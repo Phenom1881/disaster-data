@@ -23,7 +23,7 @@ import declaration_sources as ds  # noqa: E402
 import declaration_tracker as dt  # noqa: E402
 dt.SOURCES_PATH, dt.REVIEW_PATH = _SCRATCH / "declaration-sources.csv", _SCRATCH / "declaration-sources-review.csv"
 
-UA = "DisasterData.IO declaration tracker (+https://www.disasterdata.io/declaration-tracker.html)"
+UA = "DisasterData.IO declaration tracker (+https://disasterdata.io/declaration-tracker.html)"
 
 
 class Resp:

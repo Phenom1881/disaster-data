@@ -6,6 +6,9 @@
 # published site toward the 1 GB Pages limit, which makes deploys time out
 # while syncing files. They stay in the repository; they are only left off
 # the published site.
+# Scraper test fixtures are saved copies of state government web pages. They
+# exist for the Plus adapter tests and are not part of the site.
 exclude:
+  - "plus/*/fixtures"
   - "plus/*/eo_storm_matches.csv"
   - "plus/*/eo_storm_matches_*.csv"

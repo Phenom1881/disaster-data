@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light">
 <title>Disaster Data | Declaration Tracker: Requests for Federal Declarations and How Long They Wait</title>
 <meta name="description" content="An unofficial tracker of state, tribal and territorial requests for federal major disaster and emergency declarations: what is still waiting, what was decided, and how long each took. Built from archived FEMA Daily Operations Briefings and OpenFEMA.">
-<link rel="canonical" href="https://www.disasterdata.io/declaration-tracker.html">
+<link rel="canonical" href="https://disasterdata.io/declaration-tracker.html">
 <meta property="og:title" content="Declaration Tracker: Who Is Still Waiting on FEMA">
 <meta property="og:description" content="Requests for federal disaster and emergency declarations, from the day they are filed to the day FEMA acts. Unofficial, built from FEMA's Daily Operations Briefings and OpenFEMA.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.disasterdata.io/declaration-tracker.html">
+<meta property="og:url" content="https://disasterdata.io/declaration-tracker.html">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,7 +201,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0 48px;}
   .detail[hidden]{display:block!important;}
 }
 </style>
-<noscript><style>.byline,#stats,.tools-row,.sheet,.meta{display:none!important;}</style></noscript>
+<noscript><style>.tools-row,.colnames,.meta{display:none!important;}</style></noscript>
 </head>
 <body>
 <script src="/nav.js"></script>
@@ -210,16 +210,16 @@ footer{border-top:1px solid var(--rule);padding:32px 0 48px;}
   <header class="title">
     <div class="bar">
       <p class="label">Federal Declaration Requests</p>
-      <p class="byline"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="asof">Loading the ledger date&hellip;</span></p>
+      <p class="byline"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="asof">As of Dec 15, 2026</span></p>
     </div>
     <div class="titlerow"><h1>Declaration Tracker</h1><span class="unoff">Unofficial</span></div>
   </header>
 
   <div class="stats" id="stats" aria-busy="true">
-    <div class="stat lead"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Pending</p><p class="num" id="st-open">&hellip;</p><p class="cap" id="st-open-cap">Awaiting a decision</p></div>
-    <div class="stat wait"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 5 9 5.5 9 8.5s-9 3.5-9 8.5M16.5 3.5c0 5-9 5.5-9 8.5s9 3.5 9 8.5"/></svg>Longest wait</p><p class="num" id="st-longest">&hellip;</p><p class="cap" id="st-longest-cap">Current pending request</p></div>
-    <div class="stat"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Median decision</p><p class="num" id="st-median">&hellip;</p><p class="cap" id="st-median-cap">Known durations</p></div>
-    <div class="stat"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h7l4 4V17H8z"/><path d="M15 3.5v4h4M5 7v13.5h10"/></svg>Requests tracked</p><p class="num" id="st-tracked">&hellip;</p><p class="cap" id="st-tracked-cap">Since the first archived table</p></div>
+    <div class="stat lead"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Pending</p><p class="num" id="st-open">4</p><p class="cap" id="st-open-cap">Awaiting a decision</p></div>
+    <div class="stat wait"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 5 9 5.5 9 8.5s-9 3.5-9 8.5M16.5 3.5c0 5-9 5.5-9 8.5s9 3.5 9 8.5"/></svg>Longest wait</p><p class="num" id="st-longest">64<small>days</small></p><p class="cap" id="st-longest-cap">Tennessee appeal</p></div>
+    <div class="stat"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Median decision</p><p class="num" id="st-median">35<small>days</small></p><p class="cap" id="st-median-cap">67 known durations</p></div>
+    <div class="stat"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h7l4 4V17H8z"/><path d="M15 3.5v4h4M5 7v13.5h10"/></svg>Requests tracked</p><p class="num" id="st-tracked">79</p><p class="cap" id="st-tracked-cap">Since Mar 25, 2026</p></div>
   </div>
 
   <div class="alert" id="stale" role="status" hidden></div>
@@ -229,8 +229,8 @@ footer{border-top:1px solid var(--rule);padding:32px 0 48px;}
     <h2 class="sr" id="req-h">Requests</h2>
     <div class="bar tools-row">
       <div class="switch" role="group" aria-label="Request status">
-        <button type="button" id="tab-pending" data-tab="pending" aria-pressed="true">Pending <b id="n-pending"></b></button>
-        <button type="button" id="tab-decided" data-tab="decided" aria-pressed="false">Decided <b id="n-decided"></b></button>
+        <button type="button" id="tab-pending" data-tab="pending" aria-pressed="true">Pending <b id="n-pending">4</b></button>
+        <button type="button" id="tab-decided" data-tab="decided" aria-pressed="false">Decided <b id="n-decided">75</b></button>
       </div>
       <div class="tools">
         <label class="searchbox"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="sr">Filter by requester or incident</span><input id="q" type="search" placeholder="State, tribe or incident" autocomplete="off" spellcheck="false"></label>
@@ -240,13 +240,13 @@ footer{border-top:1px solid var(--rule);padding:32px 0 48px;}
     </div>
     <div class="sheet">
       <div class="colnames" aria-hidden="true"><span>State or tribe</span><span>Incident</span><span id="col-date">Requested</span><span id="col-wait">Time waiting</span><span></span></div>
-      <div id="list"><p class="loading" role="status">Loading the tracker&hellip;</p></div>
+      <div id="list"><!-- static-list --><div class="static-list"><p>As of Dec 15, 2026, this unofficial tracker lists 79 federal declaration requests. 4 requests are waiting for a decision. The longest wait is Tennessee's major disaster declaration appeal, filed Oct 12, 2026, at 64 days.</p><ul class="static-pending"><li><a href="/states/tennessee.html">Tennessee</a>, major disaster declaration appeal, filed Oct 12, 2026, waiting 64 days. Severe Storms and Straight-Line Winds</li><li><a href="/states/new-york.html">New York</a>, major disaster declaration, filed Oct 27, 2026, waiting 49 days. Severe Storms and Flooding</li><li><a href="/states/arizona.html">Arizona</a>, major disaster declaration, filed Nov 30, 2026, waiting 15 days. Coconino, Mohave and Yavapai counties, storms of Oct. 30 to Nov. 3 (one of two requests filed Nov. 30)</li><li><a href="/states/arizona.html">Arizona</a>, major disaster declaration, filed Nov 30, 2026, waiting 15 days. Coconino, Mohave and Yavapai counties, storms of Oct. 30 to Nov. 3 (one of two requests filed Nov. 30)</li></ul><p>Decided requests, sources and the full list load with the page. The same list is in <a href="/archive/ops-briefings/declaration-tracker-current.json">declaration-tracker-current.json</a>.</p></div><!-- /static-list --></div>
     </div>
     <div class="bar meta">
       <span id="count" role="status"></span>
-      <span class="links"><a class="link" href="/archive/ops-briefings/declaration-tracker.json">Request data (JSON)</a><a class="link" href="/archive/ops-briefings/declaration-sources.csv">Sources (CSV)</a><button type="button" class="btn" id="export" disabled>Export CSV<span class="sr" id="export-sr"></span></button></span>
+      <span class="links"><a class="link" href="/archive/ops-briefings/declaration-tracker-current.json">Request data (JSON)</a><a class="link" href="/archive/ops-briefings/declaration-sources.csv">Sources (CSV)</a><button type="button" class="btn" id="export" disabled>Export CSV<span class="sr" id="export-sr"></span></button></span>
     </div>
-    <noscript><p class="empty">The request list needs JavaScript. The full ledger is in <a href="/archive/ops-briefings/declaration-tracker.json">declaration-tracker.json</a> and the releases behind it are in <a href="/archive/ops-briefings/declaration-sources.csv">declaration-sources.csv</a>.</p></noscript>
+    <noscript><p class="empty">Without JavaScript, only the waiting requests are listed. The full list is in <a href="/archive/ops-briefings/declaration-tracker-current.json">declaration-tracker-current.json</a> and the releases behind it are in <a href="/archive/ops-briefings/declaration-sources.csv">declaration-sources.csv</a>.</p></noscript>
   </section>
 
   <details class="note" id="how">
@@ -293,7 +293,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0 48px;}
         </div>
         <div class="mcard">
           <h3>Get the Data</h3>
-          <p>The full ledger is updated every morning with the briefing archive: <a href="/archive/ops-briefings/declaration-tracker.json">declaration-tracker.json</a>. Each request lists the briefings it appeared in, its programs, the OpenFEMA record it was matched to, and the official releases behind it. The releases themselves, with who added each one and how, are in <a href="/archive/ops-briefings/declaration-sources.csv">declaration-sources.csv</a>. Spot something wrong? <a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">Report a data issue</a>.</p>
+          <p>The request list is updated every morning with the briefing archive: <a href="/archive/ops-briefings/declaration-tracker-current.json">declaration-tracker-current.json</a> holds every request as this page shows it, including the hand corrections, and <a href="/archive/ops-briefings/declaration-tracker.json">declaration-tracker.json</a> is the raw daily ledger before them. Each request lists the briefings it appeared in, its programs, the OpenFEMA record it was matched to, and the official releases behind it. The releases themselves, with who added each one and how, are in <a href="/archive/ops-briefings/declaration-sources.csv">declaration-sources.csv</a>. Spot something wrong? <a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">Report a data issue</a>.</p>
           <p id="freshness"></p>
         </div>
       </div>

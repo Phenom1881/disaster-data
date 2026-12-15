@@ -2045,6 +2045,26 @@ if os.path.exists("index.html"):
             f"(st={_n_st}, timeline={_n_tl}, DR={_n_dr}, EM={_n_em}, FM={_n_fm})"
         )
 
+    # The homepage's one-sentence national summary, written into the page so it
+    # reads the same to people, search engines and AI tools that do not run
+    # scripts. Completed fiscal years only, from the same canonical totals.
+    _ss, _se = "<!-- SUMMARY:START -->", "<!-- SUMMARY:END -->"
+    if _ss in html and _se in html:
+        _c = NATIONAL_TOTALS["completed"]
+        _summary = (
+            '<p class="lede-facts">From fiscal year %d through fiscal year %d, FEMA issued '
+            '%s major disaster declarations, %s emergency declarations and %s fire management '
+            'declarations. Federal fiscal years run October through September, so these counts '
+            'differ from the calendar-year counts on the map.</p>'
+            % (_c["startFY"], _c["throughFY"], f"{_c['byType']['DR']:,}",
+               f"{_c['byType']['EM']:,}", f"{_c['byType']['FM']:,}"))
+        _pre, _rest = html.split(_ss, 1)
+        _drop, _post = _rest.split(_se, 1)
+        html = _pre + _ss + _summary + _se + _post
+        print(f"  index.html national summary updated (FY{_c['startFY']} to FY{_c['throughFY']})")
+    else:
+        print("  NOTE: SUMMARY markers not found in index.html - summary skipped")
+
     # Inject the latest-declarations cards between the homepage markers
     _ls, _le = "<!-- LATEST:START -->", "<!-- LATEST:END -->"
     if _ls in html and _le in html:
