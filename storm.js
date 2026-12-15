@@ -118,7 +118,7 @@
     var by = {};
     (jurisdictions || []).forEach(function (j) {
       var kind = /city/i.test(j.type || "") ? "city" : "county";
-      by[String(j.name || "").toLowerCase() + "|" + kind] = j;
+      by[baseName(j) + "|" + kind] = j;
     });
     return function (keys) {
       /* keys: every key in one file for this state; returns {key: jurisdiction} */
@@ -139,7 +139,19 @@
       return out;
     };
   }
-  function displayName(j) { return /city/i.test(j.type || "") ? j.name + " (city)" : j.name + " " + (j.type || "County"); }
+  /* A jurisdiction's name without its county word. Since OpenFEMA's rename
+     on 2026-12-12 an index can carry "Albemarle County" where it used to
+     carry "Albemarle", with "County" as the type either way. City names are
+     left whole ("Carson City"). */
+  function baseName(j) {
+    var n = String(j.name || "").trim();
+    if (!/city/i.test(j.type || "")) { n = n.replace(SUFFIX, ""); }
+    return n.trim().toLowerCase();
+  }
+  function displayName(j) {
+    if (/city/i.test(j.type || "")) { return j.name + " (city)"; }
+    return SUFFIX.test(j.name || "") ? j.name : j.name + " " + (j.type || "County");
+  }
   var LINKS = null;
   function placeLink(st, j) {
     if (!LINKS) {
