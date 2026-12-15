@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "release": "2026.12.14.1",
+  "release": "2026.12.15.1",
   "status": "passed",
-  "builtAt": "2026-12-14T12:09:42Z",
-  "dataDate": "2026-12-13",
-  "fingerprint": "e727b6b93a2486cbed00",
+  "builtAt": "2026-12-15T00:28:50Z",
+  "dataDate": "2026-12-15",
+  "fingerprint": "facad672643a7c841f25",
   "metrics": {
-    "dataDate": "2026-12-13",
-    "ageDays": 1,
+    "dataDate": "2026-12-15",
+    "ageDays": 0,
     "declarationsCurrent": 3568,
     "declarationsCompletedFY": 3536,
     "denials": 375,
@@ -19,13 +19,13 @@
     "mapEventCount": 3424,
     "statewideOnlyEvents": 1,
     "declIndexStates": 59,
-    "jurisdictionPages": 688,
+    "jurisdictionPages": 3590,
     "paJurisdictions": 3234,
-    "paTotalObligated": 285075138923.88,
-    "paProjects": 826070,
+    "paTotalObligated": 285075240053.82,
+    "paProjects": 826076,
     "paTimingJurisdictions": 3290,
     "hmaJurisdictions": 2996,
-    "iaJurisdictions": 3273,
+    "iaJurisdictions": 3266,
     "sviCounties": 3144,
     "nriCounties": 3232,
     "sviRelease": "2022",
@@ -33,7 +33,7 @@
   },
   "changesFromPreviousRelease": {
     "declarationsCurrent": 0.0,
-    "jurisdictionPages": 0.0,
+    "jurisdictionPages": 2902.0,
     "mapCounties": 0.0,
     "eventCount": 0.0,
     "sviCounties": 0.0,
@@ -46,7 +46,7 @@
       "file": "data.js",
       "records": 3568,
       "release": "OpenFEMA v2",
-      "hash": "f4243b309874866a",
+      "hash": "d6d22e388cd6fc8a",
       "note": "Federal declaration history and jurisdiction assignments."
     },
     {
@@ -55,7 +55,7 @@
       "file": "data.js",
       "records": 375,
       "release": "OpenFEMA v1",
-      "hash": "f4243b309874866a",
+      "hash": "d6d22e388cd6fc8a",
       "note": "Turndown/denial records; the build can continue if the upstream endpoint is unavailable."
     },
     {
@@ -64,7 +64,7 @@
       "file": "data.js",
       "records": 3234,
       "release": "OpenFEMA v2",
-      "hash": "f4243b309874866a",
+      "hash": "d6d22e388cd6fc8a",
       "note": "Public Assistance project and county rollups."
     },
     {
@@ -73,7 +73,7 @@
       "file": "pa-timing.json",
       "records": 3290,
       "release": "OpenFEMA v2",
-      "hash": "28f65faa34be2fd2",
+      "hash": "67a842c3e733b084",
       "note": "Obligation timing used on jurisdiction profiles."
     },
     {
@@ -89,9 +89,9 @@
       "name": "FEMA Individual Assistance",
       "status": "current",
       "file": "ia.json",
-      "records": 3273,
+      "records": 3266,
       "release": "OpenFEMA v2",
-      "hash": "d63bd62705b34155",
+      "hash": "7a0e845b3a9f4b6f",
       "note": "Housing Assistance owner/renter rollups."
     },
     {
@@ -172,7 +172,7 @@
         "category": "Freshness",
         "status": "pass",
         "severity": "error",
-        "detail": "Data date: 2026-12-13",
+        "detail": "Data date: 2026-12-15",
         "metrics": {}
       },
       {
@@ -319,7 +319,7 @@
         "category": "Freshness",
         "status": "pass",
         "severity": "error",
-        "detail": "Homepage contains build date 2026-12-13",
+        "detail": "Homepage contains build date 2026-12-15",
         "metrics": {}
       },
       {
@@ -359,7 +359,7 @@
         "category": "Assistance",
         "status": "pass",
         "severity": "warning",
-        "detail": "3,273 jurisdiction rollups; 0 invalid numeric record(s)",
+        "detail": "3,266 jurisdiction rollups; 0 invalid numeric record(s)",
         "metrics": {}
       },
       {
@@ -399,7 +399,7 @@
         "category": "Jurisdiction pages",
         "status": "pass",
         "severity": "warning",
-        "detail": "688 generated jurisdiction entries",
+        "detail": "3,590 generated jurisdiction entries",
         "metrics": {}
       },
       {
@@ -407,7 +407,7 @@
         "category": "Jurisdiction pages",
         "status": "pass",
         "severity": "warning",
-        "detail": "688 entries; 0 duplicate URL(s)",
+        "detail": "3,590 entries; 0 duplicate URL(s)",
         "metrics": {}
       },
       {
@@ -415,7 +415,7 @@
         "category": "Jurisdiction pages",
         "status": "pass",
         "severity": "warning",
-        "detail": "688/688 indexed jurisdiction files found",
+        "detail": "3,590/3,590 indexed jurisdiction files found",
         "metrics": {}
       },
       {
@@ -423,7 +423,7 @@
         "category": "Jurisdiction pages",
         "status": "pass",
         "severity": "warning",
-        "detail": "688/688 pages contain a citation block",
+        "detail": "3,590/3,590 pages contain a citation block",
         "metrics": {}
       },
       {
@@ -439,7 +439,7 @@
         "category": "Website",
         "status": "pass",
         "severity": "error",
-        "detail": "536 sitemap URLs; 0 duplicate(s)",
+        "detail": "3,439 sitemap URLs; 0 duplicate(s)",
         "metrics": {}
       },
       {
@@ -447,7 +447,7 @@
         "category": "Freshness",
         "status": "pass",
         "severity": "error",
-        "detail": "Data date is 1 day(s) old; weekly target is <= 8 days",
+        "detail": "Data date is 0 day(s) old; weekly target is <= 8 days",
         "metrics": {}
       }
     ]
