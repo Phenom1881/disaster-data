@@ -67,6 +67,82 @@ _QUAL = re.compile(r"^\s*(also|in|&)\b", re.I)
 _STRIP_QUAL = re.compile(r"\s*\((?:also|in|&)\b[^)]*\)", re.I)
 
 
+# ---------------------------------------------------------------- FEMA name formats
+# Until December 2026 OpenFEMA wrote county-type areas as "Anson (County)".
+# On December 12, 2026 it switched to "Anson County" (and "Orleans Parish",
+# "Kenai Peninsula Borough", "Adjuntas Municipio", ...) and began tagging
+# retired areas "[OBSOLETE]". Everything downstream (page slugs, the locality
+# index, the PA/IA/HMA joins, the Connecticut planning-region handling) was
+# built on the parenthetical form, so canonical_area() turns the new form back
+# into it. It is idempotent: a name already in the old form comes back as is.
+_AREA_WORDS = ("City and Borough", "Census Area", "County", "Parish", "Borough",
+               "Municipality", "Municipio", "Island", "District")
+
+# Areas FEMA renamed in the same change. Mapped to their previous names so the
+# public page URLs built from those names stay the same.
+_AREA_ALIASES = {
+    ("AK", "Anchorage Municipality"): "Anchorage (Borough)",
+    ("AK", "Juneau City and Borough"): "Juneau (Borough)",
+    ("AK", "Sitka City and Borough"): "Sitka (Borough)",
+    ("AK", "Yakutat City and Borough"): "Yakutat (Borough)",
+    ("AK", "Hoonah-Angoon Census Area"): "Hoonah Angoon (Census Area)",
+    ("AK", "Pr. of Wales-Outer Ketchikan Census Area"): "Prince of Wales-Outer Ketchikan (Census Area)",
+    ("AK", "Kusilvak Census Area"): "Kusilvak Census Area",
+    ("GA", "Quitman County"): "Georgetown - Quitman (County)",
+    ("AS", "Rose Island (County-equivalent)"): "Rose Island (Island) (County-equivalent)",
+    ("AS", "Swains Island (County-equivalent)"): "Swains Island (Island) (County-equivalent)",
+    ("MP", "Northern Mariana Isl. (County-equivalent)"): "Northern Mariana Islands (County-equivalent)",
+}
+
+
+def canonical_area(state_ab, raw):
+    """FEMA designated-area name in the parenthetical form the site is built on.
+    "Anson County" -> "Anson (County)"; "Valdez-Cordova Census Area [OBSOLETE]"
+    -> "Valdez-Cordova (Census Area)"; tribal areas, independent cities, school
+    districts and names already in the old form are returned unchanged."""
+    s = re.sub(r"\s+", " ", str(raw or "")).strip()
+    s = re.sub(r"\s*\[OBSOLETE\]\s*$", "", s, flags=re.I)
+    st = (state_ab or "").upper()
+    if (st, s) in _AREA_ALIASES:
+        return _AREA_ALIASES[(st, s)]
+    if "School District" in s:
+        return s
+    tail = ""
+    m = re.search(r"\s*\(County-equivalent\)$", s)
+    if m:
+        tail, s = " (County-equivalent)", s[:m.start()]
+    if "(" not in s:
+        for w in _AREA_WORDS:
+            if s.endswith(" " + w) and len(s) > len(w) + 1:
+                s = s[: -len(w) - 1] + " (" + w + ")"
+                break
+    return s + tail
+
+
+def canonical_locality_data(loc):
+    """LOCALITY_DATA with every name in canonical form. Entries that land on the
+    same canonical name are merged, so one place never gets two pages."""
+    out = {}
+    for st, entries in (loc or {}).items():
+        merged, order = {}, []
+        for en in entries or []:
+            en = dict(en)
+            en["n"] = canonical_area(st, en.get("n", ""))
+            k = en["n"]
+            if k not in merged:
+                merged[k] = en
+                order.append(k)
+                continue
+            a = merged[k]
+            ids = list(dict.fromkeys(list(a.get("ids") or []) + list(en.get("ids") or [])))
+            a["ids"] = ids
+            a["c"] = len(ids)
+            if (en.get("l") or "") > (a.get("l") or ""):
+                a["l"], a["t"] = en.get("l"), en.get("t", a.get("t"))
+        out[st] = [merged[k] for k in order]
+    return out
+
+
 def _type_token(raw):
     """First parenthetical that is a real type token (skip name/metro qualifiers)."""
     for m in re.findall(r"\(([^)]*)\)", raw):
@@ -81,7 +157,7 @@ def _strip_all_parens(s):
 
 
 def classify(state_ab, raw):
-    raw = raw.strip()
+    raw = canonical_area(state_ab, raw)
     name = _STRIP_QUAL.sub("", raw).strip()   # display-clean (qualifiers removed)
 
     if re.match(r"^statewide$", name, re.I):

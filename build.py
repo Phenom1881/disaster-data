@@ -14,6 +14,7 @@ import datetime
 import urllib.request
 import urllib.parse
 import re
+from dd_classify import canonical_area
 from collections import defaultdict
 
 # ── CONFIG ────────────────────────────────────────────────────────────────
@@ -218,7 +219,9 @@ for r in raw_dec:
     days_app    = days_between(begin_date, dec_date)
 
     raw_area = str(r.get("designatedArea", "") or "").strip()
-    clean_area = clean_designated_area(raw_area)
+    # canonical_area() undoes OpenFEMA's December 2026 name change ("Anson
+    # County" back to "Anson (County)"), which every page generator expects.
+    clean_area = canonical_area(r.get("state", ""), clean_designated_area(raw_area))
     if clean_area != raw_area:
         _designated_area_cleaned += 1
         if len(_designated_area_examples) < 5:
@@ -1016,7 +1019,11 @@ if _ia_rows:
     _ia_timing_acc = {}   # (st, cty_raw, dn) -> {reg,app,ihp,rr,rent,ona}
     for r in _ia_rows:
         st  = (r.get("state") or "").strip().upper()
-        key = _ia_match_name(r.get("county"))
+        # OpenFEMA switched these names from "Wake (County)" to "Wake County" in
+        # December 2026; canonical_area() puts them back in the form the keys
+        # below (and every page generator) are built on.
+        cty_canon = canonical_area(st, r.get("county"))
+        key = _ia_match_name(cty_canon)
         if not st or not key:
             _ia_skipped += 1
             continue
@@ -1033,7 +1040,7 @@ if _ia_rows:
         rec["ona"]  += _num(r.get("otherNeedsAmount"))
 
         dn = str(r.get("disasterNumber") or "").strip()
-        cty_raw = (r.get("county") or "").strip()
+        cty_raw = cty_canon
         if dn and cty_raw:
             trec = _ia_timing_acc.get((st, cty_raw, dn))
             if trec is None:
@@ -1801,7 +1808,7 @@ except Exception as e:
 # femaDeclarationString to dedupe to distinct declarations and count areas.
 # ═════════════════════════════════════════════════════════════════════════
 
-LATEST_HOME_COUNT = 5      # cards baked into the homepage
+LATEST_HOME_COUNT = 6      # rows baked into the homepage
 LATEST_PAGE_COUNT = 25     # declarations written to latest-data.js for /latest
 
 # Internal links from each card to your state pages. OFF until the slug in
@@ -1868,47 +1875,54 @@ def latest_declarations(dec_rows, n):
                      reverse=True)
     return ordered[:n]
 
+_LATEST_ICON = {
+    "Flood": "flood", "Dam/Levee Break": "flood", "Coastal Storm": "rain",
+    "Severe Storm": "storm", "Straight-Line Winds": "storm", "Tornado": "storm",
+    "Hurricane": "hurricane", "Typhoon": "hurricane", "Tropical Storm": "hurricane",
+    "Tropical Depression": "hurricane", "Fire": "fire",
+    "Snowstorm": "winter", "Winter Storm": "winter", "Severe Ice Storm": "winter", "Freezing": "winter",
+    "Earthquake": "quake", "Volcanic Eruption": "quake", "Tsunami": "quake", "Mud/Landslide": "quake",
+}
+_TYPE_NAME = {"DR": "Major disaster", "EM": "Emergency", "FM": "Fire management"}
+
+
 def render_latest_cards_html(items):
-    """Static HTML for the homepage teaser. Cards bake in at build time so
-    crawlers and first paint both get fresh content; the live client refresh
-    lives only on /latest."""
-    parts = []
-    newest = items[0]["declarationDate"] if items else ""
-    if newest:
-        parts.append('<p class="ll-updated">Data current through ' + _fmt_latest_date(newest) + '</p>')
-    parts.append('<div class="ll-grid">')
+    """Static rows for the homepage "Latest declarations" card, baked in at
+    build time so first paint and crawlers get fresh content. The page's own
+    script re-renders the same list from home-data.js (adding links to the
+    storm view), so this markup must match index.html's renderLatest()."""
+    parts = ['<ul class="lt-list">']
     for d in items:
-        t     = _esc(d.get("declarationType", ""))
-        num   = _esc(d.get("disasterNumber", ""))
-        abbr  = d.get("state", "") or ""
-        sname = _esc(STATE_NAMES.get(abbr, abbr))
-        head  = ('<a href="' + state_page_url(abbr) + '">' + sname + '</a>') \
-                if (ENABLE_STATE_LINKS and abbr) else sname
-        cnt   = d.get("areaCount", 1) or 1
-        areas = (str(cnt) + " areas") if cnt > 1 else "1 area"
-        inc   = d.get("incidentType")
-        inc_c = ('<span>' + _esc(inc) + '</span>') if inc else ''
-        full  = _esc(d.get("declarationTitle", ""))
+        t = d.get("declarationType", "")
+        num = _esc(d.get("disasterNumber", ""))
+        abbr = d.get("state", "") or ""
+        name = STATE_NAMES.get(abbr, abbr)
+        slug = re.sub(r"-+", "-", re.sub(r"[\s/]+", "-", re.sub(r"[^\w\s/-]", "",
+               name.lower().replace("&", "and").replace(".", "").replace(",", ""))).strip("-"))
+        inc = d.get("incidentType") or "Other"
+        iso = str(d.get("declarationDate") or "")[:10]
+        try:
+            dd = datetime.datetime.strptime(iso, "%Y-%m-%d")
+            short = dd.strftime("%b ") + str(dd.day)
+        except ValueError:
+            short = iso
         parts.append(
-            '<div class="ll-card" title="' + full + '">'
-            '<span class="ll-badge ' + t + '">' + t + '</span>'
-            '<div class="ll-body">'
-            '<div class="ll-title">' + head + '</div>'
-            '<div class="ll-meta">'
-            '<span class="ll-num">' + t + '-' + num + '</span>'
-            + inc_c +
-            '<span>' + areas + '</span>'
-            '<a href="https://www.fema.gov/disaster/' + num + '" target="_blank" rel="noopener">FEMA &#8599;</a>'
-            '</div></div>'
-            '<div class="ll-date">' + _fmt_latest_date(d.get("declarationDate")) + '</div>'
-            '</div>'
+            '<li><a class="lt" href="/states/' + slug + '.html">'
+            '<span class="lt-ic ic-' + _LATEST_ICON.get(inc, "other") + '" aria-hidden="true"></span>'
+            '<span class="lt-b"><b>' + _esc(name) + '</b>'
+            '<small>' + _esc(inc) + ' \u00b7 ' + _esc(t) + '-' + num + ' \u00b7 ' + _esc(_TYPE_NAME.get(t, t)) + '</small></span>'
+            '<time datetime="' + _esc(iso) + '">' + _esc(short) + '</time>'
+            '<span class="lt-go" aria-hidden="true"></span></a></li>'
         )
-    parts.append('</div>')
+    parts.append('</ul>')
     return "\n".join(parts)
 
 # Build both views from the in-memory declarations
 _latest_page = latest_declarations(dec_processed, LATEST_PAGE_COUNT)
-_latest_home = _latest_page[:LATEST_HOME_COUNT]
+# The homepage lists major disasters and emergencies; fire management grants
+# are frequent enough in fire season to crowd them out.
+_latest_home = [d for d in latest_declarations(dec_processed, 300)
+                if d.get("declarationType") in ("DR", "EM")][:LATEST_HOME_COUNT]
 _latest_cards_html = render_latest_cards_html(_latest_home)
 
 # Write the /latest snapshot (fallback data for the /latest page)
@@ -2044,6 +2058,20 @@ if os.path.exists("index.html"):
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
     print("  index.html updated with PA_NATIONAL and last-updated stamp")
+
+# HHS emPOWER planning snapshot for the map's "Medical power needs" layer.
+# HHS edits the layer about once a month; checking weekly here is enough. A
+# failed or partial refresh leaves the last good empower.json in place, so this
+# never stops the FEMA build.
+try:
+    import subprocess as _sp
+    import sys as _sys
+    _emp = _sp.run([_sys.executable, "refresh_empower.py", "empower.json"],
+                   capture_output=True, text=True, timeout=300)
+    _msg = (_emp.stdout.strip() or _emp.stderr.strip() or "no output").splitlines()[-1]
+    print("  HHS emPOWER: " + _msg)
+except Exception as _e:
+    print(f"  HHS emPOWER refresh skipped: {_e}")
 
 print(f"\nDone. Data as of {TODAY}.")
 print(f"  Declarations: {len(dec_processed):,}")
