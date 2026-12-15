@@ -304,7 +304,7 @@
     h.push('<div class="d-title"><div class="d-title-main"><span class="d-kind">Storm</span><h1 class="d-h1">' + esc(name) + ' in ' + esc(stateName) + '</h1>' +
       '<p class="d-lede">' + lede + '</p></div><div class="d-actions">' +
       '<button type="button" class="d-btn" data-print>' + ICON.print + 'Print a briefing</button>' +
-      '<a class="d-btn2" href="#cite">Cite</a><a class="d-btn2" href="#funding">Download data</a><a class="d-btn2" href="/api.html">API</a></div></div>');
+      '<a class="d-btn2" href="#cite">Cite</a><a class="d-btn2" href="#funding">Download data</a><a class="d-btn2" href="/about.html#api">API</a></div></div>');
     if (states.length > 1) {
       h.push('<nav aria-label="Other states in this event"><p class="d-meta" style="margin-bottom:6px">' + esc(name) + ' in ' + plural(states.length, "state") + '</p><ul class="d-nearby">' +
         states.slice().sort(function (a, b) { return STATES[a].localeCompare(STATES[b]); }).map(function (s2) {

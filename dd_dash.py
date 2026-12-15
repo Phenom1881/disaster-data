@@ -273,7 +273,7 @@ def title_row(h1, lede_html, kind_label="", download_href="#every-declaration"):
         '<button type="button" class="d-btn" data-print>%sPrint a briefing</button>'
         '<a class="d-btn2" href="#cite">Cite</a>'
         '<a class="d-btn2" href="%s">Download data</a>'
-        '<a class="d-btn2" href="/api.html">API</a>'
+        '<a class="d-btn2" href="/about.html#api">API</a>'
         '</div></div>'
         % (kind, e(h1), lede_html, icon("print", 18), attr(download_href))
     )
