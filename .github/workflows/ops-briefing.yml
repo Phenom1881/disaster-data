@@ -5,7 +5,12 @@ on:
     # 13:45 UTC = 9:45am ET during daylight saving time
     # and 8:45am ET during standard time.
     - cron: "45 13 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      pdf_url:
+        description: "Optional: PDF link from the FEMA email, to add a briefing the feed hasn't picked up"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -31,6 +36,7 @@ jobs:
           DD_OUT: archive
           KTN_FEED_URL: ${{ secrets.KTN_FEED_URL }}
           STALE_MAX_DAYS: "3"
+          OPS_PDF_LINK: ${{ inputs.pdf_url }}
         run: |
           FETCH=$(find scripts -iname 'fetch*ops*brief*.py' | head -n1)
 
@@ -71,5 +77,20 @@ jobs:
             echo "No new briefing or page changes to commit."
           else
             git commit -m "Archive FEMA Daily Ops Briefing"
-            git push
+            # Other workflows push to main while this one builds, so
+            # rebase onto their commits and try again if the push is rejected.
+            for attempt in 1 2 3 4 5; do
+              if git push; then
+                exit 0
+              fi
+              echo "Push rejected (attempt $attempt). Rebasing onto main."
+              sleep $((attempt * 5))
+              if ! git pull --rebase origin "$GITHUB_REF_NAME"; then
+                git rebase --abort || true
+                echo "::error::main changed the same files as this run. Run the workflow again."
+                exit 1
+              fi
+            done
+            echo "::error::Push still rejected after 5 attempts."
+            exit 1
           fi

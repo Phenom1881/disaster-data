@@ -37,6 +37,10 @@ Environment variables:
       Maximum age allowed for the newest briefing before a source is treated
       as stale. Default: 3.
 
+  OPS_PDF_LINK
+      Optional link to one briefing PDF, pasted into the "Run workflow" form.
+      When set, only that PDF is fetched, validated and archived.
+
   REQUEST_TIMEOUT
       HTTP timeout in seconds. Default: 45.
 """
@@ -51,9 +55,10 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 import requests
 from pypdf import PdfReader
@@ -492,12 +497,92 @@ def process_disaster_center(
     return (1 if archived else 0), verified_date, True
 
 
+def eastern_now() -> datetime:
+    return datetime.now(ZoneInfo("America/New_York"))
+
+
+def process_manual_link(link: str, history: dict[str, dict[str, str]]) -> int:
+    """Archive one briefing from a link supplied by the operator."""
+
+    def host_ok(url: str, allowed: tuple[str, ...]) -> bool:
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower()
+        return parsed.scheme == "https" and any(
+            host == d or host.endswith("." + d) for d in allowed
+        )
+
+    if not host_ok(link, ("govdelivery.com", "lnks.gd")):
+        error("The PDF link must be an https govdelivery.com or lnks.gd link.")
+        return 2
+
+    # Email links are often tracking redirects, so check where we end up.
+    try:
+        response = requests.get(
+            link, headers=REQUEST_HEADERS, timeout=REQUEST_TIMEOUT
+        )
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        error(f"Could not download the PDF link: {exc}")
+        return 2
+
+    if not host_ok(response.url, ("content.govdelivery.com",)):
+        error(f"The link did not lead to content.govdelivery.com: {response.url}")
+        return 2
+
+    date_str = extract_briefing_date(response.content)
+    if not date_str:
+        error("That link is not a readable FEMA Daily Operations Briefing PDF.")
+        return 2
+
+    if date_str > eastern_now().date().isoformat():
+        error(f"That PDF is dated {date_str}, which is in the future.")
+        return 2
+
+    if archive_pdf(
+        pdf_bytes=response.content,
+        date_str=date_str,
+        source_url=response.url,
+        history=history,
+    ):
+        log(f"Manual link: {date_str} added.")
+    else:
+        log(f"Manual link: {date_str} is already archived. Nothing to do.")
+
+    save_history(history)
+    return 0
+
+
+def flag_missing_issue(history: dict[str, dict[str, str]]) -> None:
+    """Annotate the run when the issue we should have by now is not archived."""
+    now = eastern_now()
+    expected = now.date() if now.hour >= 12 else now.date() - timedelta(days=1)
+    expected_str = expected.isoformat()
+    if expected_str in history:
+        return
+
+    message = (
+        f"No briefing archived for {expected_str}. The feed may be behind, or "
+        "FEMA did not send one. If you have the email, run this workflow again "
+        "and paste its PDF link."
+    )
+    print(f"::warning title=Briefing missing for {expected_str}::{message}", flush=True)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"### Briefing missing for {expected_str}\n\n{message}\n")
+
+
 def newest_history_date(history: dict[str, dict[str, str]]) -> str | None:
     return max(history.keys()) if history else None
 
 
 def main() -> int:
     history = load_history()
+
+    manual_link = os.environ.get("OPS_PDF_LINK", "").strip()
+    if manual_link:
+        return process_manual_link(manual_link, history)
+
     starting_count = len(history)
     total_archived = 0
     source_dates: list[tuple[str, str]] = []
@@ -537,8 +622,11 @@ def main() -> int:
         else None
     )
 
-    if freshest_source_date is None or is_stale(freshest_source_date):
-        if freshest_source_date:
+    today_missing = eastern_now().date().isoformat() not in history
+    if freshest_source_date is None or is_stale(freshest_source_date) or today_missing:
+        if freshest_source_date and not is_stale(freshest_source_date):
+            log("Today's briefing is not archived yet. Trying the fallback.")
+        elif freshest_source_date:
             warn(
                 f"RSS sources appear stale. Freshest advertised/validated "
                 f"briefing is {freshest_source_date} "
@@ -554,6 +642,7 @@ def main() -> int:
             source_dates.append(("Disaster Center fallback", newest))
 
     save_history(history)
+    flag_missing_issue(history)
 
     newest_local = newest_history_date(history)
     if newest_local:
