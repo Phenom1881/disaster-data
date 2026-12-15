@@ -4,10 +4,7 @@
    Reads:
      /home-data.js      window.HOME_DATA, written by gen_state_pages.py
                         (one row per declaration, see write_home_data there)
-     /lifelines.js      window.DD_LIFELINES, each state's 511 and outage links
      /geo/states.json   state outlines, Albers USA, from us-atlas
-     /geo/counties/XX.json  county outlines for one state (emPOWER view only)
-     /empower.json      HHS emPOWER snapshot, via /empower.js (emPOWER view only)
      /archive/ops-briefings/history.csv and declaration-tracker.json (hero cards)
    Every section keeps its plain HTML if its data fails to load.
 ---------------------------------------------------------------------------- */
@@ -49,12 +46,6 @@
     return m ? MON[+m[2] - 1] + " " + (+m[3]) + (withYear ? ", " + m[1] : "") : "";
   }
   function isoOf(d) { return d.toISOString().slice(0, 10); }
-  function chevron() {
-    return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  }
-  function outArrow() {
-    return '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  }
   function stateName(ab) { return (H && H.names[ab]) || ab; }
   function stateUrl(ab) { return H && H.slugs[ab] ? "/states/" + H.slugs[ab] + ".html" : "/states/"; }
 
@@ -141,8 +132,8 @@
   }
   function hideTip() { if (tip) { tip.style.display = "none"; } }
 
-  var S = { tab: "decl", period: "ytd", dtype: "DR", st: "", co: "", metric: "count" };
-  var GEO = null, COUNTY_GEO = {}, E = null;
+  var S = { period: "ytd", dtype: "DR" };
+  var GEO = null;
   var mapbox = $("mapbox");
 
   function loadGeo() {
@@ -150,17 +141,6 @@
     return fetch("/geo/states.json").then(function (r) { if (!r.ok) { throw new Error(); } return r.json(); })
       .then(function (g) { GEO = g; return g; });
   }
-  function loadCounties(ab) {
-    if (COUNTY_GEO[ab]) { return Promise.resolve(COUNTY_GEO[ab]); }
-    return fetch("/geo/counties/" + ab + ".json").then(function (r) { if (!r.ok) { throw new Error(); } return r.json(); })
-      .then(function (g) { COUNTY_GEO[ab] = g; return g; });
-  }
-  function loadEmpower() {
-    if (E) { return Promise.resolve(E); }
-    if (!window.DDEmpower) { return Promise.reject(new Error("empower.js missing")); }
-    return window.DDEmpower.load().then(function (api) { E = api; return api; });
-  }
-
   function declBin(v) {
     var i = 0;
     for (var k = 0; k < DECL_STEPS.length; k++) { if (v >= DECL_STEPS[k]) { i = k; } }
@@ -187,60 +167,53 @@
     return c;
   }
 
-  function nationalSvg(fill, dark, label) {
+  function nationalSvg(fill, dark) {
     var out = ['<svg viewBox="0 0 975 610" focusable="false" aria-hidden="true">'];
     GEO.states.forEach(function (s) {
       out.push('<path class="st" data-ab="' + s.ab + '" fill="' + fill(s.ab) + '" d="' + s.d + '"/>');
     });
     GEO.states.forEach(function (s) {
-      var c = CALLOUT[s.ab], txt = label ? label(s.ab) : s.ab;
+      var c = CALLOUT[s.ab];
       if (c) {
         out.push('<line class="lead" x1="' + s.cx + '" y1="' + s.cy + '" x2="' + (c[0] - 11) + '" y2="' + c[1] + '"/>' +
-          '<text class="lbl sm" x="' + c[0] + '" y="' + c[1] + '" fill="#1d1813">' + txt + "</text>");
+          '<text class="lbl sm" x="' + c[0] + '" y="' + c[1] + '" fill="#1d1813">' + s.ab + "</text>");
       } else {
         /* "sm" labels are hidden on phones, where they would collide. */
-        out.push('<text class="lbl' + (s.area < 3000 ? " sm" : "") + '" x="' + s.cx + '" y="' + s.cy + '" fill="' + (dark(s.ab) ? "#ffffff" : "#1d1813") + '">' + txt + "</text>");
+        out.push('<text class="lbl' + (s.area < 3000 ? " sm" : "") + '" x="' + s.cx + '" y="' + s.cy + '" fill="' + (dark(s.ab) ? "#ffffff" : "#1d1813") + '">' + s.ab + "</text>");
       }
     });
     out.push("</svg>");
     return out.join("");
-  }
-
-  function setLegend(items) {
-    $("legend").innerHTML = items.map(function (it) {
-      return '<li><i style="background:' + it.color + '"></i>' + esc(it.label) + "</li>";
-    }).join("");
   }
   function setTable(head, rows) {
     $("map-table").innerHTML = '<div class="tscroll" tabindex="0" role="region" aria-label="Map data as a table"><table><thead><tr>' +
       head.map(function (h, i) { return '<th scope="col"' + (i ? ' class="n"' : "") + ">" + esc(h) + "</th>"; }).join("") +
       "</tr></thead><tbody>" + rows.join("") + "</tbody></table></div>";
   }
-  function mapMessage(text) {
-    mapbox.innerHTML = '<p class="mapmsg">' + esc(text) + "</p>";
+  function stateRows(counts) {
+    return Object.keys(H.names)
+      .sort(function (a, b) { return (counts[b] || 0) - (counts[a] || 0) || stateName(a).localeCompare(stateName(b)); })
+      .map(function (ab) {
+        return '<tr><th scope="row"><a href="' + stateUrl(ab) + '">' + esc(stateName(ab)) + '</a></th><td class="n">' + num(counts[ab] || 0) + "</td></tr>";
+      });
   }
 
-  /* ---- Declarations view */
-  function drawDecl() {
-    var t = TYPES[S.dtype], p = periodInfo(S.period), counts = stateCounts();
-    $("map-h").textContent = "Declarations by state";
-    var total = 0;
+  function drawMap() {
+    hideTip();
+    if (!H || !mapbox) { return; }
+    var t = TYPES[S.dtype], p = periodInfo(S.period), counts = stateCounts(), total = 0;
     Object.keys(counts).forEach(function (k) { total += counts[k]; });
     $("map-sub").textContent = (t.label === "All types" ? "All declarations" : t.label) + ", " + p.words +
       ": " + plural(total, t.one, t.many) + " nationwide.";
-    mapbox.innerHTML = nationalSvg(
-      function (ab) { return DECL_COLORS[declBin(counts[ab] || 0)]; },
-      function (ab) { return declBin(counts[ab] || 0) >= 4; }
-    );
-    setLegend(DECL_COLORS.map(function (c, i) { return { color: c, label: DECL_LABELS[i] }; }));
-    var list = Object.keys(H.names)
-      .sort(function (a, b) { return (counts[b] || 0) - (counts[a] || 0) || stateName(a).localeCompare(stateName(b)); });
-    setTable(["State or territory", t.label], list.map(function (ab) {
-      return '<tr><th scope="row"><a href="' + stateUrl(ab) + '">' + esc(stateName(ab)) + '</a></th><td class="n">' + num(counts[ab] || 0) + "</td></tr>";
-    }));
-    var more = $("map-more");
-    more.href = "/map.html";
-    more.firstChild.nodeValue = "Explore map ";
+    setTable(["State or territory", t.label], stateRows(counts));
+    loadGeo().then(function () {
+      mapbox.innerHTML = nationalSvg(
+        function (ab) { return DECL_COLORS[declBin(counts[ab] || 0)]; },
+        function (ab) { return declBin(counts[ab] || 0) >= 4; }
+      );
+    }, function () {
+      mapbox.innerHTML = '<p class="mapmsg">The map didn\'t load. The same numbers are in the table below.</p>';
+    });
     mapbox.onmousemove = function (e) {
       var ab = e.target && e.target.getAttribute && e.target.getAttribute("data-ab");
       if (!ab) { hideTip(); return; }
@@ -253,273 +226,18 @@
     };
   }
 
-  /* ---- HHS emPOWER view */
-  function lifeline(ab) { return (window.DD_LIFELINES || {})[ab] || null; }
-  function linkRow(ab, extra) {
-    var L = lifeline(ab), parts = [];
-    if (L && L[2]) {
-      parts.push('<a class="xl" href="' + esc(L[2]) + '" rel="noopener">' + svgBolt() + "Power outages" + outArrow() + "</a>");
-    }
-    if (L && L[1]) {
-      parts.push('<a class="xl" href="' + esc(L[1]) + '" rel="noopener">' + svgRoad() + "Roads" + (L[0] ? ", " + esc(L[0]) : "") + outArrow() + "</a>");
-    }
-    if (extra) { parts.push(extra); }
-    return parts.length ? '<p class="xlinks">' + parts.join("") + "</p>" : "";
-  }
-  function svgBolt() { return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'; }
-  function svgRoad() { return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3L5 21M16 3l3 18M12 4v3M12 11v3M12 18v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'; }
-  function shareChip(rec) {
-    if (!rec || rec.rate == null) { return ""; }
-    return ' <span class="chip">' + E.fmtRate(rec.rate) + " of " + E.fmtCount(rec.enrolled) + "</span>";
-  }
-  function metricWords() { return S.metric === "rate" ? "Share of Medicare beneficiaries" : "People"; }
-  function recValue(rec) {
-    if (!rec) { return "Not available"; }
-    return S.metric === "rate" ? (rec.rate == null ? (E.isMasked(rec.devices) ? "Masked" : "Not available") : E.fmtRate(rec.rate)) : E.fmtCount(rec.devices);
-  }
-  function rankRows(list, kind) {
-    return '<ul class="rank">' + list.map(function (r) {
-      return '<li><button type="button" data-' + kind + '="' + esc(kind === "st" ? r.ab : r.id) + '"><span>' + esc(r.name) +
-        "</span><b>" + (S.metric === "rate" ? E.fmtRate(r.rate) : E.fmtCount(r.devices) + " people") + "</b>" + chevron() + "</button></li>";
-    }).join("") + "</ul>";
-  }
-  function top(list) {
-    return list.filter(function (r) { return S.metric === "rate" ? r.rate != null : r.devices != null; })
-      .sort(function (a, b) { return S.metric === "rate" ? b.rate - a.rate : b.devices - a.devices; }).slice(0, 5);
-  }
-  function countyDashboard(rec) {
-    var idx = window.LOCALITY_INDEX || [];
-    var want = String(rec.name).toLowerCase().replace(/ city$/, "").replace(/[^a-z0-9]+/g, " ").trim();
-    for (var i = 0; i < idx.length; i++) {
-      var r = idx[i];
-      if (r[1] !== rec.ab) { continue; }
-      var have = String(r[0]).toLowerCase().replace(/\(city\)/, "").replace(/[^a-z0-9]+/g, " ").trim();
-      if (have === want) { return "/" + String(r[3]).replace(/^\/+/, ""); }
-    }
-    return "";
-  }
-  function empPanel() {
-    var box = $("side-emp");
-    var NOTE = '<p class="note">Monthly Medicare claims data. It cannot show who is without power right now.</p>';
-    var LEAD = "Medicare beneficiaries with claims for electricity-dependent medical equipment, such as ventilators, oxygen concentrators and home dialysis machines.";
-    if (!S.st) {
-      box.innerHTML = '<p class="cap2">' + svgHeart() + "HHS emPOWER</p>" +
-        '<h2 class="sideh">Plan for power outages</h2>' +
-        '<p class="sub">Pick a state, then a county, to see how many Medicare beneficiaries there have claims for electricity-dependent medical equipment, such as ventilators, oxygen concentrators and home dialysis machines.</p>' +
-        '<p><a class="pbtn" href="/map.html?layer=empower">Open on the full map ' + chevron() + "</a></p>" +
-        "<h3>" + (S.metric === "rate" ? "Highest shares by state" : "Highest counts by state") + "</h3>" +
-        rankRows(top(E.states()), "st") + NOTE;
-      return;
-    }
-    var st = E.state(S.st);
-    if (!S.co) {
-      var counties = E.countiesOf(S.st);
-      box.innerHTML = '<p class="cap2">' + svgHeart() + "HHS emPOWER</p>" +
-        '<h2 class="sideh">' + esc(st ? st.name : stateName(S.st)) + "</h2>" +
-        '<p class="big"><b>' + (st ? E.fmtCount(st.devices) : "Not available") + "</b>" + shareChip(st) + "</p>" +
-        '<p class="sub">' + LEAD + "</p>" +
-        (counties.length ? "<h3>" + (S.metric === "rate" ? "Highest shares" : "Highest counts") + " in " + esc(st ? st.name : S.st) + "</h3>" + rankRows(top(counties), "co") : "") +
-        linkRow(S.st, '<a class="xl" href="' + stateUrl(S.st) + '">State dashboard' + chevron() + "</a>") +
-        '<p><a class="pbtn" href="/map.html?layer=empower&amp;state=' + S.st + '">Open on the full map ' + chevron() + "</a></p>" + NOTE;
-      return;
-    }
-    var c = E.county(S.co);
-    if (!c) {
-      box.innerHTML = '<p class="cap2">' + svgHeart() + "HHS emPOWER</p><h2 class=\"sideh\">No HHS data</h2>" +
-        '<p class="sub">HHS emPOWER has no record for this area. Boundaries can differ between the HHS data and the map.</p>' + NOTE;
-      return;
-    }
-    var dash = countyDashboard(c);
-    var care = [["Oxygen services", c.oxygen], ["Home health", c.homeHealth], ["In-facility dialysis", c.dialysis], ["At-home hospice", c.hospice]];
-    box.innerHTML = '<p class="cap2">' + svgHeart() + "HHS emPOWER · FIPS " + esc(c.id) + "</p>" +
-      '<h2 class="sideh">' + esc(c.name) + ", " + esc(c.ab) + "</h2>" +
-      '<p class="big"><b>' + E.fmtCount(c.devices) + "</b>" + shareChip(c) + "</p>" +
-      '<p class="sub">' + LEAD + "</p>" +
-      "<h3>Of these, also receiving</h3>" +
-      '<dl class="care">' + care.map(function (k) { return "<div><dt>" + k[0] + "</dt><dd>" + E.fmtCount(k[1]) + "</dd></div>"; }).join("") + "</dl>" +
-      '<p class="note">These groups overlap, so they are not added together. HHS reports counts from 1 to 11 as "1 to 11". ' +
-      '<a href="' + E.hhsUrl + '" rel="noopener">How HHS defines these counts</a>.</p>' +
-      linkRow(c.ab, dash ? '<a class="xl" href="' + esc(dash) + '">County dashboard' + chevron() + "</a>" : "") +
-      '<p class="note">Monthly Medicare claims data. It cannot show who is without power right now.</p>';
-  }
-  function svgHeart() { return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h2l1-2 2 4 1-2h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
-
-  function fillCountySelect() {
-    var sel = $("emp-co");
-    sel.innerHTML = '<option value="">' + (S.st ? "All counties" : "Choose a state first") + "</option>";
-    sel.disabled = !S.st;
-    if (!S.st) { return; }
-    E.countiesOf(S.st).forEach(function (c) {
-      var o = document.createElement("option");
-      o.value = c.id; o.textContent = c.name;
-      sel.appendChild(o);
-    });
-    sel.value = S.co || "";
-  }
-
-  function drawEmp() {
-    var unit = S.metric === "rate" ? "share" : "people";
-    $("map-h").textContent = "Medical power needs";
-    var more = $("map-more");
-    more.href = "/map.html?layer=empower" + (S.st ? "&state=" + S.st : "");
-    more.firstChild.nodeValue = "Open full map ";
-    $("emp-src-date").textContent = "Layer updated " + E.editedLabel;
-    empPanel();
-    if (!S.st) {
-      $("map-sub").textContent = (S.metric === "rate" ? "Share of Medicare beneficiaries" : "Medicare beneficiaries") +
-        " with claims for electricity-dependent medical equipment, by state. Choose a state for its counties.";
-      mapbox.innerHTML = nationalSvg(
-        function (ab) { return E.color(E.state(ab), S.metric, "state"); },
-        function (ab) { var c = E.color(E.state(ab), S.metric, "state"); return E.colors.indexOf(c) >= 4; }
-      );
-      setLegend(E.legend(S.metric, "state"));
-      setTable(["State", metricWords()], E.states().map(function (s) {
-        return "<tr><th scope=\"row\">" + esc(s.name) + '</th><td class="n">' + recValue(s) + "</td></tr>";
-      }));
-      mapbox.onmousemove = function (e) {
-        var ab = e.target && e.target.getAttribute && e.target.getAttribute("data-ab");
-        if (!ab) { hideTip(); return; }
-        showTip(e, "<b>" + esc(stateName(ab)) + "</b><br>" + esc(E.summary(E.state(ab))));
-      };
-      mapbox.onmouseleave = hideTip;
-      mapbox.onclick = function (e) {
-        var ab = e.target && e.target.getAttribute && e.target.getAttribute("data-ab");
-        if (ab) { pickState(ab); }
-      };
-      return;
-    }
-    var st = E.state(S.st);
-    $("map-sub").textContent = (S.metric === "rate" ? "Share of Medicare beneficiaries" : "Medicare beneficiaries") +
-      " with claims for electricity-dependent medical equipment, by county, in " + (st ? st.name : stateName(S.st)) + "." +
-      (S.co ? " The orange outline marks the chosen county." : "");
-    setLegend(E.legend(S.metric, "county"));
-    var counties = E.countiesOf(S.st);
-    setTable(["County", metricWords()], counties.map(function (c) {
-      return "<tr><th scope=\"row\">" + esc(c.name) + '</th><td class="n">' + recValue(c) + "</td></tr>";
-    }));
-    var hasShape = GEO.states.some(function (s) { return s.ab === S.st; });
-    if (!hasShape) { mapMessage("There is no county map for " + (st ? st.name : S.st) + " here. Its numbers are in the panel and the table below."); return; }
-    mapMessage("Loading the county map…");
-    var want = S.st;
-    loadCounties(want).then(function (g) {
-      if (S.tab !== "emp" || S.st !== want) { return; }
-      var b = g.box, w = b[2] - b[0], h = b[3] - b[1], pad = Math.max(w, h) * 0.03;
-      var out = ['<svg viewBox="' + (b[0] - pad).toFixed(2) + " " + (b[1] - pad).toFixed(2) + " " + (w + 2 * pad).toFixed(2) + " " + (h + 2 * pad).toFixed(2) + '" focusable="false" aria-hidden="true">'];
-      var chosen = null;
-      g.counties.forEach(function (c) {
-        var path = '<path class="co" data-fips="' + c.fips + '" fill="' + E.color(E.county(c.fips), S.metric, "county") + '" d="' + c.d + '"/>';
-        if (c.fips === S.co) { chosen = c; } else { out.push(path); }
-      });
-      if (chosen) { out.push('<path class="co on" data-fips="' + chosen.fips + '" fill="' + E.color(E.county(chosen.fips), S.metric, "county") + '" d="' + chosen.d + '"/>'); }
-      out.push("</svg>");
-      mapbox.innerHTML = out.join("");
-      mapbox.onmousemove = function (e) {
-        var f = e.target && e.target.getAttribute && e.target.getAttribute("data-fips");
-        if (!f) { hideTip(); return; }
-        var rec = E.county(f), nm = rec ? rec.name : ((g.counties.filter(function (c) { return c.fips === f; })[0] || {}).name || "County");
-        showTip(e, "<b>" + esc(nm) + "</b><br>" + esc(rec ? E.summary(rec) : "No HHS emPOWER data"));
-      };
-      mapbox.onmouseleave = hideTip;
-      mapbox.onclick = function (e) {
-        var f = e.target && e.target.getAttribute && e.target.getAttribute("data-fips");
-        if (f) { pickCounty(f); }
-      };
-    }, function () { mapMessage("The county map didn't load. The numbers are in the panel and the table below."); });
-  }
-
-  function pickState(ab) {
-    S.st = ab || ""; S.co = "";
-    $("emp-st").value = S.st;
-    fillCountySelect();
-    drawEmp();
-  }
-  function pickCounty(fips) {
-    S.co = fips || "";
-    $("emp-co").value = S.co;
-    drawEmp();
-  }
-
-  function draw() {
-    hideTip();
-    if (!H) { return; }
-    loadGeo().then(function () {
-      if (S.tab === "decl") { drawDecl(); return; }
-      loadEmpower().then(drawEmp, function () {
-        mapMessage("The HHS emPOWER data didn't load. Try again later, or use the HHS emPOWER Map.");
-        $("side-emp").innerHTML = '<p class="cap2">HHS emPOWER</p><h2 class="sideh">Data unavailable</h2>' +
-          '<p class="sub">The planning data couldn\'t be loaded just now. <a href="' + window.DDEmpower.HHS_URL + '" rel="noopener">Open the HHS emPOWER Map</a>.</p>';
-      });
-    }, function () { mapMessage("The map didn't load. The same numbers are in the table below."); if (S.tab === "decl") { drawDeclTableOnly(); } });
-  }
-  function drawDeclTableOnly() {
-    var counts = stateCounts(), t = TYPES[S.dtype];
-    setTable(["State or territory", t.label], Object.keys(H.names).sort(function (a, b) { return (counts[b] || 0) - (counts[a] || 0); }).map(function (ab) {
-      return '<tr><th scope="row"><a href="' + stateUrl(ab) + '">' + esc(stateName(ab)) + '</a></th><td class="n">' + num(counts[ab] || 0) + "</td></tr>";
-    }));
-  }
-
-  function setTab(tab, focus) {
-    S.tab = tab;
-    var tabs = [$("tab-decl"), $("tab-emp")];
-    tabs.forEach(function (b) {
-      var on = b.id === "tab-" + tab;
-      b.setAttribute("aria-selected", on ? "true" : "false");
-      b.tabIndex = on ? 0 : -1;
-      if (on && focus) { b.focus(); }
-    });
-    $("panel-map").setAttribute("aria-labelledby", "tab-" + tab);
-    $("decl-ctrls").hidden = tab !== "decl";
-    $("emp-ctrls").hidden = tab !== "emp";
-    $("emp-src").hidden = tab !== "emp";
-    $("side-latest").hidden = tab !== "decl";
-    $("side-emp").hidden = tab !== "emp";
-    if (tab === "emp" && E === null && window.DDEmpower) {
-      loadEmpower().then(function () {
-        var sel = $("emp-st");
-        if (sel.options.length <= 1) {
-          E.states().forEach(function (s) {
-            var o = document.createElement("option");
-            o.value = s.ab; o.textContent = s.name;
-            sel.appendChild(o);
-          });
-        }
-        fillCountySelect();
-      }, function () {});
-    }
-    draw();
-  }
-
   function initMap() {
     if (!H || !mapbox) { return; }
+    $("legend").innerHTML = DECL_COLORS.map(function (c, i) {
+      return '<li><i style="background:' + c + '"></i>' + DECL_LABELS[i] + "</li>";
+    }).join("");
     var y = +H.asof.slice(0, 4), per = $("decl-period");
     var opts = [["ytd", y + " to date"], ["12m", "Last 12 months"]];
     for (var k = 1; k <= 5; k++) { opts.push(["y" + (y - k), String(y - k)]); }
     per.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("");
-    per.addEventListener("change", function () { S.period = per.value; draw(); });
-    $("decl-type").addEventListener("change", function () { S.dtype = this.value; draw(); });
-    $("emp-st").addEventListener("change", function () { pickState(this.value); });
-    $("emp-co").addEventListener("change", function () { pickCounty(this.value); });
-    $("emp-metric").addEventListener("change", function () { S.metric = this.value; drawEmp(); });
-    $("side-emp").addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest("button") : null;
-      if (!b) { return; }
-      if (b.getAttribute("data-st")) { pickState(b.getAttribute("data-st")); }
-      else if (b.getAttribute("data-co")) { pickCounty(b.getAttribute("data-co")); }
-    });
-    var tl = $("map-tabs");
-    tl.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest("[role=tab]") : null;
-      if (b) { setTab(b.id.replace("tab-", "")); }
-    });
-    tl.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") { return; }
-      e.preventDefault();
-      var next = e.key === "Home" ? "decl" : e.key === "End" ? "emp" : (S.tab === "decl" ? "emp" : "decl");
-      setTab(next, true);
-    });
-    if (/[?&]layer=empower\b/.test(location.search) || location.hash === "#empower") { setTab("emp"); }
-    else { draw(); }
-    if (window.DDSearch) { window.DDSearch.loadIndex(); }
+    per.addEventListener("change", function () { S.period = per.value; drawMap(); });
+    $("decl-type").addEventListener("change", function () { S.dtype = this.value; drawMap(); });
+    drawMap();
   }
   initMap();
 

@@ -476,8 +476,8 @@ def live_section(scope, data, place_label, decl_note):
     attrs = " ".join('data-%s="%s"' % (k, attr(v)) for k, v in data.items())
     chips = (
         '<input type="checkbox" class="d-lyr" id="ly-warn" checked><label class="d-chip" for="ly-warn">Warnings</label>'
-        '<input type="checkbox" class="d-lyr" id="ly-gauge" checked><label class="d-chip" for="ly-gauge">River gauges</label>'
-        '<input type="checkbox" class="d-lyr" id="ly-shel" checked><label class="d-chip" for="ly-shel">Open shelters</label>'
+        '<input type="checkbox" class="d-lyr" id="ly-gauge"><label class="d-chip" for="ly-gauge">River gauges</label>'
+        '<input type="checkbox" class="d-lyr" id="ly-shel"><label class="d-chip" for="ly-shel">Open shelters</label>'
     )
     key = (
         '<li><span class="d-sw" style="background:#f3c9b2;border-color:#9a4119"></span>Warning in effect</li>'

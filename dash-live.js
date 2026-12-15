@@ -433,14 +433,18 @@
           }
         }
       }).addTo(map);
-      M.warn = L.layerGroup().addTo(map);
-      M.gauge = L.layerGroup().addTo(map);
-      M.shel = L.layerGroup().addTo(map);
+      /* Warnings show by default; river gauges and shelters wait until their
+         chips are switched on. The counts and the list below the map cover
+         all three either way. */
+      M.warn = L.layerGroup();
+      M.gauge = L.layerGroup();
+      M.shel = L.layerGroup();
       var focus = scope === "county" && G.target.length ? L.geoJSON({ type: "FeatureCollection", features: G.target }) : M.county;
       map.fitBounds(focus.getBounds(), { padding: scope === "county" ? [70, 70] : [10, 10] });
       M.map = map;
       [["ly-warn", "warn"], ["ly-gauge", "gauge"], ["ly-shel", "shel"]].forEach(function (pair) {
         var box = document.getElementById(pair[0]);
+        if (box ? box.checked : pair[1] === "warn") { M[pair[1]].addTo(map); }
         if (!box) { return; }
         box.addEventListener("change", function () {
           if (box.checked) { map.addLayer(M[pair[1]]); } else { map.removeLayer(M[pair[1]]); }
