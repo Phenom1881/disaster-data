@@ -213,6 +213,7 @@ ROW_ICON = {
     "shelter": '<svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l9 8h-3v9H6v-9H3z" fill="#004c53"></path></svg>',
     "decl": '<svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" fill="#c85c2e"></rect></svg>',
     "drought": '<svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5" fill="#c85c2e"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="#9a4119" stroke-width="1.8" stroke-linecap="round"></path></svg>',
+    "gov": '<svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M6 17v-6M10 17v-6M14 17v-6M18 17v-6M3 9l9-5 9 5z" fill="none" stroke="#004c53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
     "clock": '<svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="#004c53" stroke-width="2"></circle><path d="M12 7.5V12l3 2" stroke="#004c53" stroke-width="2" stroke-linecap="round" fill="none"></path></svg>',
     "money": '<svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4" fill="#004c53"></rect><path d="M14.6 9.2c-.4-.8-1.4-1.4-2.6-1.4-1.5 0-2.5.8-2.5 1.9s1 1.7 2.5 2 2.5.9 2.5 2-1 2-2.5 2c-1.2 0-2.2-.6-2.6-1.5M12 6.5v11" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"></path></svg>',
     "people": '<svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5" fill="#2f6f9f"></circle><path d="M2.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6z" fill="#2f6f9f"></path><circle cx="17" cy="9" r="2.6" fill="#8cc3bc"></circle><path d="M15.5 13.6c3 .2 5.3 2.6 5.8 6.4h-4.6" fill="#8cc3bc"></path></svg>',
@@ -534,6 +535,8 @@ def live_section(scope, data, place_label, decl_note):
         road_text = "No statewide 511 service here. This list from the Federal Highway Administration has local traffic links."
     last_value = data.pop("last-value", "None yet")
     last_text = data.pop("last-text", "")
+    gov_value = data.pop("gov-value", "")
+    gov_text = data.pop("gov-text", "")
     attrs = " ".join('data-%s="%s"' % (k, attr(v)) for k, v in data.items())
     chips = (
         '<input type="checkbox" class="d-lyr" id="ly-warn" checked><label class="d-chip" for="ly-warn">Warnings</label>'
@@ -554,6 +557,8 @@ def live_section(scope, data, place_label, decl_note):
         + row("drought", "drought", "Drought", "U.S. Drought Monitor", "Not checked")
         + row("decl", "requests", "Federal Requests", "Declaration Tracker", "Not checked")
         + row("clock", "last", "Last Federal Declaration", "OpenFEMA", last_value, last_text)
+        + (row("gov", "govorder", "Latest Governor's Order", "State order archive", gov_value, gov_text)
+           if gov_value else "")
         + row("power", "power", "Power", "PowerOutage.us",
               power_value, power_text)
         + row("road", "roads", "Roads", e(road_name or "Federal Highway Administration"),
