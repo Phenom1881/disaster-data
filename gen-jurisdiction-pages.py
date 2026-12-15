@@ -268,6 +268,39 @@ def load_state_decls():
     return _STATE_DECLS_CACHE
 
 
+_PLUS_ACTIONS_CACHE = {}
+
+
+def load_state_orders(slug):
+    """
+    Every governor's weather emergency order on record for one state, from
+    plus/<slug>/api.json (written by scripts/build-plus.py, the same file the
+    state page's State Emergency Declarations section reads). Newest first.
+    Returns [] when the file is absent (DC, territories), so pages degrade
+    to showing nothing rather than an empty section.
+    """
+    if slug in _PLUS_ACTIONS_CACHE:
+        return _PLUS_ACTIONS_CACHE[slug]
+    rows = []
+    try:
+        with open(os.path.join(SRC_ROOT, "plus", slug, "api.json"), encoding="utf-8") as fh:
+            rows = json.load(fh).get("actions") or []
+    except (OSError, ValueError, AttributeError):
+        rows = []
+    rows = [r for r in rows if isinstance(r, dict) and (r.get("date_signed") or "")[:4].isdigit()]
+    rows.sort(key=lambda r: r.get("date_signed") or "", reverse=True)
+    _PLUS_ACTIONS_CACHE[slug] = rows
+    return rows
+
+
+def _order_title(t):
+    """Drop the leading "Executive Order 23 (2026)" from an order title, since
+    the order number is shown beside it."""
+    t = (t or "").strip()
+    short = re.sub(r"^(?:Executive Order|Proclamation|Order)\s+[\w.\-]+\s*(?:\(\d{4}\))?\s*[:,.]?\s*", "", t, flags=re.I)
+    return short or t
+
+
 def _load_county_js(filename, window_name):
     """
     Load a FIPS-keyed county dataset assigned to ``window.<window_name>``.
@@ -3930,7 +3963,7 @@ def state_decl_html(j):
 
         label = d.get("eo") or d.get("id") or ""
 
-        desc = d.get("desc") or ""
+        desc = _order_title(d.get("desc") or "")
 
         url = d.get("url") or ""
 
@@ -4032,13 +4065,14 @@ def state_decl_html(j):
 
         '<div class="sd-stat">'
         '<div class="sd-n">%s</div>'
-        '<div class="sd-l">statewide on record</div>'
+        '<div class="sd-l"><a href="/states/%s.html#state-orders">statewide on record</a></div>'
         '</div>'
 
         '</div>'
         % (
             format(matched, ","),
             format(total, ",") if total else "Not counted",
+            html.escape(STATE_SLUG),
         )
     )
 
@@ -4056,7 +4090,7 @@ def state_decl_html(j):
         '<section>'
 
         '<h2>'
-        'State Declarations (Governor)'
+        'With Storm Reports Here'
         '</h2>'
 
         '<p class="pa-note">'
@@ -4529,6 +4563,92 @@ def risk_context_html(j):
 
 # ---------------------------------------------------------------- dashboard layout
 # The locality page is a live-first dashboard (see dd_dash.py): Right Now,
+def county_state_orders_html(j):
+    """
+    The county's State Emergency Declarations section, open by default:
+      1. With Storm Reports Here: orders with NOAA storm reports in this
+         county while in effect (state_decl_html, from state-declarations.json).
+      2. Other Orders on Record: the rest of the state's orders, newest first,
+         from the same plus/<slug>/api.json the state page uses. The archives
+         do not say which localities an order covered, so these are labeled
+         as statewide records, never as orders for this county.
+    """
+    e = html.escape
+    orders = load_state_orders(STATE_SLUG)
+    local = j.get("statedecl") or []
+    if not orders and not local:
+        return ""
+    total = len(orders) or ((j.get("statedecl_meta") or {}).get("total") or 0)
+    local_ids = {d.get("id") for d in local if d.get("id")}
+    others = [o for o in orders if o.get("declaration_id") not in local_ids]
+    place = _display_place(j)
+    state_link = '<a href="/states/%s.html#state-orders">%s state page</a>' % (e(STATE_SLUG), e(STATE_NAME))
+
+    parts = []
+    if local:
+        parts.append(D.legacy(state_decl_html(j)))
+    elif orders:
+        parts.append(
+            '<p class="d-txt">None of %s\'s %s governor\'s orders on record have NOAA storm reports '
+            "matched to %s while they were in effect. That can mean no local impact was reported, "
+            "or that the storm reports name a forecast zone rather than this county.</p>"
+            % (e(STATE_NAME), format(total, ","), e(place))
+        )
+
+    if others:
+        shown = others[:15]
+        rows = []
+        for o in shown:
+            title = e(_order_title(o.get("title")))
+            url = o.get("source_url") or ""
+            if url:
+                title = '<a href="%s" rel="nofollow noopener" target="_blank">%s</a>' % (e(url), title)
+            rows.append(
+                "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+                % (e(fmt_date(o.get("date_signed") or "")), e(o.get("action_number") or ""),
+                   title, e(o.get("governor") or ""))
+            )
+        more = (
+            '<p class="pa-note">Showing the %s most recent of %s. All %s are on the %s.</p>'
+            % (len(shown), format(len(others), ","), format(total, ","), state_link)
+            if len(others) > len(shown)
+            else '<p class="pa-note">The full record, with federal matches, is on the %s.</p>' % state_link
+        )
+        parts.append(D.legacy(
+            "<section><h2>Other Orders on Record for %s</h2>"
+            '<p class="pa-note">Most governor\'s orders apply statewide and name no localities, and the '
+            "state archives do not say which localities each order covered. NOAA has no storm reports "
+            "matched to %s for these orders while they were in effect.</p>"
+            '<div class="sd-wrap"><table class="sd-tbl"><thead><tr><th>Signed</th><th>Order</th>'
+            "<th>Declaration</th><th>Governor</th></tr></thead><tbody>%s</tbody></table></div>%s</section>"
+            % (e(STATE_NAME), e(place), "".join(rows), more)
+        ))
+
+    sub = (
+        "%s with storm reports here, of %s on record for %s"
+        % (format(len(local), ","), format(total, ","), e(STATE_NAME))
+        if total
+        else "%s with storm reports here" % format(len(local), ",")
+    )
+    return D.details("state-orders", "State Emergency Declarations", sub, "".join(parts), phone_closed=False)
+
+
+def dash_gov_order(j):
+    """(value, text) for the Right Now row "Latest Governor's Order": the
+    state's most recently signed order. The archives carry no end dates, so
+    this says when it was signed, not that it is still in effect."""
+    orders = load_state_orders(STATE_SLUG)
+    if not orders:
+        return "", ""
+    o = orders[0]
+    e = html.escape
+    label = "%s, signed %s" % (o.get("action_number") or "Order", fmt_date(o.get("date_signed") or ""))
+    url = o.get("source_url") or ""
+    value = ('<a href="%s" rel="nofollow noopener" target="_blank">%s</a>' % (e(url), e(label))) if url else e(label)
+    text = '%s <a href="#state-orders">All state orders</a>' % e(_order_title(o.get("title")))
+    return value, text
+
+
 # Next 3 Days, Who and What Is at Risk, then History Here, Recovery Money and
 # Data and Sources as sections that fold. The panels below this line were
 # built for the older single-column page; the dashboard reuses them inside
@@ -4600,6 +4720,7 @@ def dash_live_data(j, st_fips):
     alt = " ".join(sorted({str(r.get("fips") or "") for r in (j.get("risk_regions") or []) if r.get("fips")}))
     noun = (j.get("noun") or "").strip().lower() or ("tribal nation" if j.get("kind") == "tribal" else "place")
     value, text = dash_last_declaration(latest)
+    gov_value, gov_text = dash_gov_order(j)
     return {
         "fips": str(j.get("risk_fips") or ""),
         "alt-fips": alt,
@@ -4615,6 +4736,8 @@ def dash_live_data(j, st_fips):
         "latest": json.dumps(latest, separators=(",", ":")),
         "last-value": value,
         "last-text": text,
+        "gov-value": gov_value,
+        "gov-text": gov_text,
     }
 
 
@@ -5580,7 +5703,6 @@ def render_page(j, others, lcfy):
         D.legacy('<div class="stats">%s</div>' % stats + summary_html(j) + recent_aid_html(j))
         + ('<div class="d-g2">%s%s</div>' % (season, hazards_card) if season else hazards_card)
         + dash_chains_html(j)
-        + D.legacy(state_decl_html(j))
         + '<div id="every-declaration">'
         + D.legacy('<h2>Every Declaration on Record</h2>' + history)
         + "</div>"
@@ -5603,6 +5725,7 @@ def render_page(j, others, lcfy):
         + D.next3_section("county")
         + dash_risk_html(j)
         + D.details("history", "History Here", hist_sub, history_body)
+        + county_state_orders_html(j)
         + dash_money_html(j)
         + D.needs_and_official(place, STATE_NAME, st=STATE_AB)
         + D.details(
