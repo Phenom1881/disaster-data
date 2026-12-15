@@ -1,5 +1,5 @@
 {
- "about": "DisasterData.IO FEMA Policy Guide Library catalog. One entry per guide edition. Programs with \"lookup\": true are matched to a declaration date: 'from' and 'to' are the declaration dates (ISO) each edition covers, and 'to' is null for the current edition. Other sections are reference documents; 'to' null marks the current one. 'updated' (optional) is the edition's own date for the sitemap. 'file' is a copy hosted in /library/, 'url' is an official page for editions not hosted here. Dates come from each guide's own text. scripts/build_library.py writes the library page cards from this file, gen_state_pages.py adds hosted files to the sitemap, and storm.js uses it to show which guides apply to a disaster.",
+ "about": "DisasterData.IO FEMA Policy Guide Library catalog. One entry per guide edition. Programs with \"lookup\": true are matched to a declaration date: 'from' and 'to' are the declaration dates (ISO) each edition covers, and 'to' is null for the current edition, and 'superseded': true marks an edition replaced by an amended one covering the same dates (the lookup skips it). Other sections are reference documents; 'to' null marks the current one. 'updated' (optional) is the edition's own date for the sitemap. 'file' is a copy hosted in /library/, 'url' is an official page for editions not hosted here. Dates come from each guide's own text. scripts/build_library.py writes the library page cards from this file, gen_state_pages.py adds hosted files to the sitemap, and storm.js uses it to show which guides apply to a disaster.",
  "programs": {
   "PA": {
    "name": "Public Assistance",
@@ -74,7 +74,20 @@
  "guides": [
   {
    "program": "PA",
-   "title": "PAPPG Version 5",
+   "title": "PAPPG Version 5.0 Amended",
+   "from": "2025-01-06",
+   "to": null,
+   "file": "PAPPG-v5-Amended-2025-01-06.pdf",
+   "effective": "Effective January 6, 2025, amended 2025",
+   "updated": "2025-08-01",
+   "pages": 329,
+   "size": "4.2 MB",
+   "covers": "Incidents declared on or after January 6, 2025.",
+   "note": "Amended to reflect executive orders issued on and after January 20, 2025. Replaces the original Version 5.0."
+  },
+  {
+   "program": "PA",
+   "title": "PAPPG Version 5.0 (original)",
    "from": "2025-01-06",
    "to": null,
    "file": "PAPPG-v5-2025-01-06.pdf",
@@ -82,7 +95,8 @@
    "pages": 332,
    "size": "4.6 MB",
    "covers": "Incidents declared on or after January 6, 2025.",
-   "note": "This is the original January 2025 edition. FEMA has since issued Version 5.0 Amended."
+   "note": "The original January 2025 edition, replaced by Version 5.0 Amended.",
+   "superseded": true
   },
   {
    "program": "PA",

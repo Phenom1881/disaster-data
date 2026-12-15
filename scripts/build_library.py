@@ -27,7 +27,7 @@ def e(s):
 
 
 def card(g):
-    current = g.get("to") is None
+    current = g.get("to") is None and not g.get("superseded")
     tag = ('<span class="tag cur">Current</span>' if current
            else '<span class="tag old">Prior version</span>')
     if g.get("file"):
@@ -51,7 +51,7 @@ def sections(cat):
     for code in ORDER:
         p = cat["programs"][code]
         guides = sorted((g for g in cat["guides"] if g["program"] == code),
-                        key=lambda g: g["from"], reverse=True)
+                        key=lambda g: (g["from"], not g.get("superseded")), reverse=True)
         out.append(
             '    <section class="section" id="%s">\n'
             '      <div class="eyebrow">%s</div>\n'

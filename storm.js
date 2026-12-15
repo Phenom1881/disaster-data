@@ -487,7 +487,7 @@
     decls.forEach(function (d) { if (d.type === "FM") { have.FM = 1; return; } (d.programs || []).forEach(function (p) { have[p === "IH" ? "IA" : p] = 1; }); });
     var items = ["PA", "IA", "HM", "FM"].filter(function (code) { return have[code] && GUIDES.programs[code]; }).map(function (code) {
       var prog = GUIDES.programs[code], g = null;
-      GUIDES.guides.forEach(function (x) { if (x.program === code && date >= x.from && (!x.to || date <= x.to)) { g = x; } });
+      GUIDES.guides.forEach(function (x) { if (x.program === code && !x.superseded && date >= x.from && (!x.to || date <= x.to)) { g = x; } });
       var title, text, href, cta, ext;
       if (g) {
         title = g.title; text = g.covers + (g.note ? " " + g.note : "");
