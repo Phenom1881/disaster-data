@@ -6,8 +6,11 @@
      - National Weather Service alerts (api.weather.gov), matched to counties
        on the county code NWS lists in each alert;
      - NOAA river gauges, observed and forecast flood categories
-       (mapservices.weather.noaa.gov, riv_gauges);
-     - FEMA open shelters (gis.fema.gov, ESF#6 Shelter System);
+       (mapservices.weather.noaa.gov, riv_gauges), and, for a gauge someone
+       opens, its hydrograph, impact statements and highest crest from the
+       National Water Prediction Service (api.water.noaa.gov);
+     - FEMA open shelters (gis.fema.gov, ESF#6 Shelter System), with each
+       shelter's address, population and operator when opened;
      - the U.S. Drought Monitor's current map (ArcGIS Online, USDM_current);
      - Storm Prediction Center and Weather Prediction Center outlooks for the
        next 3 days (mapservices.weather.noaa.gov);
@@ -51,7 +54,7 @@
   var GAUGE_WORDS = {
     major: "Major flood", moderate: "Moderate flood", minor: "Minor flood", action: "Action stage",
     no_flooding: "No flooding", not_defined: "No flood category set", low_threshold: "Low water",
-    obs_not_current: "Data not current", out_of_service: "Out of service"
+    obs_not_current: "Data not current", out_of_service: "Out of service", fcst_not_current: "Forecast not current"
   };
   var GAUGE_RANK = { major: 4, moderate: 3, minor: 2, action: 1 };
 
@@ -175,6 +178,403 @@
     return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
   }
   function pad5(id) { return String(id).padStart ? String(id).padStart(5, "0") : ("00000" + id).slice(-5); }
+
+  /* ---------------------------------------------------------------- gauge and shelter details
+     What a river gauge or shelter opens into, on the map (a popup) and in
+     the list version of the map (an entry that expands). A gauge shows the
+     reading NOAA's map service already sent (stage, flow, flood stages,
+     forecast high) at once. The hydrograph, impact statements and highest
+     crest come from the National Water Prediction Service, fetched only
+     when someone opens that gauge. */
+  var NWPS = "https://api.water.noaa.gov/nwps/v1/gauges/";
+  var NWPS_CACHE = {};
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var HOUR = 3600000;
+  var STAGE_KEYS = [["action", "Action", "action"], ["flood", "Minor", "minor"], ["moderate", "Moderate", "moderate"], ["major", "Major", "major"]];
+  var SHELTER_TYPES = { GENPOPSHEL: "General population shelter" };
+
+  /* A number from NOAA or FEMA, or null when it is blank or a stand-in for
+     "missing" (-999, -9999). */
+  function val(v) {
+    if (v == null || v === "") { return null; }
+    var n = +v;
+    return isFinite(n) && n > -900 ? n : null;
+  }
+  function ft(n, unit) {
+    return (Math.round(n * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + (unit || "ft");
+  }
+  /* NOAA's map service gives times as "2026-12-14 23:45:00", in UTC. */
+  function utcStamp(s) {
+    var m = /^(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)(:\d\d)?/.exec(String(s || ""));
+    return m ? m[1] + "T" + m[2] + (m[3] || ":00") + "Z" : null;
+  }
+  function dayWhen(t) {
+    var d = new Date(t);
+    return isNaN(d) ? "" : d.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+  }
+  function shortDay(t) {
+    var d = new Date(t);
+    return isNaN(d) ? "" : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  }
+  function gaugeName(a) {
+    var loc = String(a.location || a.gaugelid || "").trim();
+    var w = String(a.waterbody || "").trim();
+    return w && loc.toLowerCase().indexOf(w.toLowerCase()) < 0 ? w + " at " + loc : loc;
+  }
+  function pillEl(status) {
+    var rank = GAUGE_RANK[status];
+    var cls = rank >= 2 ? " d-st-flood" : rank === 1 ? " d-st-action" : (status === "no_flooding" ? "" : " d-st-other");
+    return el("span", "d-status-pill" + cls, GAUGE_WORDS[status] || "Unknown");
+  }
+  function gaugeRank(a) { return Math.max(GAUGE_RANK[a._fc] || 0, GAUGE_RANK[a.status] || 0); }
+  function sortGauges(list) {
+    return list.slice().sort(function (a, b) { return gaugeRank(b) - gaugeRank(a) || gaugeName(a).localeCompare(gaugeName(b)); });
+  }
+  function flowText(a) {
+    var v = val(a.secvalue), u = String(a.secunit || "").toLowerCase();
+    if (v === null || v < 0) { return ""; }
+    if (u === "kcfs") { return Math.round(v * 1000).toLocaleString("en-US") + " cfs"; }
+    return u === "cfs" ? Math.round(v).toLocaleString("en-US") + " cfs" : "";
+  }
+  /* Action, minor, moderate and major flood stages that are set for this
+     gauge, from the map service, else from the gauge's own record. */
+  function stagesOf(a, meta) {
+    var cats = (meta && meta.flood && meta.flood.categories) || {};
+    var out = [];
+    STAGE_KEYS.forEach(function (k) {
+      var s = val(a[k[0]]);
+      if (s === null && cats[k[2]]) { s = val(cats[k[2]].stage); }
+      if (s !== null) { out.push({ key: k[2], label: k[1], stage: s }); }
+    });
+    return out;
+  }
+  function defRow(dl, term, parts) {
+    var w = el("div");
+    w.appendChild(el("dt", null, term));
+    var dd = el("dd");
+    fill(dd, [].concat(parts));
+    w.appendChild(dd);
+    dl.appendChild(w);
+  }
+
+  /* The gauge's record and its last 30 days of readings and forecast, once
+     per gauge per check. A gauge the service doesn't know (404) still
+     resolves, with nothing in it. */
+  function nwpsFor(lid) {
+    var k = String(lid || "").toLowerCase();
+    if (!k) { return Promise.reject(new Error("No gauge id")); }
+    if (!NWPS_CACHE[k]) {
+      var quiet = function () { return null; };
+      NWPS_CACHE[k] = Promise.all([request(NWPS + k).then(null, quiet), request(NWPS + k + "/stageflow").then(null, quiet)])
+        .then(function (r) { return { meta: r[0], flow: r[1] }; });
+    }
+    return NWPS_CACHE[k];
+  }
+  function seriesOf(part) {
+    return ((part && part.data) || []).map(function (p) { return { t: Date.parse(p.validTime), v: val(p.primary) }; })
+      .filter(function (p) { return isFinite(p.t) && p.v !== null; })
+      .sort(function (x, y) { return x.t - y.t; });
+  }
+
+  function gaugeCard(a, opts) {
+    opts = opts || {};
+    var unit = a.units || "ft";
+    var card = el("div", "d-gcard");
+    if (opts.title !== false) { card.appendChild(el("p", "d-gt", gaugeName(a))); }
+    var pills = el("p", "d-gpills");
+    pills.appendChild(pillEl(a.status));
+    if (GAUGE_RANK[a._fc] && GAUGE_RANK[a._fc] > (GAUGE_RANK[a.status] || 0)) {
+      var fp = pillEl(a._fc);
+      fp.insertBefore(document.createTextNode("Forecast: "), fp.firstChild);
+      pills.appendChild(fp);
+    }
+    card.appendChild(pills);
+    var dl = el("dl", "d-gdl");
+    var obs = val(a.observed), when = utcStamp(a.obstime), stages = stagesOf(a);
+    if (obs !== null) {
+      var minor = stages.filter(function (s) { return s.key === "minor"; })[0];
+      var rel = !minor ? "" : obs >= minor.stage ? ft(obs - minor.stage, unit) + " above flood stage"
+        : ft(minor.stage - obs, unit) + " below flood stage";
+      defRow(dl, "Now", ft(obs, unit) + (when ? ", " + fmtWhen(when) : "") + (rel ? ". " + rel + "." : ""));
+    } else {
+      defRow(dl, "Now", "No current reading.");
+    }
+    var flow = flowText(a);
+    if (flow) { defRow(dl, "Flow", flow); }
+    if (a._fcVal != null) { defRow(dl, "Forecast high", ft(a._fcVal, unit) + (a._fcTime ? ", " + dayWhen(a._fcTime) : "")); }
+    if (stages.length) { defRow(dl, "Flood stages", stages.map(function (s) { return s.label + " " + ft(s.stage, unit); }).join(", ")); }
+    card.appendChild(dl);
+    var more = el("div", "d-gmore");
+    more.appendChild(el("p", "d-meta", "Loading the hydrograph from NOAA."));
+    card.appendChild(more);
+    var foot = el("p", "d-meta", "Source: NOAA National Water Prediction Service. ");
+    if (a.url) { foot.appendChild(link(a.url, "Full hydrograph at water.noaa.gov")); }
+    card.appendChild(foot);
+    nwpsFor(a.gaugelid).then(function (d) {
+      try { gaugeMore(more, a, d, unit); } catch (err) { fill(more, [el("p", "d-meta", "Couldn't draw the hydrograph.")]); }
+    }, function () {
+      fill(more, [el("p", "d-meta", "Couldn't reach NOAA's forecast service just now.")]);
+    });
+    return card;
+  }
+
+  function gaugeMore(host, a, d, unit) {
+    clear(host);
+    var meta = d && d.meta, flow = d && d.flow;
+    if (flow && flow.observed && flow.observed.primaryUnits) { unit = flow.observed.primaryUnits; }
+    var now = Date.now();
+    var obs = seriesOf(flow && flow.observed).filter(function (p) { return p.t >= now - 72 * HOUR && p.t <= now + HOUR; });
+    var fc = seriesOf(flow && flow.forecast).filter(function (p) { return p.t >= now - 6 * HOUR; });
+    /* A few gauges report flow, not stage; flood stages and impact
+       statements are stage heights, so they are left off those. */
+    var stageUnits = /^(ft|feet|m|meters?)$/i.test(unit);
+    var stages = stageUnits ? stagesOf(a, meta) : [];
+    if (obs.length || fc.length) {
+      var fig = el("figure", "d-hydro");
+      fig.appendChild(hydroSvg(obs, fc, stages, unit, now, "Hydrograph for " + gaugeName(a) + ". " + hydroSummary(obs, fc, stages, unit)));
+      fig.appendChild(hydroKey(fc.length > 0));
+      /* The forecast high is already listed above when the map service sent it. */
+      fig.appendChild(el("figcaption", "d-meta", hydroSummary(obs, fc, stages, unit, a._fcVal != null)));
+      host.appendChild(fig);
+    } else {
+      host.appendChild(el("p", "d-meta", meta || flow ? "No readings from the last 3 days."
+        : "NOAA's forecast service has no hydrograph for this gauge."));
+    }
+    if (stageUnits) {
+      gaugeImpacts(host, meta, obs.length ? obs[obs.length - 1].v : val(a.observed),
+        fc.length ? Math.max.apply(null, fc.map(function (p) { return p.v; })) : a._fcVal, unit);
+    }
+    /* Crest dates come as midnight UTC, so they are shown in UTC to keep the day. */
+    var hist = ((meta && meta.flood && meta.flood.crests && meta.flood.crests.historic) || []).map(function (c) {
+      return { s: val(c.stage), t: Date.parse(c.occurredTime), old: !!c.olddatum, pre: c.preliminary === "P" };
+    }).filter(function (c) { return c.s !== null && isFinite(c.t); });
+    var current = hist.filter(function (c) { return !c.old; });
+    if (current.length) { hist = current; }
+    if (hist.length) {
+      var top = hist.reduce(function (m, c) { return c.s > m.s ? c : m; }, hist[0]);
+      host.appendChild(el("p", "d-meta", "Highest historic crest: " + ft(top.s, unit) + ", " +
+        new Date(top.t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) + (top.pre ? " (preliminary)." : ".")));
+    }
+  }
+
+  function hydroSummary(obs, fc, stages, unit, skipForecast) {
+    var parts = [];
+    if (obs.length) {
+      var last = obs[obs.length - 1], want = last.t - 24 * HOUR, prior = null;
+      obs.forEach(function (p) { if (!prior || Math.abs(p.t - want) < Math.abs(prior.t - want)) { prior = p; } });
+      var trend = "";
+      if (prior && Math.abs(prior.t - want) < 3 * HOUR) {
+        var dv = last.v - prior.v;
+        trend = Math.abs(dv) < 0.1 ? ", steady over the last 24 hours" : (dv > 0 ? ", up " : ", down ") + ft(Math.round(Math.abs(dv) * 10) / 10, unit) + " in the last 24 hours";
+      }
+      parts.push("Latest reading " + ft(last.v, unit) + trend + ".");
+    }
+    if (fc.length) {
+      var hi = fc.reduce(function (m, p) { return p.v > m.v ? p : m; }, fc[0]);
+      if (!skipForecast) { parts.push("NOAA forecasts a high of " + ft(Math.round(hi.v * 10) / 10, unit) + ", " + dayWhen(hi.t) + "."); }
+    } else {
+      parts.push("NOAA has no current forecast for this gauge.");
+    }
+    var minor = stages.filter(function (s) { return s.key === "minor"; })[0];
+    if (minor) { parts.push("Flood stage is " + ft(minor.stage, unit) + "."); }
+    return parts.join(" ");
+  }
+
+  function svgEl(tag, attrs, text) {
+    var n = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text != null) { n.appendChild(document.createTextNode(text)); }
+    return n;
+  }
+  function niceStep(span) {
+    var raw = span / 3, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), r = raw / mag;
+    return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 5 ? 5 : 10) * mag;
+  }
+
+  /* The last 3 days of readings as a solid line and NOAA's forecast as a
+     dashed one, with any flood stage close enough to matter. The words
+     under it carry the same facts for anyone who can't see the lines. */
+  function hydroSvg(obs, fc, stages, unit, now, label) {
+    var W = 320, H = 150, L = 42, R = 10, T = 14, B = 24;
+    var all = obs.concat(fc);
+    var t0 = all[0].t, t1 = all[0].t;
+    all.forEach(function (p) { t0 = Math.min(t0, p.t); t1 = Math.max(t1, p.t); });
+    if (t1 - t0 < 6 * HOUR) { t1 = t0 + 6 * HOUR; }
+    var vals = all.map(function (p) { return p.v; });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var reach = hi + Math.max(hi - lo, 2);
+    var shown = stages.filter(function (s) { return s.stage <= reach && s.stage >= lo - Math.max(hi - lo, 2); });
+    shown.forEach(function (s) { lo = Math.min(lo, s.stage); hi = Math.max(hi, s.stage); });
+    var pad = Math.max((hi - lo) * 0.12, 0.3);
+    lo -= pad; hi += pad;
+    var step = niceStep(hi - lo), ticks = [];
+    for (var g = Math.ceil(lo / step) * step; g <= hi; g += step) { ticks.push(g); }
+    /* Room on the left for the longest stage label ("1,234.5 ft"). */
+    L = Math.max(L, 10 + 7 * Math.max.apply(null, ticks.map(function (v) { return ft(v, unit).length; })));
+    var X = function (t) { return L + (t - t0) / (t1 - t0) * (W - L - R); };
+    var Y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": label, focusable: "false", "class": "d-hsvg" });
+    ticks.forEach(function (g) {
+      svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: Y(g), y2: Y(g), stroke: "#e6ddcb", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: L - 5, y: Y(g) + 4, "text-anchor": "end", "font-size": 12, fill: "#5f574b" }, ft(g, unit)));
+    });
+    var day = new Date(t0); day.setHours(24, 0, 0, 0);
+    var days = [];
+    for (; day.getTime() <= t1; day.setDate(day.getDate() + 1)) { days.push(day.getTime()); }
+    days.forEach(function (t, i) {
+      svg.appendChild(svgEl("line", { x1: X(t), x2: X(t), y1: T, y2: H - B, stroke: "#efe7d6", "stroke-width": 1 }));
+      if (days.length <= 7 || i % 2 === 0) {
+        svg.appendChild(svgEl("text", { x: X(t), y: H - 7, "text-anchor": "middle", "font-size": 12, fill: "#5f574b" },
+          new Date(t).toLocaleDateString("en-US", { weekday: "short" })));
+      }
+    });
+    shown.forEach(function (s) {
+      var c = s.key === "action" ? "#7a5410" : "#9a4119";
+      svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: Y(s.stage), y2: Y(s.stage), stroke: c, "stroke-width": 1.5, "stroke-dasharray": "2 3" }));
+      svg.appendChild(svgEl("text", { x: W - R - 2, y: Y(s.stage) - 4, "text-anchor": "end", "font-size": 12, "font-weight": 600, fill: c,
+        stroke: "#ffffff", "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round" },
+        (s.key === "minor" ? "Flood" : s.label) + " " + ft(s.stage, unit)));
+    });
+    if (now >= t0 && now <= t1) {
+      svg.appendChild(svgEl("line", { x1: X(now), x2: X(now), y1: T - 2, y2: H - B, stroke: "#5f574b", "stroke-width": 1, "stroke-dasharray": "3 3" }));
+      svg.appendChild(svgEl("text", { x: X(now) + 3, y: T + 8, "font-size": 12, fill: "#5f574b", stroke: "#ffffff", "stroke-width": 3, "paint-order": "stroke" }, "Now"));
+    }
+    var line = function (pts, color, dash) {
+      if (!pts.length) { return; }
+      var every = Math.max(1, Math.ceil(pts.length / 160));
+      var d = pts.filter(function (p, i) { return i % every === 0 || i === pts.length - 1; })
+        .map(function (p) { return X(p.t).toFixed(1) + "," + Y(p.v).toFixed(1); }).join(" ");
+      var attrs = { points: d, fill: "none", stroke: color, "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" };
+      if (dash) { attrs["stroke-dasharray"] = dash; }
+      svg.appendChild(svgEl("polyline", attrs));
+      if (pts.length === 1) { svg.appendChild(svgEl("circle", { cx: X(pts[0].t), cy: Y(pts[0].v), r: 3, fill: color })); }
+    };
+    line(obs, "#004c53");
+    line(fc, "#c85c2e", "6 4");
+    return svg;
+  }
+  function hydroKey(withForecast) {
+    var ul = el("ul", "d-hkey");
+    var item = function (text, color, dash) {
+      var li = el("li");
+      var s = svgEl("svg", { width: 22, height: 8, viewBox: "0 0 22 8", "aria-hidden": "true", focusable: "false" });
+      var ln = { x1: 1, x2: 21, y1: 4, y2: 4, stroke: color, "stroke-width": 2.5 };
+      if (dash) { ln["stroke-dasharray"] = dash; }
+      s.appendChild(svgEl("line", ln));
+      li.appendChild(s);
+      li.appendChild(document.createTextNode(text));
+      ul.appendChild(li);
+    };
+    item("Observed", "#004c53");
+    if (withForecast) { item("Forecast", "#c85c2e", "6 4"); }
+    item("Flood stages", "#9a4119", "2 3");
+    return ul;
+  }
+
+  /* NOAA's impact statements nearest the river's level: what the level
+     now means, what the forecast high would bring, and the next level up. */
+  function gaugeImpacts(host, meta, now, peak, unit) {
+    var list = ((meta && meta.flood && meta.flood.impacts) || []).map(function (i) {
+      return { s: val(i.stage), text: String(i.statement || "").replace(/\s+/g, " ").trim() };
+    }).filter(function (i) { return i.s !== null && i.text; }).sort(function (x, y) { return x.s - y.s; });
+    if (!list.length) { return; }
+    var picks = [];
+    var below = function (v) { return list.filter(function (i) { return i.s <= v; }).pop(); };
+    var atNow = now != null ? below(now) : null;
+    if (atNow) { picks.push(["Reached now, " + ft(atNow.s, unit), atNow]); }
+    if (peak != null && (now == null || peak > now)) {
+      var atPeak = below(peak);
+      if (atPeak && atPeak !== atNow) { picks.push(["Forecast to reach " + ft(atPeak.s, unit), atPeak]); }
+    }
+    var top = Math.max(now != null ? now : -Infinity, peak != null ? peak : -Infinity);
+    var next = list.filter(function (i) { return i.s > top; })[0];
+    if (next) { picks.push(["Next level up, " + ft(next.s, unit), next]); }
+    if (!picks.length) { return; }
+    var box = el("div", "d-imps");
+    box.appendChild(el("p", "d-imph", "What these levels mean"));
+    var ul = el("ul");
+    picks.forEach(function (p) {
+      var li = el("li");
+      li.appendChild(el("strong", null, p[0] + ": "));
+      var t = p[1].text;
+      li.appendChild(document.createTextNode(t.length > 260 ? t.slice(0, 257).replace(/\s+\S*$/, "") + "\u2026" : t));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    host.appendChild(box);
+  }
+
+  /* The short version shown in a map popup: enough to read at the marker,
+     with a button to the full details under the map. */
+  function gaugePop(a, more) {
+    var box = el("div", "d-gcard d-gpop");
+    box.appendChild(el("p", "d-gt", gaugeName(a)));
+    var pills = el("p", "d-gpills");
+    pills.appendChild(pillEl(a.status));
+    if (GAUGE_RANK[a._fc] && GAUGE_RANK[a._fc] > (GAUGE_RANK[a.status] || 0)) {
+      var fp = pillEl(a._fc);
+      fp.insertBefore(document.createTextNode("Forecast: "), fp.firstChild);
+      pills.appendChild(fp);
+    }
+    box.appendChild(pills);
+    var unit = a.units || "ft", obs = val(a.observed);
+    var minor = stagesOf(a).filter(function (st) { return st.key === "minor"; })[0];
+    if (obs !== null) {
+      box.appendChild(el("p", null, "Now " + ft(obs, unit) + (!minor ? "" : obs >= minor.stage ? ", " + ft(obs - minor.stage, unit) + " above flood stage"
+        : ", " + ft(minor.stage - obs, unit) + " below flood stage") + "."));
+    }
+    if (a._fcVal != null) { box.appendChild(el("p", null, "Forecast high " + ft(a._fcVal, unit) + (a._fcTime ? ", " + dayWhen(a._fcTime) : "") + ".")); }
+    box.appendChild(popButton("Hydrograph and details", more));
+    return box;
+  }
+  function shelterPop(a, more) {
+    var box = el("div", "d-gcard d-gpop");
+    box.appendChild(el("p", "d-gt", String(a.shelter_name || "Open shelter").trim()));
+    var where = [String(a.address || "").trim(), String(a.city || "").trim()].filter(Boolean).join(", ");
+    if (where) { box.appendChild(el("p", null, where)); }
+    var pop = val(a.total_population);
+    if (pop !== null) { box.appendChild(el("p", null, plural(pop, "person", "people") + " staying.")); }
+    box.appendChild(popButton("Shelter details", more));
+    return box;
+  }
+  function popButton(text, onClick) {
+    var b = el("button", "d-btn2 d-popmore", text + " below the map");
+    b.type = "button";
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function yesNo(v) {
+    var s = String(v == null ? "" : v).trim();
+    return /^(y|yes|true|1)$/i.test(s) ? "Yes" : /^(n|no|false|0)$/i.test(s) ? "No" : "";
+  }
+  function shelterCard(a, opts) {
+    opts = opts || {};
+    var card = el("div", "d-gcard");
+    if (opts.title !== false) { card.appendChild(el("p", "d-gt", String(a.shelter_name || "Open shelter").trim())); }
+    var cityLine = [a.city, [a.state, a.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+    var addr = [String(a.address || "").trim(), cityLine].filter(Boolean).join(", ");
+    if (addr) { card.appendChild(el("p", "d-gaddr", addr)); }
+    var dl = el("dl", "d-gdl");
+    var status = String(a.shelter_status || "Open").trim();
+    defRow(dl, "Status", status.charAt(0).toUpperCase() + status.slice(1).toLowerCase());
+    if (SHELTER_TYPES[a.subfacility_code]) { defRow(dl, "Type", SHELTER_TYPES[a.subfacility_code]); }
+    var pop = val(a.total_population);
+    if (pop !== null) { defRow(dl, "People staying", pop.toLocaleString("en-US")); }
+    var cap = val(a.evacuation_capacity), post = val(a.post_impact_capacity);
+    if (cap !== null || post !== null) {
+      defRow(dl, "Capacity", [cap !== null ? cap.toLocaleString("en-US") + " during evacuation" : "",
+        post !== null ? post.toLocaleString("en-US") + " after impact" : ""].filter(Boolean).join(", "));
+    }
+    if (a.hours_open && a.hours_close) { defRow(dl, "Hours", String(a.hours_open) + " to " + String(a.hours_close)); }
+    if (a.org_name) { defRow(dl, "Run by", String(a.org_name)); }
+    var ada = yesNo(a.ada_compliant), chair = yesNo(a.wheelchair_accessible);
+    if (ada) { defRow(dl, "ADA compliant", ada); }
+    if (chair) { defRow(dl, "Wheelchair accessible", chair); }
+    card.appendChild(dl);
+    card.appendChild(el("p", "d-meta", "Source: FEMA National Shelter System. Shelters open and close quickly, so check with local officials before you go."));
+    return card;
+  }
 
   /* ---------------------------------------------------------------- geometry */
   function ringContains(ring, x, y) {
@@ -448,6 +848,7 @@
         if (!box) { return; }
         box.addEventListener("change", function () {
           if (box.checked) { map.addLayer(M[pair[1]]); } else { map.removeLayer(M[pair[1]]); }
+          if (!box.checked && pick && pick.layer === pair[1]) { hidePick(); }
         });
       });
     }
@@ -632,7 +1033,8 @@
       var pad = scope === "county" ? 0.15 : 0;
       var params = {
         geometry: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad].join(","), geometryType: "esriGeometryEnvelope", inSR: "4326",
-        spatialRel: "esriSpatialRelIntersects", outFields: "gaugelid,status,location,waterbody,obstime,url,latitude,longitude",
+        spatialRel: "esriSpatialRelIntersects",
+        outFields: "gaugelid,status,location,waterbody,obstime,url,latitude,longitude,observed,units,secvalue,secunit,action,flood,moderate,major",
         returnGeometry: "false"
       };
       return ags(GAUGES + "0/query", params).then(function (feats) {
@@ -662,10 +1064,50 @@
       });
     }
 
-    function gaugeName(a) {
-      var loc = String(a.location || a.gaugelid || "").trim();
-      var w = String(a.waterbody || "").trim();
-      return w && loc.toLowerCase().indexOf(w.toLowerCase()) < 0 ? w + " at " + loc : loc;
+    /* Clicking a gauge or shelter on the map opens a short popup at the
+       marker and puts the full details in a panel just under the map, where
+       a hydrograph and impact statements have room on a phone too. The list
+       version of the map carries the same details for keyboard users. */
+    var pick = null;
+    function showPick(card, label, layer) {
+      if (!mapEl || !mapEl.parentNode) { return; }
+      if (!pick) {
+        pick = el("section", "d-pick");
+        pick.setAttribute("tabindex", "-1");
+        var head = el("div", "d-pickhead");
+        head.appendChild(el("p", "d-pickk", "Selected on the map"));
+        var x = el("button", "d-btn2 d-pickx", "Close");
+        x.type = "button";
+        x.addEventListener("click", function () { hidePick(); if (M.map) { M.map.closePopup(); } });
+        head.appendChild(x);
+        pick.appendChild(head);
+        pick.body = el("div", "d-pickbody");
+        pick.appendChild(pick.body);
+        mapEl.parentNode.insertBefore(pick, mapEl.nextSibling);
+      }
+      pick.setAttribute("aria-label", "Selected on the map: " + label);
+      pick.layer = layer;
+      fill(pick.body, [card]);
+      pick.hidden = false;
+    }
+    function hidePick() {
+      if (pick) { pick.hidden = true; clear(pick.body); }
+    }
+    function toPick() {
+      if (!pick || pick.hidden) { return; }
+      pick.scrollIntoView({ block: "start", behavior: "smooth" });
+      pick.focus({ preventScroll: true });
+    }
+    function selectable(mk, layer, label, popup, card) {
+      /* Narrow enough to clear the zoom buttons on a phone-width map. */
+      var width = Math.min(300, Math.max(180, (mapEl ? mapEl.clientWidth : 320) - 104));
+      var pop = null, full = null;
+      mk.bindPopup(function () { if (!pop) { pop = popup(toPick); } return pop; },
+        { maxWidth: width, minWidth: width, className: "d-popup", autoPanPaddingTopLeft: [52, 12], autoPanPaddingBottomRight: [12, 12] });
+      mk.on("click", function () {
+        if (!full) { full = card(); }
+        showPick(full, label, layer);
+      });
     }
 
     function drawGauges(list) {
@@ -673,29 +1115,30 @@
       M.gauge.clearLayers();
       list.forEach(function (a) {
         var hot = GAUGE_RANK[a.status] >= 1;
-        window.L.marker([+a.latitude, +a.longitude], { icon: icon("gauge", hot), title: gaugeName(a) + ": " + (GAUGE_WORDS[a.status] || "Unknown"), keyboard: false }).addTo(M.gauge);
+        var mk = window.L.marker([+a.latitude, +a.longitude], { icon: icon("gauge", hot), title: gaugeName(a) + ": " + (GAUGE_WORDS[a.status] || "Unknown"), keyboard: false });
+        selectable(mk, "gauge", gaugeName(a), function (more) { return gaugePop(a, more); }, function () { return gaugeCard(a); });
+        mk.addTo(M.gauge);
       });
     }
 
     function forecastGauges(list) {
       if (!list.length) { riversList([]); return Promise.resolve(); }
       var ids = list.slice(0, 40).map(function (a) { return "'" + String(a.gaugelid).replace(/'/g, "") + "'"; });
-      return ags(GAUGES + "15/query", { where: "gaugelid IN (" + ids.join(",") + ")", outFields: "gaugelid,status", returnGeometry: "false" })
+      return ags(GAUGES + "15/query", { where: "gaugelid IN (" + ids.join(",") + ")", outFields: "gaugelid,status,forecast,fcsttime", returnGeometry: "false" })
         .then(function (feats) {
           var fc = {};
-          feats.forEach(function (f) { var a = f.attributes || {}; if (a.gaugelid) { fc[a.gaugelid] = a.status; } });
-          list.forEach(function (a) { a._fc = fc[a.gaugelid] || ""; });
+          feats.forEach(function (f) { var a = f.attributes || {}; if (a.gaugelid) { fc[a.gaugelid] = a; } });
+          list.forEach(function (a) {
+            var f = fc[a.gaugelid] || {};
+            a._fc = f.status || "";
+            a._fcVal = val(f.forecast);
+            a._fcTime = a._fcVal !== null ? utcStamp(f.fcsttime) : null;
+          });
           riversList(list);
         }, function () {
           list.forEach(function (a) { a._fc = null; });
           riversList(list, true);
         });
-    }
-
-    function pillEl(status) {
-      var rank = GAUGE_RANK[status];
-      var cls = rank >= 2 ? " d-st-flood" : rank === 1 ? " d-st-action" : (status === "no_flooding" ? "" : " d-st-other");
-      return el("span", "d-status-pill" + cls, GAUGE_WORDS[status] || "Unknown");
     }
 
     function riversList(list, forecastFailed) {
@@ -722,7 +1165,10 @@
         var right = el("span");
         right.appendChild(a._fc ? pillEl(a._fc) : el("span", "d-status-pill d-st-other", forecastFailed ? "Forecast not checked" : "No forecast"));
         li.appendChild(right);
-        var meta = el("span", "d-meta", "Now: " + (GAUGE_WORDS[a.status] || "Unknown") + (a._in ? "" : ". Near " + (scope === "county" ? "the county" : "the state")) + (a._county && scope === "state" ? ". In " + a._county : "") + ". ");
+        var stage = val(a.observed);
+        var meta = el("span", "d-meta", "Now: " + (GAUGE_WORDS[a.status] || "Unknown") + (stage !== null ? ", " + ft(stage, a.units) : "") +
+          (a._fcVal != null ? ". Forecast high " + ft(a._fcVal, a.units) + (a._fcTime ? ", " + shortDay(a._fcTime) : "") : "") +
+          (a._in ? "" : ". Near " + (scope === "county" ? "the county" : "the state")) + (a._county && scope === "state" ? ". In " + a._county : "") + ". ");
         if (a.url) { meta.appendChild(link(a.url, "Hydrograph")); }
         li.appendChild(meta);
         ul.appendChild(li);
@@ -732,14 +1178,20 @@
     function shelters() {
       if (!G.ready || !G.target.length) { R.shel = { failed: true }; setRow("shelters", "Couldn't check", ["County lines didn't load."]); return Promise.resolve(); }
       var b = bbox(G.target.map(function (f) { return f.geometry; }));
+      /* FEMA's open shelters often leave the latitude and longitude fields
+         blank and carry the location only in the geometry, so ask for it. */
       return ags(SHELTERS, {
         geometry: b.join(","), geometryType: "esriGeometryEnvelope", inSR: "4326", spatialRel: "esriSpatialRelIntersects",
-        outFields: "*", returnGeometry: "false"
+        outFields: "*", returnGeometry: "true", outSR: "4326"
       }).then(function (feats) {
-        var list = feats.map(function (f) { return f.attributes || {}; }).filter(function (a) {
-          var x = +a.longitude, y = +a.latitude;
+        var list = feats.map(function (f) {
+          var a = f.attributes || {}, g = f.geometry || {};
+          a._x = val(a.longitude); a._y = val(a.latitude);
+          if (a._x === null || a._y === null) { a._x = val(g.x); a._y = val(g.y); }
+          return a;
+        }).filter(function (a) {
           var open = !a.shelter_status || /open/i.test(String(a.shelter_status));
-          return open && isFinite(x) && isFinite(y) && inArea(x, y);
+          return open && a._x !== null && a._y !== null && inArea(a._x, a._y);
         });
         R.shel = { list: list };
         if (!list.length) {
@@ -751,7 +1203,9 @@
         if (M.map) {
           M.shel.clearLayers();
           list.forEach(function (a) {
-            window.L.marker([+a.latitude, +a.longitude], { icon: icon("shelter"), title: String(a.shelter_name || "Open shelter"), keyboard: false }).addTo(M.shel);
+            var mk = window.L.marker([a._y, a._x], { icon: icon("shelter"), title: String(a.shelter_name || "Open shelter"), keyboard: false });
+            selectable(mk, "shel", String(a.shelter_name || "Open shelter").trim(), function (more) { return shelterPop(a, more); }, function () { return shelterCard(a); });
+            mk.addTo(M.shel);
           });
         }
       }).then(null, function () {
@@ -878,6 +1332,18 @@
       });
     }
 
+    /* One expandable entry in the list version of the map. Its details are
+       built the first time it opens. */
+    function expander(summary, build) {
+      var li = el("li"), det = el("details", "d-gd");
+      det.appendChild(el("summary", null, summary));
+      det.addEventListener("toggle", function () {
+        if (det.open && !det._card) { det._card = build(); det.appendChild(det._card); }
+      });
+      li.appendChild(det);
+      return li;
+    }
+
     function mapList() {
       if (!listBody || R.unmatched) { return; }
       clear(listBody);
@@ -896,13 +1362,37 @@
       var g = R.gauges || {};
       if (g.failed) { ul.appendChild(el("li", null, "River gauges: couldn't check NOAA.")); }
       else {
-        var gl = (g.inside || []).concat(scope === "county" ? (g.near || []) : []);
-        ul.appendChild(el("li", null, gl.length ? "River gauges: " + gl.slice(0, 30).map(function (x) {
-          return gaugeName(x) + ", " + (GAUGE_WORDS[x.status] || "unknown").toLowerCase() + (x._in ? "" : " (nearby)");
-        }).join("; ") + "." : "River gauges: none."));
+        var gl = sortGauges((g.inside || []).concat(scope === "county" ? (g.near || []) : []));
+        if (!gl.length) { ul.appendChild(el("li", null, "River gauges: none.")); }
+        else {
+          var gli = el("li", null, "River gauges: " + plural(gl.length, "gauge", "gauges") + ", most serious first. Open one for its readings, forecast and hydrograph.");
+          var gsub = el("ul", "d-glist");
+          gl.slice(0, 30).forEach(function (x) {
+            var stage = val(x.observed);
+            gsub.appendChild(expander(gaugeName(x) + ": " + (GAUGE_WORDS[x.status] || "Unknown").toLowerCase() +
+              (stage !== null ? ", " + ft(stage, x.units) : "") + (x._in ? "" : " (nearby)"), function () { return gaugeCard(x, { title: false }); }));
+          });
+          if (gl.length > 30) {
+            var gmore = el("li", "d-meta", plural(gl.length - 30, "more gauge is", "more gauges are") + " on ");
+            gmore.appendChild(link(WATER_GOV, "water.noaa.gov"));
+            gsub.appendChild(gmore);
+          }
+          gli.appendChild(gsub);
+          ul.appendChild(gli);
+        }
       }
       var s = R.shel || {};
-      ul.appendChild(el("li", null, s.failed ? "Open shelters: couldn't check FEMA." : (s.list && s.list.length ? "Open shelters: " + s.list.map(function (x) { return String(x.shelter_name || "Shelter").trim() + (x.city ? ", " + x.city : ""); }).join("; ") + "." : "Open shelters: none reported.")));
+      if (s.failed || !s.list || !s.list.length) {
+        ul.appendChild(el("li", null, s.failed ? "Open shelters: couldn't check FEMA." : "Open shelters: none reported."));
+      } else {
+        var sli = el("li", null, "Open shelters: " + plural(s.list.length, "shelter", "shelters") + ".");
+        var ssub = el("ul", "d-glist");
+        s.list.forEach(function (x) {
+          ssub.appendChild(expander(String(x.shelter_name || "Shelter").trim() + (x.city ? ", " + String(x.city).trim() : ""), function () { return shelterCard(x, { title: false }); }));
+        });
+        sli.appendChild(ssub);
+        ul.appendChild(sli);
+      }
       listBody.appendChild(ul);
     }
 
@@ -1005,6 +1495,8 @@
       if (busy) { return; }
       dayDates();
       busy = true;
+      NWPS_CACHE = {};
+      hidePick();
       fill(timeEl, ["Checking now."]);
       if (fromButton === true) { fill(statusEl, ["Checking the sources again."]); }
       try { staticParts(); } catch (err) { if (seasonEl) { seasonEl.hidden = true; } }
