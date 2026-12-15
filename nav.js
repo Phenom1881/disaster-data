@@ -27,7 +27,8 @@
   var MAIN = [
     ["Home", "/"],
     ["Daily Briefing", "/ops-briefings/"],
-    ["Declaration Tracker", "/declaration-tracker.html"]
+    ["Declaration Tracker", "/declaration-tracker.html"],
+    ["Tools", "/tools/"]
   ];
   var EXPLORE = [
     ["Map", "/map.html", "Declarations, risk and medical power needs by county"],

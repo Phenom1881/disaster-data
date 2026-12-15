@@ -1581,7 +1581,8 @@ def render_sitemap(states):
 
 SITEMAP_PAGES = ["denials.html", "compare.html", "mitigation.html", "jurisdiction.html",
                  "declaration-logic.html", "weather/",
-                 "resources.html"]
+                 "resources.html",
+                 "tools/", "tools/react/", "tools/fieldics/", "tools/checklist/"]
 
 
 def render_robots():
