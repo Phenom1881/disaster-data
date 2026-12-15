@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>Disaster Data | Declaration Tracker: requests for federal declarations and how long they wait</title>
+<title>Disaster Data | Declaration Tracker: Requests for Federal Declarations and How Long They Wait</title>
 <meta name="description" content="An unofficial tracker of state, tribal and territorial requests for federal major disaster and emergency declarations: what is still waiting, what was decided, and how long each took. Built from archived FEMA Daily Operations Briefings and OpenFEMA.">
-<meta property="og:title" content="Declaration Tracker: who is still waiting on FEMA">
+<meta property="og:title" content="Declaration Tracker: Who Is Still Waiting on FEMA">
 <meta property="og:description" content="Requests for federal disaster and emergency declarations, from the day they are filed to the day FEMA acts. Unofficial, built from FEMA's Daily Operations Briefings and OpenFEMA.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.disasterdata.io/declaration-tracker.html">
@@ -154,7 +154,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
 <div class="container">
   <header class="masthead">
     <div class="kicker reveal">Declaration Tracker <span class="unoff">Unofficial</span></div>
-    <h1 class="headline reveal" style="animation-delay:.06s">Who is <em>still waiting</em> on FEMA.</h1>
+    <h1 class="headline reveal" style="animation-delay:.06s">Who Is <em>Still Waiting</em> on FEMA</h1>
     <p class="standfirst reveal" style="animation-delay:.12s">When a governor or tribal leader asks the President for a major disaster or emergency declaration, the request can sit for weeks. FEMA's open data only shows a request once it is decided. This tracks each one from the day it was filed to the day FEMA acted, and how long that took.</p>
     <div class="stats reveal" style="animation-delay:.18s">
       <div class="stat"><div class="num" id="st-open">&middot;</div><div class="lab">requests still waiting</div></div>
@@ -170,7 +170,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
   <section id="waiting" style="padding-top:clamp(30px,4vw,48px)">
     <div class="shead">
       <div>
-        <h2>Waiting on a decision</h2>
+        <h2>Waiting on a Decision</h2>
         <p id="waiting-sub">Requests still listed as in process on the last briefing that carried the table, and requests governors have announced since, with no declaration or turndown in OpenFEMA yet. Longest wait first.</p>
       </div>
     </div>
@@ -201,19 +201,19 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
   <section id="how">
     <div class="shead">
       <div>
-        <h2>How this works</h2>
+        <h2>How This Works</h2>
         <p>This is an unofficial reading of public records. It is not a FEMA product and FEMA has not reviewed it.</p>
       </div>
     </div>
     <div class="method">
       <div class="mcard">
-        <h3>Where requests come from</h3>
+        <h3>Where Requests Come From</h3>
         <p>FEMA's Daily Operations Briefing included a "Declaration Requests in Process" table listing every pending request, the programs asked for, and the date it was filed. DisasterData.IO archives each briefing, and this tracker reads that table out of every archived copy, then follows each request from the first day it was listed to the last.</p>
         <p style="margin-top:8px;">The briefing stopped carrying the table after <span class="last-table">October 29, 2026</span>. Since then, requests are added when a governor's or territorial office announces one, with a link to that announcement.</p>
         <p style="margin-top:8px;">Some requests are never listed or announced. Any declaration or turndown in OpenFEMA since the first archived table that no tracked request accounts for is added on its own, marked <b>Found in OpenFEMA</b>. OpenFEMA gives a filing date for turndowns but not for declarations, so a declaration found this way shows no request date or wait.</p>
       </div>
       <div class="mcard">
-        <h3>How outcomes are decided</h3>
+        <h3>How Outcomes Are Decided</h3>
         <ul>
           <li><b>Declared</b>: OpenFEMA shows a declaration for the same requester and type, on or after the request date, around the day the briefing marked it approved or dropped it.</li>
           <li><b>Turned Down</b>: OpenFEMA's Declaration Denials has the same request. Denials there post in batches, often weeks after the decision.</li>
@@ -224,17 +224,17 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
         </ul>
       </div>
       <div class="mcard">
-        <h3>Reading the dates</h3>
+        <h3>Reading the Dates</h3>
         <p>The briefing prints the requested date without a year; the year is taken from the briefing. For an appeal, the briefing sometimes shows the original request date and sometimes the appeal date, so an appeal's wait can include the original review. When the briefing changed a request's date partway through, the tracker keeps the date it showed last.</p>
       </div>
       <div class="mcard">
-        <h3>Official sources</h3>
+        <h3>Official Sources</h3>
         <p>Every morning the tracker reads the newsrooms of the governors' offices (and the agency that issues them, where that is where requests are posted), opens only releases whose headline is about a federal declaration, and links each one to the request it is about. It identifies itself, follows each site's robots.txt, and leaves out state proclamations and SBA or USDA designations.</p>
         <p style="margin-top:8px;">A link goes up on its own only when the headline says what happened, the declaration type is clear, and exactly one tracked request fits. Anything less certain waits for a person to review it first.</p>
         <div id="health"></div>
       </div>
       <div class="mcard">
-        <h3>Get the data</h3>
+        <h3>Get the Data</h3>
         <p>The full ledger is updated every morning with the briefing archive: <a href="/archive/ops-briefings/declaration-tracker.json">declaration-tracker.json</a>. Each request lists the briefings it appeared in, its programs, the OpenFEMA record it was matched to, and the official releases behind it. The releases themselves, with who added each one and how, are in <a href="/archive/ops-briefings/declaration-sources.csv">declaration-sources.csv</a>. Spot something wrong? <a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">Report a data issue</a>.</p>
         <p style="margin-top:8px;" id="freshness"></p>
       </div>

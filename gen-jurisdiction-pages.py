@@ -427,9 +427,20 @@ def fmt_date(iso):
         return iso
 
 
+def heading_name(name):
+    """A place name in a page title. Independent cities carry "(city)" in
+    their names; in a title it takes a capital like every other word."""
+    return (name or "").replace("(city)", "(City)")
+
+
 def pretty_title(t):
-    t = (t or "").strip()
-    return t.title() if t.isupper() else t
+    """FEMA's all-capitals declaration titles in book-title capitals:
+    "SEVERE STORMS AND FLOODING" becomes "Severe Storms and Flooding"."""
+    t = re.sub(r",(?=\S)", ", ", (t or "").strip())
+    if not t.isupper():
+        return t
+    # FEMA cuts titles at 50 characters, which can leave a dangling "AND".
+    return re.sub(r"\b(And|Or)$", lambda m: m.group(1).lower(), D.title_case(t, from_caps=True))
 
 
 def slugify(s):
@@ -1501,7 +1512,7 @@ def recent_aid_html(j):
     return (
         '<section class="nowfy" id="recent">'
         '<p class="kick">Past 12 months</p>'
-        "<h2>Recent declarations and aid so far</h2>"
+        "<h2>Recent Declarations and Aid So Far</h2>"
         "<p>%s</p>%s"
         '<div class="tablewrap"><table><thead><tr><th>Declaration</th>'
         "<th>Declared</th><th>Households approved</th>"
@@ -2556,7 +2567,7 @@ def method_html(kind, spans=False):
 
     return (
         '<section class="method">'
-        '<h2>How these numbers are built</h2>'
+        '<h2>How These Numbers Are Built</h2>'
         "<p>"
         "Drawn from FEMA's OpenFEMA Disaster Declarations Summaries, "
         "rebuilt each week. "
@@ -2611,7 +2622,7 @@ def citation_html(j, canonical):
         'data-cite-url="%s" '
         'data-cite-key="%s">'
 
-        '<h2>Cite this profile</h2>'
+        '<h2>Cite This Profile</h2>'
 
         '<p>'
         'Choose a citation style, then copy the formatted citation. '
@@ -2790,7 +2801,7 @@ def pa_split_html(j):
 
     return (
         '<section class="pasplit">'
-        '<h2>Federal Public Assistance obligated</h2>'
+        '<h2>Federal Public Assistance Obligated</h2>'
         '<p class="patotal"><b>%s</b> has been obligated to %s in Public Assistance '
         'since FY2000.</p>'
         '<div class="pabar">%s</div>'
@@ -2884,7 +2895,7 @@ def pa_breakdown_html(j):
 
     return (
         '<section>'
-        '<h2>Federal Public Assistance by category</h2>'
+        '<h2>Federal Public Assistance by Category</h2>'
 
         '<p class="pa-note">'
         'Federal share obligated to this jurisdiction under FEMA Public '
@@ -3424,7 +3435,7 @@ def pa_timing_html(j):
         '<section>'
 
         '<h2>'
-        'Recovery funding, how fast it came'
+        'Recovery Funding, How Fast It Came'
         '</h2>'
 
         '<p class="pa-note">'
@@ -3625,7 +3636,7 @@ def hma_html(j):
         '<section>'
 
         '<h2>'
-        'Hazard mitigation, what has been funded here'
+        'Hazard Mitigation, What Has Been Funded Here'
         '</h2>'
 
         '<p class="pa-note">'
@@ -3839,7 +3850,7 @@ def ia_html(j):
         '<section>'
 
         '<h2>'
-        'Assistance to households (Individual Assistance)'
+        'Assistance to Households (Individual Assistance)'
         '</h2>'
 
         '<p class="pa-note">'
@@ -4045,7 +4056,7 @@ def state_decl_html(j):
         '<section>'
 
         '<h2>'
-        'State declarations (governor)'
+        'State Declarations (Governor)'
         '</h2>'
 
         '<p class="pa-note">'
@@ -4287,7 +4298,7 @@ def planning_region_risk_html(j):
     return (
         '<section class="risk-section">'
         '<div class="section-heading-row">'
-        '<div><h2>Risk and vulnerability context</h2>'
+        '<div><h2>Risk and Vulnerability Context</h2>'
         '<p class="section-deck">Historical declarations show what has '
         'happened here. These national datasets add context about underlying '
         'natural-hazard risk and community vulnerability.</p></div>%s'
@@ -4500,7 +4511,7 @@ def risk_context_html(j):
     return (
         '<section class="risk-section">'
         '<div class="section-heading-row">'
-        '<div><h2>Risk and vulnerability context</h2>'
+        '<div><h2>Risk and Vulnerability Context</h2>'
         '<p class="section-deck">Historical declarations show what has '
         'happened here. These national datasets add context about underlying '
         'natural-hazard risk and community vulnerability.</p></div>%s'
@@ -4517,9 +4528,9 @@ def risk_context_html(j):
 
 
 # ---------------------------------------------------------------- dashboard layout
-# The locality page is a live-first dashboard (see dd_dash.py): Right now,
-# Next 3 days, Who and what is at risk, then History here, Recovery money and
-# Data and sources as sections that fold. The panels below this line were
+# The locality page is a live-first dashboard (see dd_dash.py): Right Now,
+# Next 3 Days, Who and What Is at Risk, then History Here, Recovery Money and
+# Data and Sources as sections that fold. The panels below this line were
 # built for the older single-column page; the dashboard reuses them inside
 # its sections (dd_dash.legacy demotes their headings one level), so every
 # figure and caveat they carry is unchanged.
@@ -4663,13 +4674,13 @@ def dash_risk_html(j):
     full = risk_context_html(j)
     if not cards and not full:
         return (
-            '<section class="d-sec" id="risk" aria-labelledby="risk-h"><h2 id="risk-h" class="d-h2">Who and what is at risk</h2>'
+            '<section class="d-sec" id="risk" aria-labelledby="risk-h"><h2 id="risk-h" class="d-h2">Who and What Is at Risk</h2>'
             '<p class="d-empty">National risk and vulnerability scores are published for counties and county equivalents, '
             'so none are shown for this place.</p></section>'
         )
     return (
         '<section class="d-sec" id="risk" aria-labelledby="risk-h">'
-        '<div class="d-shead"><h2 id="risk-h" class="d-h2">Who and what is at risk</h2>'
+        '<div class="d-shead"><h2 id="risk-h" class="d-h2">Who and What Is at Risk</h2>'
         '<p class="d-meta">Published yearly, not live</p></div>'
         + ('<div class="d-g4">%s</div>' % "".join(cards) if cards else "")
         + (('<details class="d-card"><summary class="d-lsum">More about these measures</summary>%s</details>'
@@ -4719,7 +4730,7 @@ def dash_season_html(j):
     else:
         busiest = ""
     return (
-        '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">When disasters hit here</h3>'
+        '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">When Disasters Hit Here</h3>'
         '<p class="d-txt">%s</p>%s'
         '<p class="d-meta">This month is in orange.%s Each event counts once, even when it brought '
         'more than one declaration. COVID-19 is left out.</p></div>'
@@ -4803,7 +4814,7 @@ def dash_chains_html(j, limit=3):
     if not out:
         return ""
     return (
-        '<div style="display:flex;flex-direction:column;gap:10px"><div class="d-shead"><h3 class="d-h3">From order to money</h3>'
+        '<div style="display:flex;flex-direction:column;gap:10px"><div class="d-shead"><h3 class="d-h3">From Order to Money</h3>'
         '<ul class="d-key" aria-label="Marker key"><li><span class="d-mk-gov" style="margin:0" aria-hidden="true"></span>Governor\'s order</li>'
         '<li><span class="d-mk-fed" style="margin:0" aria-hidden="true"></span>Federal declaration</li>'
         '<li><span class="d-mk-money" style="margin:0" aria-hidden="true"></span>First federal money</li></ul></div>'
@@ -4840,7 +4851,7 @@ def dash_money_html(j):
     body = ('<div class="d-g4">%s</div>' % "".join(tiles) if tiles else "") + (
         D.legacy(panels) if panels else '<p class="d-empty">OpenFEMA shows no Public Assistance, Individual Assistance '
                                         'or hazard mitigation money for this place since FY2000.</p>')
-    return D.details("money", "Recovery money", sub, body)
+    return D.details("money", "Recovery Money", sub, body)
 
 
 COUNTY_SOURCES = [
@@ -5540,7 +5551,7 @@ def render_page(j, others, lcfy):
             (j["name"], None),
         ])
         + D.levels(level_items, "county")
-        + D.title_row("%s, %s" % (j["name"], STATE_NAME), lede, kind_label=label)
+        + D.title_row("%s, %s" % (heading_name(j["name"]), STATE_NAME), lede, kind_label=label)
         + provenance_stamp_html(lcfy)
     )
 
@@ -5551,7 +5562,7 @@ def render_page(j, others, lcfy):
     haz_max = max([n for _, _, n in haz_items] or [1])
     hazards_card = (
         '<div class="d-card" style="display:flex;flex-direction:column;gap:10px">'
-        '<h3 class="d-h3">Most common hazards</h3>%s'
+        '<h3 class="d-h3">Most Common Hazards</h3>%s'
         '<p class="d-meta">Federal declarations by incident type since FY2000, every type counted.</p></div>'
         % (
             D.bars([(a, b, n * 100.0 / haz_max) for a, b, n in haz_items], "Federal declarations by incident type")
@@ -5571,7 +5582,7 @@ def render_page(j, others, lcfy):
         + dash_chains_html(j)
         + D.legacy(state_decl_html(j))
         + '<div id="every-declaration">'
-        + D.legacy('<h2>Every declaration on record</h2>' + history)
+        + D.legacy('<h2>Every Declaration on Record</h2>' + history)
         + "</div>"
     )
 
@@ -5591,12 +5602,12 @@ def render_page(j, others, lcfy):
         )
         + D.next3_section("county")
         + dash_risk_html(j)
-        + D.details("history", "History here", hist_sub, history_body)
+        + D.details("history", "History Here", hist_sub, history_body)
         + dash_money_html(j)
         + D.needs_and_official(place, STATE_NAME, st=STATE_AB)
         + D.details(
             "sources",
-            "Data and sources",
+            "Data and Sources",
             "What each part of this page is built from, and how to cite it",
             sources_body,
         )
@@ -5625,10 +5636,10 @@ def render_page(j, others, lcfy):
         '</body></html>'
         % (
             robots,
-            e(j["name"]), STATE_NAME,
+            e(heading_name(j["name"])), STATE_NAME,
             e(desc),
             canonical,
-            e(j["name"]), STATE_NAME,
+            e(heading_name(j["name"])), STATE_NAME,
             e(desc),
             canonical,
             D.head_assets(),
@@ -5804,7 +5815,7 @@ def render_hub(js, stubs=(), lcfy=None):
         'Jurisdictions'
         '</p>'
 
-        '<h1>%s, by jurisdiction</h1>'
+        '<h1>%s, by Jurisdiction</h1>'
 
         '<p class="lede">'
         'Every %s %s, ranked by federal major disaster declarations '

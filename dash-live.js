@@ -644,7 +644,7 @@
         var flood = inside.filter(function (a) { return GAUGE_RANK[a.status] >= 2; });
         var action = inside.filter(function (a) { return a.status === "action"; });
         if (!inside.length) {
-          setRow("rivers", "No gauges here", [scope === "county" ? "NOAA has no river forecast gauges inside the county" + (near.length ? "; " + plural(near.length, "is", "are") + " nearby, listed under Next 3 days." : ".") : "No NOAA river gauges reported in the state."]);
+          setRow("rivers", "No gauges here", [scope === "county" ? "NOAA has no river forecast gauges inside the county" + (near.length ? "; " + plural(near.length, "is", "are") + " nearby, listed under Next 3 Days." : ".") : "No NOAA river gauges reported in the state."]);
         } else if (flood.length) {
           flood.sort(function (a, b) { return GAUGE_RANK[b.status] - GAUGE_RANK[a.status]; });
           setRow("rivers", GAUGE_WORDS[flood[0].status], [plural(flood.length, "gauge is", "gauges are") + " in flood: " + listMore(flood.map(gaugeName), 3) + "."], true);

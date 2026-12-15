@@ -2497,7 +2497,7 @@ def retry_failed_sources(selected: list[dict], summaries: list[dict], repo_root:
 PLUS_PAGES_FOLDED = True
 
 
-def redirect_page(target, label):
+def redirect_page(target, label, title=None):
     """A small page that sends old /plus/ links to where the content lives now.
     GitHub Pages cannot send a server redirect, so this uses a meta refresh,
     a canonical link and a plain link for anyone whose browser ignores both."""
@@ -2506,7 +2506,7 @@ def redirect_page(target, label):
     return (
         "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-        f"<title>Disaster Data | {escape(label)}</title>"
+        f"<title>Disaster Data | {escape(title or label)}</title>"
         f"<link rel=\"canonical\" href=\"https://www.disasterdata.io{t}\">"
         "<meta name=\"robots\" content=\"noindex, follow\">"
         f"<meta http-equiv=\"refresh\" content=\"0; url={t}\"></head>"
@@ -2626,7 +2626,7 @@ def main() -> int:
             {"generated_on": date.today().isoformat(), "states": ordered},
         )
         (plus_dir / "index.html").write_text(
-            redirect_page("/states/", "the state dashboards")
+            redirect_page("/states/", "the state dashboards", title="State Dashboards")
             if PLUS_PAGES_FOLDED else render_landing(ordered, all_states),
             encoding="utf-8",
         )
