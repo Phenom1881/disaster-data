@@ -54,6 +54,8 @@ import urllib.request
 from collections import OrderedDict
 from datetime import date, datetime
 
+from dd_classify import canonical_area
+
 # Event identity (storm grouping) lives in one shared module so the Compare
 # index, the Disaster page, and the Map overlay all agree on what one storm is.
 # The path insert lets "import dd_events" resolve when this script is run from
@@ -284,7 +286,10 @@ def build_indexes(records, decl_types=None, jurisdiction_override=None):
         fips = state_fips + county
         if len(fips) != 5 or not fips.isdigit():
             continue
-        name, area_type = parse_area(rec.get("designatedArea"))
+        # OpenFEMA renamed areas on 2026-12-12 ("Bland (County)" became
+        # "Bland County"). canonical_area() turns them back into the form
+        # parse_area() and every reader of these files expect.
+        name, area_type = parse_area(canonical_area(state, rec.get("designatedArea")))
         bucket = jurisdictions.setdefault(state, {})
         # Later records carry the current naming, so let them win.
         if fips not in bucket or (name and not bucket[fips]["name"]):
