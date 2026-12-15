@@ -1576,7 +1576,7 @@ def render_sitemap(states):
     # The policy guide PDFs in the Document Library, dated by each guide's
     # effective date, so search engines can find and index the files themselves.
     for f, lm in library_files():
-        parts.append(u("%s/library/%s" % (SITE, f), lm))
+        parts.append(u("%s/tools/library/%s" % (SITE, f), lm))
     for s in states:
         parts.append(u("%s/states/%s.html" % (SITE, s["slug"]), latest(s) or overall))
     return ('<?xml version="1.0" encoding="UTF-8"?>'
@@ -1585,16 +1585,16 @@ def render_sitemap(states):
 
 SITEMAP_PAGES = ["denials.html", "compare.html", "mitigation.html", "jurisdiction.html",
                  "declaration-logic.html", "weather/",
-                 "resources.html", "library/",
-                 "tools/", "tools/react/", "tools/fieldics/", "tools/checklist/"]
+                 "resources.html",
+                 "tools/", "tools/react/", "tools/fieldics/", "tools/checklist/", "tools/library/"]
 
 def library_files():
-    """Hosted guide PDFs from library/catalog.json, as (file, lastmod) pairs.
+    """Hosted guide PDFs from tools/library/catalog.json, as (file, lastmod) pairs.
     Each is dated by the edition's effective date. Empty if the catalog is
     missing, so a bad catalog never stops the build."""
     try:
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                               "library", "catalog.json"), encoding="utf-8") as fh:
+                               "tools", "library", "catalog.json"), encoding="utf-8") as fh:
             return [(g["file"], g.get("updated") or g["from"]) for g in json.load(fh)["guides"] if g.get("file")]
     except Exception:
         return []

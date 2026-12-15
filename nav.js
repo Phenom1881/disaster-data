@@ -37,7 +37,6 @@
     ["Funding", "/public-assistance-projects.html", "Public Assistance obligations"],
     ["Mitigation", "/mitigation.html", "Hazard mitigation grants"],
     ["Denials", "/denials.html", "Declaration requests that were turned down"],
-    ["Library", "/library/", "FEMA policy guides for PA, IA and Hazard Mitigation"],
     ["About", "/about.html", "Tools, resources, the API and how the data works"]
   ];
   /* -------------------------------------------------------------------------- */

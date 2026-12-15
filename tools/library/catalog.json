@@ -1,0 +1,286 @@
+{
+ "about": "DisasterData.IO FEMA Policy Guide Library catalog. One entry per guide edition. Programs with \"lookup\": true are matched to a declaration date: 'from' and 'to' are the declaration dates (ISO) each edition covers, and 'to' is null for the current edition, and 'superseded': true marks an edition replaced by an amended one covering the same dates (the lookup skips it). Other sections are reference documents; 'to' null marks the current one. 'updated' (optional) is the edition's own date for the sitemap. 'file' is a copy hosted in /tools/library/, 'url' is an official page for editions not hosted here. Dates come from each guide's own text. scripts/build_library.py writes the library page cards from this file, gen_state_pages.py adds hosted files to the sitemap, and storm.js uses it to show which guides apply to a disaster.",
+ "programs": {
+  "PA": {
+   "name": "Public Assistance",
+   "full": "Public Assistance Program and Policy Guide (PAPPG)",
+   "anchor": "pa",
+   "rule": "Use the version in effect on the date the incident was declared.",
+   "before": {
+    "label": "Earlier Public Assistance policy",
+    "text": "Declared before January 1, 2016, when the first PAPPG took effect. FEMA keeps earlier Public Assistance policy in its policy archives.",
+    "url": "https://www.fema.gov/assistance/public/policy-guidance-fact-sheets/policy-archives"
+   },
+   "lookup": true
+  },
+  "IA": {
+   "name": "Individual Assistance",
+   "full": "Individual Assistance Program and Policy Guide (IAPPG)",
+   "anchor": "ia",
+   "rule": "Use the version in effect on the date the incident was declared.",
+   "before": {
+    "label": "Before the IAPPG",
+    "text": "Declared before March 1, 2019, when the first IAPPG took effect. FEMA's Individual Assistance library has earlier program guidance.",
+    "url": "https://www.fema.gov/assistance/individual/library"
+   },
+   "lookup": true
+  },
+  "HM": {
+   "name": "Hazard Mitigation Assistance",
+   "full": "Hazard Mitigation Assistance Program and Policy Guide (HMA Guide)",
+   "anchor": "hma",
+   "rule": "For HMGP, use the version in effect on the date the disaster was declared. For BRIC and FMA, use the version in effect when the funding notice (NOFO) was issued.",
+   "before": {
+    "label": "Earlier mitigation guidance",
+    "text": "Declared before February 27, 2015, earlier than any edition listed here. FEMA keeps older mitigation guidance in its archive.",
+    "url": "https://www.fema.gov/grants/mitigation/hazard-mitigation-assistance-guidance/archive"
+   },
+   "lookup": true
+  },
+  "FM": {
+   "name": "Fire Management Assistance",
+   "full": "Fire Management Assistance Grant (FMAG) Program and Policy Guide",
+   "anchor": "fmag",
+   "lookup": true,
+   "rule": "Use the version in effect on the date the fire was declared.",
+   "before": {
+    "label": "Earlier FMAG guidance",
+    "text": "Declared before June 30, 2021, when the current guide replaced the 2014 FMAG Program Guide. Older fires follow the FMAG guidance in effect when they were declared.",
+    "url": null
+   }
+  },
+  "DEC": {
+   "name": "Declarations",
+   "full": "Declarations and Damage Assessments",
+   "anchor": "declarations",
+   "lookup": false,
+   "rule": "How damage is assessed and how states, territories and Tribal Nations request a federal declaration."
+  },
+  "PLAN": {
+   "name": "Mitigation Planning",
+   "full": "Mitigation Planning Policy Guides",
+   "anchor": "planning",
+   "lookup": false,
+   "rule": "What a state or local hazard mitigation plan must include for FEMA approval. An approved plan is required for most mitigation grants and some Public Assistance funding."
+  },
+  "PROC": {
+   "name": "Procurement",
+   "full": "Procurement Under FEMA Grants",
+   "anchor": "procurement",
+   "lookup": false,
+   "rule": "The federal rules for contracting with FEMA grant or disaster money, under 2 CFR 200.317 to 200.327."
+  }
+ },
+ "guides": [
+  {
+   "program": "PA",
+   "title": "PAPPG Version 5.0 Amended",
+   "from": "2025-01-06",
+   "to": null,
+   "file": "PAPPG-v5-Amended-2025-01-06.pdf",
+   "effective": "Effective January 6, 2025, amended 2025",
+   "updated": "2025-08-01",
+   "pages": 329,
+   "size": "4.2 MB",
+   "covers": "Incidents declared on or after January 6, 2025.",
+   "note": "Amended to reflect executive orders issued on and after January 20, 2025. Replaces the original Version 5.0."
+  },
+  {
+   "program": "PA",
+   "title": "PAPPG Version 5.0 (original)",
+   "from": "2025-01-06",
+   "to": null,
+   "file": "PAPPG-v5-2025-01-06.pdf",
+   "effective": "Effective January 6, 2025",
+   "pages": 332,
+   "size": "4.6 MB",
+   "covers": "Incidents declared on or after January 6, 2025.",
+   "note": "The original January 2025 edition, replaced by Version 5.0 Amended.",
+   "superseded": true
+  },
+  {
+   "program": "PA",
+   "title": "PAPPG Version 4",
+   "from": "2020-06-01",
+   "to": "2025-01-05",
+   "file": "PAPPG-v4-2020-06-01.pdf",
+   "effective": "Effective June 1, 2020",
+   "pages": 277,
+   "size": "7.9 MB",
+   "covers": "Incidents declared June 1, 2020 through January 5, 2025."
+  },
+  {
+   "program": "IA",
+   "title": "IAPPG Version 1.1",
+   "from": "2021-04-27",
+   "to": null,
+   "file": "IAPPG-v1.1-2025-07.pdf",
+   "effective": "Amended July 2025",
+   "updated": "2025-07-01",
+   "pages": 283,
+   "size": "7.9 MB",
+   "covers": "Incidents declared on or after April 27, 2021."
+  },
+  {
+   "program": "IA",
+   "title": "IAPPG Version 1",
+   "from": "2019-03-01",
+   "to": "2021-04-26",
+   "file": "IAPPG-v1-2019-03-01.pdf",
+   "effective": "Effective March 1, 2019",
+   "pages": 276,
+   "size": "6.9 MB",
+   "covers": "Incidents declared March 1, 2019 through April 26, 2021."
+  },
+  {
+   "program": "HM",
+   "title": "HMA Guide Version 2.1",
+   "from": "2025-01-20",
+   "to": null,
+   "file": "HMA-Guide-v2.1-2025-01-20.pdf",
+   "effective": "Effective January 20, 2025",
+   "pages": 581,
+   "size": "7.5 MB",
+   "covers": "Disasters declared, and BRIC and FMA funding notices issued, on or after January 20, 2025."
+  },
+  {
+   "program": "HM",
+   "title": "HMA Guide Version 2.0",
+   "from": "2024-07-30",
+   "to": "2025-01-19",
+   "file": "HMA-Guide-v2-2024-07-30.pdf",
+   "effective": "Effective July 30, 2024",
+   "pages": 616,
+   "size": "8.6 MB",
+   "covers": "Disasters declared, and BRIC and FMA funding notices issued, July 30, 2024 through January 19, 2025."
+  },
+  {
+   "program": "HM",
+   "title": "HMA Guide Version 1.1",
+   "from": "2023-03-23",
+   "to": "2024-07-29",
+   "file": "HMA-Guide-v1.1-2023-03-23.pdf",
+   "effective": "Effective March 23, 2023",
+   "pages": 619,
+   "size": "8.3 MB",
+   "covers": "Disasters declared, and BRIC and FMA funding notices issued, March 23, 2023 through July 29, 2024."
+  },
+  {
+   "program": "PA",
+   "title": "PAPPG Version 3.1",
+   "from": "2017-08-23",
+   "to": "2020-05-31",
+   "file": "PAPPG-v3.1-2017-08-23.pdf",
+   "effective": "Issued April 2018",
+   "updated": "2018-04-01",
+   "pages": 217,
+   "size": "5.2 MB",
+   "covers": "Incidents declared August 23, 2017 through May 31, 2020.",
+   "note": "Supersedes Version 3.0, which covered the same declarations."
+  },
+  {
+   "program": "PA",
+   "title": "PAPPG Second Edition",
+   "from": "2017-04-01",
+   "to": "2017-08-22",
+   "file": null,
+   "url": "https://www.fema.gov/assistance/public/policy-guidance-fact-sheets/policy-archives",
+   "effective": "In FEMA's policy archives",
+   "covers": "Incidents declared April 1, 2017 through August 22, 2017."
+  },
+  {
+   "program": "PA",
+   "title": "PAPPG First Edition",
+   "from": "2016-01-01",
+   "to": "2017-03-31",
+   "file": null,
+   "url": "https://www.fema.gov/assistance/public/policy-guidance-fact-sheets/policy-archives",
+   "effective": "In FEMA's policy archives",
+   "covers": "Incidents declared January 1, 2016 through March 31, 2017."
+  },
+  {
+   "program": "HM",
+   "title": "HMA Guidance (2015)",
+   "from": "2015-02-27",
+   "to": "2023-03-22",
+   "file": "HMA-Guidance-2015-02-27.pdf",
+   "effective": "Effective February 27, 2015",
+   "pages": 162,
+   "size": "4.8 MB",
+   "covers": "HMGP disasters declared February 27, 2015 through March 22, 2023. Also covered PDM and FMA application cycles in that period."
+  },
+  {
+   "program": "FM",
+   "title": "FMAG Program and Policy Guide",
+   "from": "2021-06-30",
+   "to": null,
+   "file": "FMAG-Guide-2021-06-30.pdf",
+   "effective": "Effective June 30, 2021",
+   "updated": "2021-06-01",
+   "pages": 101,
+   "size": "2.4 MB",
+   "covers": "Fires declared on or after June 30, 2021.",
+   "note": "Supersedes the 2014 FMAG Program Guide."
+  },
+  {
+   "program": "DEC",
+   "title": "Preliminary Damage Assessment Guide",
+   "from": "2025-07-01",
+   "to": null,
+   "file": "PDA-Guide-2025-07.pdf",
+   "effective": "July 2025",
+   "pages": 116,
+   "size": "5.5 MB",
+   "covers": "How initial and joint preliminary damage assessments are planned, conducted and documented to support a declaration request.",
+   "note": "Supersedes the 2024 PDA Guide Operational Draft."
+  },
+  {
+   "program": "DEC",
+   "title": "Tribal Declarations Interim Guidance",
+   "from": "2024-12-01",
+   "to": null,
+   "file": "Tribal-Declarations-Interim-Guidance-2024-12.pdf",
+   "effective": "December 2024",
+   "pages": 108,
+   "size": "1.5 MB",
+   "covers": "The factors FEMA uses to evaluate a Tribal Nation's request for a major disaster or emergency declaration, and the request process.",
+   "note": "Supersedes the January 2017 Tribal Declarations Pilot Guidance."
+  },
+  {
+   "program": "PLAN",
+   "title": "State Mitigation Planning Policy Guide",
+   "from": "2025-05-19",
+   "to": null,
+   "file": "State-Mitigation-Planning-Policy-Guide-v2-2025-05-19.pdf",
+   "effective": "Version 2.0, effective May 19, 2025",
+   "pages": 110,
+   "size": "1.6 MB",
+   "covers": "Requirements for state hazard mitigation plans under 44 CFR Part 201."
+  },
+  {
+   "program": "PLAN",
+   "title": "Local Mitigation Planning Policy Guide",
+   "from": "2025-04-11",
+   "to": null,
+   "file": "Local-Mitigation-Planning-Policy-Guide-2025-04-11.pdf",
+   "effective": "Effective April 11, 2025",
+   "pages": 81,
+   "size": "1.2 MB",
+   "covers": "Requirements for local hazard mitigation plans under 44 CFR Part 201, and how states and FEMA review and approve them.",
+   "note": "Supersedes the April 19, 2022 version."
+  },
+  {
+   "program": "PROC",
+   "title": "Procurement Under Grants Policy Guide, Version 2.2",
+   "from": "2024-10-01",
+   "to": null,
+   "file": "Procurement-Under-Grants-Policy-Guide-v2.2-2026-10.pdf",
+   "effective": "Published October 2026",
+   "updated": "2026-10-01",
+   "pages": 173,
+   "size": "3.8 MB",
+   "covers": "FEMA awards dated, and disaster declarations issued, on or after October 1, 2024. Reflects the micro-purchase threshold of $15,000 and simplified acquisition threshold of $350,000 in effect October 1, 2025.",
+   "note": "Earlier versions still apply to older awards and declarations."
+  }
+ ]
+}

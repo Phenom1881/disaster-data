@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Write the FEMA Policy Guide Library's guide cards from library/catalog.json.
+"""Write the FEMA Policy Guide Library's guide cards from tools/library/catalog.json.
 
 The catalog is the one place guide editions are recorded. This script rewrites
-the part of library/index.html between the <!-- catalog:start --> and
+the part of tools/library/index.html between the <!-- catalog:start --> and
 <!-- catalog:end --> markers, so the page stays plain HTML that search engines
 can read. Run it after editing the catalog:
 
@@ -16,10 +16,10 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOG = os.path.join(ROOT, "library", "catalog.json")
-PAGE = os.path.join(ROOT, "library", "index.html")
+CATALOG = os.path.join(ROOT, "tools", "library", "catalog.json")
+PAGE = os.path.join(ROOT, "tools", "library", "index.html")
 START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
-ORDER = ("PA", "IA", "HM")
+ORDER = ("PA", "IA", "HM", "FM", "DEC", "PLAN", "PROC")
 
 
 def e(s):
@@ -27,11 +27,11 @@ def e(s):
 
 
 def card(g):
-    current = g.get("to") is None
+    current = g.get("to") is None and not g.get("superseded")
     tag = ('<span class="tag cur">Current</span>' if current
            else '<span class="tag old">Prior version</span>')
     if g.get("file"):
-        href = "/library/%s" % g["file"]
+        href = "/tools/library/%s" % g["file"]
         meta = "%s. %s pages, PDF, %s." % (g["effective"], g["pages"], g["size"])
         get = "Open PDF"
         attrs = ' type="application/pdf"'
@@ -51,7 +51,7 @@ def sections(cat):
     for code in ORDER:
         p = cat["programs"][code]
         guides = sorted((g for g in cat["guides"] if g["program"] == code),
-                        key=lambda g: g["from"], reverse=True)
+                        key=lambda g: (g["from"], not g.get("superseded")), reverse=True)
         out.append(
             '    <section class="section" id="%s">\n'
             '      <div class="eyebrow">%s</div>\n'
