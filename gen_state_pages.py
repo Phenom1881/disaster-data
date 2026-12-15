@@ -1580,7 +1580,8 @@ def render_sitemap(states):
             % "".join(parts))
 
 SITEMAP_PAGES = ["denials.html", "compare.html", "mitigation.html", "jurisdiction.html",
-                 "declaration-logic.html", "api.html", "weather/"]
+                 "declaration-logic.html", "api.html", "weather/",
+                 "resources.html"]
 
 
 def render_robots():

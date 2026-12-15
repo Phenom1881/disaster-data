@@ -49,8 +49,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 /* page head */
 .pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;padding:34px 0 22px}
 h1{font:500 clamp(36px,4.2vw,52px)/1.06 var(--serif);letter-spacing:-.04em;color:var(--head)}
-.lede{max-width:780px;margin:-10px 0 0;font-size:17px;line-height:1.55;color:var(--muted)}
-.lede-facts{max-width:780px;margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
 .asof{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 
 /* hero cards */
@@ -211,9 +209,6 @@ details.astable summary{display:inline-flex;align-items:center;min-height:44px;f
     <p class="asof"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Declaration data as of <time id="asof" datetime="2026-12-13">Dec 13, 2026</time></p>
   </div>
 
-  <p class="lede">Look up a community's federal disaster history, see current conditions and recovery funding, and follow federal declaration requests from filing to decision. Free to use, built from public FEMA, NOAA and National Weather Service records.</p>
-  <!-- SUMMARY:START --><p class="lede-facts">From fiscal year 2000 through fiscal year 2026, FEMA issued 1,640 major disaster declarations, 505 emergency declarations and 1,391 fire management declarations. Federal fiscal years run October through September, so these counts differ from the calendar-year counts on the map.</p><!-- SUMMARY:END -->
-
   <section class="local" aria-labelledby="local-h">
     <span class="localicon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
     <div class="localtext">
@@ -230,7 +225,7 @@ details.astable summary{display:inline-flex;align-items:center;min-height:44px;f
       <ul id="comm-res"></ul>
       <span class="sr" id="comm-status" role="status"></span>
     </form>
-    <p class="alls">Or <a href="/states/">browse every state and territory</a>. Need help after a disaster? Check whether assistance is available at your address on <a href="https://www.disasterassistance.gov/" rel="noopener">DisasterAssistance.gov</a>.</p>
+    <p class="alls">Or <a href="/states/">browse every state and territory</a>.</p>
   </section>
 
   <div class="heroes">
