@@ -37,6 +37,7 @@
     ["Funding", "/public-assistance-projects.html", "Public Assistance obligations"],
     ["Mitigation", "/mitigation.html", "Hazard mitigation grants"],
     ["Denials", "/denials.html", "Declaration requests that were turned down"],
+    ["Resources", "/resources.html", "Where to get help after a disaster"],
     ["API", "/api.html", "The data behind the site"],
     ["About", "/about.html", "Sources, methods and contact"]
   ];
