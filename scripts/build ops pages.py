@@ -197,7 +197,7 @@ This archive preserves captured briefing PDFs so anyone can look back and see wh
 National Watch Center was reporting on a given day, including declaration requests as they
 move through the process.</p>
 
-<h2 class="section-h">Latest {LAST_N_DAYS_SHOWN} briefings</h2>
+<h2 class="section-h">Latest {LAST_N_DAYS_SHOWN} Briefings</h2>
 <ul class="briefing-list">
 {items}
 </ul>

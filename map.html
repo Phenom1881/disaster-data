@@ -563,7 +563,7 @@
             <label class="layer-check"><input type="checkbox" id="femaLayerCheck" checked> <span>FEMA Disaster Declarations</span></label>
             <label class="layer-check"><input type="checkbox" id="sviOverlayCheck"> <span>CDC Social Vulnerability Index</span></label>
             <label class="layer-check"><input type="checkbox" id="nriOverlayCheck"> <span>FEMA National Risk Index</span></label>
-            <label class="layer-check"><input type="checkbox" id="empowerLayerCheck"> <span>HHS emPOWER: medical power needs</span></label>
+            <label class="layer-check"><input type="checkbox" id="empowerLayerCheck"> <span>HHS emPOWER: Medical Power Needs</span></label>
           </div>
         </div>
 
@@ -696,7 +696,7 @@
           </div>
 
           <div class="map-guide-item">
-            <div class="map-guide-title">HHS emPOWER: medical power needs</div>
+            <div class="map-guide-title">HHS emPOWER: Medical Power Needs</div>
             <p>
               Counts Medicare beneficiaries with claims for electricity-dependent
               medical equipment, such as ventilators, oxygen concentrators and
@@ -1140,7 +1140,7 @@
 
     info.update = function (feature, value) {
       if (!feature) {
-        this._div.innerHTML = '<h4>County data</h4>Hover over a county';
+        this._div.innerHTML = '<h4>County Data</h4>Hover over a county';
         return;
       }
       const fips = String(feature.id || feature.properties?.GEOID || '').padStart(5, '0');

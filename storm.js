@@ -36,6 +36,37 @@
   /* ---------------------------------------------------------------- helpers */
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function num(n) { return (+n || 0).toLocaleString("en-US"); }
+  /* Book-title capitals for a heading, the same rules as title_case() in
+     dd_dash.py: small words (a, an, the, and, but, or, nor, for, as, at, by,
+     in, of, off, on, per, to, via, vs.) stay lowercase unless they open or
+     close the title; words with capitals past their first letter (FEMA,
+     DeKalb) are kept; an all-capitals name is lowered first. */
+  var TC_MINOR = { a: 1, an: 1, the: 1, and: 1, but: 1, or: 1, nor: 1, "for": 1, as: 1, at: 1, by: 1, "in": 1, of: 1, off: 1, on: 1, per: 1, to: 1, via: 1, vs: 1, "vs.": 1, "v.": 1 };
+  var TC_KEEP = { "covid-19": "COVID-19", covid: "COVID", czu: "CZU", "u.s.": "U.S.", fema: "FEMA", ii: "II", iii: "III", iv: "IV", dc: "DC", "d.c.": "D.C." };
+  function titleCase(text) {
+    text = String(text == null ? "" : text).trim();
+    if (!text) { return text; }
+    var caps = text === text.toUpperCase() && text !== text.toLowerCase() && (/\s/.test(text) || text.length > 4);
+    var parts = text.split(/(\s+)/);
+    var idx = [];
+    parts.forEach(function (p, i) { if (p && !/^\s+$/.test(p)) { idx.push(i); } });
+    var start = true;
+    idx.forEach(function (i, n) {
+      var m = /^([(\["'\u201c\u2018]*)(.*?)([)\]"'\u201d\u2019.,;:!?]*)$/.exec(parts[i]);
+      var lead = m[1], core = m[2], trail = m[3];
+      if (!core) { start = start || /[:|\u2014?!]$/.test(parts[i]); return; }
+      if (caps) { core = TC_KEEP[core.toLowerCase()] || core.toLowerCase(); }
+      var pieces = core.split(/([\-\/])/), last = n === idx.length - 1;
+      parts[i] = lead + pieces.map(function (pc, k) {
+        if (pc === "-" || pc === "/" || !pc) { return pc; }
+        if (/[A-Z]/.test(pc.slice(1)) || !/^[A-Za-z]/.test(pc)) { return pc; }
+        if (TC_MINOR[pc.toLowerCase()] && !((start && k === 0) || (last && k === pieces.length - 1))) { return pc.toLowerCase(); }
+        return pc.charAt(0).toUpperCase() + pc.slice(1);
+      }).join("") + trail;
+      start = /[:|\u2014?!]$/.test(trail) || parts[i] === "\u2014" || parts[i] === "|";
+    });
+    return parts.join("");
+  }
   function money(n, full) {
     n = +n || 0;
     if (full) { return "$" + Math.round(n).toLocaleString("en-US"); }
@@ -239,7 +270,7 @@
     var waiting = designated.filter(function (r) { return !(r.pa > 0); });
     var firsts = rows.filter(function (r) { return r.first; }).sort(function (a, b) { return a.first.localeCompare(b.first); });
     var lastObl = rows.reduce(function (m, r) { return r.last && (!m || r.last > m.last) ? r : m; }, null);
-    var name = ev.n || (main ? main.title : "Disaster");
+    var name = titleCase(ev.n || (main ? main.title : "Disaster"));
     document.title = "Disaster Data | " + name + " in " + stateName;
 
     var h = [];
@@ -306,10 +337,10 @@
     statusRows.push(row("mitig", "Hazard mitigation", "OpenFEMA", hmTotal ? money(hmTotal) : "None on file",
       hmTotal ? "Hazard Mitigation Grant Program money tied to this event, by county." : "Mitigation grants often post a year or more after the disaster."));
 
-    h.push('<section class="d-sec" aria-labelledby="now-h"><div class="d-shead"><div class="d-hrow"><h2 id="now-h" class="d-h2">Where recovery stands</h2>' +
+    h.push('<section class="d-sec" aria-labelledby="now-h"><div class="d-shead"><div class="d-hrow"><h2 id="now-h" class="d-h2">Where Recovery Stands</h2>' +
       '<span class="d-tag d-tag-real">OpenFEMA data</span></div><p class="d-meta">Rebuilt weekly from OpenFEMA. Obligated money is committed to the state and may not be paid out yet.</p></div>' +
       '<div class="d-banner"><p class="d-status">' + esc(banner) + '</p></div>' +
-      '<div class="d-gnow"><div class="d-card d-mapcard"><div class="d-shead"><h3 class="d-h3">Counties and cities</h3><span class="d-meta">Select a measure and a place</span></div>' +
+      '<div class="d-gnow"><div class="d-card d-mapcard"><div class="d-shead"><h3 class="d-h3">Counties and Cities</h3><span class="d-meta">Select a measure and a place</span></div>' +
       '<fieldset class="d-layers"><legend>Shade by</legend><div class="d-seg">' +
       '<input type="radio" class="d-rad" name="shade" id="sh-money" value="money" checked><label class="d-rchip" for="sh-money">Money committed</label>' +
       '<input type="radio" class="d-rad" name="shade" id="sh-hh" value="hh"><label class="d-rchip" for="sh-hh">Households approved</label></div></fieldset>' +
@@ -320,7 +351,7 @@
       rows.slice().sort(function (a, b) { return displayName(a.j).localeCompare(displayName(b.j)); }).map(function (r) {
         return '<option value="' + esc(r.j.fips) + '"' + (topPlace && r === topPlace ? " selected" : "") + '>' + esc(displayName(r.j)) + '</option>';
       }).join("") + '</select></div><div id="s-detail"></div></div>' +
-      '<div class="d-card"><div class="d-shead"><h3 class="d-h3">Recovery status</h3><span class="d-meta">' + plural(statusRows.length, "measure") + '</span></div><ul class="d-rows">' + statusRows.join("") + '</ul></div></div></section>');
+      '<div class="d-card"><div class="d-shead"><h3 class="d-h3">Recovery Status</h3><span class="d-meta">' + plural(statusRows.length, "measure") + '</span></div><ul class="d-rows">' + statusRows.join("") + '</ul></div></div></section>');
 
     /* timeline */
     var tl = [];
@@ -332,7 +363,7 @@
     if (firsts.length) { tl.push(["money", "d-money", firsts[0].first, "First federal money", displayName(firsts[0].j) + " received the first Public Assistance obligation in " + stateName + "."]); }
     if (lastObl && lastObl.last && (!firsts.length || lastObl.last !== firsts[0].first)) { tl.push(["clock", "", lastObl.last, "Latest obligation on file", displayName(lastObl.j) + ". " + money(paTotal) + " committed in " + stateName + " so far."]); }
     tl.sort(function (a, b) { return String(a[2]).localeCompare(String(b[2])); });
-    h.push('<section class="d-sec" aria-labelledby="tl-h"><div class="d-shead"><h2 id="tl-h" class="d-h2">From incident to money</h2><p class="d-meta">Dates from FEMA and OpenFEMA</p></div>' +
+    h.push('<section class="d-sec" aria-labelledby="tl-h"><div class="d-shead"><h2 id="tl-h" class="d-h2">From Incident to Money</h2><p class="d-meta">Dates from FEMA and OpenFEMA</p></div>' +
       '<div class="d-card"><ol class="d-tl">' + tl.map(function (t) {
         var dd = declared ? daysBetween(declared, t[2]) : null;
         var rel = dd == null ? "" : dd === 0 ? "Declaration day" : dd > 0 ? "Day " + num(dd) : Math.abs(dd) + (Math.abs(dd) === 1 ? " day before" : " days before");
@@ -353,19 +384,19 @@
       return displayName(a.j).localeCompare(displayName(b.j));
     });
     var gantt = ganttSvg(firsts, declared);
-    h.push('<details class="d-sx" id="money" open><summary class="d-sum"><h2 class="d-h2">Recovery money</h2><span class="d-sub">' +
+    h.push('<details class="d-sx" id="money" open><summary class="d-sum"><h2 class="d-h2">Recovery Money</h2><span class="d-sub">' +
       esc(money(paTotal) + " in Public Assistance" + (ihp ? ", " + money(ihp) + " to households" : "") + (hmTotal ? " and " + money(hmTotal) + " for mitigation" : "")) +
       '</span><span class="d-chev">' + ICON.chev + '</span></summary><div class="d-sxb">' +
-      '<div class="d-g2"><div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">Public Assistance by county</h3>' +
+      '<div class="d-g2"><div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">Public Assistance by County</h3>' +
       (pab.length ? bars(pab, "Public Assistance by county") : '<p class="d-empty">None on file yet.</p>') +
       (paRows.length > 15 ? '<p class="d-meta">The top 15 of ' + num(paRows.length) + '. Every place is in the table below.</p>' : '') + '</div>' +
-      '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">Households who applied for help</h3>' +
+      '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">Households Who Applied for Help</h3>' +
       (hhb.length ? bars(hhb, "Individual Assistance registrations by county", "#2f6f9f") : '<p class="d-empty">No Individual Assistance registrations on file for this event in ' + esc(stateName) + '.</p>') + '</div></div>' +
-      (gantt ? '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">When the money started</h3>' +
+      (gantt ? '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">When the Money Started</h3>' +
         '<p class="d-meta">Days from the declaration to each place\'s first obligation (the dot), with the bar running to the latest obligation on file.</p>' + gantt + '</div>' : '') +
-      '<div class="d-card" id="funding"><div class="d-shead"><h3 class="d-h3">Funding by county or city</h3>' +
+      '<div class="d-card" id="funding"><div class="d-shead"><h3 class="d-h3">Funding by County or City</h3>' +
       '<button type="button" class="d-btn2" id="s-csv">Download CSV</button></div>' +
-      '<div class="d-tscroll" style="margin-top:8px"><table class="d-t" style="min-width:860px"><caption class="d-sr">Funding by county or city for ' + esc(name) + ' in ' + esc(stateName) + '</caption><thead><tr>' +
+      '<div class="d-tscroll" style="margin-top:8px"><table class="d-t" style="min-width:860px"><caption class="d-sr">Funding by County or City for ' + esc(name) + ' in ' + esc(stateName) + '</caption><thead><tr>' +
       '<th scope="col" style="width:18%">County or city</th><th scope="col" style="width:12%">First money</th><th scope="col" class="d-r" style="width:7%">Days</th>' +
       '<th scope="col" style="width:12%">Latest obligation</th><th scope="col" class="d-r" style="width:13%">Public Assistance</th>' +
       '<th scope="col" style="width:14%">Top category</th><th scope="col" class="d-r" style="width:11%">Households approved</th><th scope="col" class="d-r" style="width:13%">Individual Assistance</th></tr></thead><tbody>' +
@@ -382,14 +413,14 @@
       '</div></details>');
 
     /* sources */
-    h.push('<details class="d-sx" id="sources" open data-pc="1"><summary class="d-sum"><h2 class="d-h2">Data and sources</h2><span class="d-sub">OpenFEMA, rebuilt weekly</span><span class="d-chev">' + ICON.chev + '</span></summary><div class="d-sxb">' +
-      '<div class="d-tscroll"><table class="d-t" style="min-width:560px"><caption class="d-sr">Data sources for this page</caption><thead><tr><th scope="col" style="width:38%">Source</th><th scope="col" style="width:38%">What it adds</th><th scope="col" style="width:24%">How often</th></tr></thead><tbody>' +
+    h.push('<details class="d-sx" id="sources" open data-pc="1"><summary class="d-sum"><h2 class="d-h2">Data and Sources</h2><span class="d-sub">OpenFEMA, rebuilt weekly</span><span class="d-chev">' + ICON.chev + '</span></summary><div class="d-sxb">' +
+      '<div class="d-tscroll"><table class="d-t" style="min-width:560px"><caption class="d-sr">Data Sources for This Page</caption><thead><tr><th scope="col" style="width:38%">Source</th><th scope="col" style="width:38%">What it adds</th><th scope="col" style="width:24%">How often</th></tr></thead><tbody>' +
       '<tr><th scope="row">OpenFEMA Disaster Declarations Summaries</th><td>Declarations, incident periods, programs and designated places</td><td>Weekly</td></tr>' +
       '<tr><th scope="row">OpenFEMA Public Assistance award activities</th><td>Obligations by county and date</td><td>Weekly</td></tr>' +
       '<tr><th scope="row">OpenFEMA Housing Assistance (owners and renters)</th><td>Registrations, approvals and dollars</td><td>Weekly</td></tr>' +
       '<tr><th scope="row">OpenFEMA Hazard Mitigation Assistance projects</th><td>Hazard Mitigation Grant Program money</td><td>Weekly</td></tr>' +
       '</tbody></table></div>' +
-      '<section class="d-card" id="cite" aria-labelledby="cite-h" style="display:flex;flex-direction:column;gap:8px"><h3 id="cite-h" class="d-h3">Cite this page</h3>' +
+      '<section class="d-card" id="cite" aria-labelledby="cite-h" style="display:flex;flex-direction:column;gap:8px"><h3 id="cite-h" class="d-h3">Cite This Page</h3>' +
       '<p class="d-txt">Disaster Data. (' + new Date().getFullYear() + '). <i>' + esc(name) + ' in ' + esc(stateName) + ': declarations and federal aid</i>. DisasterData.IO. ' +
       esc(location.origin + "/disaster.html?event=" + encodeURIComponent(ev.id) + "&state=" + st) + '</p><p class="d-meta">Accessed ' + esc(new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })) +
       '. Uses OpenFEMA data but is not endorsed by or affiliated with FEMA.</p></section></div></details>');
@@ -549,9 +580,9 @@
   function picker(missing) {
     var recent = EVENTS.filter(function (e) { return e.t === "DR"; }).sort(function (a, b) { return (b.y || 0) - (a.y || 0) || String(b.id).localeCompare(String(a.id)); }).slice(0, 24);
     app.innerHTML = '<nav class="d-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Disaster Data</a></li><li aria-hidden="true">/</li><li aria-current="page">Disasters</li></ol></nav>' +
-      '<div class="d-title"><div class="d-title-main"><span class="d-kind">Storm</span><h1 class="d-h1">Storm dashboards</h1>' +
+      '<div class="d-title"><div class="d-title-main"><span class="d-kind">Storm</span><h1 class="d-h1">Storm Dashboards</h1>' +
       '<p class="d-lede">' + (missing ? "That event isn't in the current record. " : "") + 'Find a disaster by name, year, state or hazard. Each one opens a dashboard of its declarations and federal money, state by state.</p></div></div>' +
-      '<section class="d-sec" aria-labelledby="find-h"><h2 id="find-h" class="d-h2">Find a disaster</h2><div class="d-search"><label for="s-find" class="d-sr">Search disasters</label>' +
+      '<section class="d-sec" aria-labelledby="find-h"><h2 id="find-h" class="d-h2">Find a Disaster</h2><div class="d-search"><label for="s-find" class="d-sr">Search disasters</label>' +
       '<input id="s-find" type="search" placeholder="Helene, 2024, Virginia, flood" autocomplete="off"></div><p class="d-meta" id="s-count" aria-live="polite"></p><ul class="d-links" id="s-results"></ul></section>';
     var input = document.getElementById("s-find"), list = document.getElementById("s-results"), count = document.getElementById("s-count");
     function item(e) {

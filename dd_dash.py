@@ -35,6 +35,65 @@ def attr(v):
     return html.escape("" if v is None else str(v), quote=True)
 
 
+# ---------------------------------------------------------------- titles
+# Headings read like book titles: every word starts with a capital except
+# articles, coordinating conjunctions and prepositions of three letters or
+# fewer, which stay lowercase unless they open or close the title or follow
+# a colon ("Declarations by State", "Who and What Is at Risk"). storm.js
+# carries the same rules for the headings it builds in the browser.
+_TC_MINOR = frozenset("a an the and but or nor for as at by in of off on per to via vs vs. v.".split())
+_TC_KEEP = {"covid-19": "COVID-19", "covid": "COVID", "czu": "CZU", "u.s.": "U.S.", "fema": "FEMA",
+            "ii": "II", "iii": "III", "iv": "IV", "dc": "DC", "d.c.": "D.C."}
+_TC_WORD = re.compile(r"^([(\[\"'“‘]*)(.*?)([)\]\"'”’.,;:!?]*)$")
+_TC_BREAK = re.compile(r"[:|—?!]$")
+
+
+def _tc_cap(word):
+    for i, ch in enumerate(word):
+        if ch.isalpha():
+            return word[:i] + ch.upper() + word[i + 1:]
+    return word
+
+
+def title_case(text, from_caps=None):
+    """Book-title capitals for a heading. Words that already carry capitals
+    past their first letter (FEMA, FY2026, OpenFEMA, DeKalb) are left alone.
+    An all-capitals input, like FEMA's declaration titles, is lowered first,
+    keeping a few known acronyms: "SEVERE STORMS AND FLOODING" becomes
+    "Severe Storms and Flooding"."""
+    text = (text or "").strip()
+    if not text:
+        return text
+    if from_caps is None:
+        from_caps = text.isupper() and (" " in text or len(text) > 4)
+    parts = re.split(r"(\s+)", text)
+    words = [i for i, p in enumerate(parts) if p and not p.isspace()]
+    start = True
+    for n, i in enumerate(words):
+        tok = parts[i]
+        lead, core, trail = _TC_WORD.match(tok).groups()
+        if not core:
+            start = start or bool(_TC_BREAK.search(tok))
+            continue
+        if from_caps:
+            core = _TC_KEEP.get(core.lower(), core.lower())
+        pieces = re.split(r"([\-/])", core)
+        last = n == len(words) - 1
+        built = []
+        for k, piece in enumerate(pieces):
+            if piece in ("-", "/", ""):
+                built.append(piece)
+            elif piece in _TC_KEEP.values() or any(c.isupper() for c in piece[1:]) or not piece[0].isalpha():
+                built.append(piece)
+            elif piece.lower() in _TC_MINOR and not ((start and k == 0) or (last and k == len(pieces) - 1)):
+                built.append(piece.lower())
+            else:
+                built.append(_tc_cap(piece))
+        parts[i] = lead + "".join(built) + trail
+        start = bool(_TC_BREAK.search(trail)) or tok in ("—", "|")
+    return "".join(parts)
+
+
 # ---------------------------------------------------------------- assets
 def _asset_version(name):
     """Short content hash for cache busting: /dash.css?v=abc123."""
@@ -103,12 +162,12 @@ def storm_shell():
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<title>Disaster Data | Storm dashboards</title>'
+        '<title>Disaster Data | Storm Dashboards</title>'
         '<meta name="description" content="Every federally declared disaster since 2000, state by state: '
         'declarations, the dates from incident to first federal money, and Public Assistance, Individual '
         'Assistance and mitigation money county by county.">'
         '<link rel="canonical" href="%s/disaster.html">'
-        '<meta property="og:title" content="Disaster Data: storm dashboards">'
+        '<meta property="og:title" content="Disaster Data: Storm Dashboards">'
         '<meta property="og:type" content="website">'
         '%s</head><body><a class="d-skip" href="#main">Skip to main content</a>'
         '<script src="/nav.js"></script>'
@@ -228,7 +287,7 @@ def details(sid, title, sub, body, open_=True, phone_closed=True):
         '<details class="d-sx" id="%s"%s%s><summary class="d-sum"><h2 class="d-h2">%s</h2>'
         '<span class="d-sub">%s</span><span class="d-chev">%s</span></summary>'
         '<div class="d-sxb">%s</div></details>'
-        % (sid, " open" if open_ else "", ' data-pc="1"' if phone_closed else "", e(title), sub,
+        % (sid, " open" if open_ else "", ' data-pc="1"' if phone_closed else "", e(title_case(title)), sub,
            icon("chev", 24, "#1d1813"), body)
     )
 
@@ -329,7 +388,7 @@ def kv(rows):
 def sources_table(rows):
     tr = "".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (a, b, c) for a, b, c in rows)
     return (
-        '<div class="d-tscroll"><table class="d-t" style="min-width:560px"><caption class="d-sr">Data sources for this page</caption>'
+        '<div class="d-tscroll"><table class="d-t" style="min-width:560px"><caption class="d-sr">Data Sources for This Page</caption>'
         '<thead><tr><th scope="col" style="width:38%">Source</th><th scope="col" style="width:38%">What it adds</th>'
         '<th scope="col" style="width:24%">How often</th></tr></thead><tbody>' + tr + "</tbody></table></div>"
     )
@@ -441,7 +500,7 @@ def needs_and_official(place, state_name, extra_links=(), st=""):
     ] + list(extra_links)
     return (
         '<section class="d-card d-official" aria-labelledby="off-h" style="display:flex;flex-direction:column;gap:6px">'
-        '<h2 id="off-h" class="d-h3" style="font-size:19px">Official word</h2>'
+        '<h2 id="off-h" class="d-h3" style="font-size:19px">Official Word</h2>'
         '<ul class="d-links">%s</ul>'
         '<p class="d-meta">Disaster Data is not a warning system. For warnings and orders in %s, follow the '
         'National Weather Service and local emergency officials.</p></section>'
@@ -451,7 +510,7 @@ def needs_and_official(place, state_name, extra_links=(), st=""):
 
 # ---------------------------------------------------------------- the live layer's markup
 def live_section(scope, data, place_label, decl_note):
-    """The "Right now" section. scope is "county" or "state". data holds the
+    """The "Right Now" section. scope is "county" or "state". data holds the
     data-* attributes dash-live.js reads. Every value starts as "Not checked"
     so a reader without JavaScript never sees a false all-clear."""
     data = dict(data)
@@ -505,7 +564,7 @@ def live_section(scope, data, place_label, decl_note):
                        ("shelters", "Open shelters"), ("requests", "Federal requests")))
     return (
         '<section class="d-sec d-live" id="right-now" aria-labelledby="now-h" data-scope="%s" %s>'
-        '<div class="d-shead"><div class="d-hrow"><h2 id="now-h" class="d-h2">Right now</h2>'
+        '<div class="d-shead"><div class="d-hrow"><h2 id="now-h" class="d-h2">Right Now</h2>'
         '<span class="d-pill" hidden><span class="d-dot" aria-hidden="true"></span>Live</span></div>'
         '<p class="d-meta"><span class="d-time">Live conditions load when the page opens.</span>'
         '<button type="button" class="d-again" hidden>Check again</button></p></div>'
@@ -514,7 +573,7 @@ def live_section(scope, data, place_label, decl_note):
         '<h3 class="d-sr" id="snap-h">%s</h3>'
         '<ul class="d-snap" aria-labelledby="snap-h">%s</ul>'
         '<div class="d-gnow">'
-        '<div class="d-card d-mapcard"><div class="d-shead"><h3 class="d-h3">Live map</h3>'
+        '<div class="d-card d-mapcard"><div class="d-shead"><h3 class="d-h3">Live Map</h3>'
         '<span class="d-meta">%s</span></div>'
         '<fieldset class="d-layers"><legend>Map layers</legend><div class="d-chips">%s</div></fieldset>'
         '<div class="d-map" id="d-map" role="region" aria-label="Map of %s. The same information is in the list below the map."></div>'
@@ -529,7 +588,7 @@ def live_section(scope, data, place_label, decl_note):
         '<p class="d-txt d-season-line" hidden></p>'
         '<p class="d-meta">Not a warning system. For warnings, follow the National Weather Service and your local emergency manager. %s</p>'
         '</section>'
-        % (scope, attrs, "Statewide snapshot" if scope == "state" else "Snapshot", snap_cards,
+        % (scope, attrs, "Statewide Snapshot" if scope == "state" else "Snapshot", snap_cards,
            "Click a county to open it" if scope == "state" else "Click a neighbor to open it",
            chips, e(place_label), key, rows, decl_note)
     )
@@ -544,14 +603,14 @@ def next3_section(scope):
     )
     return (
         '<section class="d-sec" id="next-3-days" aria-labelledby="next-h">'
-        '<div class="d-shead"><h2 id="next-h" class="d-h2">Next 3 days</h2>'
+        '<div class="d-shead"><h2 id="next-h" class="d-h2">Next 3 Days</h2>'
         '<p class="d-meta">Storm Prediction Center, Weather Prediction Center and NOAA river forecasts</p></div>'
         '<div class="d-g2">'
-        '<div class="d-card" style="display:flex;flex-direction:column;gap:12px"><h3 class="d-h3">Hazard outlooks</h3>'
+        '<div class="d-card" style="display:flex;flex-direction:column;gap:12px"><h3 class="d-h3">Hazard Outlooks</h3>'
         '<div class="d-days">%s%s%s</div>'
         '<p class="d-meta">The highest level touching %s. Severe storms run on a 5-step scale '
         '(marginal, slight, enhanced, moderate, high) and heavy rain on a 4-step scale (marginal, slight, moderate, high).</p></div>'
-        '<div class="d-card" style="display:flex;flex-direction:column;gap:4px"><div class="d-shead"><h3 class="d-h3">Rivers to watch</h3>'
+        '<div class="d-card" style="display:flex;flex-direction:column;gap:4px"><div class="d-shead"><h3 class="d-h3">Rivers to Watch</h3>'
         '<span class="d-meta">NOAA forecast points</span></div>'
         '<ul class="d-rivers"><li><span class="d-empty">Not checked yet.</span></li></ul>'
         '<p class="d-meta">Forecast category is the highest NOAA forecasts in its current forecast period.</p></div>'

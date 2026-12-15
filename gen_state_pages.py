@@ -132,8 +132,13 @@ def fmt_date(iso):
         return iso
 
 def pretty_title(t):
-    t = (t or "").strip()
-    return t.title() if t.isupper() else t
+    """FEMA's all-capitals declaration titles in book-title capitals:
+    "SEVERE STORMS AND FLOODING" becomes "Severe Storms and Flooding"."""
+    t = re.sub(r",(?=\S)", ", ", (t or "").strip())
+    if not t.isupper():
+        return t
+    # FEMA cuts titles at 50 characters, which can leave a dangling "AND".
+    return re.sub(r"\b(And|Or)$", lambda m: m.group(1).lower(), D.title_case(t, from_caps=True))
 
 TYPE_LONG = {"DR": "Major disaster", "EM": "Emergency", "FM": "Fire management"}
 
@@ -509,7 +514,7 @@ def header_html():
     return '<script src="/nav.js"></script>'
 
 def method_html():
-    return ('<section class="method"><h2>How these numbers are built</h2>'
+    return ('<section class="method"><h2>How These Numbers Are Built</h2>'
             '<p>Every figure is drawn from FEMA\'s OpenFEMA datasets: the Disaster Declarations '
             'Summaries for declarations and the Declaration Denials dataset for turndowns, '
             'rebuilt automatically each week. A "declaration" is one unique combination of '
@@ -708,7 +713,7 @@ def state_ia_html(s):
                    for lbl, amt in parts if amt > 0)
     table = ('<div class="tablewrap"><table><thead><tr><th>Assistance type</th>'
              '<th>Approved amount</th></tr></thead><tbody>%s</tbody></table></div>' % body) if body else ""
-    return ('<h2>Individual Assistance to households</h2>'
+    return ('<h2>Individual Assistance to Households</h2>'
             '<p>FEMA Individual Assistance to households across %s, combined across the Housing '
             'Assistance owner and renter programs. Valid registrations are households that applied '
             'within a designated Individual Assistance area; approved figures are those FEMA found '
@@ -733,7 +738,7 @@ def state_hma_html(s):
         for c, v in progs)
     table = ('<div class="tablewrap"><table><thead><tr><th>Program</th><th>Projects</th>'
              '<th>Federal share obligated</th></tr></thead><tbody>%s</tbody></table></div>' % body)
-    return ('<h2>Hazard mitigation funded</h2>'
+    return ('<h2>Hazard Mitigation Funded</h2>'
             '<p>Federal Hazard Mitigation Assistance obligated across %s to reduce future disaster '
             'losses, by program. Figures are federal share obligated, reported through OpenFEMA and '
             'not audited.</p>'
@@ -788,7 +793,7 @@ def pa_split_html(s, name):
             clauses.append(PA_CLAUSE[k] % money(v))
 
     return ('<section class="pasplit">'
-            '<h2>Federal Public Assistance obligated</h2>'
+            '<h2>Federal Public Assistance Obligated</h2>'
             '<p class="patotal"><b>%s</b> has been obligated to %s in Public Assistance '
             'since FY2000.</p>'
             '<div class="pabar">%s</div>'
@@ -995,7 +1000,7 @@ def recent_aid_html(s, lcfy):
         src += " Select a declaration number to open its full event profile."
     return ('<section class="nowfy" id="recent">'
             '<p class="kick">Past 12 months</p>'
-            '<h2>Recent declarations and aid so far</h2>'
+            '<h2>Recent Declarations and Aid So Far</h2>'
             '<p>%s</p>%s'
             '<div class="tablewrap"><table><thead><tr><th>Declaration</th><th>Declared</th>'
             '<th>Households approved</th><th>Individual Assistance</th>'
@@ -1122,7 +1127,7 @@ def _region_season(s, lcfy):
         busy = (" %s is the busiest month." % peak[0]) if len(peak) == 1 else (
             " %s and %s are the busiest months." % (", ".join(peak[:-1]), peak[-1]))
     return (
-        '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">When disasters hit here</h3>'
+        '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">When Disasters Hit Here</h3>'
         '<p class="d-txt">%s since FY2000, by the month each one began.</p>%s'
         '<p class="d-meta">This month is in orange.%s Each event counts once, even when it brought more than one '
         'declaration. COVID-19 is left out.</p></div>'
@@ -1144,7 +1149,7 @@ def _region_risk(s, recs):
     counties = [j for j in recs if j.get("kind") in ("county", "city")]
     if not counties:
         return (
-            '<section class="d-sec" id="risk" aria-labelledby="risk-h"><h2 id="risk-h" class="d-h2">Who and what is at risk</h2>'
+            '<section class="d-sec" id="risk" aria-labelledby="risk-h"><h2 id="risk-h" class="d-h2">Who and What Is at Risk</h2>'
             '<p class="d-empty">County risk and vulnerability scores aren\'t available for %s.</p></section>' % e(s["name"])
         )
     with_svi = [j for j in counties if isinstance((j.get("svi") or {}).get("overall"), (int, float)) and j["svi"]["overall"] >= 0]
@@ -1189,7 +1194,7 @@ def _region_risk(s, recs):
         )
     table = (
         '<details class="d-card"%s><summary class="d-lsum">County by county, most vulnerable first (%s)</summary>'
-        '<div class="d-tscroll"><table class="d-t" style="min-width:760px"><caption class="d-sr">Risk and declarations by county or city in %s</caption>'
+        '<div class="d-tscroll"><table class="d-t" style="min-width:760px"><caption class="d-sr">Risk and Declarations by County or City in %s</caption>'
         '<thead><tr><th scope="col" style="width:22%%">County or city</th><th scope="col" class="d-r" style="width:13%%">Social vulnerability</th>'
         '<th scope="col" style="width:16%%">FEMA risk</th><th scope="col" style="width:16%%">Community resilience</th>'
         '<th scope="col" class="d-r" style="width:12%%">Expected yearly loss</th><th scope="col" class="d-r" style="width:10%%">Major disasters</th>'
@@ -1199,7 +1204,7 @@ def _region_risk(s, recs):
     )
     return (
         '<section class="d-sec" id="risk" aria-labelledby="risk-h">'
-        '<div class="d-shead"><h2 id="risk-h" class="d-h2">Who and what is at risk</h2>'
+        '<div class="d-shead"><h2 id="risk-h" class="d-h2">Who and What Is at Risk</h2>'
         '<p class="d-meta">Published yearly, not live</p></div>'
         + ('<div class="d-g3">%s</div>' % "".join(cards) if cards else "") + table + "</section>"
     )
@@ -1221,7 +1226,7 @@ def _region_money(s, recs, lcfy):
     if by_county:
         mx = float(by_county[0]["pa_obl"]) or 1
         cbars = (
-            '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">Public Assistance by county</h3>%s'
+            '<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">Public Assistance by County</h3>%s'
             '<p class="d-meta">The ten counties or cities with the most Public Assistance obligated since FY2000, all disasters.</p></div>'
             % D.bars([(j["name"], D.money(j["pa_obl"]), float(j["pa_obl"]) * 100.0 / mx) for j in by_county],
                      "Public Assistance obligated by county, top ten")
@@ -1236,7 +1241,7 @@ def _region_money(s, recs, lcfy):
         parts.append("%s for mitigation" % D.money(hm["fed"]))
     sub = ((", ".join(parts[:-1]) + " and " + parts[-1]) if len(parts) > 1 else (parts[0] if parts else "No FEMA aid on file")) + " since FY2000"
     body = ('<div class="d-g3">%s</div>' % "".join(tiles) if tiles else "") + cbars + D.legacy(panels)
-    return D.details("money", "Recovery money", sub, body)
+    return D.details("money", "Recovery Money", sub, body)
 
 
 
@@ -1296,7 +1301,7 @@ def _region_state_orders(s):
                e(a.get("governor") or ""), fed, noaa))
     table = (
         '<div class="d-tscroll" style="max-height:560px;overflow-y:auto"><table class="d-t" style="min-width:860px">'
-        '<caption class="d-sr">Governor\'s weather emergency declarations in %s, newest first</caption>'
+        '<caption class="d-sr">Governor\'s Weather Emergency Declarations in %s, Newest First</caption>'
         '<thead><tr><th scope="col" style="width:11%%">Signed</th><th scope="col" style="width:9%%">Order</th>'
         '<th scope="col">What for</th><th scope="col" style="width:15%%">Governor</th>'
         '<th scope="col" style="width:14%%">Federal declaration</th><th scope="col" style="width:12%%">Storm reports</th></tr></thead>'
@@ -1321,7 +1326,7 @@ def _region_state_orders(s):
            (", with NOAA data through %s" % e(fmt_date(d["noaa_data_through"]))) if d.get("noaa_data_through") else "",
            (' <a href="%s" rel="noopener">The state\'s own archive</a>.' % D.attr(official)) if official else ""))
     body = '<div class="d-g3">%s</div>' % tiles + table + gap_html + note
-    return D.details("state-orders", "State emergency declarations",
+    return D.details("state-orders", "State Emergency Declarations",
                      "%s since %s" % (D.plural(len(acts), "governor's declaration"), since), body)
 
 
@@ -1397,7 +1402,7 @@ def render_region_page(s, states, lcfy, recs):
 
     if s["den"]:
         dn_rows = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % (fmt_date(d[3]), e(d[1]), e(d[2])) for d in s["recent_dens"])
-        denials = ('<h2>Denied requests</h2><p>FEMA turned down <b>%d</b> declaration request%s from %s since FY2000, a '
+        denials = ('<h2>Denied Requests</h2><p>FEMA turned down <b>%d</b> declaration request%s from %s since FY2000, a '
                    'declaration-request denial rate of <b>%.1f%%</b>. This is the President denying a governor or tribal '
                    'leader\'s <em>request</em> for a declaration, tracked in a separate FEMA dataset from approved '
                    'declarations, and is not the same thing as an individual being denied assistance under an approved '
@@ -1405,7 +1410,7 @@ def render_region_page(s, states, lcfy, recs):
                    + ('<div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Hazard</th></tr></thead>'
                       '<tbody>' + dn_rows + '</tbody></table></div>' if dn_rows else ''))
     else:
-        denials = ('<h2>Denied requests</h2><p>No declaration requests from %s were turned down in complete fiscal '
+        denials = ('<h2>Denied Requests</h2><p>No declaration requests from %s were turned down in complete fiscal '
                    'years through FY%d.</p>' % (e(name), lcfy))
 
     orphan_html = ""
@@ -1415,7 +1420,7 @@ def render_region_page(s, states, lcfy, recs):
             % (fmt_date(r[3]), e(r[0]), TYPE_LONG.get(r[1], r[1]), e(r[1]), e(r[2]), e(pretty_title(r[4])))
             for r in s["orphans"])
         n = len(s["orphans"])
-        orphan_html = ('<h2>Declarations not attributed to a specific locality</h2>'
+        orphan_html = ('<h2>Declarations Not Attributed to a Specific Locality</h2>'
                        '<p>%d declaration%s in %s applied statewide, or to areas FEMA did not tie to a single county or '
                        'equivalent, such as wildfire management zones. They are counted in the state totals but do not '
                        'appear on any individual locality page.</p><div class="tablewrap"><table><thead><tr><th>Date</th>'
@@ -1424,7 +1429,7 @@ def render_region_page(s, states, lcfy, recs):
 
     haz_items = [("COVID-19 (biological)" if h == "Biological" else h, "%d" % n, n) for h, n in s["hazards"][:8]]
     mx = max([n for _, _, n in haz_items] or [1])
-    hazards_card = ('<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">Most common hazards</h3>%s'
+    hazards_card = ('<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">Most Common Hazards</h3>%s'
                     '<p class="d-meta">Federal declarations by incident type since FY2000.</p></div>'
                     % (D.bars([(a, b, n * 100.0 / mx) for a, b, n in haz_items], "Federal declarations by incident type")
                        or '<p class="d-empty">None recorded.</p>'))
@@ -1432,7 +1437,7 @@ def render_region_page(s, states, lcfy, recs):
     most_card = ""
     if most and most[0].get("dr"):
         mmx = float(most[0]["dr"]) or 1
-        most_card = ('<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">Most major disasters</h3>%s'
+        most_card = ('<div class="d-card" style="display:flex;flex-direction:column;gap:10px"><h3 class="d-h3">Most Major Disasters</h3>%s'
                      '<p class="d-meta">Major disaster declarations naming each county or city since FY2000.</p></div>'
                      % D.bars([(j["name"], "%d" % j.get("dr", 0), j.get("dr", 0) * 100.0 / mmx) for j in most],
                               "Major disasters by county, top ten"))
@@ -1441,7 +1446,7 @@ def render_region_page(s, states, lcfy, recs):
         D.legacy('<div class="stats">%s</div>' % stats)
         + '<div class="d-g2">%s%s</div>' % (season or hazards_card, most_card or (hazards_card if season else ""))
         + ('<div class="d-g2">%s</div>' % hazards_card if (season and most_card) else "")
-        + '<div id="every-declaration">' + D.legacy('<h2>All declarations on record</h2>' + table + FILTER_JS) + '</div>'
+        + '<div id="every-declaration">' + D.legacy('<h2>All Declarations on Record</h2>' + table + FILTER_JS) + '</div>'
         + D.legacy(orphan_html + denials)
     )
 
@@ -1463,7 +1468,7 @@ def render_region_page(s, states, lcfy, recs):
     others = "".join('<li><a href="/states/%s.html">%s</a></li>' % (o["slug"], e(o["name"])) for o in states if o["ab"] != ab)
     today = datetime.date.today()
     cite = ('<section class="d-card" id="cite" aria-labelledby="cite-h" style="display:flex;flex-direction:column;gap:8px">'
-            '<h3 id="cite-h" class="d-h3">Cite this page</h3>'
+            '<h3 id="cite-h" class="d-h3">Cite This Page</h3>'
             '<p class="d-txt">Disaster Data. (%d). <i>%s: disaster declarations, live conditions and federal aid</i>. '
             'DisasterData.IO. %s</p><p class="d-meta">Built from FEMA OpenFEMA and the other sources above. Add the date you '
             'read it. Uses OpenFEMA data but is not endorsed by or affiliated with FEMA.</p></section>'
@@ -1483,14 +1488,14 @@ def render_region_page(s, states, lcfy, recs):
         + D.live_section("state", live_data, name, "")
         + D.next3_section("state")
         + _region_risk(s, recs)
-        + D.details("history", "History here", "%s and %s since FY2000" % (
+        + D.details("history", "History Here", "%s and %s since FY2000" % (
             D.plural(s["dr"], "major disaster"), D.plural(s["em"], "emergency", "emergencies")), history_body)
         + _region_money(s, recs, lcfy)
         + _region_state_orders(s)
         + D.needs_and_official(name, name, st=ab)
-        + D.details("sources", "Data and sources", "What each part of this page is built from, and how to cite it",
+        + D.details("sources", "Data and Sources", "What each part of this page is built from, and how to cite it",
                     D.legacy(method_html()) + D.sources_table(REGION_SOURCES) + cite)
-        + '<section class="d-sec" id="places" aria-labelledby="places-h"><h2 id="places-h" class="d-h2">County dashboards</h2>'
+        + '<section class="d-sec" id="places" aria-labelledby="places-h"><h2 id="places-h" class="d-h2">County Dashboards</h2>'
         + (('<p class="d-txt">Every county, city and tribal area in %s with a federal declaration since FY2000 has its own '
             'dashboard. <a href="/states/%s/">See them ranked by major disasters</a>.</p>'
             '<details class="d-card"><summary class="d-lsum">All %s places in %s</summary><ul class="d-grid-all">%s</ul></details>'
@@ -1525,7 +1530,7 @@ def render_hub(states, lcfy):
             "Built from FEMA OpenFEMA data." % total)
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            '<title>Disaster Data | FEMA Disaster Declarations by State (FY2000 to present)</title>'
+            '<title>Disaster Data | FEMA Disaster Declarations by State (FY2000 to Present)</title>'
             '<meta name="description" content="%s">'
             '<link rel="canonical" href="%s/states/">'
             '<meta property="og:title" content="FEMA Disaster Declarations by State">'

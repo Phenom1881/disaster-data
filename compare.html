@@ -152,7 +152,7 @@ table.matrix tr:last-child th, table.matrix tr:last-child td{border-bottom:none;
 <script src="/nav.js"></script>
 
 <main class="wrap">
-  <h1 class="page-title">Compare declarations</h1>
+  <h1 class="page-title">Compare Declarations</h1>
   <p class="page-sub">Two ways in. Start from localities to see which declarations touched each one, or start from a disaster to list every county it designated. FEMA numbers a storm separately in each state, so declaration mode can group those pieces into one event. Both work across state lines.</p>
 
   <div class="notice" id="previewNotice" hidden>
@@ -234,7 +234,7 @@ table.matrix tr:last-child th, table.matrix tr:last-child td{border-bottom:none;
 
   <section aria-labelledby="resultTitle">
     <div class="result-head">
-      <h2 class="panel-title" id="resultTitle" style="margin:0;">Declaration matrix</h2>
+      <h2 class="panel-title" id="resultTitle" style="margin:0;">Declaration Matrix</h2>
       <div class="view-switch" role="group" aria-label="View format">
         <button type="button" id="viewGrid" aria-pressed="true">Grid</button>
         <button type="button" id="viewList" aria-pressed="false">List</button>
@@ -871,7 +871,7 @@ function renderReportSheet(P){
     '<div class="meta">'+meta+'</div></div>'+
     '<div class="legend"><span class="mark">\u2715</span> designated under this declaration</div>'+
     '<div class="grid-wrap"><table><thead>'+head+'</thead><tbody>'+body+'</tbody><tfoot>'+foot+'</tfoot></table></div>'+
-    '<div class="key"><h2>Declarations included</h2><ol>'+key+'</ol></div>'+
+    '<div class="key"><h2>Declarations Included</h2><ol>'+key+'</ol></div>'+
     '<div class="foot">'+esc(P.source)+'. This product uses the FEMA OpenFEMA API but is not endorsed by FEMA. A mark means the jurisdiction was named in that declaration; a blank cell means it was not, including declarations that reached the state but not that jurisdiction.</div>'+
     '</div>';
 }
@@ -900,7 +900,7 @@ function reportCSS(){
 function buildReportDoc(P){
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'+
     '<meta name="viewport" content="width=device-width, initial-scale=1">'+
-    '<title>'+esc(P.title)+' \u2014 Report<\/title>'+
+    '<title>'+esc(P.title)+' | Report<\/title>'+
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'+
     '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'+
     '<style>'+reportCSS()+'<\/style></head><body>'+
@@ -958,7 +958,7 @@ function setMode(m){
   $("modeLoc").setAttribute("aria-pressed", m==="loc");
   $("modeDecl").setAttribute("aria-pressed", m==="decl");
   $("pickerTitle").textContent = m==="loc" ? "Localities" : "Declarations";
-  $("resultTitle").textContent = m==="loc" ? "Declaration matrix" : "Designated counties";
+  $("resultTitle").textContent = m==="loc" ? "Declaration Matrix" : "Designated Counties";
   $("modeHint").textContent = m==="loc"
     ? "Pick localities to see the declarations that designated them."
     : "Pick a disaster to list every county it designated. Pick more than one to see where they overlap.";
