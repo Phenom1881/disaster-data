@@ -25,7 +25,7 @@
 :root{
   color-scheme:light;
   --paper:#f6f1e7; --paper-2:#fcfaf3; --paper-3:#f1ead9;
-  --ink:#1d1813; --ink-2:#5b5346; --ink-3:#938a78;
+  --ink:#1d1813; --ink-2:#5b5346; --ink-3:#6b6357;
   --rule:#e0d8c5; --rule-2:#cfc6b0;
   --accent:#004c53; --accent-2:#0a6b73; --accent-soft:#d7e9ea;
   --h1c:#efddb9; --h2c:#e6c089; --h3c:#d98c4e; --h4c:#c85c2e; --h5c:#9e3a1e;
@@ -127,7 +127,7 @@ section{padding:clamp(46px,6vw,80px) 0; border-top:1px solid var(--rule)}
 input[type=search],input[type=number]{font-family:var(--sans); font-size:14px; color:var(--ink);
   background:var(--paper-2); border:1px solid var(--rule-2); border-radius:8px; padding:9px 13px}
 input[type=search]{min-width:190px; flex:1 1 190px; max-width:280px}
-.seg button:focus-visible,input:focus-visible,th button:focus-visible,summary:focus-visible{
+.seg button:focus-visible,input:focus-visible,th button:focus-visible,summary:focus-visible,.tscroll:focus-visible{
   outline:2px solid var(--accent); outline-offset:2px}
 .count{font-size:11.5px; font-weight:600; letter-spacing:.4px; color:var(--ink-3);
   margin-left:auto; font-variant-numeric:tabular-nums; text-transform:uppercase}
@@ -454,7 +454,7 @@ footer{border-top:1px solid var(--rule); padding:40px 0 60px}
     <span class="count" id="count"></span>
   </div>
 
-  <div class="tscroll">
+  <div class="tscroll" role="region" tabindex="0" aria-label="Every State and Territory, table">
     <table id="tbl">
       <thead><tr id="thr"></tr></thead>
       <tbody id="tb"></tbody>
@@ -516,7 +516,7 @@ footer{border-top:1px solid var(--rule); padding:40px 0 60px}
       <p><strong>Step two, the local picture.</strong> Every affected locality clears its countywide
         indicator, most of them by an order of magnitude.</p>
 
-      <div class="tscroll" style="border:0;background:transparent">
+      <div class="tscroll" role="region" tabindex="0" aria-label="July Flash Flood, Four Localities, table" style="border:0;background:transparent">
       <table class="ex-tbl">
         <thead><tr><th>Locality</th><th>Population</th><th>Threshold at $4.86</th><th>PA damage</th><th>Per capita</th><th>Met</th></tr></thead>
         <tbody>
@@ -653,7 +653,7 @@ footer{border-top:1px solid var(--rule); padding:40px 0 60px}
       each state, the estimated IHP cost that would put a request in each historical band.</p>
   </div>
 
-  <div class="tscroll" style="border:0;background:transparent">
+  <div class="tscroll" role="region" tabindex="0" aria-label="Individual Assistance requests by ICC ratio, table" style="border:0;background:transparent">
   <table class="bands">
     <thead><tr><th>ICC ratio</th><th>Requests received</th><th>Approved</th><th>Share approved</th></tr></thead>
     <tbody>
@@ -688,7 +688,7 @@ footer{border-top:1px solid var(--rule); padding:40px 0 60px}
     </div>
   </div>
 
-  <div class="tscroll" style="border:0;background:transparent;margin-top:26px">
+  <div class="tscroll" role="region" tabindex="0" aria-label="Individual Assistance requests by estimated IHP cost, table" style="border:0;background:transparent;margin-top:26px">
   <table class="bands">
     <thead><tr><th>Estimated IHP cost of assistance</th><th>Requests</th><th>Declared</th><th>Share declared</th></tr></thead>
     <tbody>

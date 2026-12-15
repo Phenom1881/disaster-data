@@ -67,7 +67,7 @@ CSS = """
 :root{
   color-scheme:light;
   --paper:#f6f1e7;--paper-2:#fcfaf3;--paper-3:#f1ead9;
-  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#938a78;
+  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#6b6357;
   --rule:#e0d8c5;--rule-2:#cfc6b0;
   --accent:#004c53;--accent-2:#0a6b73;--accent-soft:#d7e9ea;--ember:#c85c2e;
   --serif:'Fraunces',Georgia,serif;--sans:'Public Sans',-apple-system,BlinkMacSystemFont,sans-serif;
@@ -114,8 +114,8 @@ h2.section-h{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,3
 
 footer{border-top:1px solid var(--rule);padding:40px 0 60px;margin-top:40px;}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--ink-3);line-height:1.7;}
-.foot a{color:var(--accent);text-decoration:none;}
-.foot a:hover{text-decoration:underline;}
+.foot a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
+.foot a:hover{text-decoration-thickness:2px;}
 .foot .disc{max-width:62ch;}
 """
 

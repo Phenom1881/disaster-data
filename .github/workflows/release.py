@@ -3416,6 +3416,11 @@ h2{{
   margin-top:36px
 }}
 
+.table:focus-visible{{
+  outline:3px solid var(--teal);
+  outline-offset:2px
+}}
+
 .table{{
   overflow:auto;
   border:1px solid var(--rule);
@@ -3490,7 +3495,7 @@ Build, validation &amp; release
 </div>
 
 <h1>
-Data status
+Data Status
 </h1>
 
 <p class="lede">
@@ -3550,10 +3555,10 @@ Built {e(str(status.get('builtAt','')))}
 </div>
 
 <h2>
-Source status
+Source Status
 </h2>
 
-<div class="table">
+<div class="table" role="region" tabindex="0" aria-label="Source Status, table">
 
 <table>
 
@@ -3575,10 +3580,10 @@ Source status
 </div>
 
 <h2>
-Automated validation
+Automated Validation
 </h2>
 
-<div class="table">
+<div class="table" role="region" tabindex="0" aria-label="Automated Validation, table">
 
 <table>
 

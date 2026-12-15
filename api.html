@@ -13,7 +13,7 @@
 :root{
   color-scheme:light;
   --paper:#f6f1e7;--paper-2:#fcfaf3;--paper-3:#f1ead9;
-  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#938a78;
+  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#6b6357;
   --rule:#e0d8c5;--rule-2:#cfc6b0;
   --accent:#004c53;--accent-2:#0a6b73;--accent-soft:#d7e9ea;
   --h1:#efddb9;--h2:#e6c089;--h3:#d98c4e;--h4:#c85c2e;--h5:#9e3a1e;
@@ -102,8 +102,8 @@ main{display:block;}
 /* ---- footer (matches dashboard) ---- */
 footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--ink-3);line-height:1.7;}
-.foot a{color:var(--accent);text-decoration:none;}
-.foot a:hover{text-decoration:underline;}
+.foot a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
+.foot a:hover{text-decoration-thickness:2px;}
 .foot .disc{max-width:62ch;}
 
 @media(prefers-reduced-motion:no-preference){
@@ -139,6 +139,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
 .ep-b{padding:16px 20px 18px;}
 .ep-b p{font-size:14px;color:var(--ink-2);line-height:1.6;}
 .ep-b > * + *{margin-top:12px;}
+pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .ep-b pre{background:var(--paper-3);border:1px solid var(--rule-2);border-radius:8px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;overflow-x:auto;white-space:pre;}
 .ep-b a{color:var(--accent);word-break:break-all;}
 table.params{width:100%;border-collapse:collapse;font-size:13px;}
@@ -175,7 +176,7 @@ table.params tr:last-child td{border-bottom:0;}
       <div class="prose">
         <p>Everything is a GET request that returns JSON. Declarations naming Roanoke County, Virginia, since 2020:</p>
       </div>
-      <pre class="data-code"><span class="c">// JavaScript</span>
+      <pre class="data-code" tabindex="0"><span class="c">// JavaScript</span>
 const r = await fetch(<span class="s">'https://disasterdata-api.disasterdata.workers.dev/v1/counties/51161?type=EM&amp;since=2020-01-01'</span>);
 const { name, count, declarations } = await r.json();
 
@@ -194,7 +195,7 @@ data = requests.get(<span class="s">'https://disasterdata-api.disasterdata.worke
       <div class="eyebrow">Endpoints</div>
       <h2>What You Can Ask</h2>
       <div class="prose"><p>Replace {ST} with a postal code such as VA. Federal data covers the states, the District of Columbia and the territories. State weather declarations cover the 50 states.</p></div>
-      <div class="ep" id="states"><div class="ep-h"><span class="verb">GET</span><code>/v1/states</code></div><div class="ep-b"><p>Every state and territory with its count of federal declarations, its number of localities, and, for the 50 states, its count of state weather declarations.</p><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states" target="_blank" rel="noopener">/v1/states</a></p><pre>{
+      <div class="ep" id="states"><div class="ep-h"><span class="verb">GET</span><code>/v1/states</code></div><div class="ep-b"><p>Every state and territory with its count of federal declarations, its number of localities, and, for the 50 states, its count of state weather declarations.</p><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states" target="_blank" rel="noopener">/v1/states</a></p><pre tabindex="0">{
   "api_version": "v1",
   "data_date": "2026-10-08",
   "count": 56,
@@ -204,7 +205,7 @@ data = requests.get(<span class="s">'https://disasterdata-api.disasterdata.worke
   ],
   "sources": ["https://disasterdata.io/data/decl-index/manifest.json"],
   "attribution": "..."
-}</pre></div></div><div class="ep" id="state"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}</code></div><div class="ep-b"><p>One state in a single answer: federal declaration totals by type, its most recent federal declaration, and how many state weather declarations it has, with the coverage note that goes with them. Includes links to the other endpoints for that state.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code, for example VA.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/VA" target="_blank" rel="noopener">/v1/states/VA</a></p></div></div><div class="ep" id="declarations"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/declarations</code></div><div class="ep-b"><p>A state's federal declarations, newest first. Each lists every county or equivalent it names, by FIPS code, and whether FEMA designated the whole state.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code, for example VA.</td></tr><tr><td>type</td><td>DR, EM or FM: major disaster, emergency, or fire management assistance.</td></tr><tr><td>since</td><td>Only declarations on or after this date, written YYYY-MM-DD.</td></tr><tr><td>until</td><td>Only declarations on or before this date, written YYYY-MM-DD.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/VA/declarations?type=EM&amp;since=2020-01-01" target="_blank" rel="noopener">/v1/states/VA/declarations?type=EM&amp;since=2020-01-01</a></p><pre>{
+}</pre></div></div><div class="ep" id="state"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}</code></div><div class="ep-b"><p>One state in a single answer: federal declaration totals by type, its most recent federal declaration, and how many state weather declarations it has, with the coverage note that goes with them. Includes links to the other endpoints for that state.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code, for example VA.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/VA" target="_blank" rel="noopener">/v1/states/VA</a></p></div></div><div class="ep" id="declarations"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/declarations</code></div><div class="ep-b"><p>A state's federal declarations, newest first. Each lists every county or equivalent it names, by FIPS code, and whether FEMA designated the whole state.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code, for example VA.</td></tr><tr><td>type</td><td>DR, EM or FM: major disaster, emergency, or fire management assistance.</td></tr><tr><td>since</td><td>Only declarations on or after this date, written YYYY-MM-DD.</td></tr><tr><td>until</td><td>Only declarations on or before this date, written YYYY-MM-DD.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/VA/declarations?type=EM&amp;since=2020-01-01" target="_blank" rel="noopener">/v1/states/VA/declarations?type=EM&amp;since=2020-01-01</a></p><pre tabindex="0">{
   "state": "VA",
   "count": 12,
   "filters": { "type": "EM", "since": "2020-01-01" },
@@ -216,7 +217,7 @@ data = requests.get(<span class="s">'https://disasterdata-api.disasterdata.worke
       "statewide": false, "programs": ["PA"],
       "fips": ["51007", "51011", "..."] }
   ]
-}</pre><p>date is the declaration date. begin and end are the incident period.</p></div></div><div class="ep" id="declaration"><div class="ep-h"><span class="verb">GET</span><code>/v1/declarations/{id}</code></div><div class="ep-b"><p>One federal declaration, written the way FEMA writes it: type, number, then state. Returns its dates, incident period, programs, and the named areas with their FIPS codes and names.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{id}</td><td>For example DR-4898-TN or EM-3592-FL: type, number, two letter state.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/declarations/DR-4863-VA" target="_blank" rel="noopener">/v1/declarations/DR-4863-VA</a></p></div></div><div class="ep" id="county"><div class="ep-h"><span class="verb">GET</span><code>/v1/counties/{FIPS}</code></div><div class="ep-b"><p>Every federal declaration that names one county, including statewide declarations, which name every county in the state. Each is marked county or statewide.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{FIPS}</td><td>Five digit county FIPS code. 51161 is Roanoke County, Virginia.</td></tr><tr><td>type</td><td>DR, EM or FM: major disaster, emergency, or fire management assistance.</td></tr><tr><td>since</td><td>Only declarations on or after this date, written YYYY-MM-DD.</td></tr><tr><td>until</td><td>Only declarations on or before this date, written YYYY-MM-DD.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/counties/51161?type=EM&amp;since=2020-01-01" target="_blank" rel="noopener">/v1/counties/51161?type=EM&amp;since=2020-01-01</a></p></div></div><div class="ep" id="actions"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/actions</code></div><div class="ep-b"><p>The state's own weather emergency declarations: the governor, the signing date, the order number and a link to the source record. The response also carries the coverage note, which says how far back that state's archive goes and what is missing.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code of one of the 50 states.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/actions" target="_blank" rel="noopener">/v1/states/FL/actions</a></p><pre>{
+}</pre><p>date is the declaration date. begin and end are the incident period.</p></div></div><div class="ep" id="declaration"><div class="ep-h"><span class="verb">GET</span><code>/v1/declarations/{id}</code></div><div class="ep-b"><p>One federal declaration, written the way FEMA writes it: type, number, then state. Returns its dates, incident period, programs, and the named areas with their FIPS codes and names.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{id}</td><td>For example DR-4898-TN or EM-3592-FL: type, number, two letter state.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/declarations/DR-4863-VA" target="_blank" rel="noopener">/v1/declarations/DR-4863-VA</a></p></div></div><div class="ep" id="county"><div class="ep-h"><span class="verb">GET</span><code>/v1/counties/{FIPS}</code></div><div class="ep-b"><p>Every federal declaration that names one county, including statewide declarations, which name every county in the state. Each is marked county or statewide.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{FIPS}</td><td>Five digit county FIPS code. 51161 is Roanoke County, Virginia.</td></tr><tr><td>type</td><td>DR, EM or FM: major disaster, emergency, or fire management assistance.</td></tr><tr><td>since</td><td>Only declarations on or after this date, written YYYY-MM-DD.</td></tr><tr><td>until</td><td>Only declarations on or before this date, written YYYY-MM-DD.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/counties/51161?type=EM&amp;since=2020-01-01" target="_blank" rel="noopener">/v1/counties/51161?type=EM&amp;since=2020-01-01</a></p></div></div><div class="ep" id="actions"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/actions</code></div><div class="ep-b"><p>The state's own weather emergency declarations: the governor, the signing date, the order number and a link to the source record. The response also carries the coverage note, which says how far back that state's archive goes and what is missing.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code of one of the 50 states.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/actions" target="_blank" rel="noopener">/v1/states/FL/actions</a></p><pre tabindex="0">{
   "state": "FL",
   "name": "Florida",
   "generated_on": "2026-10-08",
@@ -230,7 +231,7 @@ data = requests.get(<span class="s">'https://disasterdata-api.disasterdata.worke
       "title": "#2026-202 re: Emergency Management: Tropical Depression Nine",
       "source_url": "https://www.flgov.com/eog/news/executive-orders" }
   ]
-}</pre><p>Only original weather declarations are listed. Extensions, amendments, administrative orders and records reviewed as not a weather event are left out.</p></div></div><div class="ep" id="crosswalk"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/crosswalk</code></div><div class="ep-b"><p>Each state declaration beside its closest federal declaration and the NOAA Storm Events zones and counties matched to it. This is the join behind the Plus pages.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code of one of the 50 states.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/crosswalk" target="_blank" rel="noopener">/v1/states/FL/crosswalk</a></p><pre>{
+}</pre><p>Only original weather declarations are listed. Extensions, amendments, administrative orders and records reviewed as not a weather event are left out.</p></div></div><div class="ep" id="crosswalk"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/crosswalk</code></div><div class="ep-b"><p>Each state declaration beside its closest federal declaration and the NOAA Storm Events zones and counties matched to it. This is the join behind the Plus pages.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code of one of the 50 states.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/crosswalk" target="_blank" rel="noopener">/v1/states/FL/crosswalk</a></p><pre tabindex="0">{
   "declaration_id": "FL-EO-2026-33",
   "date_signed": "2026-02-09",
   "federal_status": "no_federal_declaration_found",
@@ -238,7 +239,7 @@ data = requests.get(<span class="s">'https://disasterdata-api.disasterdata.worke
   "noaa_status": "matched",
   "noaa_match_count": 128,
   "noaa_areas": ["BAKER", "COASTAL BAY", "..."]
-}</pre><p>federal_declaration is an automated candidate: the closest federal declaration whose incident period falls within 21 days of the state signing date. It is not a confirmed legal link. A federal_status of no_federal_declaration_found is a result, not missing data. A declaration signed after the NOAA data ends shows no storm match yet.</p></div></div><div class="ep" id="health"><div class="ep-h"><span class="verb">GET</span><code>/v1/health</code></div><div class="ep-b"><p>A service check. Not rate limited.</p><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/health" target="_blank" rel="noopener">/v1/health</a></p><pre>{ "api_version": "v1", "status": "ok" }</pre></div></div>
+}</pre><p>federal_declaration is an automated candidate: the closest federal declaration whose incident period falls within 21 days of the state signing date. It is not a confirmed legal link. A federal_status of no_federal_declaration_found is a result, not missing data. A declaration signed after the NOAA data ends shows no storm match yet.</p></div></div><div class="ep" id="health"><div class="ep-h"><span class="verb">GET</span><code>/v1/health</code></div><div class="ep-b"><p>A service check. Not rate limited.</p><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/health" target="_blank" rel="noopener">/v1/health</a></p><pre tabindex="0">{ "api_version": "v1", "status": "ok" }</pre></div></div>
     </section>
 
     <section class="section" id="responses">

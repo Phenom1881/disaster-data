@@ -12,7 +12,7 @@
 :root{
   color-scheme:light;
   --paper:#f6f1e7;--paper-2:#fcfaf3;--paper-3:#f1ead9;
-  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#938a78;
+  --ink:#1d1813;--ink-2:#5b5346;--ink-3:#6b6357;
   --rule:#e0d8c5;--rule-2:#cfc6b0;
   --accent:#004c53;--accent-2:#0a6b73;--accent-soft:#d7e9ea;
   --h1:#efddb9;--h2:#e6c089;--h3:#d98c4e;--h4:#c85c2e;--h5:#9e3a1e;
@@ -76,8 +76,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .note{margin-top:24px;font-size:13.5px;color:var(--ink-2);line-height:1.6;border-left:3px solid var(--ember);padding-left:14px;max-width:66ch;}
 footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--ink-3);line-height:1.7;}
-.foot a{color:var(--accent);text-decoration:none;}
-.foot a:hover{text-decoration:underline;}
+.foot a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
+.foot a:hover{text-decoration-thickness:2px;}
 .foot .disc{max-width:62ch;}
 </style>
 </head>

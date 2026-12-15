@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Disaster Data | Lead Time</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@
     --a:#1a8f5c; --b:#0f7a83; --c:#c98a1f; --d:#d1662f; --f:#c23b2f;
   }
   *{box-sizing:border-box;}
+  button{touch-action:manipulation;}
   html,body{margin:0;background:var(--cream);color:var(--ink);
     font-family:'Public Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
   body{padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px);}
@@ -36,7 +37,7 @@
   .masthead{border-bottom:2px solid var(--brand);padding-bottom:12px;margin-bottom:14px;}
   .masthead h1{font-family:'Fraunces',serif;font-weight:600;font-size:26px;line-height:1.05;margin:6px 0 4px;color:var(--ink);}
   .masthead .sub{font-size:13px;color:var(--ink-soft);font-weight:500;}
-  .masthead .sub b{color:var(--danger);font-weight:700;}
+  .masthead .sub b{color:#b9382b;font-weight:700;}
   .modechip{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
     color:var(--brand);background:rgba(0,76,83,.08);border-radius:99px;padding:3px 9px;}
 
@@ -88,15 +89,15 @@
   .card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px;}
   .cost{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--brand);
     background:rgba(0,76,83,.08);border-radius:99px;padding:3px 9px;}
-  .free{color:var(--people);background:rgba(15,138,107,.1);}
+  .free{color:#0d755b;background:rgba(15,138,107,.1);}
   .pips{display:flex;gap:4px;}
   .pips i{width:9px;height:9px;border-radius:50%;background:var(--line);}
   .pips i.on{background:var(--brand);}
   .tag{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-soft);}
   .tag.done{color:var(--people);}
-  .tag.late{color:var(--danger);}
+  .tag.late{color:#b9382b;}
   .lead{position:absolute;top:10px;right:11px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--wind);background:rgba(224,145,47,.12);padding:2px 7px;border-radius:99px;}
+    color:#955d16;background:rgba(224,145,47,.12);padding:2px 7px;border-radius:99px;}
 
   .go{width:100%;border:0;cursor:pointer;margin-top:16px;background:var(--brand);color:var(--cream);
     font-family:inherit;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:16px;border-radius:13px;
@@ -150,8 +151,9 @@
   .choice .ct{font-size:11.5px;line-height:1.4;color:var(--ink-soft);}
   .choice .hz{display:inline-block;margin-top:7px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     border-radius:99px;padding:2px 7px;}
-  .hz.sea{color:var(--flood);background:rgba(63,127,214,.12);}
-  .hz.riv{color:var(--people);background:rgba(15,138,107,.12);}
+  /* Text uses darker shades of the map colors so small labels stay readable. */
+  .hz.sea{color:#2560b0;background:rgba(63,127,214,.12);}
+  .hz.riv{color:#0d755b;background:rgba(15,138,107,.12);}
   .choice .check{position:absolute;top:9px;right:10px;width:16px;height:16px;border-radius:50%;
     background:var(--brand);color:var(--cream);font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;}
   .choice.sel .check{display:flex;}
@@ -170,7 +172,7 @@
   .aar{background:var(--cream);border-left:3px solid var(--brand);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:var(--ink);margin:0 0 8px;}
   .tip{background:rgba(217,160,33,.1);border-left:3px solid var(--star);border-radius:8px;padding:12px 14px;
     font-size:13.5px;line-height:1.55;color:var(--ink);margin:0 0 8px;}
-  .tip b{color:#9c721a;}
+  .tip b{color:#805d15;}
   /* Commendations */
   .rack{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 14px;}
   @media (max-width:430px){ .rack{grid-template-columns:1fr;} }
@@ -189,7 +191,7 @@
   .rib.got .rck{background:var(--brand);}
   .rnm .rnum{display:inline-block;margin-left:6px;font-size:9px;font-weight:700;letter-spacing:.06em;
     color:var(--brand);background:rgba(0,76,83,.08);border-radius:99px;padding:1px 6px;vertical-align:1px;}
-  .rnm .rnum.new{color:#9c721a;background:rgba(217,160,33,.16);}
+  .rnm .rnum.new{color:#805d15;background:rgba(217,160,33,.16);}
   .svcline{text-align:center;margin-top:10px;font-size:15px;line-height:1.7;}
 
   /* Share card */
