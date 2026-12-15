@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG = os.path.join(ROOT, "library", "catalog.json")
 PAGE = os.path.join(ROOT, "library", "index.html")
 START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
-ORDER = ("PA", "IA", "HM")
+ORDER = ("PA", "IA", "HM", "FM", "DEC", "PLAN", "PROC")
 
 
 def e(s):

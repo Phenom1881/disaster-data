@@ -483,8 +483,9 @@
   function guidesSection(main, decls) {
     if (!GUIDES || !main || !main.date) { return ""; }
     var date = String(main.date).slice(0, 10), have = {};
-    decls.forEach(function (d) { (d.programs || []).forEach(function (p) { have[p === "IH" ? "IA" : p] = 1; }); });
-    var items = ["PA", "IA", "HM"].filter(function (code) { return have[code] && GUIDES.programs[code]; }).map(function (code) {
+    /* Fire management declarations follow the FMAG guide, even though FEMA lists PA as their program. */
+    decls.forEach(function (d) { if (d.type === "FM") { have.FM = 1; return; } (d.programs || []).forEach(function (p) { have[p === "IH" ? "IA" : p] = 1; }); });
+    var items = ["PA", "IA", "HM", "FM"].filter(function (code) { return have[code] && GUIDES.programs[code]; }).map(function (code) {
       var prog = GUIDES.programs[code], g = null;
       GUIDES.guides.forEach(function (x) { if (x.program === code && date >= x.from && (!x.to || date <= x.to)) { g = x; } });
       var title, text, href, cta, ext;
@@ -493,11 +494,11 @@
         href = g.file ? "/library/" + g.file : g.url; ext = !g.file;
         cta = g.file ? "Open the PDF" : "Open on FEMA.gov";
       } else {
-        title = prog.before.label; text = prog.before.text; href = prog.before.url; ext = true; cta = "Open on FEMA.gov";
+        title = prog.before.label; text = prog.before.text; href = prog.before.url; ext = true; cta = href ? "Open on FEMA.gov" : "";
       }
       return '<li class="d-row"><svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ROWICON.decl + '</svg><div class="d-rb">' +
         '<div class="d-rt"><span class="d-lab">' + esc(prog.name) + '</span><span class="d-meta">FEMA</span></div>' +
-        '<p class="d-val">' + esc(title) + '</p><p class="d-txt">' + esc(text) + ' <a href="' + esc(href) + '"' + (ext ? ' rel="noopener"' : '') + '>' + esc(cta) + '</a></p></div></li>';
+        '<p class="d-val">' + esc(title) + '</p><p class="d-txt">' + esc(text) + (href ? ' <a href="' + esc(href) + '"' + (ext ? ' rel="noopener"' : '') + '>' + esc(cta) + '</a>' : '') + '</p></div></li>';
     });
     if (!items.length) { return ""; }
     return '<section class="d-sec" aria-labelledby="guides-h"><div class="d-shead"><div class="d-hrow"><h2 id="guides-h" class="d-h2">Policy Guides That Apply</h2>' +
