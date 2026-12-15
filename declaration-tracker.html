@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>Disaster Data | Declaration Tracker: Requests for Federal Declarations and How Long They Wait</title>
 <meta name="description" content="An unofficial tracker of state, tribal and territorial requests for federal major disaster and emergency declarations: what is still waiting, what was decided, and how long each took. Built from archived FEMA Daily Operations Briefings and OpenFEMA.">
+<link rel="canonical" href="https://www.disasterdata.io/declaration-tracker.html">
 <meta property="og:title" content="Declaration Tracker: Who Is Still Waiting on FEMA">
 <meta property="og:description" content="Requests for federal disaster and emergency declarations, from the day they are filed to the day FEMA acts. Unofficial, built from FEMA's Daily Operations Briefings and OpenFEMA.">
 <meta property="og:type" content="website">
@@ -17,232 +18,290 @@
 <style>
 :root{
   color-scheme:light;
-  --paper:#f6f1e7;--paper-2:#fcfaf3;--paper-3:#f1ead9;
+  --paper:#f6f1e7;--panel:#fffdf7;--tint:#f3f6f0;--head:#f5f4ed;
   --ink:#1d1813;--ink-2:#5b5346;--ink-3:#6b6357;
   --rule:#e0d8c5;--rule-2:#cfc6b0;
-  --accent:#004c53;--accent-2:#0a6b73;--accent-soft:#d7e9ea;
-  --ember:#c85c2e;--ember-soft:#f6e1d3;--amber:#9c6a00;--amber-soft:#f3e6c4;
+  --accent:#004c53;--accent-2:#0a6b73;--accent-soft:#dcece7;
+  --rust:#ae4928;--rust-soft:#eee5d7;--no:#9e3a1e;
   --serif:'Fraunces',Georgia,serif;--sans:'Public Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --radius:13px;--pad:22px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;}
 ::selection{background:var(--accent);color:#fff;}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(rgba(120,100,60,.05) 1px,transparent 1px);background-size:4px 4px;}
-.wrap{position:relative;z-index:1;}
+a{color:var(--accent);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+[hidden]{display:none!important;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.ic{flex:none;}
+button,input,select{font:inherit;color:inherit;}
 
-.container{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,48px);}
-.masthead{padding:clamp(40px,7vw,84px) 0 clamp(28px,4vw,44px);}
-.kicker{font-size:12px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);margin-bottom:22px;}
-.kicker .unoff{display:inline-block;margin-left:10px;padding:2px 8px;border:1px solid var(--ember);border-radius:4px;color:#9a4119;letter-spacing:1.4px;font-size:10.5px;vertical-align:1px;}
-.headline{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6.2vw,60px);line-height:1.02;letter-spacing:-1.5px;max-width:19ch;}
-.headline em{font-style:italic;font-weight:300;}
-.standfirst{font-size:clamp(16px,2vw,19px);color:var(--ink-2);max-width:62ch;margin-top:24px;line-height:1.55;}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:clamp(32px,4vw,46px);}
-.stat{background:var(--paper-2);padding:20px 22px;}
-.stat .num{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,38px);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;}
-.stat .num small{font-size:.5em;font-weight:600;color:var(--ink-3);letter-spacing:0;margin-left:2px;}
-.stat .lab{font-size:12px;color:var(--ink-2);margin-top:9px;letter-spacing:.3px;}
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr);}}
+.tk{max-width:1288px;margin:0 auto;padding:28px 24px 36px;}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;}
+.label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);}
+.byline{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-2);}
+.title{margin-bottom:18px;}
+.titlerow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:6px;}
+.title h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.2vw,44px);line-height:1.1;letter-spacing:-.03em;}
+.unoff{display:inline-block;padding:3px 9px;border:1px solid #d38a69;border-radius:5px;background:#fff7ef;color:#a13f20;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;}
+.link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;}
+.link:hover{text-decoration:underline;text-underline-offset:3px;}
 
-.notice{margin-top:22px;background:var(--paper-2);border:1px solid var(--rule);border-left:4px solid var(--ember);border-radius:10px;padding:16px 20px;font-size:14px;color:var(--ink-2);line-height:1.6;max-width:84ch;}
-.notice b{color:var(--ink);}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px;}
+.stat{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:16px 20px;min-width:0;}
+.stat .name{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;}
+.stat .num{font-family:var(--serif);font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-.04em;}
+.stat .num small{font-size:18px;letter-spacing:-.01em;margin-left:3px;}
+.stat .num.na{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;line-height:1.3;padding:9px 0;color:var(--ink-2);}
+.stat .cap{font-size:13px;color:var(--ink-2);line-height:1.4;}
+.stat.lead{background:var(--accent);border-color:var(--accent);color:#fffdf4;}
+.stat.lead .cap{color:#d0e6da;}
+.stat.lead .num.na{color:#fffdf4;}
+.stat.wait .num{color:var(--rust);}
 
-section{padding:clamp(46px,6vw,80px) 0;border-top:1px solid var(--rule);}
-.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,38px);}
-.shead h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.8px;line-height:1.05;}
-.shead p{font-size:14px;color:var(--ink-2);max-width:60ch;margin-top:8px;}
+.alert{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:12px 16px;border:1px solid #e3c9a8;border-left:4px solid var(--rust);border-radius:10px;background:#fff8ee;font-size:14px;color:var(--ink);}
+.alert .ic{color:var(--rust);margin-top:2px;}
 
-/* Waiting cards, matching the "latest" card style used elsewhere */
-.ll-grid{display:flex;flex-direction:column;gap:10px;}
-.ll-card{display:flex;align-items:center;gap:14px;background:var(--paper-2);border:1px solid var(--rule);border-radius:11px;padding:13px 16px;transition:border-color .13s;}
-.ll-card:hover{border-color:var(--rule-2);}
-.ll-badge{flex:none;font-size:11px;font-weight:700;letter-spacing:.6px;color:#fff;padding:3px 8px;border-radius:5px;line-height:1.4;}
-.ll-badge.DR{background:var(--accent);}
-.ll-badge.EM{background:var(--amber);}
-.ll-body{flex:1;min-width:0;}
-.ll-title{font-family:var(--serif);font-weight:600;font-size:15.5px;color:var(--ink);line-height:1.25;}
-.ll-title .inc{font-family:var(--sans);font-weight:400;font-size:14px;color:var(--ink-2);}
-.ll-meta{font-size:12.5px;color:var(--ink-2);margin-top:4px;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;}
-.pill{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:3px;padding:1px 6px;border:1px solid var(--rule-2);color:var(--ink-2);}
-.pill.appeal{color:#9e3a1e;border-color:#d98c4e;}
-.pill.prog{color:var(--accent);border-color:#9cc4c7;}
-.pill.part{color:var(--amber);border-color:#d8b56a;}
-.ll-days{flex:none;text-align:right;min-width:86px;}
-.ll-days .n{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.5px;}
-.ll-days .l{font-size:11px;color:var(--ink-3);letter-spacing:.3px;}
-.ll-days.long .n{color:var(--ember);}
-.placeholder{color:var(--ink-3);font-size:14px;}
-.srcs{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.55;}
-.srcs .lab{font-weight:600;color:var(--ink-3);letter-spacing:.3px;margin-right:4px;}
-.srcs a{color:var(--accent);text-decoration:none;font-weight:600;}
-.srcs a:hover{text-decoration:underline;}
-.srcs .sep{color:var(--rule-2);margin:0 6px;}
-.pill.ann{color:#5b3a8c;border-color:#b9a2d8;}
-.health{margin-top:10px;font-size:13px;}
-.health summary{cursor:pointer;color:var(--accent);font-weight:600;}
-.health ul{list-style:none;padding-left:0;margin-top:8px;max-height:320px;overflow:auto;border-top:1px solid var(--rule);}
-.health li{display:flex;justify-content:space-between;gap:10px;padding:5px 2px;border-bottom:1px solid var(--rule);font-size:12.5px;}
-.health li .st{color:var(--ink-3);text-align:right;}
-.health li .st.ok{color:var(--accent);}
-@media(max-width:560px){
-  .ll-card{flex-wrap:wrap;gap:6px 12px;}
-  .ll-body{flex-basis:100%;order:2;}
-  .ll-days{order:3;text-align:left;display:flex;align-items:baseline;gap:6px;}
-}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:var(--pad);min-width:0;scroll-margin-top:76px;}
+.tools-row{gap:12px;}
+.switch{display:flex;flex-wrap:wrap;gap:6px;}
+.switch button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink-2);font-weight:600;font-size:15px;cursor:pointer;}
+.switch button b{font-size:13px;font-weight:700;}
+.switch button:hover{background:#e9eee7;}
+.switch button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:#b9d6cf;}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.searchbox{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--rule-2);border-radius:8px;background:#fff;color:var(--ink-3);min-width:220px;}
+.searchbox:focus-within{outline:3px solid var(--accent);outline-offset:2px;}
+.searchbox input{border:0;background:transparent;min-width:0;width:100%;height:42px;font-size:15px;color:var(--ink);}
+.searchbox input:focus{outline:none;}
+.searchbox input::placeholder{color:var(--ink-3);opacity:1;}
+.choice select{-webkit-appearance:none;appearance:none;min-height:44px;padding:0 36px 0 12px;border:1px solid var(--rule-2);border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23004c53' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center/16px 16px;font-size:15px;color:var(--accent);font-weight:600;max-width:100%;cursor:pointer;}
+.choice select:hover{border-color:var(--accent);}
 
-/* Decided rows, matching the ranked rows on the Denials page */
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
-.chip{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--rule);border-radius:999px;padding:6px 13px;cursor:pointer;transition:.13s;}
-.chip:hover{border-color:var(--rule-2);color:var(--ink);}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
-.tier-h{display:flex;align-items:baseline;gap:12px;padding:0 0 12px;border-bottom:2px solid var(--ink);margin-bottom:6px;}
-.tier-h .t{font-family:var(--serif);font-weight:500;font-size:19px;letter-spacing:-.3px;}
-.tier-h .c{font-size:12px;color:var(--ink-3);letter-spacing:.4px;font-variant-numeric:tabular-nums;}
-.row{display:grid;grid-template-columns:2.1fr 2fr 1.25fr;align-items:center;gap:16px;padding:12px 10px;border-bottom:1px solid var(--rule);border-radius:6px;transition:background .12s;}
-.row:hover{background:var(--paper-2);}
-.who{min-width:0;}
-.who .n{font-weight:600;font-size:15px;letter-spacing:-.2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-.who .n .ll-badge{font-size:10px;padding:2px 6px;}
-.who .meta{font-size:12px;color:var(--ink-3);margin-top:2px;}
-.bar-wrap{display:flex;align-items:center;gap:12px;}
-.bar-track{flex:1;height:13px;background:var(--paper-3);border-radius:3px;overflow:hidden;min-width:40px;}
-.bar{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.22,1,.36,1);}
-.bar.declared{background:var(--accent);}
-.bar.denied{background:var(--ember);}
-.bar.other{background:var(--rule-2);}
-.barnum{font-family:var(--serif);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;min-width:62px;text-align:right;}
-.barnum small{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--ink-3);}
-.outcome{font-size:12.5px;line-height:1.4;}
-.outcome .o{font-weight:700;}
-.outcome .o.declared{color:var(--accent);}
-.outcome .o.denied{color:#9e3a1e;}
-.outcome .o.other{color:var(--ink-2);}
-.outcome a{color:var(--accent);text-decoration:none;font-weight:600;}
-.outcome a:hover{text-decoration:underline;}
-.outcome .d{color:var(--ink-3);}
-@media(max-width:720px){.row{grid-template-columns:1fr;gap:6px;}}
+.sheet{margin:16px calc(-1 * var(--pad)) 0;border-top:1px solid var(--rule);}
+.line,.colnames{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.75fr) minmax(0,.85fr) minmax(0,1fr) 26px;align-items:center;gap:14px;padding:14px var(--pad);}
+.colnames{padding-top:10px;padding-bottom:10px;background:var(--head);border-bottom:1px solid var(--rule);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);}
+.recs{list-style:none;}
+.rec{border-bottom:1px solid var(--rule);scroll-margin-top:76px;}
+.line{width:100%;min-height:64px;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--ink);}
+.line:hover,.line[aria-expanded="true"]{background:var(--tint);}
+.line:focus-visible{outline-offset:-3px;}
+.line b,.line small{display:block;}
+.who b{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3;}
+.line small{margin-top:3px;font-size:13px;line-height:1.4;color:var(--ink-2);}
+.incident{font-size:14px;line-height:1.4;}
+.date{font-size:14px;}
+.pre{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.wait b{font-size:15px;font-weight:700;color:var(--rust);}
+.wait b.unknown{color:var(--ink-2);font-weight:600;}
+.track{display:block;width:100%;max-width:127px;height:6px;margin-top:6px;border-radius:5px;background:var(--rust-soft);}
+.track i{display:block;height:100%;border-radius:5px;background:#c6663b;}
+.out b{font-size:14px;font-weight:700;}
+.k-declared{color:var(--accent);}
+.k-denied{color:var(--no);}
+.k-other{color:var(--ink-2);}
+.fold{display:grid;place-items:center;color:var(--accent);}
+.line[aria-expanded="true"] .fold .v{display:none;}
 
-.method{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
-.mcard{background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;}
-.mcard h3{font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:-.3px;margin-bottom:8px;}
+.detail{background:var(--tint);padding:14px var(--pad) 16px;border-top:1px solid var(--rule);font-size:14px;}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 18px;max-width:980px;}
+.facts>div{display:contents;}
+.facts dt{font-weight:600;color:var(--ink-2);}
+.facts dd{min-width:0;overflow-wrap:anywhere;}
+.facts code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:#e8ece4;border-radius:4px;padding:1px 5px;}
+.facts .sub{color:var(--ink-2);}
+.ev{list-style:none;}
+.ev li+li{margin-top:2px;}
+.ev a{font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+.ev .when{color:var(--ink-2);}
+.dlinks{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px;}
+
+.empty{padding:20px var(--pad);font-size:15px;color:var(--ink-2);}
+.empty button{display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:0 12px;border:1px solid var(--rule-2);border-radius:8px;background:#fff;color:var(--accent);font-weight:600;cursor:pointer;}
+.loading{padding:22px var(--pad);font-size:15px;color:var(--ink-2);}
+.meta{margin-top:12px;font-size:14px;color:var(--ink-2);}
+.meta .links{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--rule-2);border-radius:8px;background:#fff;color:var(--accent);font-weight:600;font-size:14px;cursor:pointer;}
+.btn:hover{border-color:var(--accent);}
+.btn:disabled{opacity:.45;cursor:default;}
+
+.note{margin-top:16px;border-left:3px solid #b65a34;background:#fffcf5;border-radius:0 10px 10px 0;scroll-margin-top:76px;}
+.note>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 18px;list-style:none;cursor:pointer;font-weight:600;color:var(--accent);font-size:15px;}
+.note>summary::-webkit-details-marker{display:none;}
+.note>summary .more{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;}
+.note>summary .more .v{transition:none;}
+.note[open]>summary .more .v{display:none;}
+.note[open]>summary .more .show{display:none;}
+.note:not([open])>summary .more .hide{display:none;}
+.notebody{padding:2px 18px 20px;}
+.notebody h2{font-family:var(--serif);font-weight:500;font-size:23px;letter-spacing:-.02em;margin:6px 0 6px;}
+.notebody>p{max-width:94ch;font-size:14px;color:var(--ink-2);margin-bottom:12px;}
+.method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.mcard{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;}
+.mcard h3{font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:-.01em;margin-bottom:6px;}
 .mcard p,.mcard li{font-size:14px;color:var(--ink-2);line-height:1.6;}
+.mcard p+p{margin-top:8px;}
 .mcard ul{padding-left:18px;margin-top:6px;}
 .mcard li{margin-bottom:4px;}
 .mcard a{color:var(--accent);}
-@media(max-width:720px){.method{grid-template-columns:1fr;}}
+.health{margin-top:10px;font-size:13px;}
+.health summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--accent);font-weight:600;}
+.health ul{list-style:none;padding-left:0;margin-top:4px;max-height:320px;overflow:auto;border-top:1px solid var(--rule);}
+.health li{display:flex;justify-content:space-between;gap:10px;padding:5px 2px;border-bottom:1px solid var(--rule);font-size:12.5px;}
+.health li>span{min-width:0;overflow-wrap:anywhere;}
+.health li .st{color:var(--ink-3);text-align:right;max-width:55%;}
+.health li .st.ok{color:var(--accent);}
+.bottom{margin-top:16px;font-size:13px;color:var(--ink-2);}
 
-footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
+footer{border-top:1px solid var(--rule);padding:32px 0 48px;}
+.container{max-width:1288px;margin:0 auto;padding:0 24px;}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--ink-3);line-height:1.7;}
-.foot a{color:var(--accent);text-decoration:none;}
-.foot a:hover{text-decoration:underline;}
+.foot a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;display:inline-block;min-height:24px;line-height:24px;}
 .foot .disc{max-width:62ch;}
 
-@media(prefers-reduced-motion:no-preference){
-  .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.22,1,.36,1) forwards;}
-  @keyframes rise{to{opacity:1;transform:none;}}
+@media(max-width:980px){
+  .stats{gap:9px;}
+  .stat{padding:14px 14px;}
+  .stat .num{font-size:34px;}
+  .line,.colnames{grid-template-columns:minmax(0,1.1fr) minmax(0,1.55fr) minmax(0,.9fr) minmax(0,.95fr) 20px;gap:12px;}
+  .method{grid-template-columns:minmax(0,1fr);}
 }
-
-.foot a{text-decoration:underline;display:inline-block;min-height:24px;line-height:24px}
+@media(max-width:760px){
+  :root{--pad:16px;}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .tools{width:100%;}
+  .searchbox{flex:1 1 100%;min-width:0;}
+  .choice{flex:1 1 auto;}
+  .choice select{width:100%;}
+  .colnames{display:none;}
+  .line{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 20px;gap:4px 12px;align-items:start;}
+  .line .who{grid-area:1/1/2/2;}
+  .line .wait,.line .out{grid-area:1/2/2/3;text-align:right;}
+  .line .track{margin-left:auto;max-width:96px;}
+  .line .fold{grid-area:1/3/2/4;padding-top:3px;}
+  .line .incident{grid-area:2/1/3/4;margin-top:4px;}
+  .line .date{grid-area:3/1/4/4;font-size:13px;color:var(--ink-2);}
+  .pre{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;}
+  .facts{grid-template-columns:minmax(0,1fr);gap:2px;}
+  .facts dd{margin-bottom:8px;}
+}
+@media(max-width:600px){
+  .tk{padding:20px 16px 28px;}
+  .container{padding:0 16px;}
+  .stat .num{font-size:30px;}
+  .stat .name{font-size:13px;}
+  .stat .cap{font-size:12px;}
+  .note>summary{padding:10px 14px;}
+  .notebody{padding:2px 14px 18px;}
+  .mcard{padding:16px;}
+}
+@media print{
+  .tools,.switch,.fold,.dlinks,.meta .btn{display:none!important;}
+  .detail[hidden]{display:block!important;}
+}
 </style>
+<noscript><style>.byline,#stats,.tools-row,.sheet,.meta{display:none!important;}</style></noscript>
 </head>
 <body>
 <script src="/nav.js"></script>
 
-<div class="wrap">
-
-<div class="container">
-  <header class="masthead">
-    <div class="kicker reveal">Declaration Tracker <span class="unoff">Unofficial</span></div>
-    <h1 class="headline reveal" style="animation-delay:.06s">Who Is <em>Still Waiting</em> on FEMA</h1>
-    <p class="standfirst reveal" style="animation-delay:.12s">When a governor or tribal leader asks the President for a major disaster or emergency declaration, the request can sit for weeks. FEMA's open data only shows a request once it is decided. This tracks each one from the day it was filed to the day FEMA acted, and how long that took.</p>
-    <div class="stats reveal" style="animation-delay:.18s">
-      <div class="stat"><div class="num" id="st-open">&middot;</div><div class="lab">requests still waiting</div></div>
-      <div class="stat"><div class="num" id="st-longest">&middot;</div><div class="lab" id="st-longest-lab">longest current wait</div></div>
-      <div class="stat"><div class="num" id="st-median">&middot;</div><div class="lab">median days to a decision</div></div>
-      <div class="stat"><div class="num" id="st-tracked">&middot;</div><div class="lab" id="st-tracked-lab">requests tracked</div></div>
+<main class="tk" id="main">
+  <header class="title">
+    <div class="bar">
+      <p class="label">Federal Declaration Requests</p>
+      <p class="byline"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="asof">Loading the ledger date&hellip;</span></p>
     </div>
-    <div class="notice reveal" style="animation-delay:.24s" id="notice">Loading the tracker&hellip;</div>
+    <div class="titlerow"><h1>Declaration Tracker</h1><span class="unoff">Unofficial</span></div>
   </header>
-</div>
 
-<div class="container">
-  <section id="waiting" style="padding-top:clamp(30px,4vw,48px)">
-    <div class="shead">
-      <div>
-        <h2>Waiting on a Decision</h2>
-        <p id="waiting-sub">Requests still listed as in process on the last briefing that carried the table, and requests governors have announced since, with no declaration or turndown in OpenFEMA yet. Longest wait first.</p>
+  <div class="stats" id="stats" aria-busy="true">
+    <div class="stat lead"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Pending</p><p class="num" id="st-open">&hellip;</p><p class="cap" id="st-open-cap">Awaiting a decision</p></div>
+    <div class="stat wait"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 5 9 5.5 9 8.5s-9 3.5-9 8.5M16.5 3.5c0 5-9 5.5-9 8.5s9 3.5 9 8.5"/></svg>Longest wait</p><p class="num" id="st-longest">&hellip;</p><p class="cap" id="st-longest-cap">Current pending request</p></div>
+    <div class="stat"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Median decision</p><p class="num" id="st-median">&hellip;</p><p class="cap" id="st-median-cap">Known durations</p></div>
+    <div class="stat"><p class="name"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h7l4 4V17H8z"/><path d="M15 3.5v4h4M5 7v13.5h10"/></svg>Requests tracked</p><p class="num" id="st-tracked">&hellip;</p><p class="cap" id="st-tracked-cap">Since the first archived table</p></div>
+  </div>
+
+  <div class="alert" id="stale" role="status" hidden></div>
+
+  <section class="panel" id="waiting" aria-labelledby="req-h">
+    <span id="decided"></span>
+    <h2 class="sr" id="req-h">Requests</h2>
+    <div class="bar tools-row">
+      <div class="switch" role="group" aria-label="Request status">
+        <button type="button" id="tab-pending" data-tab="pending" aria-pressed="true">Pending <b id="n-pending"></b></button>
+        <button type="button" id="tab-decided" data-tab="decided" aria-pressed="false">Decided <b id="n-decided"></b></button>
+      </div>
+      <div class="tools">
+        <label class="searchbox"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="sr">Filter by requester or incident</span><input id="q" type="search" placeholder="State, tribe or incident" autocomplete="off" spellcheck="false"></label>
+        <label class="choice" id="outcome-wrap" hidden><span class="sr">Show outcomes</span><select id="outcome"><option value="all">All outcomes</option><option value="declared">Declared</option><option value="denied">Turned Down</option><option value="other">Other</option></select></label>
+        <label class="choice"><span class="sr">Sort requests</span><select id="sort"></select></label>
       </div>
     </div>
-    <div class="ll-grid" id="open-list"><p class="placeholder">Loading&hellip;</p></div>
+    <div class="sheet">
+      <div class="colnames" aria-hidden="true"><span>State or tribe</span><span>Incident</span><span id="col-date">Requested</span><span id="col-wait">Time waiting</span><span></span></div>
+      <div id="list"><p class="loading" role="status">Loading the tracker&hellip;</p></div>
+    </div>
+    <div class="bar meta">
+      <span id="count" role="status"></span>
+      <span class="links"><a class="link" href="/archive/ops-briefings/declaration-tracker.json">Request data (JSON)</a><a class="link" href="/archive/ops-briefings/declaration-sources.csv">Sources (CSV)</a><button type="button" class="btn" id="export" disabled>Export CSV<span class="sr" id="export-sr"></span></button></span>
+    </div>
+    <noscript><p class="empty">The request list needs JavaScript. The full ledger is in <a href="/archive/ops-briefings/declaration-tracker.json">declaration-tracker.json</a> and the releases behind it are in <a href="/archive/ops-briefings/declaration-sources.csv">declaration-sources.csv</a>.</p></noscript>
   </section>
-</div>
 
-<div class="container">
-  <section id="decided">
-    <div class="shead">
-      <div>
-        <h2>Decided</h2>
-        <p>Every tracked request that has an outcome, newest decision first. The bar is the number of days from the request to the decision.</p>
+  <details class="note" id="how">
+    <summary><span id="coverage">FEMA stopped listing pending requests after October 29, 2026.</span><span class="more"><span class="show">Sources and counting rules</span><span class="hide">Hide</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></summary>
+    <div class="notebody">
+      <h2>How This Works</h2>
+      <p id="notice">Requests listed in the briefing before then are checked against OpenFEMA every day. Requests filed since are added when a governor's office announces them, and every status links to where it came from. Some requests may be missing. This is an unofficial reading of public records. It is not a FEMA product and FEMA has not reviewed it.</p>
+      <div class="method">
+        <div class="mcard">
+          <h3>Where Requests Come From</h3>
+          <p>FEMA's Daily Operations Briefing included a "Declaration Requests in Process" table listing every pending request, the programs asked for, and the date it was filed. DisasterData.IO archives each briefing, and this tracker reads that table out of every archived copy, then follows each request from the first day it was listed to the last.</p>
+          <p>The briefing stopped carrying the table after <span class="last-table">October 29, 2026</span>. Since then, requests are added when a governor's or territorial office announces one, with a link to that announcement.</p>
+          <p>Some requests are never listed or announced. Any declaration or turndown in OpenFEMA since the first archived table that no tracked request accounts for is added on its own, marked <b>Found in OpenFEMA</b>. OpenFEMA gives a filing date for turndowns but not for declarations, so a declaration found this way shows no request date or wait.</p>
+        </div>
+        <div class="mcard">
+          <h3>How Requests Are Counted</h3>
+          <ul>
+            <li>A pending wait runs in calendar days from the filing date through the ledger date shown at the top. A decided wait runs from the filing date to the decision.</li>
+            <li>Each request is counted on its own: an appeal is separate from the request it appeals, and two requests filed the same day are two rows.</li>
+            <li>The median decision time uses declared and turned-down requests with a known duration, rounded to whole days. A denial reported only in the briefing or a release is not in the median until OpenFEMA confirms it.</li>
+            <li>Requests with an unknown date stay on the list and sort last.</li>
+          </ul>
+        </div>
+        <div class="mcard">
+          <h3>How Outcomes Are Decided</h3>
+          <ul>
+            <li><b>Declared</b>: OpenFEMA shows a declaration for the same requester and type, on or after the request date, around the day the briefing marked it approved or dropped it.</li>
+            <li><b>Turned Down</b>: OpenFEMA's Declaration Denials has the same request. Denials there post in batches, often weeks after the decision.</li>
+            <li><b>Per the Ops Brief</b>: the briefing marked it approved or denied, but OpenFEMA has no matching record yet.</li>
+            <li><b>Per an official release</b>: a governor's office announced the approval or denial, and OpenFEMA has no matching record yet. The release is linked.</li>
+            <li><b>Left the briefing</b>: it dropped off the table and no outcome could be found.</li>
+            <li><b>Appeal turned down</b>: OpenFEMA keeps one record for a request and its appeal. When the appeal is decided, OpenFEMA replaces the record's date with the appeal decision. The tracker shows that date on the appeal and keeps the original's date from the day the briefing listed it as denied. The request number is counted once, on the original.</li>
+          </ul>
+        </div>
+        <div class="mcard">
+          <h3>Reading the Dates</h3>
+          <p>The briefing prints the requested date without a year; the year is taken from the briefing. For an appeal, the briefing sometimes shows the original request date and sometimes the appeal date, so an appeal's wait can include the original review. When the briefing changed a request's date partway through, the tracker keeps the date it showed last.</p>
+        </div>
+        <div class="mcard">
+          <h3>Official Sources</h3>
+          <p>Every morning the tracker reads the newsrooms of the governors' offices (and the agency that issues them, where that is where requests are posted), opens only releases whose headline is about a federal declaration, and links each one to the request it is about. It identifies itself, follows each site's robots.txt, and leaves out state proclamations and SBA or USDA designations.</p>
+          <p>A link goes up on its own only when the headline says what happened, the declaration type is clear, and exactly one tracked request fits. Anything less certain waits for a person to review it first.</p>
+          <div id="health"></div>
+        </div>
+        <div class="mcard">
+          <h3>Get the Data</h3>
+          <p>The full ledger is updated every morning with the briefing archive: <a href="/archive/ops-briefings/declaration-tracker.json">declaration-tracker.json</a>. Each request lists the briefings it appeared in, its programs, the OpenFEMA record it was matched to, and the official releases behind it. The releases themselves, with who added each one and how, are in <a href="/archive/ops-briefings/declaration-sources.csv">declaration-sources.csv</a>. Spot something wrong? <a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">Report a data issue</a>.</p>
+          <p id="freshness"></p>
+        </div>
       </div>
     </div>
-    <div class="chips" role="group" aria-label="Filter decided requests">
-      <button class="chip" data-f="all" aria-pressed="true">All</button>
-      <button class="chip" data-f="declared" aria-pressed="false">Declared</button>
-      <button class="chip" data-f="denied" aria-pressed="false">Turned Down</button>
-      <button class="chip" data-f="other" aria-pressed="false">Other</button>
-    </div>
-    <div class="tier-h"><span class="t">Request to decision</span><span class="c" id="dec-count">0 requests</span></div>
-    <div id="decided-rows"><p class="placeholder">Loading&hellip;</p></div>
-  </section>
-</div>
+  </details>
 
-<div class="container">
-  <section id="how">
-    <div class="shead">
-      <div>
-        <h2>How This Works</h2>
-        <p>This is an unofficial reading of public records. It is not a FEMA product and FEMA has not reviewed it.</p>
-      </div>
-    </div>
-    <div class="method">
-      <div class="mcard">
-        <h3>Where Requests Come From</h3>
-        <p>FEMA's Daily Operations Briefing included a "Declaration Requests in Process" table listing every pending request, the programs asked for, and the date it was filed. DisasterData.IO archives each briefing, and this tracker reads that table out of every archived copy, then follows each request from the first day it was listed to the last.</p>
-        <p style="margin-top:8px;">The briefing stopped carrying the table after <span class="last-table">October 29, 2026</span>. Since then, requests are added when a governor's or territorial office announces one, with a link to that announcement.</p>
-        <p style="margin-top:8px;">Some requests are never listed or announced. Any declaration or turndown in OpenFEMA since the first archived table that no tracked request accounts for is added on its own, marked <b>Found in OpenFEMA</b>. OpenFEMA gives a filing date for turndowns but not for declarations, so a declaration found this way shows no request date or wait.</p>
-      </div>
-      <div class="mcard">
-        <h3>How Outcomes Are Decided</h3>
-        <ul>
-          <li><b>Declared</b>: OpenFEMA shows a declaration for the same requester and type, on or after the request date, around the day the briefing marked it approved or dropped it.</li>
-          <li><b>Turned Down</b>: OpenFEMA's Declaration Denials has the same request. Denials there post in batches, often weeks after the decision.</li>
-          <li><b>Per the Ops Brief</b>: the briefing marked it approved or denied, but OpenFEMA has no matching record yet.</li>
-          <li><b>Per an official release</b>: a governor's office announced the approval or denial, and OpenFEMA has no matching record yet. The release is linked.</li>
-          <li><b>Left the briefing</b>: it dropped off the table and no outcome could be found.</li>
-          <li><b>Appeal turned down</b>: OpenFEMA keeps one record for a request and its appeal. When the appeal is decided, OpenFEMA replaces the record's date with the appeal decision. The tracker shows that date on the appeal and keeps the original's date from the day the briefing listed it as denied. The request number is counted once, on the original.</li>
-        </ul>
-      </div>
-      <div class="mcard">
-        <h3>Reading the Dates</h3>
-        <p>The briefing prints the requested date without a year; the year is taken from the briefing. For an appeal, the briefing sometimes shows the original request date and sometimes the appeal date, so an appeal's wait can include the original review. When the briefing changed a request's date partway through, the tracker keeps the date it showed last.</p>
-      </div>
-      <div class="mcard">
-        <h3>Official Sources</h3>
-        <p>Every morning the tracker reads the newsrooms of the governors' offices (and the agency that issues them, where that is where requests are posted), opens only releases whose headline is about a federal declaration, and links each one to the request it is about. It identifies itself, follows each site's robots.txt, and leaves out state proclamations and SBA or USDA designations.</p>
-        <p style="margin-top:8px;">A link goes up on its own only when the headline says what happened, the declaration type is clear, and exactly one tracked request fits. Anything less certain waits for a person to review it first.</p>
-        <div id="health"></div>
-      </div>
-      <div class="mcard">
-        <h3>Get the Data</h3>
-        <p>The full ledger is updated every morning with the briefing archive: <a href="/archive/ops-briefings/declaration-tracker.json">declaration-tracker.json</a>. Each request lists the briefings it appeared in, its programs, the OpenFEMA record it was matched to, and the official releases behind it. The releases themselves, with who added each one and how, are in <a href="/archive/ops-briefings/declaration-sources.csv">declaration-sources.csv</a>. Spot something wrong? <a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">Report a data issue</a>.</p>
-        <p style="margin-top:8px;" id="freshness"></p>
-      </div>
-    </div>
-  </section>
-</div>
-
-</div>
+  <div class="bar bottom"><span>Independent reporting by DisasterData.IO. Not affiliated with FEMA.</span><a class="link" href="/ops-briefings/">Daily Operations Briefing <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</main>
 
 <footer>
   <div class="container">
@@ -259,157 +318,462 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
   "use strict";
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  function fd(iso){ var p=(iso||'').split('-'); return p.length<3?'':MON[+p[1]-1]+' '+(+p[2])+', '+p[0]; }
-  function fdLong(iso){ var p=(iso||'').split('-'); return p.length<3?'':MONTH[+p[1]-1]+' '+(+p[2])+', '+p[0]; }
-  function fdShort(iso){ var p=(iso||'').split('-'); return p.length<3?'':MON[+p[1]-1]+' '+(+p[2]); }
+  function isIso(x){ return typeof x==='string' && /^\d{4}-\d{2}-\d{2}$/.test(x); }
+  function fd(iso){ var p=(iso||'').split('-'); return isIso(iso)?MON[+p[1]-1]+' '+(+p[2])+', '+p[0]:''; }
+  function fdLong(iso){ var p=(iso||'').split('-'); return isIso(iso)?MONTH[+p[1]-1]+' '+(+p[2])+', '+p[0]:''; }
+  function fdShort(iso){ var p=(iso||'').split('-'); return isIso(iso)?MON[+p[1]-1]+' '+(+p[2]):''; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function safeUrl(u){ return typeof u==='string' && /^(https?:\/\/|\/)/i.test(u) && !/^\/\//.test(u) ? u : ''; }
   function $(id){ return document.getElementById(id); }
-  function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
-  function daysBetween(a,b){ return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5); }
+  function plural(n,w,ws){ return n+' '+(n===1?w:(ws||w+'s')); }
+  function series(a){ return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
+  function daysBetween(a,b){ return isIso(a)&&isIso(b)?Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5):null; }
   function median(a){ if(!a.length) return null; var s=a.slice().sort(function(x,y){return x-y;}); var m=Math.floor(s.length/2); return s.length%2?s[m]:Math.round((s[m-1]+s[m])/2); }
+  function svg(path,size){ return '<svg class="ic" width="'+(size||16)+'" height="'+(size||16)+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>'; }
+  var PLUS=svg('<path d="M5 12h14"/><path class="v" d="M12 5v14"/>',18);
+  var OUT=svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',14);
+  var NEWTAB='<span class="sr"> (opens in a new tab)</span>';
 
   var TYPE={DR:'Major disaster',EM:'Emergency'};
+  var PROG={IA:'Individual Assistance',PA:'Public Assistance',HM:'Hazard Mitigation'};
+  var OPENFEMA_DENIALS='https://www.fema.gov/api/open/v1/DeclarationDenials?$filter=declarationRequestNumber%20eq%20';
+  var STATES={};
+  ((window.DDSearch&&window.DDSearch.states)||[]).forEach(function(s){ STATES[s[0]]=s; });
+
   function kind(r){
     if(r.status==='declared') return 'declared';
     if(r.status==='turned_down'||r.status==='denied_per_brief'||r.status==='denied_per_source') return 'denied';
     return 'other';
   }
-  function isWaiting(r,last){ return window.DDTracker.isWaiting(r,last); }
+  /* Outcome wording, as on the earlier page. Briefing-only and release-only
+     outcomes are named for their source, apart from OpenFEMA's records. */
+  function outcomeWord(r){
+    if(r.status==='declared') return 'Declared';
+    if(r.status==='turned_down' && r.appealed_denial_number) return 'Appeal turned down';
+    if(r.status==='turned_down') return 'Turned Down';
+    if(r.status==='approved_per_brief') return 'Approved per the Ops Brief';
+    if(r.status==='denied_per_brief') return 'Denied per the Ops Brief';
+    if(r.status==='denied_per_source') return 'Denied, per an official release';
+    if(r.status==='approved_per_source') return 'Approved, per an official release';
+    if(r.status==='left_brief') return 'Left the briefing';
+    return 'Pending';
+  }
+  function notInOpenFema(r){ return /_per_(brief|source)$/.test(r.status||''); }
+  function decisionDateText(r){
+    if(isIso(r.decision_date)) return fd(r.decision_date);
+    if(r.status==='left_brief') return isIso(r.last_seen)?'Last listed '+fd(r.last_seen):'Not known';
+    if(r.decision_window&&isIso(r.decision_window[1])) return 'Before '+fd(r.decision_window[1]);
+    return 'Date not public';
+  }
   function femaLink(id){
-    var n=(id||'').split('-')[1];
-    return n?'<a href="https://www.fema.gov/disaster/'+esc(n)+'" target="_blank" rel="noopener">'+esc(id)+'</a>':esc(id);
+    var n=String(id||'').split('-')[1];
+    return /^\d+$/.test(n||'')?'<a href="https://www.fema.gov/disaster/'+n+'" target="_blank" rel="noopener">'+esc(id)+NEWTAB+'</a>':esc(id);
   }
-  var ACT={request:'requested',approved:'approved',denied:'denied',unclear:'mentioned'};
-  function sources(r){
-    var out=[];
-    if(r.first_seen){
-      out.push('<a href="/ops-briefings/'+esc(r.first_seen)+'.html">Ops Brief, first listed '+esc(fdShort(r.first_seen))+'</a>');
-      if(r.last_seen && r.last_seen!==r.first_seen) out.push('<a href="/ops-briefings/'+esc(r.last_seen)+'.html">last listed '+esc(fdShort(r.last_seen))+'</a>');
-    }
-    (r.sources||[]).forEach(function(s){
-      out.push('<a href="'+esc(s.url)+'" target="_blank" rel="noopener" title="'+esc(s.title)+'">'+esc(s.publisher||'Official release')+', '+esc(ACT[s.action]||s.action)+' '+esc(fdShort(s.published))+'</a>');
+  function dayPage(d,text){ return isIso(d)?'<a href="/ops-briefings/'+d+'.html">'+esc(text)+'</a>':esc(text); }
+  function srcLink(s){
+    var u=safeUrl(s.url), t=esc(s.publisher||'Official release');
+    return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" title="'+esc(s.title)+'">'+t+NEWTAB+'</a>':t;
+  }
+  var ACT={request:'requested',approved:'approved',denied:'denied',unclear:'mentioned',announced:'announced'};
+
+  /* ---------------------------------------------------------------- state */
+  var S={rows:[],pending:[],decided:[],data:null,tab:'pending',q:'',outcome:'all',
+         sort:{pending:'long',decided:'recent'},open:{},maxWait:1,state:'loading'};
+  var SORTS={
+    pending:[['long','Longest wait'],['short','Shortest wait'],['az','A to Z']],
+    decided:[['recent','Latest decision'],['long','Longest wait'],['short','Shortest wait'],['az','A to Z']]
+  };
+  function nullLast(a,b,desc){
+    var an=(a==null||a===''), bn=(b==null||b==='');
+    if(an||bn) return an&&bn?0:(an?1:-1);
+    if(typeof a==='string') return desc?b.localeCompare(a):a.localeCompare(b);
+    return desc?b-a:a-b;
+  }
+  function byName(a,b){ return String(a.requester||'').localeCompare(String(b.requester||''))||nullLast(a.requested,b.requested,false)||String(a.id).localeCompare(String(b.id)); }
+  function cmp(order){
+    return function(a,b){
+      if(order==='long') return nullLast(a._wait,b._wait,true)||byName(a,b);
+      if(order==='short') return nullLast(a._wait,b._wait,false)||byName(a,b);
+      if(order==='recent') return nullLast(isIso(a.decision_date)?a.decision_date:null,isIso(b.decision_date)?b.decision_date:null,true)||nullLast(a.last_seen,b.last_seen,true)||byName(a,b);
+      return byName(a,b);
+    };
+  }
+
+  /* ---------------------------------------------------------------- data */
+  function changed(a,b){
+    function sig(r){ return [r.status,r.decision_date,r.declaration&&r.declaration.id,r.denial_number,r.requested,r.incident,(r.sources||[]).length,r.source].join('|'); }
+    return sig(a)!==sig(b);
+  }
+  function prepare(data){
+    if(!data || !Array.isArray(data.requests) || !isIso(data.as_of)) throw new Error('The ledger is incomplete.');
+    if(!window.DDTracker || typeof window.DDTracker.applyManual!=='function') throw new Error('The request rules could not be loaded.');
+    var raw={};
+    data.requests.forEach(function(r){ raw[r.id]=r; });
+    var fixed=window.DDTracker.applyManual(data);
+    var last=fixed.last_brief_with_table||'';
+    var asOf=fixed.as_of;
+    var groups={};
+    var rows=(fixed.requests||[]).map(function(r){
+      var o=Object.assign({},r);
+      o._waiting=window.DDTracker.isWaiting(r,last);
+      o._decided=!o._waiting && r.status!=='open';
+      o._wait=o._waiting?daysBetween(r.requested,asOf):(typeof r.days==='number'?r.days:null);
+      o._manual=!raw[r.id]?'added':(changed(raw[r.id],r)?'updated':'');
+      o._key='req-'+String(r.id).replace(/[^A-Za-z0-9_-]/g,'-');
+      if(isIso(r.requested)){
+        var g=[r.requester,r.type,!!r.appeal,r.requested].join('|');
+        (groups[g]=groups[g]||[]).push(o);
+      }
+      return o;
     });
-    return out.length?'<div class="srcs"><span class="lab">Sources</span>'+out.join('<span class="sep">&middot;</span>')+'</div>':'';
+    Object.keys(groups).forEach(function(g){
+      var list=groups[g];
+      if(list.length<2) return;
+      list.sort(function(a,b){ return String(a.id).localeCompare(String(b.id)); });
+      list.forEach(function(o,i){ o._nth=i+1; o._of=list.length; });
+    });
+    S.data=fixed; S.rows=rows;
+    S.pending=rows.filter(function(r){ return r._waiting; });
+    S.decided=rows.filter(function(r){ return r._decided; });
+    S.maxWait=S.pending.reduce(function(m,r){ return Math.max(m,r._wait||0); },1);
   }
-  function programs(r){
-    return (r.programs||[]).map(function(p){ return '<span class="pill prog" title="'+({IA:'Individual Assistance',PA:'Public Assistance',HM:'Hazard Mitigation'}[p]||p)+'">'+p+'</span>'; }).join(' ');
-  }
 
-  /* The hand corrections and the waiting rule live in /tracker-requests.js,
-     shared with the Right now band on locality pages. */
-  function applyManual(data){ return window.DDTracker.applyManual(data); }
-
-  function render(data){
-    var reqs=data.requests||[], last=data.last_brief_with_table||'';
-    var waiting=reqs.filter(function(r){ return isWaiting(r,last); })
-                    .map(function(r){ return Object.assign({},r,{days:daysBetween(r.requested,data.as_of)}); })
-                    .sort(function(a,b){ return (b.days||0)-(a.days||0); });
-    var decided=reqs.filter(function(r){ return r.status!=='open' && !isWaiting(r,last); });
-
-    /* stats */
-    $('st-open').textContent=waiting.length;
-    if(waiting.length){
-      $('st-longest').innerHTML=waiting[0].days+'<small>days</small>';
-      $('st-longest-lab').textContent='longest current wait ('+waiting[0].requester+')';
+  /* ---------------------------------------------------------------- views */
+  function setNum(id,html,na){ var el=$(id); el.innerHTML=html; el.className='num'+(na?' na':''); }
+  function renderStats(){
+    var d=S.data, p=S.pending.slice().sort(cmp('long'));
+    $('asof').textContent='As of '+fd(d.as_of);
+    setNum('st-open',String(S.pending.length));
+    $('st-open-cap').textContent=S.pending.length?'Awaiting a decision':'None waiting as of '+fd(d.as_of);
+    var top=p[0];
+    if(top && top._wait!=null){
+      setNum('st-longest',top._wait+'<small>'+(top._wait===1?'day':'days')+'</small>');
+      $('st-longest-cap').textContent=top.requester+(top.appeal?' appeal':'')+(top.type==='EM'?' emergency':'');
+    } else {
+      setNum('st-longest',S.pending.length?'Not known':'None',true);
+      $('st-longest-cap').textContent=S.pending.length?'Filing dates not public':'No request is waiting';
     }
-    var spans=decided.filter(function(r){ return (r.status==='declared'||r.status==='turned_down') && typeof r.days==='number'; }).map(function(r){ return r.days; });
+    var spans=S.decided.filter(function(r){ return (r.status==='declared'||r.status==='turned_down') && typeof r.days==='number'; }).map(function(r){ return r.days; });
     var med=median(spans);
-    $('st-median').innerHTML=med==null?'&middot;':med+'<small>days</small>';
-    $('st-tracked').textContent=reqs.length;
-    var firstAsked=reqs.reduce(function(m,r){ return r.requested&&(!m||r.requested<m)?r.requested:m; },'');
-    if(firstAsked) $('st-tracked-lab').textContent='requests tracked since '+fd(firstAsked);
+    if(med==null){ setNum('st-median','Not yet',true); $('st-median-cap').textContent='No known durations'; }
+    else { setNum('st-median',med+'<small>'+(med===1?'day':'days')+'</small>'); $('st-median-cap').textContent=plural(spans.length,'known duration'); }
+    setNum('st-tracked',String(S.rows.length));
+    var first=S.rows.reduce(function(m,r){ return isIso(r.requested)&&(!m||r.requested<m)?r.requested:m; },'');
+    $('st-tracked-cap').textContent=first?'Since '+fd(first):'Request dates not public';
+    $('stats').setAttribute('aria-busy','false');
+    $('n-pending').textContent=S.pending.length;
+    $('n-decided').textContent=S.decided.length;
+  }
 
-    /* notice */
-    var fetched=(data.fema_fetched_at||'').slice(0,10);
-    var n='<b>FEMA stopped listing pending requests in its Daily Operations Briefing after '+esc(fdLong(last))+'.</b> '+
-      'Requests listed then are checked against OpenFEMA every day. Requests filed since are added when a governor\'s office announces them, '+
-      'and every status links to where it came from.';
-    if(fetched) n+=' OpenFEMA last checked '+esc(fdLong(fetched))+'.';
-    if(data.fema_note) n+=' '+esc(data.fema_note);
-    if(data.manual_applied) n+=' '+plural(data.manual_applied,'entry').replace('entrys','entries')+' updated by hand from linked releases and reports, ahead of the daily ledger.';
-    $('notice').innerHTML=n;
-    Array.prototype.forEach.call(document.querySelectorAll('.last-table'),function(el){ el.textContent=fdLong(last); });
-    var hs=data.sources_checked||[];
+  function renderStale(){
+    var d=S.data, now=new Date(), today=now.getUTCFullYear()+'-'+('0'+(now.getUTCMonth()+1)).slice(-2)+'-'+('0'+now.getUTCDate()).slice(-2);
+    var age=daysBetween(d.as_of,today), parts=[];
+    if(age!=null && age>2) parts.push('This ledger was last updated '+fdLong(d.as_of)+', so it may be out of date. Waits are counted through that day.');
+    if(d.fema_note) parts.push(String(d.fema_note));
+    var el=$('stale');
+    if(parts.length){ el.innerHTML=svg('<path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5M12 17.2v.3"/>',18)+'<span>'+esc(parts.join(' '))+'</span>'; el.hidden=false; }
+    else { el.hidden=true; el.innerHTML=''; }
+  }
+
+  function renderNotes(){
+    var d=S.data, last=d.last_brief_with_table||'';
+    if(isIso(last)){
+      $('coverage').textContent='FEMA stopped listing pending requests after '+fdLong(last)+'.';
+      Array.prototype.forEach.call(document.querySelectorAll('.last-table'),function(el){ el.textContent=fdLong(last); });
+    }
+    var fetched=(d.fema_fetched_at||'').slice(0,10);
+    var n='Requests listed in the briefing before then are checked against OpenFEMA every day. Requests filed since are added when a governor\'s office announces them, and every status links to where it came from. Some requests may be missing.';
+    if(isIso(fetched)) n+=' OpenFEMA last checked '+fdLong(fetched)+'.';
+    if(d.manual_applied) n+=' '+plural(d.manual_applied,'entry','entries')+' updated by hand from linked releases and reports, ahead of the daily ledger.';
+    n+=' This is an unofficial reading of public records. It is not a FEMA product and FEMA has not reviewed it.';
+    $('notice').textContent=n;
+    var hs=Array.isArray(d.sources_checked)?d.sources_checked:[];
     if(hs.length){
       var ok=hs.filter(function(h){ return h.status==='ok'; }).length;
       var blocked=hs.filter(function(h){ return /robots/.test(h.status); }).length;
       var skipped=hs.filter(function(h){ return /^skipped/.test(h.status); }).length;
       var other=hs.length-ok-blocked-skipped;
-      var line=plural(hs.length,'newsroom')+' on the list. On the last run ('+esc(fdShort(hs[0].checked_at))+'): '+ok+' read, '+other+' could not be read, '+blocked+' blocked by robots.txt'+(skipped?', '+skipped+' skipped':'')+'.';
-      if(data.sources_waiting_review) line+=' '+plural(data.sources_waiting_review,'release')+' waiting for review.';
-      $('health').innerHTML='<div class="health"><p>'+line+'</p><details><summary>See every newsroom</summary><ul>'+
-        hs.map(function(h){ return '<li><span><a href="'+esc(h.url)+'" target="_blank" rel="noopener">'+esc(h.requester||h.code)+'</a> &middot; '+esc(h.publisher)+'</span><span class="st'+(h.status==='ok'?' ok':'')+'">'+esc(h.status)+'</span></li>'; }).join('')+
+      var line=plural(hs.length,'newsroom')+' on the list. On the last run ('+fdShort(hs[0].checked_at)+'): '+ok+' read, '+other+' could not be read, '+blocked+' blocked by robots.txt'+(skipped?', '+skipped+' skipped':'')+'.';
+      if(d.sources_waiting_review) line+=' '+plural(d.sources_waiting_review,'release')+' waiting for review.';
+      $('health').innerHTML='<div class="health"><p>'+esc(line)+'</p><details><summary>See every newsroom</summary><ul>'+
+        hs.map(function(h){ var u=safeUrl(h.url); return '<li><span>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(h.requester||h.code)+'</a>':esc(h.requester||h.code))+' &middot; '+esc(h.publisher)+'</span><span class="st'+(h.status==='ok'?' ok':'')+'">'+esc(h.status)+'</span></li>'; }).join('')+
         '</ul></details></div>';
     } else {
-      $('health').innerHTML='<p class="health" style="color:var(--ink-3)">The first newsroom check runs with the next daily update.</p>';
+      $('health').innerHTML='<p class="health">The first newsroom check runs with the next daily update.</p>';
     }
-    $('freshness').textContent='Ledger built '+fdLong((data.generated_at||'').slice(0,10))+' from '+data.briefs_read+' archived briefings ('+data.briefs_with_table+' with the requests table).';
-
-    /* waiting */
-    $('open-list').innerHTML=waiting.length?waiting.map(function(r){
-      var part=r.status==='declared'
-        ? '<span class="pill part">'+femaLink(r.declaration.id)+' declared '+esc(fdShort(r.decision_date))+'; rest still listed</span>' : '';
-      return '<div class="ll-card">'+
-        '<span class="ll-badge '+r.type+'" title="'+TYPE[r.type]+'">'+r.type+'</span>'+
-        '<div class="ll-body">'+
-          '<div class="ll-title">'+esc(r.requester)+(r.incident?' <span class="inc">&middot; '+esc(r.incident)+'</span>':'')+'</div>'+
-          '<div class="ll-meta"><span>'+(r.source==='announced'?'Announced ':'Requested ')+esc(fd(r.requested))+'</span>'+
-            (r.source==='announced'?'<span class="pill ann" title="Filed after the Ops Brief stopped listing requests">Not in the Ops Brief</span>':'')+
-            (r.appeal?'<span class="pill appeal">Appeal</span>':'')+programs(r)+part+
-            '</div>'+
-          sources(r)+
-        '</div>'+
-        '<div class="ll-days'+(r.days>=60?' long':'')+'"><div class="n">'+r.days+'</div><div class="l">'+(r.days===1?'day':'days')+' waiting</div></div>'+
-      '</div>';
-    }).join(''):'<p class="placeholder">No tracked requests are waiting on a decision.</p>';
-
-    /* decided */
-    decided.sort(function(a,b){ return (b.decision_date||b.last_seen).localeCompare(a.decision_date||a.last_seen) || (b.days-a.days); });
-    var maxDays=decided.reduce(function(m,r){ return Math.max(m,r.days||0); },1);
-    function outcome(r){
-      if(r.status==='declared') return '<span class="o declared">Declared</span> '+femaLink(r.declaration.id)+'<br><span class="d">'+esc(fd(r.decision_date))+'</span>';
-      if(r.status==='turned_down' && r.appealed_denial_number) return '<span class="o denied">Appeal turned down</span><br><span class="d">'+esc(fd(r.decision_date))+' &middot; appeal of OpenFEMA request '+esc(r.appealed_denial_number)+'</span>';
-      if(r.status==='turned_down' && !r.decision_date) return '<span class="o denied">Turned Down</span><br><span class="d">'+(r.decision_window&&r.decision_window[1]?'before '+esc(fd(r.decision_window[1]))+', exact date not public':'date not public')+' &middot; OpenFEMA request '+esc(r.denial_number)+(r.appealed_by?', later appealed':'')+'</span>';
-      if(r.status==='turned_down') return '<span class="o denied">Turned Down</span><br><span class="d">'+esc(fd(r.decision_date))+(r.decision_basis==='ops_brief'?' (listed denied in the Ops Brief)':'')+' &middot; OpenFEMA request '+esc(r.denial_number)+(r.appealed_by?', later appealed':'')+'</span>';
-      if(r.status==='approved_per_brief') return '<span class="o other">Approved per the Ops Brief</span><br><span class="d">'+esc(fd(r.decision_date))+'; not in OpenFEMA yet</span>';
-      if(r.status==='denied_per_brief') return '<span class="o denied">Denied per the Ops Brief</span><br><span class="d">'+esc(fd(r.decision_date))+'; not in OpenFEMA yet</span>';
-      if(r.status==='denied_per_source') return '<span class="o denied">Denied, per an official release</span><br><span class="d">'+esc(fd(r.decision_date))+'; not in OpenFEMA yet</span>';
-      if(r.status==='approved_per_source') return '<span class="o other">Approved, per an official release</span><br><span class="d">'+esc(fd(r.decision_date))+'; not in OpenFEMA yet</span>';
-      return '<span class="o other">Left the briefing</span><br><span class="d">Last listed '+esc(fd(r.last_seen))+'; no outcome found</span>';
-    }
-    function draw(filter){
-      var rows=decided.filter(function(r){ return filter==='all'||kind(r)===filter; });
-      $('dec-count').textContent=plural(rows.length,'request');
-      $('decided-rows').innerHTML=rows.length?rows.map(function(r){
-        var k=kind(r), label=r.status==='left_brief'?'listed':(r.days===1?'day':'days');
-        return '<div class="row">'+
-          '<div class="who"><div class="n"><span class="ll-badge '+r.type+'">'+r.type+'</span>'+esc(r.requester)+(r.appeal?' <span class="pill appeal">Appeal</span>':'')+'</div>'+
-            '<div class="meta">'+(r.incident?esc(r.incident)+' &middot; ':'')+(r.requested?(r.source==='announced'?'announced ':(r.appeal?'appeal filed ':'requested '))+esc(fd(r.requested)):(r.appeal?'appeal date not public':'request date not public'))+
-              (r.source==='openfema'?' <span class="pill ann" title="Not listed in the Ops Brief or announced in a tracked release; found in OpenFEMA">Found in OpenFEMA</span>':'')+'</div>'+sources(r)+'</div>'+
-          '<div class="bar-wrap"><div class="bar-track"><div class="bar '+k+'" style="width:'+(r.days==null?0:Math.max(2,Math.round(r.days/maxDays*100)))+'%"></div></div>'+
-            (r.days==null?'<div class="barnum">&middot; <small>wait not known</small></div></div>':'<div class="barnum">'+r.days+' <small>'+label+'</small></div></div>')+
-          '<div class="outcome">'+outcome(r)+'</div>'+
-        '</div>';
-      }).join(''):'<p class="placeholder">Nothing in this group.</p>';
-    }
-    Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(b){
-      b.addEventListener('click',function(){
-        Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(o){ o.setAttribute('aria-pressed',o===b?'true':'false'); });
-        draw(b.getAttribute('data-f'));
-      });
-    });
-    draw('all');
+    var built=(d.generated_at||'').slice(0,10);
+    $('freshness').textContent=(isIso(built)?'Ledger built '+fdLong(built):'Ledger')+(typeof d.briefs_read==='number'?' from '+d.briefs_read+' archived briefings'+(typeof d.briefs_with_table==='number'?' ('+d.briefs_with_table+' with the requests table)':''):'')+'.';
   }
 
-  fetch('/archive/ops-briefings/declaration-tracker.json',{cache:'no-cache'})
-    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(applyManual)
-    .then(render)
-    .catch(function(){
-      $('notice').textContent='The tracker data could not be loaded right now. Please try again later.';
-      $('open-list').innerHTML='<p class="placeholder">Unavailable.</p>';
-      $('decided-rows').innerHTML='<p class="placeholder">Unavailable.</p>';
+  function matches(r,words){
+    if(!words.length) return true;
+    var st=STATES[r.state]||STATES[r.code];
+    var hay=[r.requester,r.tribe,r.state,r.code,st&&st[1],r.incident,r.id,TYPE[r.type],r.type,r.appeal?'appeal':'',
+             r._waiting?'pending waiting':outcomeWord(r),r.declaration&&r.declaration.id,r.denial_number,(r.programs||[]).join(' ')].join(' ').toLowerCase();
+    return words.every(function(w){ return hay.indexOf(w)>=0; });
+  }
+  function shown(){
+    var words=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var base=S.tab==='pending'?S.pending:S.decided;
+    return base.filter(function(r){
+      if(S.tab==='decided' && S.outcome!=='all' && kind(r)!==S.outcome) return false;
+      return matches(r,words);
+    }).sort(cmp(S.sort[S.tab]));
+  }
+
+  function typeLine(r){ return (TYPE[r.type]||r.type||'Request')+(r.appeal?' appeal':''); }
+  function rowNote(r){
+    var bits=[];
+    if(r._of>1) bits.push('Request '+r._nth+' of '+r._of+' filed that day');
+    if(r._waiting && r.status==='declared' && r.declaration) bits.push(r.declaration.id+' declared '+fdShort(r.decision_date)+'; rest still listed');
+    if(r.source==='announced') bits.push('Not in the Ops Brief');
+    if(r.source==='openfema') bits.push('Found in OpenFEMA');
+    return bits.length?'<small>'+esc(bits.join(' · '))+'</small>':'';
+  }
+  function rowHTML(r){
+    var pend=r._waiting, open=!!S.open[r._key], name=r.requester||'Unnamed requester';
+    var date=pend?(isIso(r.requested)?fd(r.requested):'Not public'):decisionDateText(r);
+    var right;
+    if(pend){
+      right='<span class="wait">'+(r._wait==null?'<b class="unknown">Wait not known</b>':'<b>'+plural(r._wait,'day')+'</b><small>Waiting</small><span class="track" aria-hidden="true"><i style="width:'+Math.max(3,Math.round(r._wait/S.maxWait*100))+'%"></i></span>')+'</span>';
+    } else {
+      var after=r._wait==null?'Wait not known':(r.status==='left_brief'?'Listed '+plural(r._wait,'day'):'After '+plural(r._wait,'day'));
+      right='<span class="out"><b class="k-'+kind(r)+'">'+esc(outcomeWord(r))+'</b><small>'+esc(after+(notInOpenFema(r)?' · not in OpenFEMA yet':''))+'</small></span>';
+    }
+    return '<li class="rec" id="'+r._key+'">'+
+      '<button type="button" class="line" aria-expanded="'+open+'" aria-controls="'+r._key+'-d" data-key="'+r._key+'">'+
+        '<span class="who"><b>'+esc(name)+'</b><small>'+esc(typeLine(r))+'</small></span>'+
+        '<span class="incident">'+esc(r.incident||'Incident not listed')+rowNote(r)+'</span>'+
+        '<span class="date"><span class="pre">'+(pend?(r.appeal?'Appeal filed ':'Filed '):'Decided ')+'</span>'+esc(date)+'</span>'+
+        right+
+        '<span class="fold" aria-hidden="true">'+PLUS+'</span>'+
+      '</button>'+
+      '<div class="detail" id="'+r._key+'-d"'+(open?'':' hidden')+'>'+detailHTML(r)+'</div>'+
+    '</li>';
+  }
+
+  function fact(label,html){ return '<div><dt>'+esc(label)+'</dt><dd>'+html+'</dd></div>'; }
+  function requestEvidence(r){
+    var out=[];
+    if(isIso(r.first_seen)){
+      var span=isIso(r.last_seen)&&r.last_seen!==r.first_seen;
+      out.push('<li>FEMA Daily Operations Briefing: '+(span?dayPage(r.first_seen,'first listed '+fdShort(r.first_seen))+', '+dayPage(r.last_seen,'last listed '+fd(r.last_seen)):dayPage(r.first_seen,'listed '+fd(r.first_seen)))+'</li>');
+    }
+    (r.sources||[]).forEach(function(s){
+      var act=s.action;
+      var reqish=act==='request'||((act==='announced'||act==='unclear') && (r._waiting||!isIso(r.decision_date)||!isIso(s.published)||s.published<r.decision_date));
+      if(reqish) out.push('<li>'+srcLink(s)+' <span class="when">'+esc((ACT[act]||act)+' '+fd(s.published))+'</span></li>');
     });
+    if(!out.length && r.source==='openfema') out.push('<li>Found in OpenFEMA. It was not listed in the Ops Brief or announced in a tracked release.</li>');
+    if(!out.length) out.push('<li>No listing or announcement of the request was found; it is known from the decision record.</li>');
+    return '<ul class="ev">'+out.join('')+'</ul>';
+  }
+  function decisionEvidence(r){
+    var d=S.data, items=[];
+    (r.sources||[]).forEach(function(s){
+      var act=s.action;
+      var dec=act==='approved'||act==='denied'||((act==='announced'||act==='unclear') && !r._waiting && isIso(r.decision_date) && isIso(s.published) && s.published>=r.decision_date);
+      if(dec) items.push({d:s.published,h:srcLink(s)+' <span class="when">'+esc((ACT[act]||act)+' '+fd(s.published))+'</span>'});
+    });
+    if(r.declaration && r.declaration.id && (r.status==='declared')) items.push({d:r.decision_date,h:'OpenFEMA declaration '+femaLink(r.declaration.id)+' <span class="when">declared '+esc(fd(r.decision_date)||'on a date not listed')+'</span>'});
+    if(r.status==='turned_down' && r.denial_number!=null){
+      var n=String(r.denial_number).replace(/\D/g,'');
+      items.push({d:r.decision_date||(r.decision_window&&r.decision_window[1])||'',h:'<a href="'+OPENFEMA_DENIALS+n+'" target="_blank" rel="noopener">OpenFEMA Declaration Denials, request '+esc(n)+NEWTAB+'</a> <span class="when">'+esc(isIso(r.decision_date)?'turned down '+fd(r.decision_date):'exact date not public')+'</span>'});
+    }
+    if(r.status==='turned_down' && r.appealed_denial_number!=null && r.denial_number==null){
+      var a=String(r.appealed_denial_number).replace(/\D/g,'');
+      items.push({d:r.decision_date||'',h:'<a href="'+OPENFEMA_DENIALS+a+'" target="_blank" rel="noopener">OpenFEMA Declaration Denials, request '+esc(a)+NEWTAB+'</a> <span class="when">appeal turned down '+esc(fd(r.decision_date))+'</span>'});
+    }
+    if(r.brief_status && isIso(r.brief_status_date)) items.push({d:r.brief_status_date,h:dayPage(r.brief_status_date,'Ops Brief of '+fd(r.brief_status_date))+' <span class="when">listed it as '+esc(r.brief_status)+(notInOpenFema(r)?'; not in OpenFEMA yet':'')+'</span>'});
+    if(r._waiting){
+      if(isIso(r.last_seen) && r.last_seen===d.last_brief_with_table) items.push({d:r.last_seen,h:dayPage(r.last_seen,'Ops Brief of '+fd(r.last_seen))+' <span class="when">still listed it as in process; it was the last briefing to carry the table</span>'});
+      var f=(d.fema_fetched_at||'').slice(0,10);
+      items.push({d:isIso(f)?f:d.as_of,h:'No '+(r.status==='declared'?'further ':'')+'declaration or turndown in OpenFEMA as of '+esc(fd(isIso(f)?f:d.as_of))});
+    }
+    if(r.status==='left_brief') items.push({d:r.last_seen,h:dayPage(r.last_seen,'Ops Brief of '+fd(r.last_seen))+' <span class="when">was the last to list it; no outcome found</span>'});
+    if(!items.length) items.push({d:'',h:'No decision record found yet.'});
+    items.sort(function(a,b){ return nullLast(isIso(a.d)?a.d:null,isIso(b.d)?b.d:null,true); });
+    return '<ul class="ev">'+items.map(function(i){ return '<li>'+i.h+'</li>'; }).join('')+'</ul>';
+  }
+  function relLink(id,text){
+    var t=S.rows.filter(function(x){ return x.id===id; })[0];
+    return t?'<a href="#'+t._key+'">'+esc(text)+'</a>':esc(text);
+  }
+  function detailHTML(r){
+    var f=[], pend=r._waiting;
+    f.push(fact('Request ID','<code>'+esc(r.id)+'</code>'));
+    var filed=isIso(r.requested)?(r.source==='announced'?'Announced ':'')+fd(r.requested):(r.appeal?'Appeal date not public':'Request date not public');
+    var also=(r.requested_dates_listed||[]).filter(function(x){ return isIso(x) && x!==r.requested; });
+    f.push(fact(r.appeal?'Appeal filed':'Filed',esc(filed)+(also.length?'<br><span class="sub">The briefing also listed '+esc(series(also.map(fd)))+'. The tracker keeps the date it showed last.</span>':'')));
+    if(r._of>1) f.push(fact('Same-day filings',esc('Request '+r._nth+' of '+r._of+' that '+r.requester+' filed on '+fd(r.requested)+'. Each is tracked on its own.')));
+    f.push(fact('Type',esc((TYPE[r.type]||r.type)+' ('+r.type+')'+(r.appeal?', appeal':''))));
+    var progs=(r.programs||[]).map(function(p){ return esc(p)+(PROG[p]?' <span class="sub">('+PROG[p]+')</span>':''); });
+    f.push(fact('Programs',progs.length?progs.join(', '):'<span class="sub">Not listed</span>'));
+    if(pend){
+      var st=r.status==='declared'&&r.declaration?'Partly declared as '+femaLink(r.declaration.id)+' on '+esc(fd(r.decision_date))+'; the rest is still listed as in process':'Waiting on a decision';
+      f.push(fact('Status',st));
+      f.push(fact('Wait',r._wait==null?'Not known, because the filing date is not public':esc(plural(r._wait,'calendar day')+', counted through '+fd(S.data.as_of))));
+    } else {
+      var oc='<b class="k-'+kind(r)+'">'+esc(outcomeWord(r))+'</b>';
+      if(r.status==='declared' && r.declaration) oc+=' as '+femaLink(r.declaration.id);
+      oc+=' <span class="sub">'+esc(decisionDateText(r).replace(/^Date not public$/,'date not public'))+'</span>';
+      if(notInOpenFema(r)) oc+=' <span class="sub">Not in OpenFEMA yet.</span>';
+      f.push(fact('Outcome',oc));
+      f.push(fact('Wait',r._wait==null?'<span class="sub">Not known</span>':esc(r.status==='left_brief'?'Listed for '+plural(r._wait,'day'):plural(r._wait,'day')+' from filing to decision')));
+    }
+    if(r.decision_window && isIso(r.decision_window[0]) && isIso(r.decision_window[1])) f.push(fact('Decision window',esc('Between '+fd(r.decision_window[0])+' and '+fd(r.decision_window[1])+'; the exact date is not public')));
+    var ap=[];
+    if(r.appeal_of) ap.push('Appeal of '+relLink(r.appeal_of,'the original request')+(r.appealed_denial_number!=null?' (OpenFEMA request '+esc(r.appealed_denial_number)+')':''));
+    if(r.appealed_by) ap.push('Later appealed: '+relLink(r.appealed_by,'see the appeal'));
+    if(ap.length) f.push(fact('Appeal',ap.join('<br>')));
+    f.push(fact('Request source',requestEvidence(r)));
+    f.push(fact('Latest evidence',decisionEvidence(r)));
+    if(r._manual) f.push(fact('Correction',esc((r._manual==='added'?'Added':'Updated')+' by hand from the linked sources, ahead of the daily ledger.')));
+    var links=['<a class="link" href="#'+r._key+'">Link to this request</a>'];
+    var st2=STATES[r.state]||STATES[r.code];
+    if(st2) links.push('<a class="link" href="/states/'+esc(st2[2])+'.html">'+esc(st2[1])+' dashboard</a>');
+    return '<dl class="facts">'+f.join('')+'</dl><div class="dlinks">'+links.join('')+'</div>';
+  }
+
+  function renderList(){
+    var rows=shown(), base=S.tab==='pending'?S.pending:S.decided, el=$('list');
+    $('col-date').textContent=S.tab==='pending'?'Requested':'Decision date';
+    $('col-wait').textContent=S.tab==='pending'?'Time waiting':'Outcome';
+    var filtered=S.q.trim()||(S.tab==='decided'&&S.outcome!=='all');
+    if(!base.length){
+      el.innerHTML='<p class="empty">'+(S.tab==='pending'?'No tracked requests are waiting on a decision as of '+esc(fd(S.data.as_of))+'.':'No decisions have been recorded yet.')+'</p>';
+    } else if(!rows.length){
+      el.innerHTML='<p class="empty">No '+(S.tab==='pending'?'pending':'decided')+' requests match'+(S.q.trim()?' “'+esc(S.q.trim())+'”':' this filter')+'. <button type="button" id="clear">Clear filters</button></p>';
+    } else {
+      el.innerHTML='<ul class="recs">'+rows.map(rowHTML).join('')+'</ul>';
+    }
+    var noun=S.tab==='pending'?'pending request':'decided request';
+    $('count').textContent=filtered?rows.length+' of '+plural(base.length,noun)+' shown':plural(rows.length,noun);
+    $('export').disabled=!rows.length;
+    $('export-sr').textContent=' of the '+plural(rows.length,'request')+' shown';
+  }
+  function renderSort(){
+    var sel=$('sort'), cur=S.sort[S.tab];
+    sel.innerHTML=SORTS[S.tab].map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>'; }).join('');
+    $('outcome-wrap').hidden=S.tab!=='decided';
+    $('outcome').value=S.outcome;
+  }
+  function setTab(tab,keepHash){
+    S.tab=tab;
+    $('tab-pending').setAttribute('aria-pressed',String(tab==='pending'));
+    $('tab-decided').setAttribute('aria-pressed',String(tab==='decided'));
+    renderSort(); renderList();
+    if(!keepHash && history.replaceState) history.replaceState(null,'',tab==='pending'?'#waiting':'#decided');
+  }
+  function render(){
+    S.state='ready';
+    renderStats(); renderStale(); renderNotes(); renderSort(); renderList();
+  }
+
+  function setLoading(){
+    S.state='loading';
+    $('stats').setAttribute('aria-busy','true');
+    ['st-open','st-longest','st-median','st-tracked'].forEach(function(id){ setNum(id,'…'); });
+    $('list').innerHTML='<p class="loading" role="status">Loading the tracker…</p>';
+    $('count').textContent='';
+    $('export').disabled=true;
+  }
+  function fail(){
+    S.state='failed';
+    $('stats').setAttribute('aria-busy','false');
+    ['st-open','st-longest','st-median','st-tracked'].forEach(function(id){ setNum(id,'Unavailable',true); });
+    $('st-open-cap').textContent='The ledger did not load';
+    $('st-longest-cap').textContent='Not counted';
+    $('st-median-cap').textContent='Not counted';
+    $('st-tracked-cap').textContent='Not counted';
+    $('asof').textContent='Ledger not loaded';
+    $('n-pending').textContent=''; $('n-decided').textContent='';
+    $('list').innerHTML='<p class="empty" role="alert">The tracker data could not be loaded, so no requests are shown. This is not a count of zero. <button type="button" id="retry">Try again</button></p>';
+    $('count').textContent='';
+    $('export').disabled=true;
+  }
+
+  /* ---------------------------------------------------------------- csv */
+  function cell(v){
+    var s=String(v==null?'':v);
+    if(/^[=+\-@\t\r]/.test(s)) s="'"+s;
+    return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+  }
+  function exportCsv(){
+    var rows=shown(), d=S.data;
+    var head=['request_id','requester','state','type','appeal','incident','requested','programs','group','status','decision_date','days','days_counted_through','declaration','openfema_request_number','decision_window','request_source','first_listed','last_listed','source_urls','hand_correction'];
+    var lines=[head.join(',')].concat(rows.map(function(r){
+      return [r.id,r.requester,r.state||r.code,r.type,r.appeal?'yes':'no',r.incident,r.requested,(r.programs||[]).join(' '),r._waiting?'pending':'decided',
+        r._waiting?'pending':outcomeWord(r),r.decision_date,r._wait,r._waiting?d.as_of:'',r.declaration&&r.declaration.id,r.denial_number!=null?r.denial_number:r.appealed_denial_number,
+        r.decision_window?r.decision_window.join(' to '):'',r.source,r.first_seen,r.last_seen,(r.sources||[]).map(function(s){ return s.url; }).join(' '),r._manual].map(cell).join(',');
+    }));
+    var blob=new Blob(['﻿'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='declaration-tracker-'+S.tab+'-'+d.as_of+'.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+  }
+
+  /* ---------------------------------------------------------------- links */
+  function toggle(btn,force){
+    var key=btn.getAttribute('data-key'), panel=$(key+'-d');
+    var open=force==null?btn.getAttribute('aria-expanded')!=='true':force;
+    btn.setAttribute('aria-expanded',String(open));
+    if(panel) panel.hidden=!open;
+    if(open) S.open[key]=true; else delete S.open[key];
+  }
+  function applyHash(){
+    var h=decodeURIComponent((location.hash||'').slice(1));
+    if(!h) return;
+    if(h==='how'){ $('how').open=true; $('how').scrollIntoView(); return; }
+    if(S.state!=='ready') return;
+    if(h==='waiting'||h==='decided'){ setTab(h==='waiting'?'pending':'decided',true); $('waiting').scrollIntoView(); return; }
+    var r=S.rows.filter(function(x){ return x._key===h; })[0];
+    if(!r) return;
+    S.q=''; $('q').value=''; S.outcome='all';
+    S.open[r._key]=true;
+    setTab(r._waiting?'pending':'decided',true);
+    var btn=document.querySelector('#'+r._key+' > .line');
+    if(btn){ btn.focus({preventScroll:true}); $(r._key).scrollIntoView(); }
+  }
+
+  document.addEventListener('click',function(ev){
+    var t=ev.target;
+    var line=t.closest&&t.closest('button.line');
+    if(line){ toggle(line); return; }
+    if(t.closest&&t.closest('#clear')){ S.q=''; $('q').value=''; S.outcome='all'; $('outcome').value='all'; renderList(); $('q').focus(); return; }
+    if(t.closest&&t.closest('#retry')){ load(); return; }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.switch button'),function(b){
+    b.addEventListener('click',function(){ if(S.state==='ready') setTab(b.getAttribute('data-tab')); });
+  });
+  $('q').addEventListener('input',function(){ S.q=this.value; if(S.state==='ready') renderList(); });
+  $('sort').addEventListener('change',function(){ S.sort[S.tab]=this.value; if(S.state==='ready') renderList(); });
+  $('outcome').addEventListener('change',function(){ S.outcome=this.value; if(S.state==='ready') renderList(); });
+  $('export').addEventListener('click',function(){ if(S.state==='ready') exportCsv(); });
+  window.addEventListener('hashchange',applyHash);
+
+  function rules(){
+    if(window.DDTracker) return Promise.resolve();
+    return new Promise(function(ok,no){
+      var s=document.createElement('script');
+      s.src='/tracker-requests.js?retry='+Date.now();
+      s.onload=function(){ window.DDTracker?ok():no(new Error('rules')); };
+      s.onerror=function(){ no(new Error('rules')); };
+      document.body.appendChild(s);
+    });
+  }
+  function load(){
+    setLoading();
+    rules().then(function(){
+      return fetch('/archive/ops-briefings/declaration-tracker.json',{cache:'no-cache'});
+    }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(data){ prepare(data); render(); applyHash(); })
+      .catch(function(){ fail(); });
+  }
+  if(location.hash==='#how') applyHash();
+  load();
 })();
 </script>
 </body>
