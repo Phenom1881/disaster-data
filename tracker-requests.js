@@ -16,7 +16,7 @@
     return r.status==='open' || (r.status==='declared' && r.still_listed_after_declaration && r.last_seen>=last);
   }
 
-  /* Manual updates from official releases and news reports, last entered Dec 6, 2026.
+  /* Manual updates from official releases and news reports, last entered Dec 15, 2026.
      Each entry steps aside once the daily ledger carries the same request or outcome.
      Delete this block when the ledger has caught up. */
   var FEMA_PR='https://www.fema.gov/press-release/';
@@ -26,6 +26,11 @@
   var NM_GOV='https://www.forth.news/lists/nmgov/ChfG3t6oQ5NW4yQgsPtN6';
   function rel(url,publisher,action,published,title){ return {url:url,publisher:publisher,action:action,published:published,title:title}; }
   function ofDeny(n,title){ return rel(OPENFEMA+'DeclarationDenials?$filter=declarationRequestNumber%20eq%20'+n,'OpenFEMA','denied','2026-12-02',title); }
+  var AZ_SRC=[
+    rel('https://ktar.com/?p=5937857','KTAR','announced','2026-12-03','Hobbs seeks federal disaster aid for Arizona communities still recovering from severe storms'),
+    rel('https://www.fox10phoenix.com/news/verde-valley-flood-recovery-gov-hobbs-requests-fema-funds-15-5m-storm-damage','FOX 10 Phoenix','announced','2026-12-05','Verde Valley flood recovery: Gov. Hobbs requests FEMA funds for $15.5M in storm damage'),
+    rel('https://www.azfamily.com/2026/12/08/hobbs-seeks-federal-assistance-verde-valley-flood-survivors-lean-volunteers/','azfamily','announced','2026-12-07','Hobbs seeks federal assistance as Verde Valley flood survivors lean on volunteers')
+  ];
 
   /* Waiting requests that were decided Dec 2. Applied only while the ledger still shows them as open. */
   var CLOSE=[
@@ -80,10 +85,8 @@
       {status:'denied_per_source',decision_date:'2026-12-02'},
       [rel(NM_GOV,'Office of the Governor','announced','2026-12-03','FEMA rejects New Mexico’s request for October flooding disaster relief'),
        rel('https://sourcenm.com/2026/12/03/new-mexico-governor-and-san-juan-county-officials-criticize-fema-for-denying-aid-requests/','Source NM','announced','2026-12-03','New Mexico governor and San Juan County officials criticize FEMA for denying aid requests')]),
-    added('az-dr-2026-11-30-a','AZ','Arizona','2026-11-30','Coconino, Mohave and Yavapai counties, storms of Oct. 30 to Nov. 3 (one of two requests filed Nov. 30)',null,
-      [rel('https://ktar.com/?p=5937857','KTAR','announced','2026-12-03','Hobbs seeks federal disaster aid for Arizona communities still recovering from severe storms')]),
-    added('az-dr-2026-11-30-b','AZ','Arizona','2026-11-30','Coconino, Mohave and Yavapai counties, storms of Oct. 30 to Nov. 3 (one of two requests filed Nov. 30)',null,
-      [rel('https://ktar.com/?p=5937857','KTAR','announced','2026-12-03','Hobbs seeks federal disaster aid for Arizona communities still recovering from severe storms')])
+    added('az-dr-2026-11-30-a','AZ','Arizona','2026-11-30','Severe Storms and Flooding in Coconino, Mohave and Yavapai counties (Oct. 30 to Nov. 3), request 1 of 2 filed Nov. 30',{programs:['IA','PA']},AZ_SRC),
+    added('az-dr-2026-11-30-b','AZ','Arizona','2026-11-30','Severe Storms and Flooding in Coconino, Mohave and Yavapai counties (Oct. 30 to Nov. 3), request 2 of 2 filed Nov. 30',{programs:['IA','PA']},AZ_SRC)
   ];
 
   function same(a,r){
