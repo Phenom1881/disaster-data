@@ -158,6 +158,12 @@ p a,div[style*="text-align:right"] a{text-decoration:underline}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
 .jump a{font-size:13px;font-weight:600;color:var(--accent);background:var(--paper-2);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;text-decoration:none;}
 .jump a:hover{border-color:var(--accent);}
+.finder{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;}
+.finder label{font-weight:600;font-size:15px;}
+.finder input{min-height:44px;font:16px var(--sans);padding:0 12px;border:1px solid var(--rule-2);border-radius:8px;background:#fff;color:var(--ink);}
+.finder input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.fine{font-size:13px;color:var(--ink-3);margin-top:14px;max-width:70ch;}
+.doc.nolink{cursor:default;}
 </style>
 </head>
 <body>
@@ -168,14 +174,26 @@ p a,div[style*="text-align:right"] a{text-decoration:underline}
     <div class="kicker reveal">Document Library</div>
     <h1 class="headline reveal" style="animation-delay:.06s">FEMA Policy Guide Library</h1>
     <p class="standfirst reveal" style="animation-delay:.12s">Current and prior versions of FEMA's program and policy guides for Public Assistance, Individual Assistance and Hazard Mitigation Assistance. Each guide applies to the disasters declared while it was in effect, so older disasters are still governed by older versions.</p>
-    <nav class="jump" aria-label="Jump to a program"><a href="#pa">Public Assistance</a><a href="#ia">Individual Assistance</a><a href="#hma">Hazard Mitigation</a></nav>
+    <nav class="jump" aria-label="Jump to a section"><a href="#which-guide">Which guide applies?</a><a href="#pa">Public Assistance</a><a href="#ia">Individual Assistance</a><a href="#hma">Hazard Mitigation</a></nav>
   </header>
   <main>
+    <section class="section" id="which-guide">
+      <div class="eyebrow">Lookup</div>
+      <h2>Which Guide Applies?</h2>
+      <div class="prose"><p>Enter the date the disaster was declared to see which edition of each guide applies. Every disaster page on this site shows the same result for its declaration.</p></div>
+      <form class="finder" id="finder" onsubmit="return false">
+        <label for="decl-date">Declaration date</label>
+        <input type="date" id="decl-date" min="2000-01-01" required>
+      </form>
+      <div class="docs" id="finder-out" aria-live="polite"></div>
+      <p class="fine">Base editions only. Supplemental policies, disaster-specific waivers and the terms of each award can also apply.</p>
+    </section>
+<!-- catalog:start -->
     <section class="section" id="pa">
       <div class="eyebrow">Public Assistance</div>
       <h2>Public Assistance Program and Policy Guide (PAPPG)</h2>
       <div class="prose"><p>Use the version in effect on the date the incident was declared.</p></div>
-      <div class="docs"><a class="doc" href="/library/PAPPG-v5-2025-01-06.pdf" type="application/pdf"><h3>PAPPG Version 5<span class="tag cur">Current</span></h3><span class="cov">Incidents declared on or after January 6, 2025.</span><span class="meta">Effective January 6, 2025. 332 pages, PDF, 4.6 MB.</span><span class="get">Open PDF</span></a><a class="doc" href="/library/PAPPG-v4-2020-06-01.pdf" type="application/pdf"><h3>PAPPG Version 4<span class="tag old">Prior version</span></h3><span class="cov">Incidents declared June 1, 2020 through January 5, 2025.</span><span class="meta">Effective June 1, 2020. 277 pages, PDF, 7.9 MB.</span><span class="get">Open PDF</span></a></div>
+      <div class="docs"><a class="doc" href="/library/PAPPG-v5-2025-01-06.pdf" type="application/pdf"><h3>PAPPG Version 5<span class="tag cur">Current</span></h3><span class="cov">Incidents declared on or after January 6, 2025.</span><span class="meta">Effective January 6, 2025. 332 pages, PDF, 4.6 MB.</span><span class="meta">This is the original January 2025 edition. FEMA has since issued Version 5.0 Amended.</span><span class="get">Open PDF</span></a><a class="doc" href="/library/PAPPG-v4-2020-06-01.pdf" type="application/pdf"><h3>PAPPG Version 4<span class="tag old">Prior version</span></h3><span class="cov">Incidents declared June 1, 2020 through January 5, 2025.</span><span class="meta">Effective June 1, 2020. 277 pages, PDF, 7.9 MB.</span><span class="get">Open PDF</span></a><a class="doc" href="https://www.fema.gov/assistance/public/policy-guidance-fact-sheets/policy-archives" rel="noopener"><h3>PAPPG Version 3.1<span class="tag old">Prior version</span></h3><span class="cov">Emergencies and major disasters declared August 23, 2017 through May 31, 2020.</span><span class="meta">In FEMA&#x27;s policy archives. Not yet hosted here.</span><span class="get">Open on FEMA.gov</span></a></div>
     </section>
     <section class="section" id="ia">
       <div class="eyebrow">Individual Assistance</div>
@@ -189,6 +207,7 @@ p a,div[style*="text-align:right"] a{text-decoration:underline}
       <div class="prose"><p>For HMGP, use the version in effect on the date the disaster was declared. For BRIC and FMA, use the version in effect when the funding notice (NOFO) was issued.</p></div>
       <div class="docs"><a class="doc" href="/library/HMA-Guide-v2.1-2025-01-20.pdf" type="application/pdf"><h3>HMA Guide Version 2.1<span class="tag cur">Current</span></h3><span class="cov">Disasters declared, and BRIC and FMA funding notices issued, on or after January 20, 2025.</span><span class="meta">Effective January 20, 2025. 581 pages, PDF, 7.5 MB.</span><span class="get">Open PDF</span></a><a class="doc" href="/library/HMA-Guide-v2-2024-07-30.pdf" type="application/pdf"><h3>HMA Guide Version 2.0<span class="tag old">Prior version</span></h3><span class="cov">Disasters declared, and BRIC and FMA funding notices issued, July 30, 2024 through January 19, 2025.</span><span class="meta">Effective July 30, 2024. 616 pages, PDF, 8.6 MB.</span><span class="get">Open PDF</span></a><a class="doc" href="/library/HMA-Guide-v1.1-2023-03-23.pdf" type="application/pdf"><h3>HMA Guide Version 1.1<span class="tag old">Prior version</span></h3><span class="cov">Disasters declared, and BRIC and FMA funding notices issued, March 23, 2023 through July 29, 2024.</span><span class="meta">Effective March 23, 2023. 619 pages, PDF, 8.3 MB.</span><span class="get">Open PDF</span></a></div>
     </section>
+    <!-- catalog:end -->
     <section class="section" id="about-these-files">
       <div class="eyebrow">About these files</div>
       <h2>Copies of FEMA's Published Guides</h2>
@@ -206,6 +225,26 @@ p a,div[style*="text-align:right"] a{text-decoration:underline}
 </footer>
 
 </div>
+<script>
+(function(){
+  var out=document.getElementById('finder-out'),input=document.getElementById('decl-date'),cat=null;
+  function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fmt(iso){var p=iso.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+  function show(){
+    var d=input.value;if(!cat||!/^\d{4}-\d{2}-\d{2}$/.test(d)){out.innerHTML='';return;}
+    out.innerHTML=['PA','IA','HM'].map(function(code){
+      var p=cat.programs[code],g=null;
+      cat.guides.forEach(function(x){if(x.program===code&&d>=x.from&&(!x.to||d<=x.to)){g=x;}});
+      if(g){var href=g.file?'/library/'+g.file:g.url;
+        return '<a class="doc" href="'+e(href)+'"'+(g.file?'':' rel="noopener"')+'><span class="meta">'+e(p.name)+'</span><h3>'+e(g.title)+'</h3><span class="cov">'+e(g.covers)+'</span><span class="get">'+(g.file?'Open PDF':'Open on FEMA.gov')+'</span></a>';}
+      var b=p.before;
+      return '<a class="doc" href="'+e(b.url)+'" rel="noopener"><span class="meta">'+e(p.name)+'</span><h3>'+e(b.label)+'</h3><span class="cov">'+e(b.text)+'</span><span class="get">Open on FEMA.gov</span></a>';
+    }).join('');
+  }
+  input.addEventListener('input',show);input.addEventListener('change',show);
+  fetch('/library/catalog.json').then(function(r){return r.json();}).then(function(c){cat=c;show();}).catch(function(){out.innerHTML='<p class="fine">The lookup could not load. Every guide is listed below.</p>';});
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ceea2416f66a424981ba37fcb9440d68"}'></script><!-- End Cloudflare Web Analytics -->
 
 </body>
