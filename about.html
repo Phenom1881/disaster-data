@@ -157,6 +157,15 @@ table.params tr:last-child td{border-bottom:0;}
 .section h3.sub{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.5vw,25px);letter-spacing:-.5px;line-height:1.15;margin:40px 0 14px;}
 .section h4.sub2{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:-.2px;margin:30px 0 10px;}
 .section .prose+h3.sub,.section h3.sub:first-child{margin-top:34px;}
+.defs.contact{max-width:640px}
+.contact .def{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px;max-width:980px}
+.tcard{display:block;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;text-decoration:none;color:inherit;transition:border-color .15s}
+.tcard:hover{border-color:var(--accent)}
+.tcard-h{display:block;font-family:var(--serif);font-weight:600;font-size:17px;color:var(--accent);margin-bottom:6px}
+.tcard-d{display:block;font-size:14px;color:var(--ink-2);line-height:1.5}
+.tmore{margin-top:16px;font-size:14px}.tmore a{color:var(--accent)}
+@media(max-width:560px){.contact .def{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
@@ -177,30 +186,139 @@ table.params tr:last-child td{border-bottom:0;}
   </header>
 
   <main>
-<section class="section" id="about-me">
+    <section class="section" id="about-me">
       <div class="eyebrow">Who built this</div>
-      <h2>Built by an Emergency Manager</h2>
+      <h2>About</h2>
       <div class="prose">
-        <p>DisasterData.IO is built and maintained by Joseph Moore, an emergency manager based in Roanoke, Virginia. His work has covered the full disaster cycle. At the Virginia Department of Emergency Management he worked regional recovery and mitigation, coordinated regional recovery from the regional emergency operations center after Hurricane Helene, and led the recovery section at the Virginia Emergency Operations Center during a statewide wildfire response. Before that he worked in federal disaster recovery with FEMA Public Assistance at Michael Baker International.</p>
-        <p>He built this site because the federal disaster record is public but hard to use. Local officials, emergency managers, reporters and residents should be able to see a community's disaster history, the recovery funding that followed and the requests still waiting, without learning how OpenFEMA works. DisasterData.IO is an independent project, not affiliated with FEMA or with any employer. The site and its <a href="/tools/">tools</a> are built for the real constraints of rural and local government: privacy-first, no ads, nothing tracked for sale.</p>
-        <p>If something looks off, <a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">report a data issue</a> and we will investigate.</p>
-        <p>Questions, feedback or interested in collaborating? Reach out on <a href="https://www.linkedin.com/in/reallyjosephreally" target="_blank" rel="noopener">LinkedIn</a>.</p>
+        <p>DisasterData.IO is built and maintained by Joseph Moore, an emergency manager. Joseph believes in trust and transparency. His work has covered the full disaster cycle.</p>
+        <p>The site was built because the federal disaster record is public but hard to use. Local officials, emergency managers, reporters and residents should be able to see a community's disaster history, the recovery funding that followed and the requests still waiting, without learning how OpenFEMA works. DisasterData.IO is an independent project, not affiliated with FEMA or with any employer. The site and its <a href="/tools/">tools</a> are built for the real constraints of rural and local government: privacy-first, no ads, nothing tracked for sale.</p>
+      </div>
+      <div class="defs contact">
+        <div class="def"><div class="def-t">Author</div><div class="def-d">Joseph Moore</div></div>
+        <div class="def"><div class="def-t">LinkedIn</div><div class="def-d"><a href="https://www.linkedin.com/in/reallyjosephreally" target="_blank" rel="noopener">linkedin.com/in/reallyjosephreally</a></div></div>
+        <div class="def"><div class="def-t">Report an issue</div><div class="def-d">If something looks off, <a href="https://forms.gle/NZ6bSadoXrKYHjjH8" target="_blank" rel="noopener">report a data issue</a> and we will investigate.</div></div>
       </div>
     </section>
 
-    <section class="section" id="what">
-      <div class="eyebrow">What this is</div>
-      <h2>Every Federal Declaration, Down to Your County</h2>
+    <section class="section" id="tools">
+      <div class="eyebrow">Tools and resources</div>
+      <h2>Tools and Resources</h2>
+      <div class="prose"><p>Free tools for the work around the data, and official places to turn for help after a disaster.</p></div>
+      <div class="tcards"><a class="tcard" href="/tools/react/"><span class="tcard-h">REACT</span><span class="tcard-d">Ask a question about FEMA Public Assistance policy in plain language.</span></a><a class="tcard" href="/tools/fieldics/"><span class="tcard-h">FieldICS</span><span class="tcard-d">ICS and HICS forms, activity logs and cost documentation that keep working with no signal.</span></a><a class="tcard" href="/tools/checklist/"><span class="tcard-h">PA Documentation Checklist</span><span class="tcard-d">Track required and submitted documents for each Public Assistance category.</span></a><a class="tcard" href="/leadtime.html"><span class="tcard-h">Lead Time</span><span class="tcard-d">A free browser game about the calls an emergency manager makes as a disaster unfolds.</span></a><a class="tcard" href="/resources.html"><span class="tcard-h">Help After a Disaster</span><span class="tcard-d">Where to apply for assistance, get warnings, find shelter and talk to someone.</span></a></div>
+      <p class="tmore"><a href="/tools/">All tools</a></p>
+    </section>
+
+    <section class="section" id="api">
+      <div class="eyebrow">For builders and analysts</div>
+      <h2>The DisasterData API</h2>
+      <div class="prose">
+        <p>The cleaned, joined record this site runs on is available through a free, read-only API and as static files (described below under How the Data Works), refreshed on the same weekly schedule. No key and no sign-up.</p>
+        <p><strong>Free to use, with credit.</strong> For federal data: <em>Source: DisasterData.IO utilizes OpenFEMA.org, FEMA.gov</em>. For state declarations: <em>Source: DisasterData.IO, state executive order archives joined to NOAA Storm Events</em>. Existing fields will not be renamed or removed without a new version, so what you build keeps working. The data is derived from public records and is not endorsed by any state government, FEMA, or NOAA. Where it disagrees with the issuing agency, the agency is authoritative.</p>
+      </div>
+      <div class="prose"><p>Federal disaster declarations by state, county and declaration number, and each state's own weather emergency declarations matched to federal declarations and NOAA storm reports. Free, read-only JSON. No key, no sign-up.</p></div>
+      <div class="api-head"><div class="base"><div class="l">Base address</div><code>https://disasterdata-api.disasterdata.workers.dev</code></div>
+      <div class="toc" role="navigation" aria-label="On this page"><a href="#start">Quick start</a><a href="#states">States</a><a href="#declarations">Declarations</a><a href="#county">Counties</a><a href="#actions">State declarations</a><a href="#crosswalk">Crosswalk</a><a href="#responses">Responses</a><a href="#limits">Limits</a><a href="#data-notes">About the data</a></div></div>
+      <h3 class="sub" id="start">Quick Start</h3>
+      <div class="prose">
+        <p>Everything is a GET request that returns JSON. Declarations naming Roanoke County, Virginia, since 2020:</p>
+      </div>
+      <pre class="data-code" tabindex="0"><span class="c">// JavaScript</span>
+const r = await fetch(<span class="s">'https://disasterdata-api.disasterdata.workers.dev/v1/counties/51161?type=EM&amp;since=2020-01-01'</span>);
+const { name, count, declarations } = await r.json();
+
+<span class="c"># curl</span>
+curl <span class="s">'https://disasterdata-api.disasterdata.workers.dev/v1/states/VA/crosswalk'</span>
+
+<span class="c"># Python</span>
+import requests
+data = requests.get(<span class="s">'https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/actions'</span>).json()</pre>
+      <div class="prose" style="margin-top:20px;">
+        <p>The root address lists every endpoint. The API reads the same files this site publishes, so an answer from it always matches what the site shows, and it updates on the same weekly schedule.</p>
+      </div>
+      <h3 class="sub">Endpoints</h3>
+      <div class="prose"><p>Replace {ST} with a postal code such as VA. Federal data covers the states, the District of Columbia and the territories. State weather declarations cover the 50 states.</p></div>
+      <div class="ep" id="states"><div class="ep-h"><span class="verb">GET</span><code>/v1/states</code></div><div class="ep-b"><p>Every state and territory with its count of federal declarations, its number of localities, and, for the 50 states, its count of state weather declarations.</p><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states" target="_blank" rel="noopener">/v1/states</a></p><pre tabindex="0">{
+  "api_version": "v1",
+  "data_date": "2026-10-08",
+  "count": 56,
+  "states": [
+    { "state": "AK", "name": "Alaska", "federal_declarations": 95,
+      "jurisdictions": 32, "state_declarations": 23, "href": "/v1/states/AK" }
+  ],
+  "sources": ["https://disasterdata.io/data/decl-index/manifest.json"],
+  "attribution": "..."
+}</pre></div></div><div class="ep" id="state"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}</code></div><div class="ep-b"><p>One state in a single answer: federal declaration totals by type, its most recent federal declaration, and how many state weather declarations it has, with the coverage note that goes with them. Includes links to the other endpoints for that state.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code, for example VA.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/VA" target="_blank" rel="noopener">/v1/states/VA</a></p></div></div><div class="ep" id="declarations"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/declarations</code></div><div class="ep-b"><p>A state's federal declarations, newest first. Each lists every county or equivalent it names, by FIPS code, and whether FEMA designated the whole state.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code, for example VA.</td></tr><tr><td>type</td><td>DR, EM or FM: major disaster, emergency, or fire management assistance.</td></tr><tr><td>since</td><td>Only declarations on or after this date, written YYYY-MM-DD.</td></tr><tr><td>until</td><td>Only declarations on or before this date, written YYYY-MM-DD.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/VA/declarations?type=EM&amp;since=2020-01-01" target="_blank" rel="noopener">/v1/states/VA/declarations?type=EM&amp;since=2020-01-01</a></p><pre tabindex="0">{
+  "state": "VA",
+  "count": 12,
+  "filters": { "type": "EM", "since": "2020-01-01" },
+  "declarations": [
+    { "fema_id": "DR-4863-VA", "id": "DR-4863", "type": "DR",
+      "title": "SEVERE WINTER STORMS AND FLOODING",
+      "incidentType": "Severe Storm",
+      "date": "2025-04-04", "begin": "2025-02-10", "end": "2025-02-18",
+      "statewide": false, "programs": ["PA"],
+      "fips": ["51007", "51011", "..."] }
+  ]
+}</pre><p>date is the declaration date. begin and end are the incident period.</p></div></div><div class="ep" id="declaration"><div class="ep-h"><span class="verb">GET</span><code>/v1/declarations/{id}</code></div><div class="ep-b"><p>One federal declaration, written the way FEMA writes it: type, number, then state. Returns its dates, incident period, programs, and the named areas with their FIPS codes and names.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{id}</td><td>For example DR-4898-TN or EM-3592-FL: type, number, two letter state.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/declarations/DR-4863-VA" target="_blank" rel="noopener">/v1/declarations/DR-4863-VA</a></p></div></div><div class="ep" id="county"><div class="ep-h"><span class="verb">GET</span><code>/v1/counties/{FIPS}</code></div><div class="ep-b"><p>Every federal declaration that names one county, including statewide declarations, which name every county in the state. Each is marked county or statewide.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{FIPS}</td><td>Five digit county FIPS code. 51161 is Roanoke County, Virginia.</td></tr><tr><td>type</td><td>DR, EM or FM: major disaster, emergency, or fire management assistance.</td></tr><tr><td>since</td><td>Only declarations on or after this date, written YYYY-MM-DD.</td></tr><tr><td>until</td><td>Only declarations on or before this date, written YYYY-MM-DD.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/counties/51161?type=EM&amp;since=2020-01-01" target="_blank" rel="noopener">/v1/counties/51161?type=EM&amp;since=2020-01-01</a></p></div></div><div class="ep" id="actions"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/actions</code></div><div class="ep-b"><p>The state's own weather emergency declarations: the governor, the signing date, the order number and a link to the source record. The response also carries the coverage note, which says how far back that state's archive goes and what is missing.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code of one of the 50 states.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/actions" target="_blank" rel="noopener">/v1/states/FL/actions</a></p><pre tabindex="0">{
+  "state": "FL",
+  "name": "Florida",
+  "generated_on": "2026-10-08",
+  "coverage": "2020-present structured Governor archive; ...",
+  "count": 26,
+  "actions": [
+    { "declaration_id": "FL-EO-2026-202",
+      "governor": "Ron DeSantis",
+      "action_number": "2026-202",
+      "date_signed": "2026-10-06",
+      "title": "#2026-202 re: Emergency Management: Tropical Depression Nine",
+      "source_url": "https://www.flgov.com/eog/news/executive-orders" }
+  ]
+}</pre><p>Only original weather declarations are listed. Extensions, amendments, administrative orders and records reviewed as not a weather event are left out.</p></div></div><div class="ep" id="crosswalk"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/crosswalk</code></div><div class="ep-b"><p>Each state declaration beside its closest federal declaration and the NOAA Storm Events zones and counties matched to it. This is the join behind the Plus pages.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code of one of the 50 states.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/crosswalk" target="_blank" rel="noopener">/v1/states/FL/crosswalk</a></p><pre tabindex="0">{
+  "declaration_id": "FL-EO-2026-33",
+  "date_signed": "2026-02-09",
+  "federal_status": "no_federal_declaration_found",
+  "federal_declaration": null,
+  "noaa_status": "matched",
+  "noaa_match_count": 128,
+  "noaa_areas": ["BAKER", "COASTAL BAY", "..."]
+}</pre><p>federal_declaration is an automated candidate: the closest federal declaration whose incident period falls within 21 days of the state signing date. It is not a confirmed legal link. A federal_status of no_federal_declaration_found is a result, not missing data. A declaration signed after the NOAA data ends shows no storm match yet.</p></div></div><div class="ep" id="health"><div class="ep-h"><span class="verb">GET</span><code>/v1/health</code></div><div class="ep-b"><p>A service check. Not rate limited.</p><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/health" target="_blank" rel="noopener">/v1/health</a></p><pre tabindex="0">{ "api_version": "v1", "status": "ok" }</pre></div></div>
+      <h3 class="sub" id="responses">Every Response Has the Same Frame</h3>
+      <div class="prose">
+        <p><strong>api_version</strong> is v1. <strong>data_date</strong> or <strong>generated_on</strong> says when the underlying file was built. <strong>sources</strong> lists the published files the answer came from. <strong>attribution</strong> carries the credit line, which you should keep with the data if you republish it.</p>
+        <p><strong>Errors</strong> are JSON with an error message and the status:</p>
+      </div>
+      <div class="defs">
+        <div class="def"><div class="def-t"><code class="path">400</code></div><div class="def-d">A parameter is malformed: a date not written YYYY-MM-DD, a type other than DR, EM or FM, a declaration id not written like DR-4898-TN, or a county that is not five digits.</div></div>
+        <div class="def"><div class="def-t"><code class="path">404</code></div><div class="def-d">Nothing there: an unknown state, a county no declaration names, or a declaration that is not in the published data.</div></div>
+        <div class="def"><div class="def-t"><code class="path">429</code></div><div class="def-d">Rate limit reached. Wait a minute. The Retry-After header says how long.</div></div>
+        <div class="def"><div class="def-t"><code class="path">502 and 503</code></div><div class="def-d">The data file could not be read, or a state's declaration data is not published yet. Try again shortly.</div></div>
+      </div>
+      <h3 class="sub" id="limits">Limits and Good Manners</h3>
+      <div class="prose">
+        <p><strong>Rate limit.</strong> 10 requests a minute per IP address on the public tier. Past that the API answers 429.</p>
+        <p><strong>Caching.</strong> Data changes once a week. Responses can be cached for an hour, and you are welcome to cache longer.</p>
+        <p><strong>Browsers.</strong> Cross-origin requests are allowed, so you can call the API from a web page. GET only.</p>
+        <p><strong>Stability.</strong> Fields may be added inside /v1. Nothing will be renamed or removed without a new version path.</p>
+        <p><strong>Need more?</strong> If you need a higher limit, or a feed built for your system, <a href="https://www.linkedin.com/in/reallyjosephreally" target="_blank" rel="noopener">get in touch</a>.</p>
+      </div>
+      <h3 class="sub" id="data-notes">Read This Before You Build on It</h3>
+      <div class="prose">
+        <p><strong>Federal declarations</strong> come from OpenFEMA's Disaster Declarations Summaries, with the counties each declaration names.</p>
+        <p><strong>State declarations</strong> are collected from each state's own records. Coverage varies by state, and a missing declaration is not evidence that none was signed. Each state's response carries a coverage note that says how far back its archive goes and what is not covered. Each state page shows the same notes under State emergency declarations.</p>
+        <p><strong>Storm matches</strong> use NOAA's Storm Events database, which runs about two months behind. A recent declaration shows no storm match until the data catches up.</p>
+        <p><strong>Candidate matches are not legal links.</strong> The federal match for a state declaration is an automated candidate based on dates.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="eyebrow">How the data works</div>
+      <h2>How the Data Works</h2>
+      <h3 class="sub" style="margin-top:0">What This Is</h3>
       <div class="prose">
         <p>Since 2000, the federal government has issued thousands of disaster and emergency declarations: the formal decisions that unlock federal help after a hurricane, flood, wildfire, ice storm, or public-health crisis. The full record is public, but it lives in spreadsheets and APIs built for analysts.</p>
         <p>Disaster Data puts that record on a map and in a dashboard for every state, county, parish, borough, and tribal nation. Each <a href="/states/">community page</a> shows its declaration history, the recovery funding that followed, current local conditions, and a ready-to-use previous-occurrences table for hazard mitigation plans. The <a href="/declaration-tracker.html">Declaration Tracker</a> follows federal requests from filing to decision, and the <a href="/ops-briefings/">briefing archive</a> keeps every FEMA Daily Operations Briefing. No account, no cost, nothing to install.</p>
-        <p>For practice rather than research, <a href="leadtime.html">Lead Time</a> is a free browser game about the calls an emergency manager makes as a disaster unfolds, one decision at a time.</p>
       </div>
-    </section>
-
-    <section class="section" id="numbers">
-      <div class="eyebrow">How the numbers work</div>
-      <h2>Where the Numbers Come From and What They Mean</h2>
+      <h3 class="sub">Where the Numbers Come From</h3>
       <div class="prose">
         <p>Every figure is drawn from FEMA's OpenFEMA datasets: <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2" target="_blank" rel="noopener">Disaster Declarations Summaries (v2)</a> for declarations and Declaration Denials (v1) for turndowns, rebuilt automatically each week. Disaster Data is an independent project, <strong>not endorsed by or affiliated with FEMA</strong>. Any errors or interpretations are ours. Where a number here disagrees with an official FEMA source, treat the official source as authoritative.</p>
       </div>
@@ -281,15 +399,6 @@ table.params tr:last-child td{border-bottom:0;}
           <div class="tags"><span class="type-tag">Biological</span><span class="type-tag">Chemical</span><span class="type-tag">Toxic Substances</span><span class="type-tag">Terrorist</span><span class="type-tag">Other</span></div>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="data">
-      <div class="eyebrow">Use the data</div>
-      <h2>Free Data Files and an API</h2>
-      <div class="prose">
-        <p>The site is one way in. The same cleaned, joined record it runs on is published as static files and through a read-only API, refreshed on the same weekly schedule. No key and no sign-up.</p>
-        <p><strong>Free to use, with credit.</strong> For federal data: <em>Source: DisasterData.IO utilizes OpenFEMA.org, FEMA.gov</em>. For state declarations: <em>Source: DisasterData.IO, state executive order archives joined to NOAA Storm Events</em>. Existing fields will not be renamed or removed without a new version, so what you build keeps working. The data is derived from public records and is not endorsed by any state government, FEMA, or NOAA. Where it disagrees with the issuing agency, the agency is authoritative.</p>
-      </div>
       <h3 class="sub">Federal Declaration Files</h3>
       <div class="prose">
         <p>The dashboard is one way in. If you would rather work with the data directly, the same federal record that powers this site is published as a small set of static JSON files you can fetch straight from a browser or a script. No key, no login, no rate limit, refreshed on the same weekly schedule as the rest of the site.</p>
@@ -356,100 +465,6 @@ const local = states.VA.counties[<span class="s">'51161'</span>];</pre>
       <div class="prose" style="margin-top:22px;">
         <p><strong>Read the county attribution carefully.</strong> A declaration listed under a county does not mean the governor named that county in the order. Most state declarations apply statewide and name no localities at all. It means NOAA Storm Events recorded reports of the matched hazard in that county while the order was in effect. That is evidence of local impact during a declared state emergency, which is usually what you want, but it is an inference from two joined sources and not a quotation from the order. Treat it as evidence, not as a designation.</p>
         <p><strong>What is left out is left out on purpose.</strong> Only county typed storm reports are resolved into the county file. NOAA forecast zones do not align to county boundaries and are not folded in silently; they stay in the per state row level file. Declarations whose text matches no hazard keyword are skipped rather than guessed at. Area names that cannot be resolved to a real county are dropped and counted, not approximated. The counts above are what survived that, not what was collected.</p>
-      </div>
-      <h3 class="sub" id="api">The API</h3>
-      <div class="prose"><p>Federal disaster declarations by state, county and declaration number, and each state's own weather emergency declarations matched to federal declarations and NOAA storm reports. Free, read-only JSON. No key, no sign-up.</p></div>
-      <div class="api-head"><div class="base"><div class="l">Base address</div><code>https://disasterdata-api.disasterdata.workers.dev</code></div>
-      <div class="toc" role="navigation" aria-label="On this page"><a href="#start">Quick start</a><a href="#states">States</a><a href="#declarations">Declarations</a><a href="#county">Counties</a><a href="#actions">State declarations</a><a href="#crosswalk">Crosswalk</a><a href="#responses">Responses</a><a href="#limits">Limits</a><a href="#data-notes">About the data</a></div></div>
-      <h4 class="sub2" id="start">Quick Start</h4>
-      <div class="prose">
-        <p>Everything is a GET request that returns JSON. Declarations naming Roanoke County, Virginia, since 2020:</p>
-      </div>
-      <pre class="data-code" tabindex="0"><span class="c">// JavaScript</span>
-const r = await fetch(<span class="s">'https://disasterdata-api.disasterdata.workers.dev/v1/counties/51161?type=EM&amp;since=2020-01-01'</span>);
-const { name, count, declarations } = await r.json();
-
-<span class="c"># curl</span>
-curl <span class="s">'https://disasterdata-api.disasterdata.workers.dev/v1/states/VA/crosswalk'</span>
-
-<span class="c"># Python</span>
-import requests
-data = requests.get(<span class="s">'https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/actions'</span>).json()</pre>
-      <div class="prose" style="margin-top:20px;">
-        <p>The root address lists every endpoint. The API reads the same files this site publishes, so an answer from it always matches what the site shows, and it updates on the same weekly schedule.</p>
-      </div>
-      <h4 class="sub2">Endpoints</h4>
-      <div class="prose"><p>Replace {ST} with a postal code such as VA. Federal data covers the states, the District of Columbia and the territories. State weather declarations cover the 50 states.</p></div>
-      <div class="ep" id="states"><div class="ep-h"><span class="verb">GET</span><code>/v1/states</code></div><div class="ep-b"><p>Every state and territory with its count of federal declarations, its number of localities, and, for the 50 states, its count of state weather declarations.</p><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states" target="_blank" rel="noopener">/v1/states</a></p><pre tabindex="0">{
-  "api_version": "v1",
-  "data_date": "2026-10-08",
-  "count": 56,
-  "states": [
-    { "state": "AK", "name": "Alaska", "federal_declarations": 95,
-      "jurisdictions": 32, "state_declarations": 23, "href": "/v1/states/AK" }
-  ],
-  "sources": ["https://disasterdata.io/data/decl-index/manifest.json"],
-  "attribution": "..."
-}</pre></div></div><div class="ep" id="state"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}</code></div><div class="ep-b"><p>One state in a single answer: federal declaration totals by type, its most recent federal declaration, and how many state weather declarations it has, with the coverage note that goes with them. Includes links to the other endpoints for that state.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code, for example VA.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/VA" target="_blank" rel="noopener">/v1/states/VA</a></p></div></div><div class="ep" id="declarations"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/declarations</code></div><div class="ep-b"><p>A state's federal declarations, newest first. Each lists every county or equivalent it names, by FIPS code, and whether FEMA designated the whole state.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code, for example VA.</td></tr><tr><td>type</td><td>DR, EM or FM: major disaster, emergency, or fire management assistance.</td></tr><tr><td>since</td><td>Only declarations on or after this date, written YYYY-MM-DD.</td></tr><tr><td>until</td><td>Only declarations on or before this date, written YYYY-MM-DD.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/VA/declarations?type=EM&amp;since=2020-01-01" target="_blank" rel="noopener">/v1/states/VA/declarations?type=EM&amp;since=2020-01-01</a></p><pre tabindex="0">{
-  "state": "VA",
-  "count": 12,
-  "filters": { "type": "EM", "since": "2020-01-01" },
-  "declarations": [
-    { "fema_id": "DR-4863-VA", "id": "DR-4863", "type": "DR",
-      "title": "SEVERE WINTER STORMS AND FLOODING",
-      "incidentType": "Severe Storm",
-      "date": "2025-04-04", "begin": "2025-02-10", "end": "2025-02-18",
-      "statewide": false, "programs": ["PA"],
-      "fips": ["51007", "51011", "..."] }
-  ]
-}</pre><p>date is the declaration date. begin and end are the incident period.</p></div></div><div class="ep" id="declaration"><div class="ep-h"><span class="verb">GET</span><code>/v1/declarations/{id}</code></div><div class="ep-b"><p>One federal declaration, written the way FEMA writes it: type, number, then state. Returns its dates, incident period, programs, and the named areas with their FIPS codes and names.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{id}</td><td>For example DR-4898-TN or EM-3592-FL: type, number, two letter state.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/declarations/DR-4863-VA" target="_blank" rel="noopener">/v1/declarations/DR-4863-VA</a></p></div></div><div class="ep" id="county"><div class="ep-h"><span class="verb">GET</span><code>/v1/counties/{FIPS}</code></div><div class="ep-b"><p>Every federal declaration that names one county, including statewide declarations, which name every county in the state. Each is marked county or statewide.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{FIPS}</td><td>Five digit county FIPS code. 51161 is Roanoke County, Virginia.</td></tr><tr><td>type</td><td>DR, EM or FM: major disaster, emergency, or fire management assistance.</td></tr><tr><td>since</td><td>Only declarations on or after this date, written YYYY-MM-DD.</td></tr><tr><td>until</td><td>Only declarations on or before this date, written YYYY-MM-DD.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/counties/51161?type=EM&amp;since=2020-01-01" target="_blank" rel="noopener">/v1/counties/51161?type=EM&amp;since=2020-01-01</a></p></div></div><div class="ep" id="actions"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/actions</code></div><div class="ep-b"><p>The state's own weather emergency declarations: the governor, the signing date, the order number and a link to the source record. The response also carries the coverage note, which says how far back that state's archive goes and what is missing.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code of one of the 50 states.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/actions" target="_blank" rel="noopener">/v1/states/FL/actions</a></p><pre tabindex="0">{
-  "state": "FL",
-  "name": "Florida",
-  "generated_on": "2026-10-08",
-  "coverage": "2020-present structured Governor archive; ...",
-  "count": 26,
-  "actions": [
-    { "declaration_id": "FL-EO-2026-202",
-      "governor": "Ron DeSantis",
-      "action_number": "2026-202",
-      "date_signed": "2026-10-06",
-      "title": "#2026-202 re: Emergency Management: Tropical Depression Nine",
-      "source_url": "https://www.flgov.com/eog/news/executive-orders" }
-  ]
-}</pre><p>Only original weather declarations are listed. Extensions, amendments, administrative orders and records reviewed as not a weather event are left out.</p></div></div><div class="ep" id="crosswalk"><div class="ep-h"><span class="verb">GET</span><code>/v1/states/{ST}/crosswalk</code></div><div class="ep-b"><p>Each state declaration beside its closest federal declaration and the NOAA Storm Events zones and counties matched to it. This is the join behind the Plus pages.</p><table class="params"><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td>{ST}</td><td>Two letter postal code of one of the 50 states.</td></tr></tbody></table><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/states/FL/crosswalk" target="_blank" rel="noopener">/v1/states/FL/crosswalk</a></p><pre tabindex="0">{
-  "declaration_id": "FL-EO-2026-33",
-  "date_signed": "2026-02-09",
-  "federal_status": "no_federal_declaration_found",
-  "federal_declaration": null,
-  "noaa_status": "matched",
-  "noaa_match_count": 128,
-  "noaa_areas": ["BAKER", "COASTAL BAY", "..."]
-}</pre><p>federal_declaration is an automated candidate: the closest federal declaration whose incident period falls within 21 days of the state signing date. It is not a confirmed legal link. A federal_status of no_federal_declaration_found is a result, not missing data. A declaration signed after the NOAA data ends shows no storm match yet.</p></div></div><div class="ep" id="health"><div class="ep-h"><span class="verb">GET</span><code>/v1/health</code></div><div class="ep-b"><p>A service check. Not rate limited.</p><p>Try it: <a href="https://disasterdata-api.disasterdata.workers.dev/v1/health" target="_blank" rel="noopener">/v1/health</a></p><pre tabindex="0">{ "api_version": "v1", "status": "ok" }</pre></div></div>
-      <h4 class="sub2" id="responses">Every Response Has the Same Frame</h4>
-      <div class="prose">
-        <p><strong>api_version</strong> is v1. <strong>data_date</strong> or <strong>generated_on</strong> says when the underlying file was built. <strong>sources</strong> lists the published files the answer came from. <strong>attribution</strong> carries the credit line, which you should keep with the data if you republish it.</p>
-        <p><strong>Errors</strong> are JSON with an error message and the status:</p>
-      </div>
-      <div class="defs">
-        <div class="def"><div class="def-t"><code class="path">400</code></div><div class="def-d">A parameter is malformed: a date not written YYYY-MM-DD, a type other than DR, EM or FM, a declaration id not written like DR-4898-TN, or a county that is not five digits.</div></div>
-        <div class="def"><div class="def-t"><code class="path">404</code></div><div class="def-d">Nothing there: an unknown state, a county no declaration names, or a declaration that is not in the published data.</div></div>
-        <div class="def"><div class="def-t"><code class="path">429</code></div><div class="def-d">Rate limit reached. Wait a minute. The Retry-After header says how long.</div></div>
-        <div class="def"><div class="def-t"><code class="path">502 and 503</code></div><div class="def-d">The data file could not be read, or a state's declaration data is not published yet. Try again shortly.</div></div>
-      </div>
-      <h4 class="sub2" id="limits">Limits and Good Manners</h4>
-      <div class="prose">
-        <p><strong>Rate limit.</strong> 10 requests a minute per IP address on the public tier. Past that the API answers 429.</p>
-        <p><strong>Caching.</strong> Data changes once a week. Responses can be cached for an hour, and you are welcome to cache longer.</p>
-        <p><strong>Browsers.</strong> Cross-origin requests are allowed, so you can call the API from a web page. GET only.</p>
-        <p><strong>Stability.</strong> Fields may be added inside /v1. Nothing will be renamed or removed without a new version path.</p>
-        <p><strong>Need more?</strong> If you need a higher limit, or a feed built for your system, <a href="https://www.linkedin.com/in/reallyjosephreally" target="_blank" rel="noopener">get in touch</a>.</p>
-      </div>
-      <h4 class="sub2" id="data-notes">Read This Before You Build on It</h4>
-      <div class="prose">
-        <p><strong>Federal declarations</strong> come from OpenFEMA's Disaster Declarations Summaries, with the counties each declaration names.</p>
-        <p><strong>State declarations</strong> are collected from each state's own records. Coverage varies by state, and a missing declaration is not evidence that none was signed. Each state's response carries a coverage note that says how far back its archive goes and what is not covered. Each state page shows the same notes under State emergency declarations.</p>
-        <p><strong>Storm matches</strong> use NOAA's Storm Events database, which runs about two months behind. A recent declaration shows no storm match until the data catches up.</p>
-        <p><strong>Candidate matches are not legal links.</strong> The federal match for a state declaration is an automated candidate based on dates.</p>
       </div>
     </section>
 

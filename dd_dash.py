@@ -537,8 +537,8 @@ def live_section(scope, data, place_label, decl_note):
     attrs = " ".join('data-%s="%s"' % (k, attr(v)) for k, v in data.items())
     chips = (
         '<input type="checkbox" class="d-lyr" id="ly-warn" checked><label class="d-chip" for="ly-warn">Warnings</label>'
-        '<input type="checkbox" class="d-lyr" id="ly-gauge"><label class="d-chip" for="ly-gauge">River gauges</label>'
-        '<input type="checkbox" class="d-lyr" id="ly-shel"><label class="d-chip" for="ly-shel">Open shelters</label>'
+        '<input type="checkbox" class="d-lyr" id="ly-gauge"><label class="d-chip" for="ly-gauge">River Gauges</label>'
+        '<input type="checkbox" class="d-lyr" id="ly-shel"><label class="d-chip" for="ly-shel">Open Shelters</label>'
     )
     key = (
         '<li><span class="d-sw" style="background:#f3c9b2;border-color:#9a4119"></span>Warning in effect</li>'
@@ -548,12 +548,12 @@ def live_section(scope, data, place_label, decl_note):
         '<li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9H6v-9H3z" fill="#004c53"></path></svg>Open shelter</li>'
     )
     rows = (
-        row("alert", "alerts", "Weather alerts", "National Weather Service", "Not checked")
+        row("alert", "alerts", "Weather Alerts", "National Weather Service", "Not checked")
         + row("river", "rivers", "Rivers", "NOAA river gauges", "Not checked")
-        + row("shelter", "shelters", "Open shelters", "FEMA shelter system", "Not checked")
+        + row("shelter", "shelters", "Open Shelters", "FEMA shelter system", "Not checked")
         + row("drought", "drought", "Drought", "U.S. Drought Monitor", "Not checked")
-        + row("decl", "requests", "Federal requests", "Declaration Tracker", "Not checked")
-        + row("clock", "last", "Last federal declaration", "OpenFEMA", last_value, last_text)
+        + row("decl", "requests", "Federal Requests", "Declaration Tracker", "Not checked")
+        + row("clock", "last", "Last Federal Declaration", "OpenFEMA", last_value, last_text)
         + row("power", "power", "Power", "PowerOutage.us",
               power_value, power_text)
         + row("road", "roads", "Roads", e(road_name or "Federal Highway Administration"),
@@ -562,8 +562,8 @@ def live_section(scope, data, place_label, decl_note):
     snap_cards = "".join(
         '<li class="d-snapc" data-snap="%s"><span class="d-snapl">%s</span>'
         '<span class="d-snapn"></span><span class="d-snaps">Not checked</span></li>' % (k, lab)
-        for k, lab in (("alerts", "Weather alerts in effect"), ("rivers", "Elevated rivers"),
-                       ("shelters", "Open shelters"), ("requests", "Federal requests")))
+        for k, lab in (("alerts", "Weather Alerts in Effect"), ("rivers", "Elevated Rivers"),
+                       ("shelters", "Open Shelters"), ("requests", "Federal Requests")))
     return (
         '<section class="d-sec d-live" id="right-now" aria-labelledby="now-h" data-nosnippet data-scope="%s" %s>'
         '<div class="d-shead"><div class="d-hrow"><h2 id="now-h" class="d-h2">Right Now</h2>'
@@ -577,7 +577,7 @@ def live_section(scope, data, place_label, decl_note):
         '<div class="d-gnow">'
         '<div class="d-card d-mapcard"><div class="d-shead"><h3 class="d-h3">Live Map</h3>'
         '<span class="d-meta">%s</span></div>'
-        '<fieldset class="d-layers"><legend>Map layers</legend><div class="d-chips">%s</div></fieldset>'
+        '<fieldset class="d-layers"><legend>Map Layers</legend><div class="d-chips">%s</div></fieldset>'
         '<div class="d-map" id="d-map" role="region" aria-label="Map of %s. The same information is in the list below the map."></div>'
         '<ul class="d-key" aria-label="Map key">%s</ul>'
         '<details class="d-maplist"><summary class="d-lsum">Show the map as a list</summary>'
@@ -600,8 +600,8 @@ def next3_section(scope):
     where = "the county" if scope == "county" else "the state"
     day = lambda n, label: (
         '<div class="d-day" data-day="%d"><h4>%s</h4><span class="d-meta d-daydate">&nbsp;</span>'
-        '<dl class="d-dl"><div><dt>Severe storms</dt><dd data-k="spc">Not checked</dd></div>'
-        '<div><dt>Heavy rain</dt><dd data-k="ero">Not checked</dd></div></dl></div>' % (n, label)
+        '<dl class="d-dl"><div><dt>Severe Storms</dt><dd data-k="spc">Not checked</dd></div>'
+        '<div><dt>Heavy Rain</dt><dd data-k="ero">Not checked</dd></div></dl></div>' % (n, label)
     )
     return (
         '<section class="d-sec" id="next-3-days" aria-labelledby="next-h" data-nosnippet>'
