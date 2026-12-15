@@ -512,7 +512,9 @@ def needs_and_official(place, state_name, extra_links=(), st=""):
 def live_section(scope, data, place_label, decl_note):
     """The "Right Now" section. scope is "county" or "state". data holds the
     data-* attributes dash-live.js reads. Every value starts as "Not checked"
-    so a reader without JavaScript never sees a false all-clear."""
+    so a reader without JavaScript never sees a false all-clear. data-nosnippet
+    keeps those placeholders out of Google's search snippets and AI answers,
+    which quote the county's own summary and history instead."""
     data = dict(data)
     st, st_name = data.get("state", ""), data.get("state-name", "")
     power_url = power_link(st, st_name)
@@ -563,7 +565,7 @@ def live_section(scope, data, place_label, decl_note):
         for k, lab in (("alerts", "Weather alerts in effect"), ("rivers", "Elevated rivers"),
                        ("shelters", "Open shelters"), ("requests", "Federal requests")))
     return (
-        '<section class="d-sec d-live" id="right-now" aria-labelledby="now-h" data-scope="%s" %s>'
+        '<section class="d-sec d-live" id="right-now" aria-labelledby="now-h" data-nosnippet data-scope="%s" %s>'
         '<div class="d-shead"><div class="d-hrow"><h2 id="now-h" class="d-h2">Right Now</h2>'
         '<span class="d-pill" hidden><span class="d-dot" aria-hidden="true"></span>Live</span></div>'
         '<p class="d-meta"><span class="d-time">Live conditions load when the page opens.</span>'
@@ -602,7 +604,7 @@ def next3_section(scope):
         '<div><dt>Heavy rain</dt><dd data-k="ero">Not checked</dd></div></dl></div>' % (n, label)
     )
     return (
-        '<section class="d-sec" id="next-3-days" aria-labelledby="next-h">'
+        '<section class="d-sec" id="next-3-days" aria-labelledby="next-h" data-nosnippet>'
         '<div class="d-shead"><h2 id="next-h" class="d-h2">Next 3 Days</h2>'
         '<p class="d-meta">Storm Prediction Center, Weather Prediction Center and NOAA river forecasts</p></div>'
         '<div class="d-g2">'

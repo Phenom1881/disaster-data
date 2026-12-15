@@ -1568,14 +1568,66 @@ def render_sitemap(states):
              u("%s/about.html" % SITE, overall),
              u("%s/public-assistance-projects.html" % SITE, overall),
              u("%s/states/" % SITE, overall)]
+    # The site's other standing pages. The briefing pages and the Declaration
+    # Tracker change daily, so they are in ops-briefings/sitemap.xml, which the
+    # daily briefing job writes; robots.txt lists both sitemaps.
+    for page in SITEMAP_PAGES:
+        parts.append(u("%s/%s" % (SITE, page), overall))
     for s in states:
         parts.append(u("%s/states/%s.html" % (SITE, s["slug"]), latest(s) or overall))
     return ('<?xml version="1.0" encoding="UTF-8"?>'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'
             % "".join(parts))
 
+SITEMAP_PAGES = ["denials.html", "compare.html", "mitigation.html", "jurisdiction.html",
+                 "declaration-logic.html", "api.html", "weather/"]
+
+
 def render_robots():
-    return "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % SITE
+    return ("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n"
+            "Sitemap: %s/ops-briefings/sitemap.xml\n" % (SITE, SITE))
+
+
+def stamp_denials_page():
+    """Writes the four headline figures into denials.html so the page states
+    them before its script runs. Without this, search engines and AI tools
+    that read the page without running scripts saw "0 declaration requests
+    denied" and a 0% denial rate. Same arithmetic as renderStats() and
+    renderLatest() in denials.html, from the same data.js."""
+    page = os.path.join(SRC_ROOT, "denials.html")
+    try:
+        text = open(os.path.join(SRC_ROOT, "data.js"), encoding="utf-8").read()
+        browse = _grab_js(text, "BROWSE")
+        denials = _grab_js(text, "DENIALS")
+        html = open(page, encoding="utf-8").read()
+    except Exception as e:
+        print("WARNING: denials.html figures not stamped: %s" % e)
+        return
+    decl_states = {r.get("state") for r in browse if r.get("state")}
+    tot_decl = sum(1 for r in browse if r.get("state"))
+    den = [r for r in denials if r.get("stateAbbreviation")]
+    tot_den = len(den)
+    states_den = len({r["stateAbbreviation"] for r in den})
+    dates = sorted(((r.get("declarationRequestDate") or "")[:10] for r in den), reverse=True)
+    latest = next((d for d in dates if re.match(r"^\d{4}-\d{2}-\d{2}$", d)), "")
+    mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    latest_txt = ("%s %d, %s" % (mon[int(latest[5:7]) - 1], int(latest[8:10]), latest[:4])
+                  if latest else "Not available")
+    rate = tot_den / ((tot_decl + tot_den) or 1) * 100
+    figures = {
+        "st-total-den": "{:,}".format(tot_den),
+        "st-rate": "%.1f<small>%%</small>" % rate,
+        "st-states-den": str(states_den),
+        "st-latest": latest_txt,
+    }
+    for key, val in figures.items():
+        html, n = re.subn(r'(<div class="num" id="%s">).*?(</div>)' % key,
+                          lambda m: m.group(1) + val + m.group(2), html, count=1)
+        if not n:
+            print("WARNING: denials.html has no %s figure to stamp" % key)
+    open(page, "w", encoding="utf-8").write(html)
+    print("denials.html figures stamped: %s denied, %.1f%% rate, %d states with a denial, latest %s"
+          % (figures["st-total-den"], rate, states_den, latest_txt))
 
 
 # ---------------------------------------------------------------- main
@@ -1681,6 +1733,7 @@ def main():
     open(os.path.join(OUT_ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         render_sitemap(rows))
     open(os.path.join(OUT_ROOT, "robots.txt"), "w", encoding="utf-8").write(render_robots())
+    stamp_denials_page()
     write_home_data(lcfy, EVENT_IDS)
     write_lifelines({s["ab"]: s["name"] for s in rows})
 

@@ -50,7 +50,7 @@ HISTORY_CSV = OUT_ROOT / "ops-briefings" / "history.csv"
 SITE_DIR = Path("ops-briefings")
 ARCHIVE_HUB_DIR = SITE_DIR / "archive"
 
-SITE = "https://www.disasterdata.io"
+SITE = "https://disasterdata.io"
 PDF_BASE_PATH = "/archive/ops-briefings"  # where the fetch script puts PDFs
 SUBSCRIBE_URL = "https://public.govdelivery.com/accounts/USDHSFEMA/subscriber/new"
 
@@ -686,6 +686,55 @@ def build_archive_hub(rows: list[dict], hls: dict | None = None) -> None:
         )
 
 
+def build_sitemap(rows: list[dict]) -> None:
+    """ops-briefings/sitemap.xml: the briefing pages and the Declaration
+    Tracker. These change every morning, so they get their own sitemap from
+    this daily job; robots.txt points search engines at it alongside the
+    weekly sitemap.xml. A day page's lastmod is its briefing date, since an
+    archived issue does not change after it is captured."""
+    latest = max((r["date"] for r in rows), default=datetime.now().strftime("%Y-%m-%d"))
+    tracker_date = latest
+    try:
+        import json
+        led = json.loads((OUT_ROOT / "ops-briefings" / "declaration-tracker.json").read_text(encoding="utf-8"))
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", str(led.get("as_of", ""))):
+            tracker_date = led["as_of"]
+    except Exception:  # noqa: BLE001
+        pass
+    months = sorted({r["date"][:7] for r in rows})
+    urls = [("/ops-briefings/", latest), ("/declaration-tracker.html", tracker_date),
+            ("/ops-briefings/archive/", latest)]
+    urls += [(f"/ops-briefings/archive/{mk}.html",
+              max(r["date"] for r in rows if r["date"].startswith(mk))) for mk in months]
+    urls += [(page_url(r), r["date"]) for r in sorted(rows, key=lambda r: r["date"], reverse=True)]
+    body = "".join(f"<url><loc>{e(SITE + u)}</loc><lastmod>{lm}</lastmod></url>" for u, lm in urls)
+    (SITE_DIR / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n',
+        encoding="utf-8",
+    )
+
+
+def build_tracker_static() -> None:
+    """Writes the Tracker's corrected request file and puts its figures and
+    waiting list into declaration-tracker.html, so the page reads the same
+    with or without JavaScript and matches the file it offers for download.
+    The work is in scripts/build_tracker_static.js, which applies the same
+    tracker-requests.js corrections the page applies in the browser."""
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if not node:
+        print("WARNING: node not found; Tracker static figures not updated.")
+        return
+    script = Path(__file__).with_name("build_tracker_static.js")
+    res = subprocess.run([node, str(script)], capture_output=True, text=True, timeout=120)
+    print(res.stdout.strip())
+    if res.returncode != 0:
+        print(f"WARNING: Tracker static figures not updated: {res.stderr.strip()}")
+
+
 def main() -> int:
     rows = load_history()
 
@@ -708,6 +757,14 @@ def main() -> int:
         declaration_tracker.main()
     except Exception as exc:  # noqa: BLE001
         print(f"WARNING: Declaration Tracker not updated: {type(exc).__name__}: {exc}")
+    try:
+        build_tracker_static()
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: Tracker static figures not updated: {type(exc).__name__}: {exc}")
+    try:
+        build_sitemap(rows)
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: briefing sitemap not updated: {type(exc).__name__}: {exc}")
     return 0
 
 

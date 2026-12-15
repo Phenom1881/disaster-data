@@ -143,7 +143,7 @@ class PageTests(unittest.TestCase):
         self.site.build({"2026-12-15": entry("2026-12-15")})
         for name in ("index.html", "2026-12-15.html", "archive/index.html", "archive/2026-12.html"):
             html = self.site.read(name)
-            self.assertRegex(html, r'<link rel="canonical" href="https://www\.disasterdata\.io/ops-briefings/')
+            self.assertRegex(html, r'<link rel="canonical" href="https://disasterdata\.io/ops-briefings/')
             self.assertNotIn("–", html)
             self.assertNotIn("—", html)
 

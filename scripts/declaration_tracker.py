@@ -63,7 +63,7 @@ SOURCES_PATH = BRIEF_DIR / "declaration-sources.csv"           # official releas
 REVIEW_PATH = BRIEF_DIR / "declaration-sources-review.csv"     # releases waiting for a person
 
 OPENFEMA = "https://www.fema.gov/api/open"
-USER_AGENT = "DisasterData.IO declaration tracker (+https://www.disasterdata.io/declaration-tracker.html)"
+USER_AGENT = "DisasterData.IO declaration tracker (+https://disasterdata.io/declaration-tracker.html)"
 
 STATE_NAMES = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",

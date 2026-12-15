@@ -2507,7 +2507,7 @@ def redirect_page(target, label, title=None):
         "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
         f"<title>Disaster Data | {escape(title or label)}</title>"
-        f"<link rel=\"canonical\" href=\"https://www.disasterdata.io{t}\">"
+        f"<link rel=\"canonical\" href=\"https://disasterdata.io{t}\">"
         "<meta name=\"robots\" content=\"noindex, follow\">"
         f"<meta http-equiv=\"refresh\" content=\"0; url={t}\"></head>"
         "<body style=\"font-family:system-ui,sans-serif;background:#f6f1e7;color:#1d1813;padding:24px\">"

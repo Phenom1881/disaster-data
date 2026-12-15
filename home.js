@@ -148,14 +148,14 @@
   }
   function periodInfo(p) {
     var asof = H.asof, y = +asof.slice(0, 4);
-    if (p === "ytd") { return { from: y + "-01-01", to: asof, words: y + " to date" }; }
+    if (p === "ytd") { return { from: y + "-01-01", to: asof, words: "calendar " + y + " to date" }; }
     if (p === "12m") {
       var d = new Date(asof + "T00:00:00Z");
       d.setUTCDate(d.getUTCDate() - 365);
       return { from: isoOf(d), to: asof, words: "the last 12 months" };
     }
     var yy = p.slice(1);
-    return { from: yy + "-01-01", to: yy + "-12-31", words: yy };
+    return { from: yy + "-01-01", to: yy + "-12-31", words: "calendar " + yy };
   }
   function stateCounts() {
     var p = periodInfo(S.period), t = TYPES[S.dtype].i, c = {};
@@ -232,7 +232,7 @@
       return '<li><i style="background:' + c + '"></i>' + DECL_LABELS[i] + "</li>";
     }).join("");
     var y = +H.asof.slice(0, 4), per = $("decl-period");
-    var opts = [["ytd", y + " to date"], ["12m", "Last 12 months"]];
+    var opts = [["ytd", "Calendar " + y + " to date"], ["12m", "Last 12 months"]];
     for (var k = 1; k <= 5; k++) { opts.push(["y" + (y - k), String(y - k)]); }
     per.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("");
     per.addEventListener("change", function () { S.period = per.value; drawMap(); });
