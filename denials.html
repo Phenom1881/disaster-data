@@ -119,6 +119,23 @@ section{padding:clamp(46px,6vw,80px) 0;border-top:1px solid var(--rule);}
 .pres-grid{display:flex;flex-direction:column;gap:2px;}
 .pres-row{display:grid;grid-template-columns:1.5fr 2.2fr auto auto;align-items:center;gap:16px;padding:13px 10px;border-bottom:1px solid var(--rule);border-radius:6px;transition:background .12s;}
 .pres-row:hover{background:var(--paper-2);}
+button.pres-row{width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;grid-template-columns:1.5fr 2.2fr auto auto 18px;}
+button.pres-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.pres-chev{width:18px;height:18px;color:var(--ink-3);transition:transform .15s;}
+button.pres-row[aria-expanded="true"] .pres-chev{transform:rotate(180deg);}
+button.pres-row[aria-expanded="true"]{background:var(--paper-2);}
+.pres-panel{padding:14px 10px 22px;border-bottom:1px solid var(--rule);}
+.pres-sum{font-size:13px;color:var(--ink-2);margin-bottom:14px;}
+.pres-yr{margin-top:16px;}
+.pres-yr-h{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;font-size:13px;font-weight:600;}
+.pres-yr-bar{height:8px;border-radius:2px;background:var(--ember);min-width:4px;}
+.pres-yr-n{font-size:12px;color:var(--ink-3);font-weight:400;white-space:nowrap;}
+.pres-dl{list-style:none;margin:8px 0 0;padding:0;}
+.pres-dl li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--rule);font-size:13.5px;}
+.pres-dl .d{color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.pres-dl .w{font-weight:600;}
+.pres-dl .m{color:var(--ink-2);font-size:12.5px;margin-top:2px;}
+.pres-none{font-size:13px;color:var(--ink-3);}
 .pres-who{min-width:0;}
 .pres-name{font-weight:600;font-size:15px;letter-spacing:-.2px;}
 .pres-term{font-size:12px;color:var(--ink-3);font-weight:400;}
@@ -129,7 +146,9 @@ section{padding:clamp(46px,6vw,80px) 0;border-top:1px solid var(--rule);}
 .pres-count{font-size:12px;color:var(--ink-2);text-align:right;white-space:nowrap;}
 .pres-rate{font-family:var(--serif);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;text-align:right;min-width:52px;}
 @media(max-width:720px){
-  .pres-row{grid-template-columns:1fr auto;row-gap:6px;}
+  .pres-row,button.pres-row{grid-template-columns:1fr auto 18px;row-gap:6px;}
+  .pres-chev{grid-column:3;grid-row:1;}
+  .pres-dl li{grid-template-columns:1fr;gap:2px;}
   .pres-bar-track{grid-column:1/-1;order:3;}
   .pres-count{order:4;text-align:left;}
 }
@@ -191,7 +210,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
     <div class="shead">
       <div>
         <h2>Latest Denials</h2>
-        <p>The five most recently dated denied requests on record, newest first.</p>
+        <p>The five most recently dated denied requests on record, newest first. Every denial since 2000 is listed by administration in <a href="#by-president">Approvals vs. Denials, by President</a>.</p>
       </div>
     </div>
     <div class="ll-grid" id="ll-denials">
@@ -232,7 +251,7 @@ footer{border-top:1px solid var(--rule);padding:40px 0 60px;}
     <div class="shead">
       <div>
         <h2>Approvals vs. Denials, by President</h2>
-        <p>Every declaration request since FY2000, grouped by whose administration was in office on the date FEMA acted on it.</p>
+        <p>Every declaration request since FY2000, grouped by whose administration was in office on the date FEMA acted on it: the declaration date for approvals, the decision date for denials. Select a president to see each denial and when it happened.</p>
       </div>
     </div>
     <div class="pres-legend">
@@ -316,6 +335,29 @@ function bucketForDate(iso){
   }
   return null;
 }
+function escH(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+/* A denial counts toward the administration in office when FEMA decided it
+   (requestStatusDate), matching approvals, which count on the declaration date. */
+function denialDecided(r){ return (r.requestStatusDate||r.declarationRequestDate||'').slice(0,10); }
+function denialPanel(b){
+  var list=b.denials.slice().sort(function(x,y){ return denialDecided(y).localeCompare(denialDecided(x)); });
+  if(!list.length) return '<p class="pres-none">No denials on record for this administration.</p>';
+  var NM=window.STATE_NAMES||{}, years={}, order=[];
+  list.forEach(function(r){ var y=denialDecided(r).slice(0,4)||'Undated'; if(!years[y]){ years[y]=[]; order.push(y); } years[y].push(r); });
+  var max=Math.max.apply(null,order.map(function(y){ return years[y].length; }));
+  var html='<p class="pres-sum">'+list.length.toLocaleString()+' denied declaration request'+(list.length===1?'':'s')+', newest first. Dates are when FEMA decided the request.</p>';
+  order.forEach(function(y){
+    var rows=years[y];
+    html+='<div class="pres-yr"><div class="pres-yr-h"><span>'+escH(y)+'</span><span class="pres-yr-bar" style="width:'+(rows.length/max*100).toFixed(1)+'%"></span><span class="pres-yr-n">'+rows.length+' denied</span></div><ul class="pres-dl">'
+      +rows.map(function(r){
+        var st=NM[r.stateAbbreviation]||r.stateAbbreviation||'';
+        var req=(r.declarationRequestDate||'').slice(0,10), days=r.days_to_deny;
+        var meta='Request #'+escH(r.declarationRequestNumber)+(req?' &middot; requested '+fdateFull(req):'')+(days!=null&&days>=0?' &middot; decided in '+days+' day'+(days===1?'':'s'):'');
+        return '<li><span class="d">'+fdateFull(denialDecided(r))+'</span><div><div class="w">'+escH(st)+' &middot; '+escH(r.declarationRequestType||'')+(r.requestedIncidentTypes?' &middot; '+escH(r.requestedIncidentTypes):'')+'</div><div class="m">'+meta+'</div></div></li>';
+      }).join('')+'</ul></div>';
+  });
+  return html;
+}
 function renderPresidents(){
   var el=document.getElementById('pres-rows');
   if(!el) return;
@@ -323,29 +365,37 @@ function renderPresidents(){
     el.innerHTML='<p class="ll-placeholder">This view needs the live declaration feed (data.js) to count approvals, not just the baked-in denial snapshot. It will populate once that file is present.</p>';
     return;
   }
-  var buckets=PRESIDENTS.map(function(p){ return {name:p.name,term:p.term,start:p.start,end:p.end,approved:0,denied:0}; });
+  var buckets=PRESIDENTS.map(function(p){ return {name:p.name,term:p.term,start:p.start,end:p.end,approved:0,denied:0,denials:[]}; });
   window.BROWSE.forEach(function(r){
     var d=(r.declarationDate||r.date||r.incidentBeginDate||'').slice(0,10);
     var i=bucketForDate(d);
     if(i!=null) buckets[i].approved++;
   });
   (window.DENIALS||[]).forEach(function(r){
-    var d=(r.declarationRequestDate||'').slice(0,10);
-    var i=bucketForDate(d);
-    if(i!=null) buckets[i].denied++;
+    var i=bucketForDate(denialDecided(r));
+    if(i!=null){ buckets[i].denied++; buckets[i].denials.push(r); }
   });
   var rows=buckets.filter(function(b){ return (b.approved+b.denied)>0; });
-  el.innerHTML=rows.map(function(b){
+  el.innerHTML=rows.map(function(b,n){
     var total=b.approved+b.denied;
     var rate=total?(b.denied/total*100):0;
     var apprW=total?(b.approved/total*100):0;
     var denW=total?(b.denied/total*100):0;
     var dateLabel=(b.start?fdateShort(b.start):'start of data')+'  to  '+(b.end?fdateShort(b.end):'present');
-    return '<div class="pres-row"><div class="pres-who"><div class="pres-name">'+b.name+(b.term?' <span class="pres-term">('+b.term+')</span>':'')+'</div><div class="pres-dates">'+dateLabel+'</div></div>'
+    return '<div class="pres-item"><button type="button" class="pres-row" aria-expanded="false" aria-controls="pres-p-'+n+'"><div class="pres-who"><div class="pres-name">'+b.name+(b.term?' <span class="pres-term">('+b.term+')</span>':'')+'</div><div class="pres-dates">'+dateLabel+'</div></div>'
       +'<div class="pres-bar-track"><div class="pres-bar-appr" style="width:'+apprW+'%"></div><div class="pres-bar-den" style="width:'+denW+'%"></div></div>'
       +'<div class="pres-count">'+b.approved.toLocaleString()+' approved &middot; '+b.denied.toLocaleString()+' denied</div>'
-      +'<div class="pres-rate">'+rate.toFixed(1)+'<small style="font-size:.6em">% denied</small></div></div>';
+      +'<div class="pres-rate">'+rate.toFixed(1)+'<small style="font-size:.6em">% denied</small></div>'
+      +'<svg class="pres-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+      +'<div class="pres-panel" id="pres-p-'+n+'" hidden></div></div>';
   }).join('');
+  el.querySelectorAll('button.pres-row').forEach(function(btn,n){
+    btn.addEventListener('click',function(){
+      var panel=document.getElementById(btn.getAttribute('aria-controls')), open=btn.getAttribute('aria-expanded')==='true';
+      if(!open && !panel.innerHTML) panel.innerHTML=denialPanel(rows[n]);
+      btn.setAttribute('aria-expanded',open?'false':'true'); panel.hidden=open;
+    });
+  });
 }
 
 /* ---- Flatten DENS into one list, newest first ---- */
