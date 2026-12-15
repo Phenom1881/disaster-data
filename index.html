@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="dd-data-date" content="2026-12-15">
 <title>Disaster Data | FEMA Disaster Declarations</title>
-<meta name="description" content="A national overview of US federal disaster and emergency declarations since FY2000: declarations by state, the latest declarations, the Daily Ops Briefing, the Declaration Tracker and HHS emPOWER medical power needs. Built from FEMA OpenFEMA data.">
+<meta name="description" content="A national overview of US federal disaster and emergency declarations since FY2000: declarations by state, the latest declarations, the Daily Ops Briefing and the Declaration Tracker. Built from FEMA OpenFEMA data.">
 <meta property="og:title" content="Disaster Data: FEMA disaster data made navigable, from the national picture to your jurisdiction">
 <meta property="og:description" content="Every US federal disaster and emergency declaration since FY2000, mapped by state and locality. Built from FEMA OpenFEMA data.">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="/geo/states.json" as="fetch" crossorigin>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.disasterdata.io/#website","url":"https://www.disasterdata.io/","name":"Disaster Data","alternateName":"DisasterData.IO","description":"Explore every US federal disaster and emergency declaration since FY2000, mapped and ranked by state, hazard, and declaration type. Built from FEMA OpenFEMA data.","publisher":{"@type":"Organization","name":"Disaster Data","url":"https://www.disasterdata.io/"}},{"@context":"https://schema.org","@type":"Dataset","@id":"https://www.disasterdata.io/#dataset","name":"US Federal Disaster and Emergency Declarations, FY2000 to present","description":"Every US federal disaster and emergency declaration since FY2000, one record per unique combination of declaration type (DR, EM, FM), disaster number, and state, with denial records tracked separately. Derived from FEMA OpenFEMA and rebuilt weekly.","url":"https://www.disasterdata.io/","creator":{"@type":"Organization","name":"Disaster Data","url":"https://www.disasterdata.io/"},"isBasedOn":["https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2"],"isAccessibleForFree":true,"temporalCoverage":"1999-10-01/..","spatialCoverage":{"@type":"Place","name":"United States"},"keywords":["FEMA","disaster declarations","emergency management","OpenFEMA","major disaster","fire management assistance","hazard mitigation","HHS emPOWER"]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.disasterdata.io/#website","url":"https://www.disasterdata.io/","name":"Disaster Data","alternateName":"DisasterData.IO","description":"Explore every US federal disaster and emergency declaration since FY2000, mapped and ranked by state, hazard, and declaration type. Built from FEMA OpenFEMA data.","publisher":{"@type":"Organization","name":"Disaster Data","url":"https://www.disasterdata.io/"}},{"@context":"https://schema.org","@type":"Dataset","@id":"https://www.disasterdata.io/#dataset","name":"US Federal Disaster and Emergency Declarations, FY2000 to present","description":"Every US federal disaster and emergency declaration since FY2000, one record per unique combination of declaration type (DR, EM, FM), disaster number, and state, with denial records tracked separately. Derived from FEMA OpenFEMA and rebuilt weekly.","url":"https://www.disasterdata.io/","creator":{"@type":"Organization","name":"Disaster Data","url":"https://www.disasterdata.io/"},"isBasedOn":["https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2"],"isAccessibleForFree":true,"temporalCoverage":"1999-10-01/..","spatialCoverage":{"@type":"Place","name":"United States"},"keywords":["FEMA","disaster declarations","emergency management","OpenFEMA","major disaster","fire management assistance","hazard mitigation"]}]</script>
 <style>
 :root{
   color-scheme:light;
@@ -82,15 +82,8 @@ h1{font:500 clamp(36px,4.2vw,52px)/1.06 var(--serif);letter-spacing:-.04em;color
 
 /* map card */
 .mapcard{display:flex;flex-direction:column}
-.tabs{display:inline-flex;align-self:flex-start;gap:4px;padding:4px;margin-bottom:18px;background:#ece6d8;border-radius:10px}
-.tabs button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 16px;border:0;border-radius:8px;background:transparent;font:600 14.5px var(--sans);color:#2f3f3e;cursor:pointer}
-.tabs button:hover{background:rgba(255,255,255,.55)}
-.tabs button[aria-selected="true"]{background:var(--teal);color:#fff}
 .ctrls{display:flex;gap:8px;flex-wrap:wrap}
 .ctrls[hidden]{display:none}
-#emp-ctrls{width:100%}
-#emp-ctrls .sel{flex:1 1 150px;min-width:0}
-#emp-ctrls .sel select{width:100%}
 #decl-ctrls .sel select{max-width:220px}
 .sel{position:relative;display:inline-flex}
 .sel select{-webkit-appearance:none;appearance:none;min-height:42px;max-width:100%;padding:8px 34px 8px 12px;border:1px solid #d3cab5;border-radius:8px;background:#fff;font:500 14px var(--sans);color:var(--ink);cursor:pointer}
@@ -102,17 +95,12 @@ h1{font:500 clamp(36px,4.2vw,52px)/1.06 var(--serif);letter-spacing:-.04em;color
 .mapmsg{max-width:30em;text-align:center;color:var(--muted);font-size:14.5px;padding:40px 10px}
 .st{stroke:var(--card);stroke-width:1.5;stroke-linejoin:round;cursor:pointer}
 .st:hover{stroke:#1d1813;stroke-width:2}
-.co{stroke:var(--card);stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}
-.co:hover{stroke:#1d1813;stroke-width:1.6px}
-.co.on{stroke:var(--ember);stroke-width:3.5px}
 .lbl{font:600 13.5px var(--sans);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .lead{stroke:#6b6357;stroke-width:.9}
 .legendrow{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;border-top:1px solid var(--line-2);padding-top:10px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;font-size:12.5px;color:#3f3a33}
 .legend li{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:16px;height:13px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(29,24,19,.12)}
-.srcline{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line-2);margin-top:8px;padding-top:4px}
-.srcline[hidden]{display:none}
 #tip{position:fixed;z-index:1300;display:none;max-width:280px;padding:7px 11px;border-radius:7px;background:#1d1813;color:#fff;font-size:13px;line-height:1.4;pointer-events:none}
 details.astable{margin-top:2px}
 details.astable summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14px;color:var(--teal);cursor:pointer}
@@ -123,9 +111,8 @@ details.astable summary{display:inline-flex;align-items:center;min-height:44px;f
 .tscroll tbody th{font-weight:500}
 .tscroll .n{text-align:right;font-variant-numeric:tabular-nums}
 
-/* side card: latest declarations and the emPOWER panel */
+/* side card: latest declarations */
 .side{display:flex;flex-direction:column}
-.side>div[hidden]{display:none}
 .lt-list{list-style:none;margin-top:6px}
 .lt{display:flex;align-items:center;gap:14px;min-height:74px;padding:12px 0;border-bottom:1px solid var(--line-2);text-decoration:none;color:var(--ink)}
 .lt-list li:last-child .lt{border-bottom:0}
@@ -146,27 +133,7 @@ details.astable summary{display:inline-flex;align-items:center;min-height:44px;f
 .lt-go{flex:none;width:16px;height:16px;background:#6f857f;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s}
 .lt:hover b{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 .lt:hover .lt-go{transform:translateX(3px)}
-.cap2{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
-.sideh{margin-top:10px}
-.big{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:10px}
-.big b{font:500 44px/1.05 var(--serif);letter-spacing:-.04em;color:var(--head)}
-.chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;background:#e3efe9;color:#14524d;font-size:13.5px;font-weight:600}
-.side h3{margin-top:22px;font:500 21px/1.2 var(--serif);letter-spacing:-.03em;color:var(--head)}
-.rank{list-style:none;margin-top:6px}
-.rank button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 2px;border:0;border-bottom:1px solid var(--line-2);background:none;font:400 15px var(--sans);color:var(--ink);text-align:left;cursor:pointer}
-.rank li:last-child button{border-bottom:0}
-.rank button b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
-.rank button svg{color:#6f857f}
-.rank button:hover span{color:var(--teal);text-decoration:underline}
-.care{margin-top:6px}
-.care div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:15px}
-.care dd{font-weight:600;font-variant-numeric:tabular-nums}
 .note{margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.5}
-.pbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:18px;padding:10px 18px;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
-.pbtn:hover{background:#00393f}
-.xlinks{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
-.xl{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:14px;color:var(--teal);text-decoration:none}
-.xl:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* find your community */
 .local{display:flex;align-items:center;flex-wrap:wrap;gap:16px 20px;margin-top:var(--gap);padding:22px 26px;background:#e6f0eb;border:1px solid #cfe0d8;border-radius:14px}
@@ -220,8 +187,6 @@ details.astable summary{display:inline-flex;align-items:center;min-height:44px;f
   .hero p{font-size:14.5px}
   .pagehead{padding:24px 0 16px}
   .card h2,.local h2{font-size:24px}
-  .tabs{align-self:stretch}
-  .tabs button{flex:1;justify-content:center;padding:8px 10px}
   .ctrls{width:100%}
   .ctrls .sel{flex:1 1 140px}
   .ctrls .sel select{width:100%}
@@ -231,10 +196,6 @@ details.astable summary{display:inline-flex;align-items:center;min-height:44px;f
   .lbl{font-size:25px}
   .lbl.sm,.lead{display:none}
   .tick{font-size:19px}
-}
-@media (max-width:420px){
-  .tabs button{font-size:14px;padding:8px 6px;gap:6px}
-  .tabs button svg{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -265,21 +226,12 @@ details.astable summary{display:inline-flex;align-items:center;min-height:44px;f
 
   <div class="grid">
     <section class="card mapcard" aria-labelledby="map-h">
-      <div class="tabs" id="map-tabs" role="tablist" aria-label="Map data">
-        <button type="button" role="tab" id="tab-decl" aria-selected="true" aria-controls="panel-map"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4zM9 4v13M15 6.5v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Declarations</button>
-        <button type="button" role="tab" id="tab-emp" aria-selected="false" aria-controls="panel-map" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11h2l1-2 2 4 1-2h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>HHS emPOWER</button>
-      </div>
-      <div id="panel-map" role="tabpanel" aria-labelledby="tab-decl" class="mapcard" style="flex:1">
+      <div id="panel-map" class="mapcard" style="flex:1">
         <div class="cardhead">
           <h2 id="map-h">Declarations by state</h2>
           <div class="ctrls" id="decl-ctrls">
             <label class="sel"><span class="sr">Time period</span><select id="decl-period"><option value="ytd">This year to date</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
             <label class="sel"><span class="sr">Declaration type</span><select id="decl-type"><option value="DR">Major disasters</option><option value="EM">Emergencies</option><option value="FM">Fire management</option><option value="ALL">All types</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
-          </div>
-          <div class="ctrls" id="emp-ctrls" hidden>
-            <label class="sel"><span class="sr">State</span><select id="emp-st"><option value="">United States</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
-            <label class="sel"><span class="sr">County</span><select id="emp-co" disabled><option value="">Choose a state first</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
-            <label class="sel"><span class="sr">Measure</span><select id="emp-metric"><option value="count">People</option><option value="rate">Share of Medicare beneficiaries</option></select><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></label>
           </div>
         </div>
         <p class="sub" id="map-sub" aria-live="polite">Major disasters declared this year, by state.</p>
@@ -288,15 +240,14 @@ details.astable summary{display:inline-flex;align-items:center;min-height:44px;f
           <ul class="legend" id="legend" aria-label="Map key"></ul>
           <a class="link" id="map-more" href="/map.html">Explore map <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-        <p class="srcline" id="emp-src" hidden><a class="link" href="https://empowerprogram.hhs.gov/empowermap.html" rel="noopener">HHS emPOWER <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span id="emp-src-date"></span></p>
         <details class="astable"><summary>Show the map as a table</summary><div id="map-table"></div></details>
       </div>
     </section>
 
-    <section class="card side" aria-label="Latest declarations and medical power needs">
+    <section class="card side" aria-labelledby="latest-h">
       <div id="side-latest">
         <div class="cardhead">
-          <h2>Latest declarations</h2>
+          <h2 id="latest-h">Latest declarations</h2>
           <a class="link" href="/declaration-tracker.html">Declaration Tracker <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <p class="sub">Major disasters and emergencies, newest first.</p>
@@ -313,7 +264,6 @@ details.astable summary{display:inline-flex;align-items:center;min-height:44px;f
     <!-- LATEST:END -->
         </div>
       </div>
-      <div id="side-emp" hidden aria-live="polite"></div>
     </section>
   </div>
 
@@ -373,10 +323,8 @@ details.astable summary{display:inline-flex;align-items:center;min-height:44px;f
 
 <div id="tip" role="presentation"></div>
 <script src="/home-data.js" defer></script>
-<script src="/lifelines.js" defer></script>
 <script src="/tracker-requests.js" defer></script>
-<script src="/empower.js?v=2458ff2fb1" defer></script>
-<script src="/home.js?v=5dd4daba0e" defer></script>
+<script src="/home.js?v=35b9754c00" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ceea2416f66a424981ba37fcb9440d68"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
