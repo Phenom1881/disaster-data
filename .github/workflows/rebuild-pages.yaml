@@ -54,6 +54,11 @@ jobs:
             if [ -f "$f" ]; then echo "found $f"; else echo "NOTE: $f absent, its sections will be skipped"; fi
           done
 
+      - name: Write the policy guide library
+        # Rewrites the guide cards in library/index.html from library/catalog.json.
+        # Never fails the job.
+        run: python -u scripts/build_library.py
+
       - name: Render state pages
         # Writes states/index.html, states/<slug>.html, sitemap.xml, robots.txt.
         run: python -u gen_state_pages.py
