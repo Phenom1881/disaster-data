@@ -27,8 +27,7 @@
   var MAIN = [
     ["Home", "/"],
     ["Daily Briefing", "/ops-briefings/"],
-    ["Declaration Tracker", "/declaration-tracker.html"],
-    ["Tools", "/tools/"]
+    ["Declaration Tracker", "/declaration-tracker.html"]
   ];
   var EXPLORE = [
     ["Map", "/map.html", "Declarations, risk and medical power needs by county"],
@@ -38,8 +37,7 @@
     ["Funding", "/public-assistance-projects.html", "Public Assistance obligations"],
     ["Mitigation", "/mitigation.html", "Hazard mitigation grants"],
     ["Denials", "/denials.html", "Declaration requests that were turned down"],
-    ["Resources", "/resources.html", "Where to get help after a disaster"],
-    ["About", "/about.html", "Sources, methods and contact"]
+    ["About", "/about.html", "Tools, resources, the API and how the data works"]
   ];
   /* -------------------------------------------------------------------------- */
 
