@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Write the FEMA Policy Guide Library's guide cards from library/catalog.json.
+"""Write the FEMA Policy Guide Library's guide cards from tools/library/catalog.json.
 
 The catalog is the one place guide editions are recorded. This script rewrites
-the part of library/index.html between the <!-- catalog:start --> and
+the part of tools/library/index.html between the <!-- catalog:start --> and
 <!-- catalog:end --> markers, so the page stays plain HTML that search engines
 can read. Run it after editing the catalog:
 
@@ -16,8 +16,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOG = os.path.join(ROOT, "library", "catalog.json")
-PAGE = os.path.join(ROOT, "library", "index.html")
+CATALOG = os.path.join(ROOT, "tools", "library", "catalog.json")
+PAGE = os.path.join(ROOT, "tools", "library", "index.html")
 START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
 ORDER = ("PA", "IA", "HM", "FM", "DEC", "PLAN", "PROC")
 
@@ -31,7 +31,7 @@ def card(g):
     tag = ('<span class="tag cur">Current</span>' if current
            else '<span class="tag old">Prior version</span>')
     if g.get("file"):
-        href = "/library/%s" % g["file"]
+        href = "/tools/library/%s" % g["file"]
         meta = "%s. %s pages, PDF, %s." % (g["effective"], g["pages"], g["size"])
         get = "Open PDF"
         attrs = ' type="application/pdf"'

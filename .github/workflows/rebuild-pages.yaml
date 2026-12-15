@@ -55,7 +55,7 @@ jobs:
           done
 
       - name: Write the policy guide library
-        # Rewrites the guide cards in library/index.html from library/catalog.json.
+        # Rewrites the guide cards in tools/library/index.html from tools/library/catalog.json.
         # Never fails the job.
         run: python -u scripts/build_library.py
 

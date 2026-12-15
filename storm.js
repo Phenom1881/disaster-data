@@ -30,7 +30,7 @@
   var MONEY_BINS = [[0, "None on file", null], [1, "Under $250K", "#d6e8e5"], [250000, "$250K to $2M", "#8cc3bc"], [2000000, "$2M to $10M", "#1e7470"], [10000000, "$10M or more", "#00393f"]];
   var HH_BINS = [[0, "None on file", null], [1, "Under 150", "#d6e8e5"], [150, "150 to 499", "#8cc3bc"], [500, "500 to 999", "#1e7470"], [1000, "1,000 or more", "#00393f"]];
 
-  var GUIDES = null; /* library/catalog.json: which FEMA guide edition covers which declaration dates */
+  var GUIDES = null; /* tools/library/catalog.json: which FEMA guide edition covers which declaration dates */
   var app = document.getElementById("app");
   var statusLine = document.getElementById("storm-status");
 
@@ -187,7 +187,7 @@
       getJSON("/pa-timing.json").then(null, function () { return null; }),
       getJSON("/ia-timing.json").then(null, function () { return null; }),
       getJSON("/hm-timing.json").then(null, function () { return null; }),
-      getJSON("/library/catalog.json").then(null, function () { return null; })
+      getJSON("/tools/library/catalog.json").then(null, function () { return null; })
     ]).then(function (res) {
       var PT = res[0], IAT = res[1], HMT = res[2];
       GUIDES = res[3] && res[3].guides ? res[3] : null;
@@ -479,7 +479,7 @@
   };
 
   /* Which FEMA program and policy guide edition applies, by declaration date.
-     Base editions only; the catalog lives in /library/catalog.json. */
+     Base editions only; the catalog lives in /tools/library/catalog.json. */
   function guidesSection(main, decls) {
     if (!GUIDES || !main || !main.date) { return ""; }
     var date = String(main.date).slice(0, 10), have = {};
@@ -491,7 +491,7 @@
       var title, text, href, cta, ext;
       if (g) {
         title = g.title; text = g.covers + (g.note ? " " + g.note : "");
-        href = g.file ? "/library/" + g.file : g.url; ext = !g.file;
+        href = g.file ? "/tools/library/" + g.file : g.url; ext = !g.file;
         cta = g.file ? "Open the PDF" : "Open on FEMA.gov";
       } else {
         title = prog.before.label; text = prog.before.text; href = prog.before.url; ext = true; cta = href ? "Open on FEMA.gov" : "";
@@ -504,7 +504,7 @@
     return '<section class="d-sec" aria-labelledby="guides-h"><div class="d-shead"><div class="d-hrow"><h2 id="guides-h" class="d-h2">Policy Guides That Apply</h2>' +
       '<span class="d-tag d-tag-real">FEMA guides</span></div><p class="d-meta">Based on the declaration date, ' + esc(fmt(date)) +
       '. Supplemental policies, disaster-specific waivers and award terms can also apply.</p></div>' +
-      '<div class="d-card"><ul class="d-rows">' + items.join("") + '</ul><p class="d-meta" style="margin-top:8px">Every edition, with the dates each covers, is in the <a href="/library/">FEMA Policy Guide Library</a>.</p></div></section>';
+      '<div class="d-card"><ul class="d-rows">' + items.join("") + '</ul><p class="d-meta" style="margin-top:8px">Every edition, with the dates each covers, is in the <a href="/tools/library/">FEMA Policy Guide Library</a>.</p></div></section>';
   }
   function row(icon, label, src, value, text, hot) {
     return '<li class="d-row"><svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ROWICON[icon] + '</svg><div class="d-rb"><div class="d-rt"><span class="d-lab">' + esc(label) + '</span><span class="d-meta">' + esc(src) + '</span></div>' +
