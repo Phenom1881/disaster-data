@@ -61,11 +61,11 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/alabama/eo_storm_severity_summary.csv.tmp.
 
 AL: 70 actions, 104 federal declarations; 2000-present: the Governor's newsroom from 2017, plus November 2009 to April 2017 states of emergency from the Secretary of State's Record of Proclamations and 2000-2009 ones from dated news coverage and a Jefferson County order (among them the December 2000 Tuscaloosa tornado, Isidore, the November 2002 Abbeville tornado, the May 2003 storms, Ivan, Dennis, Katrina, the Enterprise tornado, Fay, Gustav and the March 2009 floods and the January 2012 tornadoes); no state declaration has been found for the January 2000 winter storms (DR-1317), the March 2000 storms (DR-1322), the February 2001 floods (DR-1362), the November 2001 tornadoes (DR-1399), the May 2009 floods (DR-1842) or Hurricane Helene in 2024 (EM-3618), and the October 2021 storms (DR-4632) count as matched only because Governor Ivey's COVID-19 state of emergency of August 13, 2021 was in force, run on to October 31 by her October 8, 2021 proclamation
-reused 220 document reading(s) from the previous refresh; read 33
-{"actions": 253, "declarations": 4, "relationships": 2, "overrides": 3, "review": 127}
+reused 215 document reading(s) from the previous refresh; read 39
+{"actions": 254, "declarations": 4, "relationships": 2, "overrides": 3, "review": 127}
 
 AK: declarations_for_join.csv: kept 2 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-AK: ak_emergency_actions_all.csv: kept 314 saved record(s) this run's scrape did not return, kept saved values for 2 blank and 0 garbled field set(s)
+AK: ak_emergency_actions_all.csv: kept 314 saved record(s) this run's scrape did not return, kept saved values for 4 blank and 0 garbled field set(s)
 AK: ak_order_relationships.csv: kept 4 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 Applied 29 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/alaska/hazard_overrides.csv
 AK-PROC-A6A9E065F2B06307: no matching storm events found in the date window.
@@ -345,11 +345,24 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/california/eo_storm_severity_summary.csv.tmp.
 
 CA: 178 actions, 398 federal declarations; 2000-present: the current Governor archive from January 2019, plus weather states of emergency added by hand: the Brown administration's 2011-2018 ones from its archived proclamations (archive.gov.ca.gov/archive/gov39), Governor Schwarzenegger's 2004-2010 ones from Governor Brown's May 18, 2011 proclamation ending those still in force, and Governor Davis's October 2003 fire declaration from his own account on CNN; that 2011 list leaves out states of emergency already ended by May 2011, and no other Davis proclamation from 2000-2003 has been added
-reused 367 document reading(s) from the previous refresh; read 179
-{"actions": 1026, "declarations": 121, "relationships": 665, "overrides": 77, "review": 60}
+Traceback (most recent call last):
+  File "/home/runner/work/disaster-data/disaster-data/plus/colorado/co_eo_scraper.py", line 41, in <module>
+    if __name__=='__main__':run(collect,Path(__file__).parent)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/disaster-data/disaster-data/plus/colorado/_adapter_support.py", line 320, in run
+    a=p.parse_args();REUSE_READINGS=True;records,rels,overrides=finalize(collector(),base)
+                                                                         ^^^^^^^^^^^
+  File "/home/runner/work/disaster-data/disaster-data/plus/colorado/co_eo_scraper.py", line 26, in collect
+    s=soup(html(ARCHIVE));out=[]
+           ^^^^^^^^^^^^^
+  File "/home/runner/work/disaster-data/disaster-data/plus/colorado/_adapter_support.py", line 56, in html
+    def html(url):return fetch(url)[0].decode('utf-8',errors='replace')
+                         ^^^^^^^^^^
+  File "/home/runner/work/disaster-data/disaster-data/plus/colorado/_adapter_support.py", line 54, in fetch
+    raise RuntimeError(str(error))
+RuntimeError: HTTPSConnectionPool(host='spl.cde.state.co.us', port=443): Max retries exceeded with url: /artemis/goserials/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))
 
-CO: co_emergency_actions_all.csv: kept 2 saved record(s) this run's scrape did not return, kept saved values for 118 blank and 0 garbled field set(s)
-CO: co_order_relationships.csv: kept 21 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
+WARNING CO: Collection failed: Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_s...)
 Applied 81 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/colorado/hazard_overrides.csv
 CO-EO-D-2001-003: no matching storm events found in the date window.
 CO-EO-D-2007-009: no matching storm events found in the date window.
@@ -407,7 +420,7 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/colorado/eo_storm_severity_summary.csv.tmp.
 
-CO: 117 actions, 113 federal declarations; 2000-2025 State Publications Library D-series; current Governor page blocked; 2026 backfill pending. Plus 5 declarations added by hand: Executive Order D 026 06 for the second December 2006 blizzard, from the Division of Emergency Management's after-action report; D 2023 011, which memorializes the June 22, 2023 verbal flood declaration and is compared on that day; the June 2026 Gold Mountain and Aspen Acres fire declarations, from the Governor's update; and the October 22, 2026 verbal declaration for the southwest Colorado floods (DR-4966), from the Governor's release
+CO: 117 actions, 113 federal declarations; 2000-2025 State Publications Library D-series; current Governor page blocked; 2026 backfill pending. Plus 5 declarations added by hand: Executive Order D 026 06 for the second December 2006 blizzard, from the Division of Emergency Management's after-action report; D 2023 011, which memorializes the June 22, 2023 verbal flood declaration and is compared on that day; the June 2026 Gold Mountain and Aspen Acres fire declarations, from the Governor's update; and the October 22, 2026 verbal declaration for the southwest Colorado floods (DR-4966), from the Governor's release; Collection failed: Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_s...)
 Connecticut scraper: fetching 241 official document(s)...
     fetched 50/241
     fetched 100/241
@@ -583,9 +596,10 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/georgia/eo_storm_severity_summary.csv.tmp.
 
 GA: 56 actions, 82 federal declarations; 2000-present: structured Governor archives from 2011, plus 2000-2009 states of emergency added by hand from Governor Perdue's archived executive order list and, for 2000, dated FEMA and news reports of Governor Barnes's declarations; no state declaration has been found for Zeta itself in October 2020 (DR-4579), which counts as matched only because Governor Kemp renewed the COVID-19 Public Health State of Emergency the next day, October 30, 2020 (Executive Order 10.30.20.01)
-reused 112 document reading(s) from the previous refresh; read 36
-{"actions": 242, "declarations": 8, "relationships": 111, "overrides": 4, "review": 15}
+reused 104 document reading(s) from the previous refresh; read 45
+{"actions": 243, "declarations": 8, "relationships": 112, "overrides": 4, "review": 15}
 
+HI: hi_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 1 blank and 0 garbled field set(s)
 Applied 7 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/hawaii/hazard_overrides.csv
 HI-PROC-B6022CFEC43CFC7D: no matching storm events found in the date window.
 HI-PROC-8A2442F4F464D477: no matching storm events found in the date window.
@@ -628,7 +642,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/hawaii/eo_storm_severity_summary.csv.tmp.
 
 HI: 39 actions, 77 federal declarations; Current Governor emergency proclamations plus partial 2014-2022 State Procurement mirror; verified joining coverage is narrower. Plus 28 declarations added by hand from official announcements, order text and dated news coverage; compared from 2000; plus 3 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
-reused 314 document reading(s) from the previous refresh; read 104
+reused 326 document reading(s) from the previous refresh; read 92
 {"actions": 414, "declarations": 208, "relationships": 22, "overrides": 1, "review": 6}
 
 Applied 3 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/idaho/hazard_overrides.csv
@@ -851,7 +865,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/idaho/eo_storm_severity_summary.csv.tmp.
 
 ID: 218 actions, 61 federal declarations; 2000-present OARC EO metadata plus IDWR drought orders; non-drought proclamations have incomplete coverage; Governor Kempthorne's January 6, 2006 disaster emergency for flooding in Owyhee County (DR-1630) is dated by the Owyhee Avalanche of January 11, 2006; no state declaration has been found for the May to June 2008 floods in Kootenai and Shoshone counties (DR-1781), the April 2024 storms and flooding (DR-4789) or the December 16 to 18, 2025 windstorm (DR-4905), and the January 13, 2021 north Idaho windstorm (DR-4589) counts as matched only because the Governor's COVID-19 emergency declaration, extended on December 31, 2020, was in force
-reused 485 document reading(s) from the previous refresh; read 113
+reused 486 document reading(s) from the previous refresh; read 112
 {"actions": 382, "declarations": 8, "relationships": 16, "overrides": 1, "review": 9}
 
 Applied 3 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/illinois/hazard_overrides.csv
@@ -942,7 +956,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/indiana/eo_storm_severity_summary.csv.tmp.
 
 IN: 44 actions, 56 federal declarations; 2000-present via current + historical governor archives (Braun, Holcomb 2017-2025); Pence-era (2013-2017) pages not yet independently re-verified; 2000-2004 checked against the Indiana Register's undated list of executive orders; plus 9 declarations added by hand: O'Bannon's September 2002 tornado emergency, his July 2003 and Labor Day 2003 flood emergencies, Kernan's May 2004 storm and December 2004 snow emergencies and Pence's January 2014 winter storm order from dated reports and news (the September 2002 and Labor Day 2003 emergencies, Executive Orders 02-19 and 03-21 on the Register's list, are dated by HUD's report of October 7, 2002 and the Indiana Daily Student report of September 4, 2003, neither of which gives a signing day), Daniels's Executive Orders 06-15 and 08-16 read from the scanned orders (the archive lists only their year), and Braun's April 11, 2025 declaration from the Governor's release. The Register's list also shows state disaster emergencies for the three federal declarations still unmatched (Executive Orders 01-01 for EM-3162, 02-14 for DR-1418 and 04-19, probably for DR-1542) and Executive Order 04-33 for DR-1573, which matches only by date to the December 23, 2004 snow emergency; the Register's texts from before July 2006, which carry the signing dates, are in print only, so those orders are not listed
-reused 92 document reading(s) from the previous refresh; read 22
+reused 88 document reading(s) from the previous refresh; read 26
 {"actions": 114, "declarations": 59, "relationships": 31, "overrides": 0, "review": 1}
 
 Applied 67 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/iowa/hazard_overrides.csv
@@ -1049,8 +1063,8 @@ Kansas: declarations page read from the Internet Archive copy from 2025-10-21 (t
 Kansas: 0 declaration(s) newer than the 2025-10-21 copy read from the KDEM News Flash
 Kansas: wrote 41 declaration(s) to /home/runner/work/disaster-data/disaster-data/plus/kansas/declarations_for_join.csv
 
-Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a697e7435f9c3e6d-PDX; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
-Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a697e7c08a353e6d-PDX; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
+Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a6b981de6b5faccc-MSP; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
+Kansas: https://www.kansastag.gov/388/Kansas-Disaster-Declarations refused: HTTP 403; Server=cloudflare, CF-RAY=a6b9825ba959accc-MSP; body: Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access civicplus.io Why have I been blocked? This websit
 
 KS: declarations_for_join.csv: kept 12 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 KS: ks_emergency_actions_all.csv: kept 13 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
@@ -1272,7 +1286,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/maine/eo_storm_severity_summary.csv.tmp.
 
 ME: 38 actions, 71 federal declarations; 2000-present: 2011-present Governor executive-order archives (LePage and Mills), plus storm emergency proclamations from 2013-2024 taken from the Governor's proclamations and news releases; the adapter does not yet read the Mills proclamations listing. Plus declarations added by hand from official announcements, order text and dated news coverage, including Governor Baldacci's 2004-2010 weather emergency proclamations from the Maine State Library's yearly archives of his press releases. No state declaration has been found for Governor King's years: DR-1326 (spring 2000 flooding and ice jams), EM-3164 and DR-1371 (March 2001 snow and flooding) and DR-1468 (2002-2003 winter cold and frost); the State Archives' 1975-2000 proclamation collection on Digital Maine did not return his items. Governor Baldacci's July 2007 Oxford County state of emergency (DR-1716) is dated by the Associated Press report of July 19, 2007, which gives no signing day. No state declaration has been found for EM-3174, EM-3190 and EM-3194 (2003 snowstorms), DR-1591 (March to May 2005 flooding), EM-3265 (December 2005), DR-1788 (July 2008), DR-1852 (June 2009), DR-4367 (March 2018), DR-4647 (October 2021), DR-4696 (December 2022) or DR-4719 (spring 2023); Governor Mills's request letters for the last two describe activating the State Emergency Operations Center and mention no declaration. EM-3209 and EM-3210 (the March 9 and March 11 to 12, 2005 snowstorms) count as matched only because Governor Baldacci's statewide state of emergency of February 11, 2005 was still in force, within the 30 days Maine law allows
-Maryland: 114 actions, 22 relationships, 11 weather declarations
+Maryland: 116 actions, 22 relationships, 11 weather declarations
 
 Applied 18 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/maryland/hazard_overrides.csv
 MD-SOE-1972-06-26: no matching storm events found in the date window.
@@ -1316,12 +1330,13 @@ Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data
 
 MD: 48 actions, 38 federal declarations; 2000-present: the Governor's executive order archive from 2023, plus 2000-2022 weather declarations added by hand: 2000-2018 executive orders from the Department of Legislative Services' yearly compilations, and others from official announcements, order text and dated news coverage; no state declaration was found for the June 2006 flooding (DR-1652), and Tropical Storm Isaias in 2020 (DR-4583) counts as matched only because Governor Hogan's COVID-19 state of emergency, renewed on July 30, 2020, was in force when it struck
 Massachusetts scraper: collecting State Library executive-order records...
-Massachusetts scraper: fetching official text for 465 candidate record(s)...
-Done. 762 action(s), 85 relationship(s), 6 original weather declaration(s).
 
-MA: ma_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 10 blank and 0 garbled field set(s)
-MA: ma_order_relationships.csv: kept 87 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-MA: ma_emergency_actions_all.csv: left off 169 declaration(s) signed before 1970
+  WARNING: failed to fetch https://archives.lib.state.ma.us/server/api/discover/search/objects: 429 Client Error: Too Many Requests for url: https://archives.lib.state.ma.us/server/api/discover/search/objects?query=dc.relation.aggregation%3A%22Executive+Orders%22&size=100&page=0
+  WARNING: failed to fetch https://archives.lib.state.ma.us/server/api/discover/search/objects: 429 Client Error: Too Many Requests for url: https://archives.lib.state.ma.us/server/api/discover/search/objects?query=dc.title%3A%22state+of+emergency%22&size=100
+  WARNING: failed to fetch https://archives.lib.state.ma.us/server/api/discover/search/objects: 429 Client Error: Too Many Requests for url: https://archives.lib.state.ma.us/server/api/discover/search/objects?query=dc.title%3A%22emergency+declaration%22&size=100
+ERROR: no Massachusetts executive orders were collected
+
+WARNING MA: Collection failed: Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected)
 Applied 5 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/massachusetts/hazard_overrides.csv
 MA-EO-366: no matching storm events found in the date window.
 MA-EO-239: no matching storm events found in the date window.
@@ -1364,7 +1379,7 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/massachusetts/eo_storm_severity_summary.csv.tmp.
 
-MA: 31 actions, 59 federal declarations; 1970-present from the official State Library executive-order collection (orders before 1970 left off), plus 21 declarations added by hand: 20 storm states of emergency from dated news coverage and FMCSA's copy of the 2015 declaration, among them Governor Dukakis's for Hurricane Gloria (1985), Acting Governor Cellucci's for Hurricane Bob (1991), Governor Weld's for the October 1991 and December 1992 coastal storms and the October 1996 floods, and Governor Cellucci's for the March 2001 snowstorm, and Governor Baker's emergency notice of January 13, 2022 for fuel deliveries during the cold, in force through February 6 (FMCSA's copy), which DR-4651 (January 2022 blizzard) matches only by date. No state declaration has been found for EM-3175 and EM-3191 (the February and December 2003 snowstorms), DR-1512 (April 2004 floods) or DR-1701 (April 2007 nor'easter), nor for DR-325 (March 1972 storms), EM-3103 (March 1993 blizzard), DR-1090 (January 1996 blizzard) or DR-1224 (June 1998 floods). Governor Dukakis's emergency for the April 1987 floods (DR-790) is dated by the Christian Science Monitor report of April 8, 1987, which gives no day; other unnumbered declarations are not listed; plus 4 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
+MA: 31 actions, 59 federal declarations; 1970-present from the official State Library executive-order collection (orders before 1970 left off), plus 21 declarations added by hand: 20 storm states of emergency from dated news coverage and FMCSA's copy of the 2015 declaration, among them Governor Dukakis's for Hurricane Gloria (1985), Acting Governor Cellucci's for Hurricane Bob (1991), Governor Weld's for the October 1991 and December 1992 coastal storms and the October 1996 floods, and Governor Cellucci's for the March 2001 snowstorm, and Governor Baker's emergency notice of January 13, 2022 for fuel deliveries during the cold, in force through February 6 (FMCSA's copy), which DR-4651 (January 2022 blizzard) matches only by date. No state declaration has been found for EM-3175 and EM-3191 (the February and December 2003 snowstorms), DR-1512 (April 2004 floods) or DR-1701 (April 2007 nor'easter), nor for DR-325 (March 1972 storms), EM-3103 (March 1993 blizzard), DR-1090 (January 1996 blizzard) or DR-1224 (June 1998 floods). Governor Dukakis's emergency for the April 1987 floods (DR-790) is dated by the Christian Science Monitor report of April 8, 1987, which gives no day; other unnumbered declarations are not listed; plus 4 weather declarations from FMCSA's archive of state emergency declarations (2017-present); Collection failed: Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected)
 Michigan: 275 executive orders processed
 
 Applied 17 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/michigan/hazard_overrides.csv
@@ -1419,7 +1434,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/michigan/eo_storm_severity_summary.csv.tmp.
 
 MI: 30 actions, 46 federal declarations; 2000-present: structured Governor archive from 2019, plus 7 weather declarations added by hand by Governors Engler, Granholm and Snyder (2000-2018), from the former Governors' archive on michigan.gov (orders and press releases), the City of Detroit's hazard mitigation plan, a NOAA news release and dated news coverage. The archive keeps no Engler records, so his September 20, 2000 disaster declaration for Wayne County (DR-1346) is dated by the Detroit plan and his April 17, 2002 Gogebic County emergency (DR-1413) by NOAA's release of April 18, 2002. For EM-3160 (December 2000 snowstorm) the House Fiscal Agency's March 2002 report lists no state declaration (no_state_declaration.csv). No state declaration was found for DR-1527 (May 2004 storms): the archive keeps no Granholm declaration for May 2004, and the National Weather Service's Storm Data says nine counties were declared a state of disaster but not by whom or when
-Minnesota: 560 executive orders read from the Legislative Reference Library (Jesse Ventura 36, Tim Pawlenty 130, Mark Dayton 134, Tim Walz 260), 49 weather declarations
+Minnesota: 561 executive orders read from the Legislative Reference Library (Jesse Ventura 36, Tim Pawlenty 130, Mark Dayton 134, Tim Walz 261), 49 weather declarations
 
 MN: mn_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 14 blank and 0 garbled field set(s)
 Applied 1 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/minnesota/hazard_overrides.csv
@@ -1516,8 +1531,8 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/mississippi/eo_storm_severity_summary.csv.tmp.
 
 MS: 64 actions, 99 federal declarations; 2000-present: January 2020-present structured Governor archive; 2008-2019 weather emergency orders read from the Secretary of State's order PDFs; 2000-2010 orders from the Secretary of State's executive order compilations (Musgrove and Barbour), most of them National Guard call-outs for storms; plus 21 state of emergency proclamations (2002-2026) added by hand from MEMA's newsroom, the Mississippi congressional delegation's releases on the Governor's federal requests and dated news coverage, since Mississippi declares states of emergency by proclamation and no index of proclamations is published. No state declaration was found for DR-4727 (June 2023 storms), DR-4790 (April 2024 storms) or DR-4922 (May 2026 storms). DR-1470 (May 2003) counts as matched only because the April 2003 proclamation falls within three weeks of it, DR-4551 (April 22-23, 2020) only because the Easter 2020 proclamation does, and DR-1753 (March to May 2008 flooding) through the April 2008 tornado proclamation inside its incident period; plus 4 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
-reused 209 document reading(s) from the previous refresh; read 23
-{"actions": 624, "declarations": 84, "relationships": 216, "overrides": 16, "review": 50}
+reused 195 document reading(s) from the previous refresh; read 38
+{"actions": 626, "declarations": 84, "relationships": 216, "overrides": 16, "review": 50}
 
 Applied 19 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/missouri/hazard_overrides.csv
 MO-EO-04-12: no matching storm events found in the date window.
@@ -1711,15 +1726,10 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/nevada/eo_storm_severity_summary.csv.tmp.
 
 NV: 16 actions, 116 federal declarations; 2000-present: the current Governor's executive and emergency-order archives from January 2023, plus Guinn's January 13, 2005 flood emergency for Lincoln and Clark counties (DR-1583) and January 3, 2006 flood disaster declaration and 2008-2021 storm, flood and wildfire declarations (Gibbons, Sandoval and Sisolak) from news coverage and FMCSA's copy of the Tamarack order; no archive of earlier declarations was found, so the July 2004 Waterfall Fire (DR-1540) has no state declaration, and the record snows of the 2004-2005 winter (EM-3202, EM-3204) count as matched only because the January 13, 2005 flood emergency falls within three weeks of them; plus 2 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
-New Hampshire: registry read from the Internet Archive copy from 2025-11-15 (the live registry refused this runner)
 New Hampshire: 0 order PDFs read, 73 dated on an earlier run and not read again
-New Hampshire: 339 actions, 49 relationships, 14 weather declarations
-
-  WARNING: failed to fetch https://www.sos.nh.gov/executive-orders: 503 Server Error: Service Unavailable for url: https://sos.nh.gov/executive-orders
-  WARNING: the registry could not be fetched; reading the Internet Archive copy
+New Hampshire: 340 actions, 49 relationships, 14 weather declarations
 
 NH: declarations_for_join.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 6 blank and 0 garbled field set(s)
-NH: nh_emergency_actions_all.csv: kept 1 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 NH: nh_order_relationships.csv: kept 259 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 Applied 7 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/hazard_overrides.csv
 NH-2010-01: no matching storm events found in the date window.
@@ -1758,13 +1768,13 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/new-hampshire/eo_storm_severity_summary.csv.tmp.
 
-NH: 20 actions, 64 federal declarations; 1990-present official Secretary of State registry; older non-ADA PDFs may require OCR. Weather emergencies declared without an executive order are added by hand from news coverage (NH-PROC ids). The Department of Safety's emergency notices for fuel deliveries and utility repairs, signed by the Commissioner of Safety as the Governor's designee, come from FMCSA's copies (fmcsa_declarations.csv); its notice of March 14, 2017 for the heavy snow storm matches DR-4316. The October 29 to 30, 2011 snowstorm (DR-4049, EM-3344) counts as matched only by the Department of Safety's waiver of IRP and IFTA requirements of October 28, 2011, in force through November 5, a lesser declaration that extends the Commissioner of Safety's regional emergency for Hurricane Irene and was made for Irene, not the snowstorm (the IFTA Clearinghouse's copy, added by hand as NH-DOS-2011-10-28). Governor Lynch's state of emergency for Hurricane Irene (EM-3333, DR-4026) is dated by CNN's report of August 27, 2011, which gives no signing day. The August 19, 1991 state of emergency for Hurricane Bob (DR-917), called while State Senator Edward Dupont was acting for Governor Gregg, is dated by the Hampton Union of August 23, 1991, whose sentence does not say who called it. Seven federal declarations that the Governor's own request letter says had no state declaration (Governor Sununu's for DR-4622, DR-4624, DR-4693, DR-4740, DR-4761 and DR-4771, Governor Ayotte's for DR-4947) are shown with that statement instead of as gaps (no_state_declaration.csv). No dated state declaration has been found for the 2001 to 2005 snowstorms (EM-3166, EM-3177, EM-3193, EM-3207, EM-3208, EM-3211), the September 2008 floods (DR-1799), the May 2011 storms (DR-4006), the May 2012 Cheshire County floods (DR-4065) or the 2017 to 2024 storms (DR-4329, DR-4370, DR-4371, DR-4457, DR-4812); FERC's report on the October 2011 snowstorm lists New Hampshire among the states that declared, but its source for that is Governor Lynch's request to FEMA, not a state order, and the 1990 to 1999 gaps have been searched only in part.; this run read the Internet Archive copy from 2025-11-15 (the live registry refused this runner); plus 6 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
+NH: 20 actions, 64 federal declarations; 1990-present official Secretary of State registry; older non-ADA PDFs may require OCR. Weather emergencies declared without an executive order are added by hand from news coverage (NH-PROC ids). The Department of Safety's emergency notices for fuel deliveries and utility repairs, signed by the Commissioner of Safety as the Governor's designee, come from FMCSA's copies (fmcsa_declarations.csv); its notice of March 14, 2017 for the heavy snow storm matches DR-4316. The October 29 to 30, 2011 snowstorm (DR-4049, EM-3344) counts as matched only by the Department of Safety's waiver of IRP and IFTA requirements of October 28, 2011, in force through November 5, a lesser declaration that extends the Commissioner of Safety's regional emergency for Hurricane Irene and was made for Irene, not the snowstorm (the IFTA Clearinghouse's copy, added by hand as NH-DOS-2011-10-28). Governor Lynch's state of emergency for Hurricane Irene (EM-3333, DR-4026) is dated by CNN's report of August 27, 2011, which gives no signing day. The August 19, 1991 state of emergency for Hurricane Bob (DR-917), called while State Senator Edward Dupont was acting for Governor Gregg, is dated by the Hampton Union of August 23, 1991, whose sentence does not say who called it. Seven federal declarations that the Governor's own request letter says had no state declaration (Governor Sununu's for DR-4622, DR-4624, DR-4693, DR-4740, DR-4761 and DR-4771, Governor Ayotte's for DR-4947) are shown with that statement instead of as gaps (no_state_declaration.csv). No dated state declaration has been found for the 2001 to 2005 snowstorms (EM-3166, EM-3177, EM-3193, EM-3207, EM-3208, EM-3211), the September 2008 floods (DR-1799), the May 2011 storms (DR-4006), the May 2012 Cheshire County floods (DR-4065) or the 2017 to 2024 storms (DR-4329, DR-4370, DR-4371, DR-4457, DR-4812); FERC's report on the October 2011 snowstorm lists New Hampshire among the states that declared, but its source for that is Governor Lynch's request to FEMA, not a state order, and the 1990 to 1999 gaps have been searched only in part; plus 6 weather declarations from FMCSA's archive of state emergency declarations (2017-present)
 New Jersey adapter: collecting executive orders (1962-present, structured from 1990)...
   running: /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/disaster-data/disaster-data/plus/new-jersey/nj_eo_scraper.py --actions-out /home/runner/work/disaster-data/disaster-data/plus/new-jersey/nj_emergency_actions_all.csv --relationships-out /home/runner/work/disaster-data/disaster-data/plus/new-jersey/nj_order_relationships.csv --join-out /home/runner/work/disaster-data/disaster-data/plus/new-jersey/declarations_for_join.csv
 New Jersey scraper: discovering administration pages...
   found 14 administration page(s)
   parsing Sherrill [057sherrill] (https://www.nj.gov/infobank/eo/057sherrill/approved/eo_archive.shtml)
-    32 order(s) found
+    34 order(s) found
   parsing Murphy [056murphy] (https://www.nj.gov/infobank/eo/056murphy/approved/eo_archive.shtml)
     415 order(s) found
   parsing Christie [055christie] (https://www.nj.gov/infobank/eo/055christie/index.shtml)
@@ -1798,7 +1808,7 @@ New Jersey scraper: fetching document text for classification (this is the slow 
 New Jersey scraper: extracting order relationships...
   417 relationship(s) extracted (after global dedup)
 
-Done. 1263 total order(s), 177 weather-related, 87 original declarations written to the join file (excludes extensions, amendments, terminations, administrative orders, and undated rows).
+Done. 1265 total order(s), 177 weather-related, 87 original declarations written to the join file (excludes extensions, amendments, terminations, administrative orders, and undated rows).
 
 New Jersey adapter: coverage = 1990-present provisional structured coverage; 1962-1989 selectively represented; plus Acting Governor Codey's Executive Order 28 (April 2005 flooding) added by hand (manual_declarations.csv), since the order index the scraper reads does not reach his 2004-2006 orders; no state declaration has been found for the December 19 to 20, 2009 snowstorm (DR-1873), the remnants of Tropical Storm Lee in September 2011 (DR-4039), the June 30, 2012 derecho (DR-4070) or the June 23, 2015 storm (DR-4231): the executive order index lists no weather order for any of them (Corzine's 160, Nor'Ida, then 161 on December 22, 2009; Christie's 73, Irene, then 80, the October 2011 snowstorm; none in June or July 2012 or 2015)
 NJ: declarations_for_join.csv: kept 1 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
@@ -1859,7 +1869,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/new-jersey/eo_storm_severity_summary.csv.tmp.
 
 NJ: 86 actions, 60 federal declarations; 1990-present provisional structured coverage; 1962-1989 selectively represented; plus Acting Governor Codey's Executive Order 28 (April 2005 flooding) added by hand, since the order index the scraper reads does not reach his 2004-2006 orders; no state declaration has been found for the December 19 to 20, 2009 snowstorm (DR-1873), the remnants of Tropical Storm Lee in September 2011 (DR-4039), the June 30, 2012 derecho (DR-4070) or the June 23, 2015 storm (DR-4231): the executive order index lists no weather order for any of them (Corzine's 160, Nor'Ida, then 161 on December 22, 2009; Christie's 73, Irene, then 80, the October 2011 snowstorm; none in June or July 2012 or 2015); 1 saved record kept that this refresh's check of the state source did not return
-New Mexico: 1298 actions scraped, 1256 read via OCR (1298 from earlier runs), 0 still image-only with no usable text.
+New Mexico: 1299 actions scraped, 1257 read via OCR (1298 from earlier runs), 0 still image-only with no usable text.
 
 NM: nm_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 1 garbled field set(s)
 NM: nm_order_relationships.csv: kept 7 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
@@ -2006,8 +2016,8 @@ North Carolina scraper: walking official Executive Orders archive...
     page 7: 20 candidate(s), 20 new
     page 8: 20 candidate(s), 20 new
     page 9: 20 candidate(s), 20 new
-    page 10: 20 candidate(s), 19 new
-    page 11: 20 candidate(s), 19 new
+    page 10: 20 candidate(s), 20 new
+    page 11: 20 candidate(s), 20 new
     page 12: 20 candidate(s), 20 new
     page 13: 20 candidate(s), 20 new
     page 14: 20 candidate(s), 20 new
@@ -2018,21 +2028,19 @@ North Carolina scraper: walking official Executive Orders archive...
     page 19: 20 candidate(s), 20 new
     page 20: 20 candidate(s), 20 new
     page 21: 20 candidate(s), 20 new
-    page 22: 13 candidate(s), 13 new
-    429 archive item(s); 358 canonical order(s)
+    page 22: 16 candidate(s), 16 new
+    434 archive item(s); 363 canonical order(s)
 North Carolina scraper: enriching official detail records...
-    enriched 50/358
-    enriched 100/358
-    enriched 150/358
-    enriched 200/358
-    enriched 250/358
-    enriched 300/358
-    enriched 350/358
-Done. 358 canonical order(s); 438 relationship(s); 56 original weather declaration(s) written to join file.
+    enriched 50/363
+    enriched 100/363
+    enriched 150/363
+    enriched 200/363
+    enriched 250/363
+    enriched 300/363
+    enriched 350/363
+Done. 363 canonical order(s); 447 relationship(s); 57 original weather declaration(s) written to join file.
 
 North Carolina adapter: coverage = 2000-present: the Governor's executive order archive from January 2017, plus 2000-2016 weather declarations (Hunt, Easley, Perdue and McCrory) added by hand from the State Archives of North Carolina's executive orders and Governor's press releases and dated news coverage; Governor Easley's state of emergency for the February 16, 2003 storm is dated by the Daily Tar Heel's report of February 17, which gives no day, and DR-1457 (the February 27 to 28, 2003 ice storm) matches it only by date; declarations for that ice storm itself and the late July 2013 mountain floods have not been found, and some 2000-2016 orders that do not name their hazard are not listed
-NC: nc_emergency_actions_all.csv: kept 2 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
-NC: nc_order_relationships.csv: kept 1 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 Applied 60 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/north-carolina/hazard_overrides.csv
 NC-ROYCOOPER-EO-9: searching around the reviewed event date 2017-05-30 (signed 2017-06-16)
 NC-ROYCOOPER-EO-15: searching around the reviewed event date 2016-09-21 (signed 2017-08-16)
@@ -2058,6 +2066,9 @@ NC-SOE-2004-06-04: searching around the reviewed event date 2004-01-26 (signed 2
 NC-PATMCCRORY-EO-16: searching around the reviewed event date 2013-06-13 (signed 2013-07-11)
 NC-PATMCCRORY-EO-17: searching around the reviewed event date 2013-06-30 (signed 2013-07-16)
 NC-PATMCCRORY-EO-51: searching around the reviewed event date 2014-02-12 (signed 2014-04-29)
+
+1 declaration(s) had no recognized hazard keyword in their description and were skipped (no NCEI search attempted): NC-JOSHSTEIN-EO-44
+Re-run with --unmatched-hazard-policy all if these should instead be matched against every event type - but check their real titles first; that setting is what previously let unrelated NCEI events flood the severity summary for generically-titled declarations.
 Wrote 5745 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/north-carolina/eo_storm_matches.csv.tmp
 Wrote severity summary (3542 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/north-carolina/eo_storm_severity_summary.csv.tmp
 
@@ -2091,7 +2102,7 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/north-carolina/eo_storm_severity_summary.csv.tmp.
 
-NC: 84 actions, 85 federal declarations; 2000-present: the Governor's executive order archive from January 2017, plus 2000-2016 weather declarations (Hunt, Easley, Perdue and McCrory) added by hand from the State Archives of North Carolina's executive orders and Governor's press releases and dated news coverage; Governor Easley's state of emergency for the February 16, 2003 storm is dated by the Daily Tar Heel's report of February 17, which gives no day, and DR-1457 (the February 27 to 28, 2003 ice storm) matches it only by date; declarations for that ice storm itself and the late July 2013 mountain floods have not been found, and some 2000-2016 orders that do not name their hazard are not listed
+NC: 85 actions, 85 federal declarations; 2000-present: the Governor's executive order archive from January 2017, plus 2000-2016 weather declarations (Hunt, Easley, Perdue and McCrory) added by hand from the State Archives of North Carolina's executive orders and Governor's press releases and dated news coverage; Governor Easley's state of emergency for the February 16, 2003 storm is dated by the Daily Tar Heel's report of February 17, which gives no day, and DR-1457 (the February 27 to 28, 2003 ice storm) matches it only by date; declarations for that ice storm itself and the late July 2013 mountain floods have not been found, and some 2000-2016 orders that do not name their hazard are not listed
 North Dakota: 311 orders scraped, 58 written as declarations (24 unnumbered 2000-2016 archive entries).
 
 Applied 12 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/north-dakota/hazard_overrides.csv
@@ -2596,7 +2607,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/south-carolina/eo_storm_severity_summary.csv.tmp.
 
 SC: 69 actions, 51 federal declarations; 1970-present from the official State Library collection (orders before 1970 left off), enriched from the 2017-present Governor archive; plus Executive Order 98-22 (Hurricane Bonnie, August 25, 1998), added by hand from the Statehouse's executive order archive because the library's copy is missing; no state declaration has been found for the August 1977 drought (EM-3047) or the December 2005 ice storm (DR-1625), and the February 2020 storms (DR-4479) count as matched only by Executive Order 2020-04 of February 19, 2020, a lesser declaration granting state employees leave with pay for those storms, added by hand
-South Dakota: 434 orders scraped (330 from the 2000-2019 search), 90 written as declarations.
+South Dakota: 435 orders scraped (330 from the 2000-2019 search), 91 written as declarations.
 
 Applied 80 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/south-dakota/hazard_overrides.csv
 SD-EO-2026-01: no matching storm events found in the date window.
@@ -2604,8 +2615,8 @@ SD-EO-2026-12: no matching storm events found in the date window.
 SD-EO-2023-08: searching around the reviewed event date 2023-04-09 (signed 2023-06-02)
 SD-EO-2023-14: no matching storm events found in the date window.
 SD-EO-2020-27: no matching storm events found in the date window.
-SD-EO-2019-19: searching around the reviewed event date 2019-06-30 (signed 2019-08-13)
 SD-EO-2019-13: no matching storm events found in the date window.
+SD-EO-2019-19: searching around the reviewed event date 2019-06-30 (signed 2019-08-13)
 SD-EO-2019-28: searching around the reviewed event date 2019-09-10 (signed 2019-11-05)
 SD-EO-2018-06: searching around the reviewed event date 2018-05-17 (signed 2018-06-14)
 SD-EO-2017-03: searching around the reviewed event date 2016-12-24 (signed 2017-01-23)
@@ -2626,6 +2637,9 @@ SD-EO-2006-07: searching around the reviewed event date 2006-04-18 (signed 2006-
 SD-EO-2006-13: searching around the reviewed event date 2006-07-06 (signed 2006-12-05)
 
 4 declaration(s) were excluded entirely via a reviewed override (non-weather, dropped before matching): SD-EO-2026-10, SD-EO-2025-03, SD-EO-2022-11, SD-EO-2010-29
+
+1 declaration(s) had no recognized hazard keyword in their description and were skipped (no NCEI search attempted): SD-EO-2026-13
+Re-run with --unmatched-hazard-policy all if these should instead be matched against every event type - but check their real titles first; that setting is what previously let unrelated NCEI events flood the severity summary for generically-titled declarations.
 Wrote 4515 matched NCEI event rows to /home/runner/work/disaster-data/disaster-data/plus/south-dakota/eo_storm_matches.csv.tmp
 Wrote severity summary (2101 reported areas) to /home/runner/work/disaster-data/disaster-data/plus/south-dakota/eo_storm_severity_summary.csv.tmp
 
@@ -2659,7 +2673,7 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/south-dakota/eo_storm_severity_summary.csv.tmp.
 
-SD: 86 actions, 99 federal declarations; 2000-present SD Secretary of State executive order registry: 2020-present from its yearly tables and 2000-2019 through its prior-years search, with the hazard for each older order read from the signed copy; it lists no weather emergency declarations for 2000-2004, only waivers for hay and fuel hauling and fire-season orders, so no state declaration has been found for the April 2000 western winter storm (DR-1330), the spring 2001 floods and ice jams (DR-1375) or the May to June 2004 storms and floods (DR-1531); its 2005 orders before the November blizzard are not weather declarations either, and none has been found for the June 7 to 8, 2005 storms (DR-1596)
+SD: 87 actions, 99 federal declarations; 2000-present SD Secretary of State executive order registry: 2020-present from its yearly tables and 2000-2019 through its prior-years search, with the hazard for each older order read from the signed copy; it lists no weather emergency declarations for 2000-2004, only waivers for hay and fuel hauling and fire-season orders, so no state declaration has been found for the April 2000 western winter storm (DR-1330), the spring 2001 floods and ice jams (DR-1375) or the May to June 2004 storms and floods (DR-1531); its 2005 orders before the November blizzard are not weather declarations either, and none has been found for the June 7 to 8, 2005 storms (DR-1596)
 Tennessee proclamations: 22 index rows over 2 page(s)
 Tennessee proclamations: 22 state of emergency title(s), 12 naming a weather hazard
 
@@ -2724,7 +2738,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/tennessee/eo_storm_severity_summary.csv.tmp.
 
 TN: 59 actions, 97 federal declarations; 2000-present: the Governor's executive orders from the Secretary of State catalog (through the University of Memphis mirror), the Governor's state of emergency proclamations from 2012, and declarations added by hand from TEMA reports, FEMA's daily situation reports, official announcements, order text and dated news coverage; most emergencies TEMA declared by activating the state emergency plan, without an order or proclamation, have no dated record yet. Under the Tennessee Emergency Management Plan, a signed executive order of the Governor, a state of emergency occurs automatically when TEMA activates at Level 3 or above; such an emergency is listed when a dated TEMA release, or FEMA's daily situation report of TEMA's activation, shows Level 3 or a state of emergency for that event. Federal declarations since 2000 with no dated state record yet: DR-1331, DR-1387, DR-1408, DR-1441, DR-1456, DR-1464, DR-1482, DR-1568, DR-1851, DR-1856, DR-1937, DR-1965, DR-1978, DR-4189, DR-4712, DR-4701, DR-4729, DR-4735, DR-4742. DR-4005 (June 18 to 24, 2011 storms) counts as matched only because Governor Haslam's state of emergency of April 26, 2011 for severe weather and Mississippi River flooding was still in force, with no renewal, within the 60 days state law allows. DR-4541 (April 12 to 13, 2020 tornadoes) and DR-4601 (March 25 to April 3, 2021 storms and flooding) count as matched only because the Level 3 state of emergency already running for COVID-19 was still in force: TEMA's release of April 24, 2020 says Tennessee remained in a State of Emergency, with the State Emergency Operations Center operating for COVID-19 and the Easter Sunday tornadoes, and its Flash Report #2 of March 29, 2021 gives the activation as Level 3, State of Emergency (COVID-19); DR-4550 (May 3 to 4, 2020 storms) counts only because that April 24, 2020 release falls within three weeks of it. FEMA's daily operations briefings of March 4 and April 3, 2023 show Tennessee's EOC only at Monitoring for the March 2023 storms (DR-4712, DR-4701)
-Texas: read 144 of 144 monthly archive pages (0 not read), 640 proclamation posts, 450 parsed (0 not read), 58 weather declarations.
+Texas: read 144 of 144 monthly archive pages (0 not read), 644 proclamation posts, 454 parsed (0 not read), 58 weather declarations.
 
 TX: tx_emergency_actions_all.csv: kept 3 saved record(s) this run's scrape did not return, kept saved values for 0 blank and 0 garbled field set(s)
 Applied 49 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/texas/hazard_overrides.csv
@@ -2788,8 +2802,8 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/texas/eo_storm_severity_summary.csv.tmp.
 
 TX: 101 actions, 392 federal declarations; 2000-present: current-Governor proclamation archive from January 2015, plus 43 weather declarations added by hand: 2001-2014 proclamations from archived copies of the Governor's proclamation pages (governor.state.tx.us, via the Wayback Machine), two more dated from the Legislative Reference Library's governors' documents database (the July 15, 2003 Hurricane Claudette proclamation, DR-1479, which those pages do not list, and the August 24, 2006 fire-danger proclamation for 181 counties), and 2000, 2001, 2002, 2007, 2011, 2015 and 2025 declarations from dated news, National Guard and TDEM coverage. The December 2010 statewide wildfire proclamation, renewed month by month, is counted for DR-1999 through its dated April 15, 2011 renewal and for DR-4029 through the September 6, 2011 release saying it had been reissued nine times and was in force; DR-1730 (Tropical Storm Erin, August 2007) counts as matched only because the Hurricane Dean proclamation of August 17 falls within three weeks of it, and DR-1658 (El Paso flooding, July to August 2006) only because the August 24, 2006 fire-danger proclamation falls inside its incident period. No state declaration was found for DR-1356 (December 2000 ice storm)
-reused 450 document reading(s) from the previous refresh; read 117
-{"actions": 565, "declarations": 36, "relationships": 19, "overrides": 8, "review": 16}
+reused 481 document reading(s) from the previous refresh; read 87
+{"actions": 566, "declarations": 36, "relationships": 19, "overrides": 8, "review": 16}
 
 Applied 9 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/utah/hazard_overrides.csv
 UT-PROC-E1536D0F537ACA7F: no matching storm events found in the date window.
@@ -3130,10 +3144,7 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/west-virginia/eo_storm_severity_summary.csv.tmp.
 
 WV: 81 actions, 86 federal declarations; 2000-present: the Governor's news archive from 2025, plus 2001-2024 weather declarations added by hand from the Governor's state of emergency proclamations in the Secretary of State's Executive Journal (and Executive Order 14-01 for the July 2001 flooding); the Journal holds no proclamations from Governor Underwood, so his state of emergency for the February 2000 floods (DR-1319) is taken from NOAA's monthly Storm Data, which gives no signing day, and is dated by the flooding it answered
-Wisconsin: 306 executive orders processed (read from the Internet Archive's copy made 2026-12-13 21:43 UTC; the Governor's site did not answer this run)
-
-Wisconsin archive not reachable after 3 tries (try 1: ConnectTimeout; try 2: ConnectTimeout; try 3: ConnectTimeout; last: HTTPSConnectionPool(host='evers.wi.gov', port=443): Max retries exceeded with url: /pages/newsroom/executive-orders.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='evers.wi.gov', port=443) at 0x796af552a490>, 'Connection to evers.wi.gov timed out. (connect timeout=10)')))
-  evers.wi.gov resolved to 165.189.150.37, 165.189.241.190; this machine is in US, nearest Cloudflare site PDX
+Wisconsin: 306 executive orders processed
 
 Applied 56 sidecar override(s) from /home/runner/work/disaster-data/disaster-data/plus/wisconsin/hazard_overrides.csv
 WI-EO-256: no matching storm events found in the date window.
@@ -3213,8 +3224,8 @@ Areas with reported deaths, injuries, or damage:
 
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/wisconsin/eo_storm_severity_summary.csv.tmp.
 
-WI: 74 actions, 57 federal declarations; 2000-present: the current Governor archive from January 2019, plus the 2000-2018 weather states of emergency (Governors Thompson, McCallum, Doyle and Walker) read from the Legislature's executive order archive (docs.legis.wisconsin.gov), as listed under States of Emergency in the Legislative Reference Bureau's Index to Executive Orders, added by hand; early PDFs may require OCR; the Governor's site did not answer this run, so the archive was read from the Internet Archive's copy made 2026-12-13 21:43 UTC
-reused 41 document reading(s) from the previous refresh; read 28
+WI: 74 actions, 57 federal declarations; 2000-present: the current Governor archive from January 2019, plus the 2000-2018 weather states of emergency (Governors Thompson, McCallum, Doyle and Walker) read from the Legislature's executive order archive (docs.legis.wisconsin.gov), as listed under States of Emergency in the Legislative Reference Bureau's Index to Executive Orders, added by hand; early PDFs may require OCR
+reused 45 document reading(s) from the previous refresh; read 24
 {"actions": 68, "declarations": 4, "relationships": 24, "overrides": 4, "review": 5}
 
 WY: wy_emergency_actions_all.csv: kept 0 saved record(s) this run's scrape did not return, kept saved values for 3 blank and 0 garbled field set(s)
@@ -3245,13 +3256,45 @@ Areas with reported deaths, injuries, or damage:
 Complete matched-area lists are in /home/runner/work/disaster-data/disaster-data/plus/wyoming/eo_storm_severity_summary.csv.tmp.
 
 WY: 14 actions, 45 federal declarations; 2000-present: the Governor CMS executive-order archive from 2019, plus declarations added by hand from official announcements, order text and dated news coverage: Governor Freudenthal's June 2010 Fremont County flood disaster declaration and Governor Mead's flood declarations (2011, 2015, February 2017). No archive of earlier Wyoming governors' orders exists, and no state declaration has been found for the November 2000 winter storm (DR-1351), the August 2005 Wright tornado (DR-1599), the June 2017 floods (DR-4327) or the June 2023 Casper flood (DR-4739)
-TIME total: collect 3107s, storm join 116s. Slowest: TX 642s+1s, NJ 575s+9s, NC 368s+1s, CT 272s+3s, WI 143s+1s, MA 106s+8s, SC 91s+2s, VT 85s+0s, MI 85s+0s, LA 74s+1s
+
+Retrying 2 state(s) whose source failed or returned nothing, after 60s: CO, MA
+Traceback (most recent call last):
+  File "/home/runner/work/disaster-data/disaster-data/plus/colorado/co_eo_scraper.py", line 41, in <module>
+    if __name__=='__main__':run(collect,Path(__file__).parent)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/disaster-data/disaster-data/plus/colorado/_adapter_support.py", line 320, in run
+    a=p.parse_args();REUSE_READINGS=True;records,rels,overrides=finalize(collector(),base)
+                                                                         ^^^^^^^^^^^
+  File "/home/runner/work/disaster-data/disaster-data/plus/colorado/co_eo_scraper.py", line 26, in collect
+    s=soup(html(ARCHIVE));out=[]
+           ^^^^^^^^^^^^^
+  File "/home/runner/work/disaster-data/disaster-data/plus/colorado/_adapter_support.py", line 56, in html
+    def html(url):return fetch(url)[0].decode('utf-8',errors='replace')
+                         ^^^^^^^^^^
+  File "/home/runner/work/disaster-data/disaster-data/plus/colorado/_adapter_support.py", line 54, in fetch
+    raise RuntimeError(str(error))
+RuntimeError: HTTPSConnectionPool(host='spl.cde.state.co.us', port=443): Max retries exceeded with url: /artemis/goserials/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))
+
+WARNING CO: Collection failed: Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_s...)
+RETRY CO: still failed (Collection failed: Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_s...))
+CO: 117 actions, 113 federal declarations; 2000-2025 State Publications Library D-series; current Governor page blocked; 2026 backfill pending. Plus 5 declarations added by hand: Executive Order D 026 06 for the second December 2006 blizzard, from the Division of Emergency Management's after-action report; D 2023 011, which memorializes the June 22, 2023 verbal flood declaration and is compared on that day; the June 2026 Gold Mountain and Aspen Acres fire declarations, from the Governor's update; and the October 22, 2026 verbal declaration for the southwest Colorado floods (DR-4966), from the Governor's release; Collection failed: Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_s...)
+Massachusetts scraper: collecting State Library executive-order records...
+
+  WARNING: failed to fetch https://archives.lib.state.ma.us/server/api/discover/search/objects: 429 Client Error: Too Many Requests for url: https://archives.lib.state.ma.us/server/api/discover/search/objects?query=dc.relation.aggregation%3A%22Executive+Orders%22&size=100&page=0
+  WARNING: failed to fetch https://archives.lib.state.ma.us/server/api/discover/search/objects: 429 Client Error: Too Many Requests for url: https://archives.lib.state.ma.us/server/api/discover/search/objects?query=dc.title%3A%22state+of+emergency%22&size=100
+  WARNING: failed to fetch https://archives.lib.state.ma.us/server/api/discover/search/objects: 429 Client Error: Too Many Requests for url: https://archives.lib.state.ma.us/server/api/discover/search/objects?query=dc.title%3A%22emergency+declaration%22&size=100
+ERROR: no Massachusetts executive orders were collected
+
+WARNING MA: Collection failed: Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected)
+RETRY MA: still failed (Collection failed: Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected))
+MA: 31 actions, 59 federal declarations; 1970-present from the official State Library executive-order collection (orders before 1970 left off), plus 21 declarations added by hand: 20 storm states of emergency from dated news coverage and FMCSA's copy of the 2015 declaration, among them Governor Dukakis's for Hurricane Gloria (1985), Acting Governor Cellucci's for Hurricane Bob (1991), Governor Weld's for the October 1991 and December 1992 coastal storms and the October 1996 floods, and Governor Cellucci's for the March 2001 snowstorm, and Governor Baker's emergency notice of January 13, 2022 for fuel deliveries during the cold, in force through February 6 (FMCSA's copy), which DR-4651 (January 2022 blizzard) matches only by date. No state declaration has been found for EM-3175 and EM-3191 (the February and December 2003 snowstorms), DR-1512 (April 2004 floods) or DR-1701 (April 2007 nor'easter), nor for DR-325 (March 1972 storms), EM-3103 (March 1993 blizzard), DR-1090 (January 1996 blizzard) or DR-1224 (June 1998 floods). Governor Dukakis's emergency for the April 1987 floods (DR-790) is dated by the Christian Science Monitor report of April 8, 1987, which gives no day; other unnumbered declarations are not listed; plus 4 weather declarations from FMCSA's archive of state emergency declarations (2017-present); Collection failed: Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected)
+TIME total: collect 2513s, storm join 167s. Slowest: TX 519s+1s, NJ 395s+6s, NC 280s+1s, CT 213s+18s, SC 155s+2s, VT 130s+0s, WA 89s+1s, LA 72s+1s, MI 69s+0s, AL 6s+60s
 WARNING kept saved records the state source did not return: AK (2), KS (12), NJ (1)
 Row-loss check: no saved rows lost.
-Plus health: 49 green, 1 yellow, 0 red.
-Changes since the last run (2026-12-13 03:09 UTC):
+Plus health: 47 green, 3 yellow, 0 red.
+Changes since the last run (2026-12-13 21:44 UTC):
 
-- **Missouri** went from yellow to green.
-- **South Dakota** went from yellow to green.
+- **Colorado** went from green to yellow. Collecting from the state source failed on this run and on the retry (Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLErro...). The page is showing records saved from earlier runs; the last successful collection was 2026-12-13 (4 days ago). This turns red at four weeks.
+- **Massachusetts** went from green to yellow. Collecting from the state source failed on this run and on the retry (Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected)). The page is showing records saved from earlier runs; the last successful collection was 2026-12-13 (4 days ago). This turns red at four weeks.
 
-Now 49 green, 1 yellow, 0 red.
+Now 47 green, 3 yellow, 0 red.

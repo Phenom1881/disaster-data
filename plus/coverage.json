@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-13",
+  "generated_on": "2026-12-17",
   "states": [
     {
       "abbreviation": "AL",
@@ -24,7 +24,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -52,8 +52,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 0.6,
-        "storm_join_seconds": 55.1
+        "collect_seconds": 6.4,
+        "storm_join_seconds": 59.5
       }
     },
     {
@@ -74,7 +74,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 2,
       "kept_saved_values": 0,
       "metrics": {
@@ -102,8 +102,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 4.4,
-        "storm_join_seconds": 5.2
+        "collect_seconds": 11.9,
+        "storm_join_seconds": 4.1
       }
     },
     {
@@ -122,7 +122,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -150,7 +150,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 61.6,
+        "collect_seconds": 63.6,
         "storm_join_seconds": 0.6
       }
     },
@@ -178,7 +178,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -206,7 +206,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 1.9,
+        "collect_seconds": 2.0,
         "storm_join_seconds": 0.7
       }
     },
@@ -226,7 +226,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -254,17 +254,17 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 36.2,
-        "storm_join_seconds": 1.2
+        "collect_seconds": 39.1,
+        "storm_join_seconds": 1.3
       }
     },
     {
       "abbreviation": "CO",
       "action_file": "declarations_for_join.csv",
       "adapter_status": "implemented",
-      "collection_error": "",
-      "collection_failed": false,
-      "coverage": "2000-2025 State Publications Library D-series; current Governor page blocked; 2026 backfill pending. Plus 5 declarations added by hand: Executive Order D 026 06 for the second December 2006 blizzard, from the Division of Emergency Management's after-action report; D 2023 011, which memorializes the June 22, 2023 verbal flood declaration and is compared on that day; the June 2026 Gold Mountain and Aspen Acres fire declarations, from the Governor's update; and the October 22, 2026 verbal declaration for the southwest Colorado floods (DR-4966), from the Governor's release",
+      "collection_error": "Collection failed: Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_s...)",
+      "collection_failed": true,
+      "coverage": "2000-2025 State Publications Library D-series; current Governor page blocked; 2026 backfill pending. Plus 5 declarations added by hand: Executive Order D 026 06 for the second December 2006 blizzard, from the Division of Emergency Management's after-action report; D 2023 011, which memorializes the June 22, 2023 verbal flood declaration and is compared on that day; the June 2026 Gold Mountain and Aspen Acres fire declarations, from the Governor's update; and the October 22, 2026 verbal declaration for the southwest Colorado floods (DR-4966), from the Governor's release; Collection failed: Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_s...)",
       "coverage_base": "2000-2025 State Publications Library D-series; current Governor page blocked; 2026 backfill pending. Plus 5 declarations added by hand (manual_declarations.csv): Executive Order D 026 06 for the second December 2006 blizzard, from the Division of Emergency Management's after-action report; D 2023 011, which memorializes the June 22, 2023 verbal flood declaration and is compared on that day; the June 2026 Gold Mountain and Aspen Acres fire declarations, from the Governor's update; and the October 22, 2026 verbal declaration for the southwest Colorado floods (DR-4966), from the Governor's release.",
       "federal_without_state": {
         "compared": 17,
@@ -274,7 +274,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -284,11 +284,13 @@
         "storm_match_rows": 2987
       },
       "name": "Colorado",
-      "retried": false,
+      "retried": true,
+      "retry_error": "Collection failed: Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_s...)",
+      "retry_status": "failed",
       "slug": "colorado",
       "source_records_returned": 121,
       "source_records_saved_before": 121,
-      "source_status": "ok",
+      "source_status": "failed",
       "sources": {
         "added_by_hand": 5,
         "federal_matched": 66,
@@ -302,8 +304,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 37.9,
-        "storm_join_seconds": 2.5
+        "collect_seconds": 3.1,
+        "storm_join_seconds": 2.3
       }
     },
     {
@@ -338,7 +340,7 @@
         "no_state_declaration": [],
         "since": 1971
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -366,8 +368,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 271.5,
-        "storm_join_seconds": 2.9
+        "collect_seconds": 213.2,
+        "storm_join_seconds": 17.6
       }
     },
     {
@@ -389,7 +391,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -417,7 +419,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 0.8,
+        "collect_seconds": 0.7,
         "storm_join_seconds": 0.4
       }
     },
@@ -440,7 +442,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -468,7 +470,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 52.5,
+        "collect_seconds": 53.7,
         "storm_join_seconds": 0.7
       }
     },
@@ -488,7 +490,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -516,8 +518,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 15.9,
-        "storm_join_seconds": 0.7
+        "collect_seconds": 15.3,
+        "storm_join_seconds": 0.8
       }
     },
     {
@@ -536,7 +538,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -564,7 +566,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 23.3,
+        "collect_seconds": 50.9,
         "storm_join_seconds": 0.5
       }
     },
@@ -588,7 +590,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -616,7 +618,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 15.4,
+        "collect_seconds": 16.8,
         "storm_join_seconds": 0.8
       }
     },
@@ -638,7 +640,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -666,7 +668,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 7.0,
+        "collect_seconds": 9.6,
         "storm_join_seconds": 0.6
       }
     },
@@ -690,7 +692,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -718,8 +720,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 5.9,
-        "storm_join_seconds": 0.6
+        "collect_seconds": 5.1,
+        "storm_join_seconds": 0.7
       }
     },
     {
@@ -740,7 +742,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -768,8 +770,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 3.2,
-        "storm_join_seconds": 1.2
+        "collect_seconds": 3.9,
+        "storm_join_seconds": 1.3
       }
     },
     {
@@ -795,7 +797,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 12,
       "kept_saved_values": 0,
       "metrics": {
@@ -823,8 +825,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 27.4,
-        "storm_join_seconds": 0.9
+        "collect_seconds": 35.0,
+        "storm_join_seconds": 1.0
       }
     },
     {
@@ -845,7 +847,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -873,8 +875,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 1.4,
-        "storm_join_seconds": 0.8
+        "collect_seconds": 1.1,
+        "storm_join_seconds": 1.0
       }
     },
     {
@@ -897,7 +899,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -925,7 +927,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 73.6,
+        "collect_seconds": 72.5,
         "storm_join_seconds": 0.7
       }
     },
@@ -976,7 +978,7 @@
         ],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1004,8 +1006,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 26.9,
-        "storm_join_seconds": 0.5
+        "collect_seconds": 18.5,
+        "storm_join_seconds": 0.6
       }
     },
     {
@@ -1026,7 +1028,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1054,17 +1056,17 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 7.7,
-        "storm_join_seconds": 1.7
+        "collect_seconds": 4.8,
+        "storm_join_seconds": 7.3
       }
     },
     {
       "abbreviation": "MA",
       "action_file": "declarations_for_join.csv",
       "adapter_status": "implemented",
-      "collection_error": "",
-      "collection_failed": false,
-      "coverage": "1970-present from the official State Library executive-order collection (orders before 1970 left off), plus 21 declarations added by hand: 20 storm states of emergency from dated news coverage and FMCSA's copy of the 2015 declaration, among them Governor Dukakis's for Hurricane Gloria (1985), Acting Governor Cellucci's for Hurricane Bob (1991), Governor Weld's for the October 1991 and December 1992 coastal storms and the October 1996 floods, and Governor Cellucci's for the March 2001 snowstorm, and Governor Baker's emergency notice of January 13, 2022 for fuel deliveries during the cold, in force through February 6 (FMCSA's copy), which DR-4651 (January 2022 blizzard) matches only by date. No state declaration has been found for EM-3175 and EM-3191 (the February and December 2003 snowstorms), DR-1512 (April 2004 floods) or DR-1701 (April 2007 nor'easter), nor for DR-325 (March 1972 storms), EM-3103 (March 1993 blizzard), DR-1090 (January 1996 blizzard) or DR-1224 (June 1998 floods). Governor Dukakis's emergency for the April 1987 floods (DR-790) is dated by the Christian Science Monitor report of April 8, 1987, which gives no day; other unnumbered declarations are not listed; plus 4 weather declarations from FMCSA's archive of state emergency declarations (2017-present)",
+      "collection_error": "Collection failed: Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected)",
+      "collection_failed": true,
+      "coverage": "1970-present from the official State Library executive-order collection (orders before 1970 left off), plus 21 declarations added by hand: 20 storm states of emergency from dated news coverage and FMCSA's copy of the 2015 declaration, among them Governor Dukakis's for Hurricane Gloria (1985), Acting Governor Cellucci's for Hurricane Bob (1991), Governor Weld's for the October 1991 and December 1992 coastal storms and the October 1996 floods, and Governor Cellucci's for the March 2001 snowstorm, and Governor Baker's emergency notice of January 13, 2022 for fuel deliveries during the cold, in force through February 6 (FMCSA's copy), which DR-4651 (January 2022 blizzard) matches only by date. No state declaration has been found for EM-3175 and EM-3191 (the February and December 2003 snowstorms), DR-1512 (April 2004 floods) or DR-1701 (April 2007 nor'easter), nor for DR-325 (March 1972 storms), EM-3103 (March 1993 blizzard), DR-1090 (January 1996 blizzard) or DR-1224 (June 1998 floods). Governor Dukakis's emergency for the April 1987 floods (DR-790) is dated by the Christian Science Monitor report of April 8, 1987, which gives no day; other unnumbered declarations are not listed; plus 4 weather declarations from FMCSA's archive of state emergency declarations (2017-present); Collection failed: Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected)",
       "coverage_base": "1970-present from the official State Library executive-order collection (orders before 1970 left off), plus 21 declarations added by hand (manual_declarations.csv): 20 storm states of emergency from dated news coverage and FMCSA's copy of the 2015 declaration, among them Governor Dukakis's for Hurricane Gloria (1985), Acting Governor Cellucci's for Hurricane Bob (1991), Governor Weld's for the October 1991 and December 1992 coastal storms and the October 1996 floods, and Governor Cellucci's for the March 2001 snowstorm, and Governor Baker's emergency notice of January 13, 2022 for fuel deliveries during the cold, in force through February 6 (FMCSA's copy), which DR-4651 (January 2022 blizzard) matches only by date. No state declaration has been found for EM-3175 and EM-3191 (the February and December 2003 snowstorms), DR-1512 (April 2004 floods) or DR-1701 (April 2007 nor'easter), nor for DR-325 (March 1972 storms), EM-3103 (March 1993 blizzard), DR-1090 (January 1996 blizzard) or DR-1224 (June 1998 floods). Governor Dukakis's emergency for the April 1987 floods (DR-790) is dated by the Christian Science Monitor report of April 8, 1987, which gives no day; other unnumbered declarations are not listed.",
       "federal_without_state": {
         "compared": 42,
@@ -1083,7 +1085,7 @@
         "no_state_declaration": [],
         "since": 1970
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1093,11 +1095,13 @@
         "storm_match_rows": 617
       },
       "name": "Massachusetts",
-      "retried": false,
+      "retried": true,
+      "retry_error": "Collection failed: Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected)",
+      "retry_status": "failed",
       "slug": "massachusetts",
       "source_records_returned": 6,
       "source_records_saved_before": 6,
-      "source_status": "ok",
+      "source_status": "failed",
       "sources": {
         "added_by_hand": 21,
         "federal_matched": 26,
@@ -1111,8 +1115,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 105.8,
-        "storm_join_seconds": 8.1
+        "collect_seconds": 0.4,
+        "storm_join_seconds": 36.9
       }
     },
     {
@@ -1141,7 +1145,7 @@
         ],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1169,7 +1173,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 84.6,
+        "collect_seconds": 69.1,
         "storm_join_seconds": 0.5
       }
     },
@@ -1192,7 +1196,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1220,8 +1224,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 4.7,
-        "storm_join_seconds": 0.6
+        "collect_seconds": 2.5,
+        "storm_join_seconds": 0.7
       }
     },
     {
@@ -1244,7 +1248,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1273,7 +1277,7 @@
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
         "collect_seconds": 7.2,
-        "storm_join_seconds": 0.7
+        "storm_join_seconds": 0.8
       }
     },
     {
@@ -1329,7 +1333,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1357,8 +1361,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 12.6,
-        "storm_join_seconds": 0.8
+        "collect_seconds": 12.2,
+        "storm_join_seconds": 0.9
       }
     },
     {
@@ -1377,7 +1381,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1405,8 +1409,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 23.1,
-        "storm_join_seconds": 0.5
+        "collect_seconds": 24.1,
+        "storm_join_seconds": 0.6
       }
     },
     {
@@ -1442,7 +1446,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1471,7 +1475,7 @@
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
         "collect_seconds": 0.4,
-        "storm_join_seconds": 0.6
+        "storm_join_seconds": 0.7
       }
     },
     {
@@ -1492,7 +1496,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1520,7 +1524,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 6.7,
+        "collect_seconds": 10.8,
         "storm_join_seconds": 0.4
       }
     },
@@ -1530,8 +1534,8 @@
       "adapter_status": "implemented",
       "collection_error": "",
       "collection_failed": false,
-      "coverage": "1990-present official Secretary of State registry; older non-ADA PDFs may require OCR. Weather emergencies declared without an executive order are added by hand from news coverage (NH-PROC ids). The Department of Safety's emergency notices for fuel deliveries and utility repairs, signed by the Commissioner of Safety as the Governor's designee, come from FMCSA's copies (fmcsa_declarations.csv); its notice of March 14, 2017 for the heavy snow storm matches DR-4316. The October 29 to 30, 2011 snowstorm (DR-4049, EM-3344) counts as matched only by the Department of Safety's waiver of IRP and IFTA requirements of October 28, 2011, in force through November 5, a lesser declaration that extends the Commissioner of Safety's regional emergency for Hurricane Irene and was made for Irene, not the snowstorm (the IFTA Clearinghouse's copy, added by hand as NH-DOS-2011-10-28). Governor Lynch's state of emergency for Hurricane Irene (EM-3333, DR-4026) is dated by CNN's report of August 27, 2011, which gives no signing day. The August 19, 1991 state of emergency for Hurricane Bob (DR-917), called while State Senator Edward Dupont was acting for Governor Gregg, is dated by the Hampton Union of August 23, 1991, whose sentence does not say who called it. Seven federal declarations that the Governor's own request letter says had no state declaration (Governor Sununu's for DR-4622, DR-4624, DR-4693, DR-4740, DR-4761 and DR-4771, Governor Ayotte's for DR-4947) are shown with that statement instead of as gaps (no_state_declaration.csv). No dated state declaration has been found for the 2001 to 2005 snowstorms (EM-3166, EM-3177, EM-3193, EM-3207, EM-3208, EM-3211), the September 2008 floods (DR-1799), the May 2011 storms (DR-4006), the May 2012 Cheshire County floods (DR-4065) or the 2017 to 2024 storms (DR-4329, DR-4370, DR-4371, DR-4457, DR-4812); FERC's report on the October 2011 snowstorm lists New Hampshire among the states that declared, but its source for that is Governor Lynch's request to FEMA, not a state order, and the 1990 to 1999 gaps have been searched only in part.; this run read the Internet Archive copy from 2025-11-15 (the live registry refused this runner); plus 6 weather declarations from FMCSA's archive of state emergency declarations (2017-present)",
-      "coverage_base": "1990-present official Secretary of State registry; older non-ADA PDFs may require OCR. Weather emergencies declared without an executive order are added by hand from news coverage (NH-PROC ids). The Department of Safety's emergency notices for fuel deliveries and utility repairs, signed by the Commissioner of Safety as the Governor's designee, come from FMCSA's copies (fmcsa_declarations.csv); its notice of March 14, 2017 for the heavy snow storm matches DR-4316. The October 29 to 30, 2011 snowstorm (DR-4049, EM-3344) counts as matched only by the Department of Safety's waiver of IRP and IFTA requirements of October 28, 2011, in force through November 5, a lesser declaration that extends the Commissioner of Safety's regional emergency for Hurricane Irene and was made for Irene, not the snowstorm (the IFTA Clearinghouse's copy, added by hand as NH-DOS-2011-10-28). Governor Lynch's state of emergency for Hurricane Irene (EM-3333, DR-4026) is dated by CNN's report of August 27, 2011, which gives no signing day. The August 19, 1991 state of emergency for Hurricane Bob (DR-917), called while State Senator Edward Dupont was acting for Governor Gregg, is dated by the Hampton Union of August 23, 1991, whose sentence does not say who called it. Seven federal declarations that the Governor's own request letter says had no state declaration (Governor Sununu's for DR-4622, DR-4624, DR-4693, DR-4740, DR-4761 and DR-4771, Governor Ayotte's for DR-4947) are shown with that statement instead of as gaps (no_state_declaration.csv). No dated state declaration has been found for the 2001 to 2005 snowstorms (EM-3166, EM-3177, EM-3193, EM-3207, EM-3208, EM-3211), the September 2008 floods (DR-1799), the May 2011 storms (DR-4006), the May 2012 Cheshire County floods (DR-4065) or the 2017 to 2024 storms (DR-4329, DR-4370, DR-4371, DR-4457, DR-4812); FERC's report on the October 2011 snowstorm lists New Hampshire among the states that declared, but its source for that is Governor Lynch's request to FEMA, not a state order, and the 1990 to 1999 gaps have been searched only in part.; this run read the Internet Archive copy from 2025-11-15 (the live registry refused this runner)",
+      "coverage": "1990-present official Secretary of State registry; older non-ADA PDFs may require OCR. Weather emergencies declared without an executive order are added by hand from news coverage (NH-PROC ids). The Department of Safety's emergency notices for fuel deliveries and utility repairs, signed by the Commissioner of Safety as the Governor's designee, come from FMCSA's copies (fmcsa_declarations.csv); its notice of March 14, 2017 for the heavy snow storm matches DR-4316. The October 29 to 30, 2011 snowstorm (DR-4049, EM-3344) counts as matched only by the Department of Safety's waiver of IRP and IFTA requirements of October 28, 2011, in force through November 5, a lesser declaration that extends the Commissioner of Safety's regional emergency for Hurricane Irene and was made for Irene, not the snowstorm (the IFTA Clearinghouse's copy, added by hand as NH-DOS-2011-10-28). Governor Lynch's state of emergency for Hurricane Irene (EM-3333, DR-4026) is dated by CNN's report of August 27, 2011, which gives no signing day. The August 19, 1991 state of emergency for Hurricane Bob (DR-917), called while State Senator Edward Dupont was acting for Governor Gregg, is dated by the Hampton Union of August 23, 1991, whose sentence does not say who called it. Seven federal declarations that the Governor's own request letter says had no state declaration (Governor Sununu's for DR-4622, DR-4624, DR-4693, DR-4740, DR-4761 and DR-4771, Governor Ayotte's for DR-4947) are shown with that statement instead of as gaps (no_state_declaration.csv). No dated state declaration has been found for the 2001 to 2005 snowstorms (EM-3166, EM-3177, EM-3193, EM-3207, EM-3208, EM-3211), the September 2008 floods (DR-1799), the May 2011 storms (DR-4006), the May 2012 Cheshire County floods (DR-4065) or the 2017 to 2024 storms (DR-4329, DR-4370, DR-4371, DR-4457, DR-4812); FERC's report on the October 2011 snowstorm lists New Hampshire among the states that declared, but its source for that is Governor Lynch's request to FEMA, not a state order, and the 1990 to 1999 gaps have been searched only in part; plus 6 weather declarations from FMCSA's archive of state emergency declarations (2017-present)",
+      "coverage_base": "1990-present official Secretary of State registry; older non-ADA PDFs may require OCR. Weather emergencies declared without an executive order are added by hand from news coverage (NH-PROC ids). The Department of Safety's emergency notices for fuel deliveries and utility repairs, signed by the Commissioner of Safety as the Governor's designee, come from FMCSA's copies (fmcsa_declarations.csv); its notice of March 14, 2017 for the heavy snow storm matches DR-4316. The October 29 to 30, 2011 snowstorm (DR-4049, EM-3344) counts as matched only by the Department of Safety's waiver of IRP and IFTA requirements of October 28, 2011, in force through November 5, a lesser declaration that extends the Commissioner of Safety's regional emergency for Hurricane Irene and was made for Irene, not the snowstorm (the IFTA Clearinghouse's copy, added by hand as NH-DOS-2011-10-28). Governor Lynch's state of emergency for Hurricane Irene (EM-3333, DR-4026) is dated by CNN's report of August 27, 2011, which gives no signing day. The August 19, 1991 state of emergency for Hurricane Bob (DR-917), called while State Senator Edward Dupont was acting for Governor Gregg, is dated by the Hampton Union of August 23, 1991, whose sentence does not say who called it. Seven federal declarations that the Governor's own request letter says had no state declaration (Governor Sununu's for DR-4622, DR-4624, DR-4693, DR-4740, DR-4761 and DR-4771, Governor Ayotte's for DR-4947) are shown with that statement instead of as gaps (no_state_declaration.csv). No dated state declaration has been found for the 2001 to 2005 snowstorms (EM-3166, EM-3177, EM-3193, EM-3207, EM-3208, EM-3211), the September 2008 floods (DR-1799), the May 2011 storms (DR-4006), the May 2012 Cheshire County floods (DR-4065) or the 2017 to 2024 storms (DR-4329, DR-4370, DR-4371, DR-4457, DR-4812); FERC's report on the October 2011 snowstorm lists New Hampshire among the states that declared, but its source for that is Governor Lynch's request to FEMA, not a state order, and the 1990 to 1999 gaps have been searched only in part.",
       "federal_without_state": {
         "compared": 52,
         "count": 22,
@@ -1613,7 +1617,7 @@
         ],
         "since": 1990
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 6,
       "metrics": {
@@ -1641,7 +1645,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 26.1,
+        "collect_seconds": 1.7,
         "storm_join_seconds": 0.4
       }
     },
@@ -1666,7 +1670,7 @@
         "no_state_declaration": [],
         "since": 1990
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 1,
       "kept_saved_values": 0,
       "metrics": {
@@ -1694,8 +1698,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 575.4,
-        "storm_join_seconds": 8.6
+        "collect_seconds": 394.8,
+        "storm_join_seconds": 6.2
       }
     },
     {
@@ -1714,7 +1718,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1742,7 +1746,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 1.5,
+        "collect_seconds": 3.9,
         "storm_join_seconds": 0.6
       }
     },
@@ -1776,7 +1780,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1804,8 +1808,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 60.5,
-        "storm_join_seconds": 0.8
+        "collect_seconds": 57.2,
+        "storm_join_seconds": 0.9
       }
     },
     {
@@ -1826,11 +1830,11 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
-        "action_count": 84,
+        "action_count": 85,
         "federal_declaration_count": 85,
         "severity_rows": 3542,
         "storm_match_rows": 5745
@@ -1838,7 +1842,7 @@
       "name": "North Carolina",
       "retried": false,
       "slug": "north-carolina",
-      "source_records_returned": 56,
+      "source_records_returned": 57,
       "source_records_saved_before": 56,
       "source_status": "ok",
       "sources": {
@@ -1847,15 +1851,15 @@
         "fmcsa_archive": 0,
         "noaa_matched": 81,
         "noaa_none": 2,
-        "noaa_pending": 1,
+        "noaa_pending": 2,
         "reviewed_not_weather": 0,
-        "state_archive": 56
+        "state_archive": 57
       },
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 367.8,
-        "storm_join_seconds": 0.8
+        "collect_seconds": 279.9,
+        "storm_join_seconds": 0.9
       }
     },
     {
@@ -1885,7 +1889,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1913,7 +1917,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 7.4,
+        "collect_seconds": 5.8,
         "storm_join_seconds": 0.6
       }
     },
@@ -1937,7 +1941,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -1965,7 +1969,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 1.2,
+        "collect_seconds": 0.8,
         "storm_join_seconds": 0.6
       }
     },
@@ -1985,7 +1989,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 1,
       "metrics": {
@@ -2013,7 +2017,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 18.2,
+        "collect_seconds": 15.2,
         "storm_join_seconds": 0.9
       }
     },
@@ -2038,7 +2042,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2067,7 +2071,7 @@
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
         "collect_seconds": 0.8,
-        "storm_join_seconds": 1.1
+        "storm_join_seconds": 1.2
       }
     },
     {
@@ -2089,7 +2093,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2117,7 +2121,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 29.1,
+        "collect_seconds": 13.0,
         "storm_join_seconds": 0.5
       }
     },
@@ -2141,7 +2145,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2169,7 +2173,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 14.1,
+        "collect_seconds": 14.5,
         "storm_join_seconds": 0.4
       }
     },
@@ -2192,7 +2196,7 @@
         "no_state_declaration": [],
         "since": 1970
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2220,8 +2224,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 90.6,
-        "storm_join_seconds": 2.5
+        "collect_seconds": 155.3,
+        "storm_join_seconds": 1.9
       }
     },
     {
@@ -2245,11 +2249,11 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
-        "action_count": 86,
+        "action_count": 87,
         "federal_declaration_count": 99,
         "severity_rows": 2101,
         "storm_match_rows": 4515
@@ -2257,7 +2261,7 @@
       "name": "South Dakota",
       "retried": false,
       "slug": "south-dakota",
-      "source_records_returned": 90,
+      "source_records_returned": 91,
       "source_records_saved_before": 90,
       "source_status": "ok",
       "sources": {
@@ -2266,15 +2270,15 @@
         "fmcsa_archive": 0,
         "noaa_matched": 72,
         "noaa_none": 13,
-        "noaa_pending": 1,
+        "noaa_pending": 2,
         "reviewed_not_weather": 4,
-        "state_archive": 86
+        "state_archive": 87
       },
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 34.8,
-        "storm_join_seconds": 0.8
+        "collect_seconds": 35.4,
+        "storm_join_seconds": 0.9
       }
     },
     {
@@ -2313,7 +2317,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2341,8 +2345,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 6.2,
-        "storm_join_seconds": 0.6
+        "collect_seconds": 8.5,
+        "storm_join_seconds": 0.7
       }
     },
     {
@@ -2363,7 +2367,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2391,8 +2395,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 642.0,
-        "storm_join_seconds": 1.2
+        "collect_seconds": 518.9,
+        "storm_join_seconds": 1.3
       }
     },
     {
@@ -2411,7 +2415,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2439,8 +2443,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 5.4,
-        "storm_join_seconds": 0.4
+        "collect_seconds": 4.3,
+        "storm_join_seconds": 0.5
       }
     },
     {
@@ -2540,7 +2544,7 @@
         ],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2568,8 +2572,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 85.4,
-        "storm_join_seconds": 0.3
+        "collect_seconds": 129.7,
+        "storm_join_seconds": 0.4
       }
     },
     {
@@ -2588,7 +2592,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2616,8 +2620,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join and forecast-zone resolution completed",
       "timing": {
-        "collect_seconds": 12.4,
-        "storm_join_seconds": 1.5
+        "collect_seconds": 15.4,
+        "storm_join_seconds": 1.7
       }
     },
     {
@@ -2636,7 +2640,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2664,8 +2668,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 53.2,
-        "storm_join_seconds": 0.6
+        "collect_seconds": 88.7,
+        "storm_join_seconds": 0.7
       }
     },
     {
@@ -2684,7 +2688,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2712,8 +2716,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 4.1,
-        "storm_join_seconds": 0.8
+        "collect_seconds": 8.6,
+        "storm_join_seconds": 0.9
       }
     },
     {
@@ -2722,8 +2726,8 @@
       "adapter_status": "implemented",
       "collection_error": "",
       "collection_failed": false,
-      "coverage": "2000-present: the current Governor archive from January 2019, plus the 2000-2018 weather states of emergency (Governors Thompson, McCallum, Doyle and Walker) read from the Legislature's executive order archive (docs.legis.wisconsin.gov), as listed under States of Emergency in the Legislative Reference Bureau's Index to Executive Orders, added by hand; early PDFs may require OCR; the Governor's site did not answer this run, so the archive was read from the Internet Archive's copy made 2026-12-13 21:43 UTC",
-      "coverage_base": "2000-present: the current Governor archive from January 2019, plus the 2000-2018 weather states of emergency (Governors Thompson, McCallum, Doyle and Walker) read from the Legislature's executive order archive (docs.legis.wisconsin.gov), as listed under States of Emergency in the Legislative Reference Bureau's Index to Executive Orders, added by hand (manual_declarations.csv); early PDFs may require OCR; the Governor's site did not answer this run, so the archive was read from the Internet Archive's copy made 2026-12-13 21:43 UTC",
+      "coverage": "2000-present: the current Governor archive from January 2019, plus the 2000-2018 weather states of emergency (Governors Thompson, McCallum, Doyle and Walker) read from the Legislature's executive order archive (docs.legis.wisconsin.gov), as listed under States of Emergency in the Legislative Reference Bureau's Index to Executive Orders, added by hand; early PDFs may require OCR",
+      "coverage_base": "2000-present: the current Governor archive from January 2019, plus the 2000-2018 weather states of emergency (Governors Thompson, McCallum, Doyle and Walker) read from the Legislature's executive order archive (docs.legis.wisconsin.gov), as listed under States of Emergency in the Legislative Reference Bureau's Index to Executive Orders, added by hand (manual_declarations.csv); early PDFs may require OCR",
       "federal_without_state": {
         "compared": 24,
         "count": 0,
@@ -2732,7 +2736,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2760,8 +2764,8 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 142.9,
-        "storm_join_seconds": 0.7
+        "collect_seconds": 0.6,
+        "storm_join_seconds": 0.8
       }
     },
     {
@@ -2785,7 +2789,7 @@
         "no_state_declaration": [],
         "since": 2000
       },
-      "generated_on": "2026-12-13",
+      "generated_on": "2026-12-17",
       "kept_saved_records": 0,
       "kept_saved_values": 0,
       "metrics": {
@@ -2813,7 +2817,7 @@
       "storm_pipeline_failed": false,
       "storm_pipeline_note": "Storm join completed; forecast-zone resolution skipped because its script or crosswalk was unavailable",
       "timing": {
-        "collect_seconds": 8.2,
+        "collect_seconds": 5.8,
         "storm_join_seconds": 0.4
       }
     }
