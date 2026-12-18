@@ -1,14 +1,14 @@
 # Plus health report
 
-Checked 2026-12-17 23:30 UTC after the refresh. **47 green, 3 yellow, 0 red.**
+Checked 2026-12-18 23:33 UTC after the refresh. **47 green, 3 yellow, 0 red.**
 
 ## Yellow: working with gaps (3)
 
 | State | Declarations | Why |
 |---|---:|---|
-| Colorado (CO) | 117 | Collecting from the state source failed on this run and on the retry (Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLErro...). The page is showing records saved from earlier runs; the last successful collection was 2026-12-13 (4 days ago). This turns red at four weeks. |
+| Colorado (CO) | 117 | Collecting from the state source failed on this run and on the retry (Colorado adapter: scrape failed (RuntimeError: spl.cde.state.co.us: Max retries exceeded with url: /artemis/goserials/ (Caused by SSLErro...), 2 runs in a row. The page is showing records saved from earlier runs; the last successful collection was 2026-12-13 (5 days ago). This turns red at four weeks. |
 | Kansas (KS) | 86 | The source left out 12 of 86 saved records; they are shown from earlier runs. |
-| Massachusetts (MA) | 31 | Collecting from the state source failed on this run and on the retry (Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected)). The page is showing records saved from earlier runs; the last successful collection was 2026-12-13 (4 days ago). This turns red at four weeks. |
+| Massachusetts (MA) | 31 | Collecting from the state source failed on this run and on the retry (Massachusetts adapter: scrape failed (ERROR: no Massachusetts executive orders were collected)), 2 runs in a row. The page is showing records saved from earlier runs; the last successful collection was 2026-12-13 (5 days ago). This turns red at four weeks. |
 
 ## Green (47)
 
@@ -16,20 +16,20 @@ AL, AK, AZ, AR, CA, CT, DE, FL, GA, HI, ID, IL, IN, IA, KY, LA, ME, MD, MI, MN, 
 
 ## Where the time went
 
-Collecting from state sources took 41.9 min in all, and matching storms took 2.8 min. The 10 slowest states:
+Collecting from state sources took 51.6 min in all, and matching storms took 2.0 min. The 10 slowest states:
 
 | State | Collecting | Matching storms |
 |---|---:|---:|
-| TX | 8.6 min | 1 s |
-| NJ | 6.6 min | 6 s |
-| NC | 4.7 min | 1 s |
-| CT | 3.6 min | 18 s |
-| SC | 2.6 min | 2 s |
-| VT | 2.2 min | 0 s |
-| WA | 1.5 min | 1 s |
-| LA | 1.2 min | 1 s |
-| MI | 1.2 min | 0 s |
-| AL | 6 s | 60 s |
+| NJ | 9.5 min | 9 s |
+| TX | 9.1 min | 2 s |
+| NC | 7.2 min | 1 s |
+| MO | 4.8 min | 1 s |
+| CT | 3.9 min | 3 s |
+| SC | 1.7 min | 2 s |
+| MI | 1.7 min | 0 s |
+| VT | 1.4 min | 0 s |
+| LA | 1.4 min | 1 s |
+| WA | 1.2 min | 1 s |
 
 ## FEMA declarations with no state declaration
 
@@ -59,7 +59,7 @@ The 10 states with the most:
 | AZ | green | returned everything | 0 | 62 | 120 | 62 | 62 | 62 | 55 | 1 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | AR | green | returned everything | 0 | 61 | 89 | 61 | 61 | 61 | 57 |  |
 | CA | green | returned everything | 0 | 178 | 398 | 178 | 178 | 178 | 162 | 6 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
-| CO | yellow | failed | 1 | 117 | 113 | 117 | 117 | 117 | 98 | 2 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
+| CO | yellow | failed | 2 | 117 | 113 | 117 | 117 | 117 | 98 | 2 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | CT | green | returned everything | 0 | 23 | 43 | 23 | 23 | 23 | 20 | 1 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | DE | green | returned everything | 0 | 19 | 26 | 19 | 19 | 19 | 18 | 1 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | FL | green | returned everything | 0 | 63 | 192 | 63 | 63 | 63 | 55 | 1 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
@@ -74,7 +74,7 @@ The 10 states with the most:
 | LA | green | returned everything | 0 | 63 | 111 | 63 | 63 | 63 | 57 |  |
 | ME | green | returned everything | 0 | 38 | 71 | 38 | 38 | 38 | 37 |  |
 | MD | green | returned everything | 0 | 48 | 38 | 48 | 48 | 48 | 44 | 1 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
-| MA | yellow | failed | 1 | 31 | 59 | 31 | 31 | 31 | 25 |  |
+| MA | yellow | failed | 2 | 31 | 59 | 31 | 31 | 31 | 25 |  |
 | MI | green | returned everything | 0 | 30 | 46 | 30 | 30 | 30 | 30 |  |
 | MN | green | returned everything | 0 | 50 | 81 | 50 | 50 | 50 | 46 | 1 drought declaration(s) are not counted in the storm match rate; NOAA's storm database logs drought only in some months. |
 | MS | green | returned everything | 0 | 64 | 99 | 64 | 64 | 64 | 63 |  |
